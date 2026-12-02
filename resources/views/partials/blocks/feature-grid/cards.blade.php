@@ -1,5 +1,8 @@
 @php($settings = $grid['settings'])
-<div @class(['block-grid', 'block-grid--dynamic' => $grid['dynamic']]) @if ($grid['grid_style']) style="{{ $grid['grid_style'] }} --feature-grid-item-count: {{ count($grid['items']) }};" @endif>
+<div @class(['block-grid', 'block-grid--dynamic' => $grid['dynamic'], 'block-grid--responsive' => ! empty($grid['custom_layout'])])
+    @if (($settings['card_height'] ?? null) !== null) data-feature-card-height="{{ $settings['card_height'] }}" @endif
+    @if (($settings['card_padding'] ?? null) !== null) data-feature-card-padding @endif
+    @if ($grid['grid_style']) style="{{ $grid['grid_style'] }} --feature-grid-item-count: {{ count($grid['items']) }};" @endif>
     @foreach ($grid['items'] as $item)
         <article class="block-card">
             @php($hasMedia = ! empty($item['image']) || ! empty($item['icon']))

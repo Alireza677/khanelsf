@@ -31,6 +31,7 @@ final class FeatureGridRuntime
         $grid = $this->normalizer->normalize($data);
         $content = $grid['content'];
         $settings = $grid['settings'];
+        $layout = $this->layout($settings, $context);
         $dynamic = $content['items_mode'] === 'dynamic';
         $items = $dynamic
             ? $this->dynamicItems($content, $settings)
@@ -66,13 +67,45 @@ final class FeatureGridRuntime
             'settings' => $settings,
             'items' => $items,
             'dynamic' => $dynamic,
+            'custom_layout' => $layout['custom'],
             'notice' => $preview && $dynamic && $content['dynamic_source'] === 'videos' && $items === []
                 ? 'ویدئوی قابل‌نمایش برای این منبع وجود ندارد؛ انتشار، دسته‌بندی و فعال بودن کتابخانه را بررسی کنید.' : null,
             'effective_columns' => $dynamic
                 ? $this->effectiveColumns($settings)
                 : 3,
-            'grid_style' => $dynamic ? $this->gridStyle($settings) : '',
+            'grid_style' => ($dynamic ? $this->gridStyle($settings) : '').$layout['style'],
         ];
+    }
+
+    /** Presentation only: dynamic query limits continue to use the legacy settings. */
+    private function layout(array $settings, array $context): array
+    {
+        $custom = collect(['columns_desktop', 'columns_tablet', 'columns_mobile', 'card_height', 'incomplete_row_alignment', 'gap', 'card_padding'])
+            ->contains(fn (string $key): bool => $settings[$key] !== null);
+        $style = '';
+
+        // A single optional presentation path serves every source and variant.
+        // Product cards retain their four-column desktop default when opting in.
+        $productList = ! empty($context['isProductStandard']) && $settings['variant'] === 'icon_list';
+        if ($custom) {
+            $defaults = [$productList ? 4 : ($settings['variant'] === 'icon_list' ? 2 : 3), 2, 1];
+            foreach (['desktop', 'tablet', 'mobile'] as $index => $device) {
+                $columns = $settings["columns_{$device}"] ?? $defaults[$index];
+                $style .= " --feature-grid-columns-{$device}: {$columns};";
+            }
+        }
+        if ($settings['gap'] !== null) {
+            $style .= " --feature-grid-gap: {$settings['gap']}px;";
+        }
+        if ($settings['card_padding'] !== null) {
+            $style .= " --feature-grid-card-padding: {$settings['card_padding']}px;";
+        }
+        if ($settings['incomplete_row_alignment'] !== null) {
+            $alignment = ['start' => 'flex-start', 'center' => 'center', 'end' => 'flex-end'][$settings['incomplete_row_alignment']];
+            $style .= " --feature-grid-justify: {$alignment};";
+        }
+
+        return ['custom' => $custom, 'style' => $style];
     }
 
     /** @return array<int, array<string, mixed>> */

@@ -108,7 +108,7 @@
 .product-related-compact__image svg { width: 3rem; height: 3rem; color: var(--product-muted); }
 .product-standard > .block-feature-grid { margin: 0; padding: 0; }
 .product-standard > .block-feature-grid .block-heading:empty { display: none; }
-.product-standard > .block-feature-grid--icon-list .block-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+.product-standard > .block-feature-grid--icon-list .block-grid { --feature-grid-gap: .85rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
 .product-standard > .block-feature-grid--icon-list .block-card { align-items: center; padding: .8rem; gap: .7rem; border: 1px solid var(--product-border); border-radius: var(--product-radius); background: var(--product-surface); }
 .product-standard > .block-feature-grid--icon-list .block-card h3 { margin: 0 0 .25rem; font-size: 1em; line-height: 1.8; }
 .product-standard > .block-feature-grid--icon-list .block-card__description { margin: 0; font-size: .85em; }

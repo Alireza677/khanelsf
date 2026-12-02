@@ -10,6 +10,7 @@
 <section data-feature-grid-section @class([
     'content-block',
     'block-feature-grid',
+    'block-feature-grid--custom-layout' => $grid['custom_layout'],
     'block-feature-grid--icon-list' => $settings['variant'] === 'icon_list',
     "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default',
 ])>

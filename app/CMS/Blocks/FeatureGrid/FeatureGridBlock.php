@@ -93,6 +93,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->default('default'),
             // Retain legacy state on save; alignment is no longer an editable presentation setting.
             Forms\Components\Hidden::make('settings.alignment')->default('center'),
+            ...$this->layoutFields(),
             Forms\Components\TextInput::make('settings.eyebrow')
                 ->label($page ? 'برچسب بالای عنوان' : __('Eyebrow'))
                 ->maxLength(255),
@@ -133,6 +134,35 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
     }
 
     /** @return array<Component> */
+    private function layoutFields(): array
+    {
+        return [
+            Forms\Components\Section::make('چیدمان واکنش‌گرا')
+                ->description('با خالی‌ماندن همه گزینه‌ها، ظاهر قبلی حفظ می‌شود. در کانتینر باریک، تعداد ستون‌ها برای خوانایی کارت‌ها کاهش می‌یابد.')
+                ->schema([
+                    Forms\Components\Select::make('settings.columns_desktop')->label('ستون‌های دسکتاپ')
+                        ->options(array_combine(range(1, 6), range(1, 6)))->placeholder('پیش‌فرض قالب')->helperText('عرض نمایش بیش از ۹۰۰ پیکسل'),
+                    Forms\Components\Select::make('settings.columns_tablet')->label('ستون‌های تبلت')
+                        ->options(array_combine(range(1, 4), range(1, 4)))->placeholder('پیش‌فرض قالب')->helperText('عرض نمایش ۵۶۱ تا ۹۰۰ پیکسل'),
+                    Forms\Components\Select::make('settings.columns_mobile')->label('ستون‌های موبایل')
+                        ->options([1 => '1', 2 => '2'])->placeholder('پیش‌فرض قالب')->helperText('عرض نمایش تا ۵۶۰ پیکسل'),
+                    Forms\Components\Select::make('settings.card_height')->label('ارتفاع کارت‌ها')
+                        ->options(['equal_height' => 'برابر با بلندترین کارت همان ردیف', 'auto' => 'خودکار بر اساس محتوا'])
+                        ->placeholder('پیش‌فرض فعلی'),
+                    Forms\Components\Select::make('settings.incomplete_row_alignment')->label('تراز ردیف ناقص')
+                        ->options(['start' => 'ابتدا', 'center' => 'وسط', 'end' => 'انتها'])
+                        ->placeholder('پیش‌فرض فعلی'),
+                    Forms\Components\TextInput::make('settings.gap')->label('فاصله بین کارت‌ها')
+                        ->integer()->minValue(0)->maxValue(96)->suffix('px')->placeholder('پیش‌فرض فعلی'),
+                    Forms\Components\TextInput::make('settings.card_padding')->label('فاصله داخلی کارت‌ها')
+                        ->integer()->minValue(0)->maxValue(96)->suffix('px')->placeholder('پیش‌فرض فعلی'),
+                ])
+                ->columns(3)
+                ->columnSpanFull(),
+        ];
+    }
+
+    /** @return array<Component> */
     private function dynamicFields(bool $page): array
     {
         $visible = fn (Get $get): bool => $get('content.items_mode') === 'dynamic';
@@ -168,7 +198,8 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->numeric()->minValue(1)->maxValue(6)->default(1)
                 ->required()->visible($otherVisible),
             Forms\Components\TextInput::make('settings.dynamic_columns')
-                ->label($page ? 'تعداد ستون درخواستی' : __('Requested columns'))
+                ->label($page ? 'ستون‌های درخواستی برای دریافت آیتم‌ها' : __('Requested columns for fetching items'))
+                ->helperText('در نوشته‌ها و پروژه‌ها، همراه تعداد ردیف، تعداد آیتم‌های دریافتی را تعیین می‌کند. ستون‌های نمایشی را در چیدمان واکنش‌گرا تنظیم کنید.')
                 ->numeric()->minValue(1)->maxValue(12)->default(3)
                 ->required()->visible($visible),
             Forms\Components\TextInput::make('settings.dynamic_grid_width')
@@ -177,6 +208,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->suffix('px')->required()->visible($visible),
             Forms\Components\TextInput::make('settings.dynamic_item_width')
                 ->label($page ? 'حداقل عرض هر آیتم' : __('Minimum item width'))
+                ->helperText('حداقل عرض ترجیحی در حالت داینامیک؛ تعداد ستون‌های نمایشی در صورت نیاز کاهش می‌یابد.')
                 ->numeric()->minValue(120)->maxValue(800)->default(280)
                 ->suffix('px')->required()->visible($visible),
             Forms\Components\TextInput::make('content.dynamic_button_label')

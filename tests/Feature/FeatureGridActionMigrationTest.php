@@ -355,7 +355,12 @@ class FeatureGridActionMigrationTest extends TestCase
             $this->assertStringContainsString('<p>First paragraph</p><p>Second with <strong>bold</strong> and <em>italic</em>.</p>', $html);
             $this->assertStringContainsString('<ol><li>One</li></ol>', $html);
             $this->assertStringContainsString('<a href="/more">More</a>', $html);
-            $this->assertStringNotContainsString('<script', $html);
+            // The section has a legitimate full-bleed sizing script; reject the rich-text payload itself.
+            $this->assertStringNotContainsString('alert(1)', $html);
+            $document = new \DOMDocument;
+            @$document->loadHTML($html);
+            $xpath = new \DOMXPath($document);
+            $this->assertSame(0, $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " block-card__description ")]//script')->length);
             $this->assertMatchesRegularExpression('/<p>First line<br\s*\/?>(?:\r?\n)?second line<\/p>/', $html);
             $this->assertStringContainsString('<p>Second paragraph</p>', $html);
             $this->assertSame(2, substr_count($html, 'block-card__description'));

@@ -56,6 +56,16 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                 'alignment' => ($settings['alignment'] ?? null) === 'left'
                     ? 'left'
                     : 'center',
+                // Null is intentional: opening/saving legacy blocks must not opt them into a new layout.
+                'columns_desktop' => $this->optionalInteger($settings['columns_desktop'] ?? null, 1, 6),
+                'columns_tablet' => $this->optionalInteger($settings['columns_tablet'] ?? null, 1, 4),
+                'columns_mobile' => $this->optionalInteger($settings['columns_mobile'] ?? null, 1, 2),
+                'card_height' => in_array($settings['card_height'] ?? null, ['equal_height', 'auto'], true)
+                    ? $settings['card_height'] : null,
+                'incomplete_row_alignment' => in_array($settings['incomplete_row_alignment'] ?? null, ['start', 'center', 'end'], true)
+                    ? $settings['incomplete_row_alignment'] : null,
+                'gap' => $this->optionalInteger($settings['gap'] ?? null, 0, 96),
+                'card_padding' => $this->optionalInteger($settings['card_padding'] ?? null, 0, 96),
                 'dynamic_rows' => $this->boundedInteger(
                     $settings['dynamic_rows'] ?? 1,
                     1,
@@ -226,6 +236,15 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
     ): int {
         if (! is_numeric($value)) {
             return $default;
+        }
+
+        return max($minimum, min((int) $value, $maximum));
+    }
+
+    private function optionalInteger(mixed $value, int $minimum, int $maximum): ?int
+    {
+        if ((! is_int($value) && ! is_string($value)) || filter_var($value, FILTER_VALIDATE_INT) === false) {
+            return null;
         }
 
         return max($minimum, min((int) $value, $maximum));

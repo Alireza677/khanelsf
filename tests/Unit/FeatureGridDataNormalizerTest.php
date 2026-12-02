@@ -149,4 +149,38 @@ class FeatureGridDataNormalizerTest extends TestCase
     {
         return app(FeatureGridDataNormalizer::class);
     }
+
+    public function test_optional_design_settings_are_bounded_nullable_and_idempotent(): void
+    {
+        $legacy = $this->normalizer()->normalize(['items' => [['title' => 'Legacy']]]);
+        $keys = ['columns_desktop', 'columns_tablet', 'columns_mobile', 'card_height', 'incomplete_row_alignment', 'gap', 'card_padding'];
+        foreach ($keys as $key) {
+            $this->assertNull($legacy['settings'][$key], $key);
+        }
+        $normalized = $this->normalizer()->normalize([
+            'content' => $legacy['content'],
+            'settings' => [
+                'columns_desktop' => '6', 'columns_tablet' => 99, 'columns_mobile' => 0,
+                'card_height' => 'auto', 'incomplete_row_alignment' => 'end',
+                'gap' => '0', 'card_padding' => 120,
+            ],
+        ]);
+        $this->assertSame([6, 4, 1, 'auto', 'end', 0, 96], array_values(array_intersect_key($normalized['settings'], array_flip($keys))));
+        $this->assertSame($legacy['content'], $normalized['content']);
+        $this->assertSame($normalized, $this->normalizer()->normalize($normalized));
+
+        $invalid = $this->normalizer()->normalize(['settings' => [
+            'columns_desktop' => '6; color:red', 'columns_tablet' => [], 'columns_mobile' => 1.5,
+            'card_height' => 'fixed', 'incomplete_row_alignment' => 'left',
+            'gap' => '', 'card_padding' => 'auto',
+        ]]);
+        foreach ($keys as $key) {
+            $this->assertNull($invalid['settings'][$key], $key);
+        }
+        $this->assertSame($invalid, $this->normalizer()->normalize($invalid));
+        $booleans = $this->normalizer()->normalize(['settings' => array_fill_keys($keys, true)]);
+        foreach ($keys as $key) {
+            $this->assertNull($booleans['settings'][$key], $key);
+        }
+    }
 }
