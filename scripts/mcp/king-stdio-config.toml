@@ -1,0 +1,9 @@
+# Fallback only. Replace just the existing king_page_builder table; do not append
+# a duplicate table or replace the user's whole config. No credential belongs here.
+[mcp_servers.king_page_builder]
+command = 'C:\nvm4w\nodejs\node.exe'
+args = ['D:\khanelsf\khanelsf\scripts\mcp\king-http-bridge.mjs']
+cwd = 'D:\khanelsf\khanelsf'
+env_vars = ["KING_MCP_TOKEN"]
+startup_timeout_sec = 30
+tool_timeout_sec = 60

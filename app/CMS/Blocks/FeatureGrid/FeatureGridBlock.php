@@ -81,10 +81,17 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
             Forms\Components\Select::make('settings.variant')
                 ->label($page ? 'قالب' : __('Variant'))
                 ->options($page
-                    ? ['default' => 'پیش‌فرض', 'icon_list' => 'لیست آیکن']
-                    : ['default' => __('Default'), 'icon_list' => __('Icon list')])
+                    ? ['default' => 'پیش‌فرض', 'icon_list' => 'لیست آیکن', 'horizontal_cards' => 'کارت‌های افقی', 'bento_grid' => 'شبکه کارت‌های نامتقارن']
+                    : ['default' => __('Default'), 'icon_list' => __('Icon list'), 'horizontal_cards' => 'کارت‌های افقی', 'bento_grid' => 'شبکه کارت‌های نامتقارن'])
                 ->default('default')
+                ->live()
                 ->required(),
+            Forms\Components\Toggle::make('settings.show_numbers')->label('شماره‌گذاری کارت‌ها')->default(false)
+                ->visible(fn (Get $get): bool => $get('settings.variant') === 'horizontal_cards')
+                ->dehydratedWhenHidden(),
+            Forms\Components\Placeholder::make('bento_layout_note')->label('الگوی چیدمان')
+                ->content('در دسکتاپ کارت‌ها به‌ترتیب عریض/معمولی و معمولی/عریض نمایش داده می‌شوند. Bento حداکثر دو کارت در هر ردیف دارد؛ تبلت ساده و موبایل تک‌ستونی است. ترتیب محتوا حفظ می‌شود.')
+                ->visible(fn (Get $get): bool => $get('settings.variant') === 'bento_grid'),
             Forms\Components\Select::make('settings.section_background')
                 ->label($page ? 'پس‌زمینه بخش' : __('Section background'))
                 ->options($page
@@ -124,6 +131,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->collapsible()
                 ->collapsed()
                 ->reorderable()
+                ->dehydratedWhenHidden()
                 ->visible(fn (Get $get): bool => ($get('content.items_mode') ?? 'static') === 'static'),
         ];
     }
@@ -138,7 +146,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
     {
         return [
             Forms\Components\Section::make('چیدمان واکنش‌گرا')
-                ->description('با خالی‌ماندن همه گزینه‌ها، ظاهر قبلی حفظ می‌شود. در کانتینر باریک، تعداد ستون‌ها برای خوانایی کارت‌ها کاهش می‌یابد.')
+                ->description('با خالی‌ماندن همه گزینه‌ها، پیش‌فرض قالب حفظ می‌شود. قالب‌های جدید در موبایل تک‌ستونی‌اند؛ Bento حداکثر دو کارت در هر ردیف دارد. انتخاب ستون‌های بیشتر در داده حفظ می‌شود.')
                 ->schema([
                     Forms\Components\Select::make('settings.columns_desktop')->label('ستون‌های دسکتاپ')
                         ->options(array_combine(range(1, 6), range(1, 6)))->placeholder('پیش‌فرض قالب')->helperText('عرض نمایش بیش از ۹۰۰ پیکسل'),
@@ -177,6 +185,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                     : ['posts' => __('Latest posts'), 'projects' => __('Latest projects'), 'videos' => __('Video library')])
                 ->default('posts')
                 ->live()
+                ->dehydratedWhenHidden()
                 ->afterStateUpdated(
                     fn (Set $set) => $set('dynamic_button_overrides', []),
                 )
@@ -184,38 +193,38 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->visible($visible),
             Forms\Components\Select::make('content.video_category_id')->label('دسته‌بندی ویدئوها')
                 ->options(fn (): array => VideoCategory::query()->orderBy('sort_order')->orderBy('name')->pluck('name', 'id')->all())
-                ->placeholder('همه دسته‌بندی‌ها')->searchable()->exists('video_categories', 'id')->visible($videoVisible),
+                ->placeholder('همه دسته‌بندی‌ها')->searchable()->exists('video_categories', 'id')->visible($videoVisible)->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('settings.video_limit')->label('تعداد ویدئوها')
-                ->integer()->minValue(1)->maxValue(72)->default(6)->required()->visible($videoVisible),
+                ->integer()->minValue(1)->maxValue(72)->default(6)->required()->visible($videoVisible)->dehydratedWhenHidden(),
             Forms\Components\Select::make('content.video_sort')->label('ترتیب ویدئوها')
                 ->options(['newest' => 'جدیدترین', 'oldest' => 'قدیمی‌ترین', 'manual' => 'ترتیب دستی کتابخانه'])
-                ->default('newest')->required()->visible($videoVisible),
+                ->default('newest')->required()->visible($videoVisible)->dehydratedWhenHidden(),
             Forms\Components\Placeholder::make('video_publication_note')->label('انتشار عمومی')
                 ->content('فقط ویدئوهای منتشرشده با زمان انتشار رسیده در کتابخانه فعال نمایش داده می‌شوند.')
                 ->visible($videoVisible),
             Forms\Components\TextInput::make('settings.dynamic_rows')
                 ->label($page ? 'تعداد ردیف' : __('Rows'))
                 ->numeric()->minValue(1)->maxValue(6)->default(1)
-                ->required()->visible($otherVisible),
+                ->required()->visible($otherVisible)->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('settings.dynamic_columns')
                 ->label($page ? 'ستون‌های درخواستی برای دریافت آیتم‌ها' : __('Requested columns for fetching items'))
                 ->helperText('در نوشته‌ها و پروژه‌ها، همراه تعداد ردیف، تعداد آیتم‌های دریافتی را تعیین می‌کند. ستون‌های نمایشی را در چیدمان واکنش‌گرا تنظیم کنید.')
                 ->numeric()->minValue(1)->maxValue(12)->default(3)
-                ->required()->visible($visible),
+                ->required()->visible($visible)->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('settings.dynamic_grid_width')
                 ->label($page ? 'عرض شبکه' : __('Grid width'))
                 ->numeric()->minValue(240)->maxValue(2400)->default(1180)
-                ->suffix('px')->required()->visible($visible),
+                ->suffix('px')->required()->visible($visible)->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('settings.dynamic_item_width')
                 ->label($page ? 'حداقل عرض هر آیتم' : __('Minimum item width'))
                 ->helperText('حداقل عرض ترجیحی در حالت داینامیک؛ تعداد ستون‌های نمایشی در صورت نیاز کاهش می‌یابد.')
                 ->numeric()->minValue(120)->maxValue(800)->default(280)
-                ->suffix('px')->required()->visible($visible),
+                ->suffix('px')->required()->visible($visible)->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('content.dynamic_button_label')
                 ->label($page ? 'متن پیش‌فرض دکمه' : __('Default button label'))
                 ->default('مشاهده بیشتر')
                 ->maxLength(255)
-                ->visible($otherVisible),
+                ->visible($otherVisible)->dehydratedWhenHidden(),
             Forms\Components\Repeater::make('content.dynamic_button_overrides')
                 ->label($page ? 'متن دکمه اختصاصی' : __('Button label overrides'))
                 ->cloneable()
@@ -236,7 +245,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->columns(2)
                 ->columnSpanFull()
                 ->collapsible()
-                ->visible($otherVisible),
+                ->visible($otherVisible)->dehydratedWhenHidden(),
         ];
     }
 
@@ -244,6 +253,11 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
     private function itemFields(bool $page): array
     {
         return [
+            Forms\Components\Select::make('card_background')->label('پس‌زمینه کارت')
+                ->options(['default' => 'پیش‌فرض', 'muted' => 'ملایم', 'dark' => 'تیره'])->default('default')
+                ->visible(fn (Get $get): bool => $get('../../../settings.variant') === 'bento_grid')
+                ->dehydratedWhenHidden(),
+            Forms\Components\Hidden::make('media_id'),
             Forms\Components\Select::make('media_type')->label($page ? 'نوع رسانه' : __('Media type'))
                 ->options(['image' => 'تصویر', 'video' => 'ویدئو'])->default('image')->live()->required(),
             FeatureGridVideoPicker::make('video_id')
@@ -264,7 +278,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
             Forms\Components\ViewField::make('image')
                 ->label($page ? 'تصویر' : __('Image'))
                 ->view('filament.forms.components.media-library-url-picker')
-                ->viewData(fn (): array => ['images' => self::mediaLibraryImageItems()])
+                ->viewData(fn (): array => ['images' => self::mediaLibraryImageItems(), 'sourceIdField' => 'media_id'])
                 ->visible(fn (Get $get): bool => $get('media_type') !== 'video')
                 ->dehydratedWhenHidden()
                 ->helperText($page

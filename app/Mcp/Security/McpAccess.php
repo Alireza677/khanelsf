@@ -1,0 +1,134 @@
+<?php
+
+namespace App\Mcp\Security;
+
+use App\CMS\Application\DTOs\McpActor;
+use App\Mcp\Tools\ReadTool;
+use App\Models\KingMcpToken;
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Throwable;
+
+final class McpAccess
+{
+    public function handle(Request $request, Closure $next)
+    {
+        $requestId = (string) Str::uuid();
+        $request->attributes->set('king_mcp_request_id', $requestId);
+        $status = 500;
+        $actor = null;
+        $method = null;
+        $tool = null;
+        $toolOutcome = null;
+        // Only classifications are audited; never retain header values or secrets.
+        $authorizationPresent = $request->hasHeader('Authorization');
+        $bearerFormatValid = preg_match('/\A(?i:Bearer) [a-f0-9]{64}\z/D', (string) $request->header('Authorization')) === 1;
+        $authFailure = null;
+        $guard = app(McpReadOnlyGuard::class);
+        $limiter = app(McpRateLimiter::class);
+        $guard->active = true;
+        try {
+            if (! app()->environment(['local', 'testing']) || ! config('king-mcp.enabled')
+                || ! is_string(config('king-mcp.installation_id')) || strlen(config('king-mcp.installation_id')) < 16
+                || ! in_array($request->ip(), ['127.0.0.1', '::1'], true)
+                || ! in_array($request->getHost(), ['127.0.0.1', 'localhost', '::1'], true)) {
+                return $this->failure($request, $status = 404, 'not_found');
+            }
+            // No browser-origin access or sessions on this development-only bearer endpoint.
+            if ($request->hasHeader('Origin') || strlen($request->getContent()) > config('king-mcp.max_input_bytes')) {
+                return $this->failure($request, $status = 400, 'invalid_request');
+            }
+            $ipKey = 'king-mcp:ip:'.hash('sha256', (string) $request->ip());
+            if ($limiter->tooManyAttempts($ipKey, 180)) {
+                return $this->failure($request, $status = 429, 'rate_limited');
+            }
+            $limiter->hit($ipKey, 60);
+            $secret = $request->bearerToken();
+            if (! is_string($secret) || ! preg_match('/\A[a-f0-9]{64}\z/D', $secret)) {
+                $authFailure = $authorizationPresent ? 'invalid_bearer' : 'missing_authorization';
+                return $this->failure($request, $status = 401, 'unauthenticated');
+            }
+            $token = KingMcpToken::with('user')->where('token_hash', hash('sha256', $secret))
+                ->where('installation_id', config('king-mcp.installation_id'))->first();
+            if (! $token || $token->revoked_at || $token->expires_at->isPast()
+                || ! $token->user?->isAdmin() || ! $token->user?->isActive()) {
+                $authFailure = ! $token ? 'unknown_or_wrong_installation'
+                    : ($token->revoked_at ? 'revoked' : ($token->expires_at->isPast() ? 'expired' : 'actor_ineligible'));
+                return $this->failure($request, $status = 401, 'unauthenticated');
+            }
+            $actor = new McpActor($token);
+            $request->attributes->set('king_mcp_actor', $actor);
+            $key = 'king-mcp:token:'.$token->id;
+            if ($limiter->tooManyAttempts($key, config('king-mcp.requests_per_minute'))) {
+                return $this->failure($request, $status = 429, 'rate_limited');
+            }
+            $limiter->hit($key, 60);
+            if ($request->isMethod('POST')) {
+                if (! $request->isJson()) {
+                    return $this->failure($request, $status = 415, 'invalid_content_type');
+                }
+                $rpc = json_decode($request->getContent(), true, 32);
+                if (! is_array($rpc) || array_is_list($rpc) || ($rpc['jsonrpc'] ?? null) !== '2.0'
+                    || ! is_string($rpc['method'] ?? null)) {
+                    return $this->failure($request, $status = 400, 'invalid_request');
+                }
+                $method = in_array($rpc['method'], ['initialize', 'notifications/initialized', 'ping', 'tools/list', 'tools/call'], true) ? $rpc['method'] : null;
+                if ($method === null) {
+                    return $this->failure($request, $status = 400, 'method_not_allowed');
+                }
+                if ($method === 'tools/call') {
+                    $name = $rpc['params']['name'] ?? null;
+                    if (! is_string($name) || ! in_array($name, ReadTool::names(), true) || ! ReadTool::allowed($name, $actor)) {
+                        return $this->failure($request, $status = 403, 'forbidden');
+                    }
+                    $tool = $name;
+                }
+            }
+            $response = $next($request);
+            $status = $response->getStatusCode();
+            if ($tool !== null && method_exists($response, 'getContent')) {
+                $payload = json_decode($response->getContent() ?: '{}', true);
+                $toolOutcome = ! empty($payload['result']['isError']) || isset($payload['error']) ? 'error' : 'success';
+            }
+            $response->headers->set('Cache-Control', 'no-store, private');
+            $response->headers->set('X-Content-Type-Options', 'nosniff');
+            $response->headers->set('X-Request-Id', $requestId);
+
+            return $response;
+        } catch (Throwable) {
+            // Never report exception messages/bindings/arguments from this boundary.
+            return $this->failure($request, $status = 500, 'internal_error');
+        } finally {
+            $guard->active = false;
+            try {
+                Log::build(['driver' => 'single', 'path' => storage_path('logs/king-mcp-audit.log')])->info('king_mcp_request', [
+                    'request_id' => $requestId, 'actor_id' => $actor?->token->user_id, 'token_id' => $actor?->token->id,
+                    'method' => $method, 'tool' => $tool, 'status' => $status,
+                    'outcome' => $toolOutcome, 'installation' => hash('sha256', (string) config('king-mcp.installation_id')),
+                    'authorization_present' => $authorizationPresent, 'bearer_format_valid' => $bearerFormatValid,
+                    'auth_failure' => $authFailure,
+                ]);
+            } catch (Throwable) {
+                // Fail closed without passing logger exceptions to the debug renderer.
+                return $this->failure($request, 503, 'audit_unavailable');
+            }
+        }
+    }
+
+    private function failure(Request $request, int $status, string $code)
+    {
+        $response = response()->json(['error' => ['code' => $code, 'message' => $code, 'retryable' => $status === 429],
+            'request_id' => $request->attributes->get('king_mcp_request_id')], $status)
+            ->header('Cache-Control', 'no-store, private');
+        if ($status === 401) {
+            $response->header('WWW-Authenticate', 'Bearer realm="King MCP local"');
+        }
+        if ($status === 429) {
+            $response->header('Retry-After', '60');
+        }
+
+        return $response;
+    }
+}

@@ -9,6 +9,8 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
 {
     public const SCHEMA_VERSION = 1;
 
+    public const VARIANTS = ['default', 'icon_list', 'horizontal_cards', 'bento_grid'];
+
     public function __construct(
         private readonly FeatureGridLegacyActionAdapter $actions,
     ) {}
@@ -43,9 +45,10 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                 'items' => $this->items($content['items'] ?? []),
             ],
             'settings' => [
-                'variant' => ($settings['variant'] ?? null) === 'icon_list'
-                    ? 'icon_list'
+                'variant' => in_array($settings['variant'] ?? null, self::VARIANTS, true)
+                    ? $settings['variant']
                     : 'default',
+                'show_numbers' => filter_var($settings['show_numbers'] ?? false, FILTER_VALIDATE_BOOLEAN),
                 'eyebrow' => $this->stringOrNull($settings['eyebrow'] ?? null),
                 'heading_tag' => HeadingLevel::normalize($settings['heading_tag'] ?? null),
                 'section_background' => in_array(
@@ -109,6 +112,7 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
             }
 
             $destination = $this->actions->adapt($item);
+            $mediaId = $this->positiveId($item['media_id'] ?? null);
             $normalizedItem = [
                 'media_type' => ($item['media_type'] ?? null) === 'video' ? 'video' : 'image',
                 'video_id' => $this->positiveId($item['video_id'] ?? null),
@@ -118,6 +122,9 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                 'icon' => $this->stringOrNull($item['icon'] ?? null),
                 'icon_size' => $this->positiveNumberOrNull($item['icon_size'] ?? null),
                 'image' => $this->stringOrNull($item['image'] ?? null),
+                ...($mediaId !== null ? ['media_id' => $mediaId] : []),
+                'card_background' => in_array($item['card_background'] ?? null, ['muted', 'dark'], true)
+                    ? $item['card_background'] : 'default',
                 ...$this->imageSettings($item),
                 'button_label' => $this->stringOrNull($item['button_label'] ?? null),
                 'action' => $destination->type === null ? null : $destination->toArray(),
@@ -196,6 +203,7 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
             && blank($item['description'])
             && blank($item['icon'])
             && blank($item['image'])
+            && ($item['media_id'] ?? null) === null
             && blank($item['button_label'])
             && $item['action'] === null;
     }

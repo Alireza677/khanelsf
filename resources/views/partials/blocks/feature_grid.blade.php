@@ -12,6 +12,8 @@
     'block-feature-grid',
     'block-feature-grid--custom-layout' => $grid['custom_layout'],
     'block-feature-grid--icon-list' => $settings['variant'] === 'icon_list',
+    'block-feature-grid--horizontal-cards' => $settings['variant'] === 'horizontal_cards',
+    'block-feature-grid--bento-grid' => $settings['variant'] === 'bento_grid',
     "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default',
 ])>
     <div class="block-feature-grid__inner">

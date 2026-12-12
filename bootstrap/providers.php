@@ -21,6 +21,7 @@ use App\Providers\TestingDatabaseSafetyServiceProvider;
 use App\Providers\VideoLibraryServiceProvider;
 
 return [
+    App\Providers\KingMcpServiceProvider::class,
     MediaAssetServiceProvider::class,
     AdminLoginServiceProvider::class,
     ActionServiceProvider::class,

@@ -9,6 +9,7 @@ final class BlockMediaReferences
 {
     private array $contracts = [
         'text_image' => ['content.media_id' => null],
+        'faq' => ['content.media_id' => null],
         'template_shop_complete' => ['background_media_id' => null, 'all_categories_media_id' => null],
         'hero' => ['content.media.source_id' => 'content.media.url', 'content.media.poster_source_id' => 'content.media.poster_url'],
     ];
@@ -28,7 +29,7 @@ final class BlockMediaReferences
                 continue;
             }
             $data = $block['data'] ?? $block;
-            $paths = array_keys($this->contracts[$block['type'] ?? ''] ?? []);
+            $paths = array_keys($this->contractsFor($block['type'] ?? '', is_array($data) ? $data : []));
             foreach ($paths as $path) {
                 $id = data_get($data, $path);
                 if (is_numeric($id) && (int) $id > 0) {
@@ -66,7 +67,7 @@ final class BlockMediaReferences
             if (is_string($heading) && trim(strip_tags($heading)) !== '') {
                 $label .= ' · '.trim(strip_tags($heading));
             }
-            $contracts = $this->contracts[$type] ?? [];
+            $contracts = $this->contractsFor($type, $data);
             $handled = [];
             foreach ($contracts as $path => $urlPath) {
                 if ((string) data_get($data, $path) !== (string) $media->id) {
@@ -102,6 +103,23 @@ final class BlockMediaReferences
         }
 
         return $found;
+    }
+
+    /** Expand this block's repeater into the existing concrete media-reference contract. */
+    private function contractsFor(string $type, array $data): array
+    {
+        $contracts = $this->contracts[$type] ?? [];
+        if (in_array($type, ['content_tabs', 'feature_grid'], true)) {
+            $items = data_get($data, 'content.items');
+            foreach (is_array($items) ? $items : [] as $key => $item) {
+                if (is_array($item)) {
+                    $contracts["content.items.$key.media_id"] = $type === 'feature_grid' && filled($item['image'] ?? null)
+                        ? "content.items.$key.image" : null;
+                }
+            }
+        }
+
+        return $contracts;
     }
 
     public function containsUrl(mixed $value, Media $media): bool

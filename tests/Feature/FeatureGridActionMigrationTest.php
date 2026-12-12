@@ -59,7 +59,7 @@ class FeatureGridActionMigrationTest extends TestCase
 
             $this->assertInstanceOf(ActionPicker::class, $picker);
             $this->assertInstanceOf(Select::class, $variant);
-            $this->assertSame(['default', 'icon_list'], array_keys($variant->getOptions()));
+            $this->assertSame(['default', 'icon_list', 'horizontal_cards', 'bento_grid'], array_keys($variant->getOptions()));
             $this->assertInstanceOf(RichEditor::class, $description);
             $this->assertInstanceOf(ViewField::class, $image);
             $this->assertSame('full', $image->getColumnSpan('default'));

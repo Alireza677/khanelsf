@@ -9,7 +9,9 @@ use App\Support\FormNumber;
 
 final class PricingCardsDataNormalizer implements BlockNormalizer
 {
-    public const SCHEMA_VERSION = 1;
+    public const SCHEMA_VERSION = 2;
+
+    public const PRICE_DISPLAY_MODES = ['amount', 'inquiry', 'hidden'];
 
     public function normalize(array $data): array
     {
@@ -19,8 +21,9 @@ final class PricingCardsDataNormalizer implements BlockNormalizer
         return [
             'block_id' => $this->text($data['block_id'] ?? null),
             'schema_version' => self::SCHEMA_VERSION,
-            'template' => 'default',
+            'template' => ($data['template'] ?? null) === 'pricing_models' ? 'pricing_models' : 'default',
             'content' => [
+                'eyebrow' => $this->text($content['eyebrow'] ?? null),
                 'title' => $this->text($content['title'] ?? null),
                 'description' => $this->text($content['description'] ?? null),
                 'cards' => $this->cards($content['cards'] ?? []),
@@ -50,12 +53,18 @@ final class PricingCardsDataNormalizer implements BlockNormalizer
 
             $normalized[] = [
                 'title' => $title,
+                'subtitle' => $this->text($card['subtitle'] ?? null),
+                'icon' => $this->text($card['icon'] ?? null),
                 'description' => $this->text($card['description'] ?? null),
                 'amount' => $this->amount($card['amount'] ?? null),
                 'currency' => $this->text($card['currency'] ?? null) ?? 'تومان',
                 'period' => $period,
-                'period_label' => $period === 'custom' ? $this->text($card['period_label'] ?? null) : null,
-                'show_price' => $this->boolean($card['show_price'] ?? null, true),
+                'period_label' => $this->text($card['period_label'] ?? null),
+                // Version 2 has one source of truth. show_price is read only as
+                // a legacy adapter and never persisted as a competing setting.
+                'price_display_mode' => in_array($card['price_display_mode'] ?? null, self::PRICE_DISPLAY_MODES, true)
+                    ? $card['price_display_mode']
+                    : ($this->boolean($card['show_price'] ?? null, true) ? 'amount' : 'inquiry'),
                 'outputs' => $this->text($card['outputs'] ?? null),
                 'features' => $this->features($card['features'] ?? []),
                 'badge' => $this->text($card['badge'] ?? null),

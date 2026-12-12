@@ -37,7 +37,7 @@ final class PricingCardsRuntime
         ];
 
         foreach ($cards as $index => $card) {
-            $cards[$index]['formatted_amount'] = $card['show_price'] && $card['amount'] !== null
+            $cards[$index]['formatted_amount'] = $card['price_display_mode'] === 'amount' && $card['amount'] !== null
                 ? PersianDate::digits(FormNumber::format($card['amount'], true)) : null;
             $cards[$index]['period_text'] = match ($card['period']) {
                 'one_time' => 'یک‌بار',

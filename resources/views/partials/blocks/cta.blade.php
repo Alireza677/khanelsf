@@ -84,6 +84,8 @@
             </div>
         </div>
     </section>
+@elseif ($hasVisibleContent && $template === 'blueprint')
+    @include('partials.blocks.cta.blueprint')
 @elseif ($hasVisibleContent)
     <section @class([
         'content-block',

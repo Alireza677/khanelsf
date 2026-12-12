@@ -5,7 +5,11 @@ namespace App\Providers;
 use App\CMS\Blocks\BlockRegistry;
 use App\CMS\Blocks\BusinessNetwork\BusinessNetworkMapBlock;
 use App\CMS\Blocks\BusinessNetwork\BusinessNetworkRuntime;
+use App\CMS\Blocks\ContentTabs\ContentTabsBlock;
+use App\CMS\Blocks\ContentTabs\ContentTabsRuntime;
 use App\CMS\Blocks\CTA\CTABlock;
+use App\CMS\Blocks\Faq\FaqBlock;
+use App\CMS\Blocks\Faq\FaqRuntime;
 use App\CMS\Blocks\FeatureGrid\FeatureGridBlock;
 use App\CMS\Blocks\FeatureGrid\FeatureGridRuntime;
 use App\CMS\Blocks\Form\FormBlock;
@@ -65,9 +69,11 @@ class BlockServiceProvider extends ServiceProvider
                 'hero' => HeroBlock::class,
                 'cta' => CTABlock::class,
                 'text_image' => TextImageBlock::class,
+                'content_tabs' => ContentTabsBlock::class,
                 'form' => FormBlock::class,
                 'feature_grid' => FeatureGridBlock::class,
                 'pricing_cards' => PricingCardsBlock::class,
+                'faq' => FaqBlock::class,
                 'business_network_map' => BusinessNetworkMapBlock::class,
                 'site_header' => SiteHeaderBlock::class,
                 'site_footer' => SiteFooterBlock::class,
@@ -110,7 +116,24 @@ class BlockServiceProvider extends ServiceProvider
         PublicAccountNavigation $accounts,
         BusinessNetworkRuntime $businessNetwork,
         TextImageRuntime $textImages,
+        ContentTabsRuntime $contentTabs,
+        FaqRuntime $faqs,
     ): void {
+        View::composer('partials.blocks.faq', function (IlluminateView $view) use ($faqs): void {
+            $data = $view->getData()['data'] ?? [];
+            $view->with('faq', $faqs->prepare(is_array($data) ? $data : []));
+        });
+
+        View::composer('partials.blocks.content_tabs', function (IlluminateView $view) use ($contentTabs): void {
+            $viewData = $view->getData();
+            $context = is_array($viewData['context'] ?? null) ? $viewData['context'] : [];
+            $view->with('tabs', $contentTabs->prepare(
+                is_array($viewData['data'] ?? null) ? $viewData['data'] : [],
+                $context,
+                ! empty($viewData['isPreview']) || ! empty($context['preview']) || ! empty($context['isPreview']),
+            ));
+        });
+
         View::composer('partials.blocks.text_image', function (IlluminateView $view) use ($textImages): void {
             $viewData = $view->getData();
             $context = is_array($viewData['context'] ?? null) ? $viewData['context'] : [];

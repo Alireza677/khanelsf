@@ -42,6 +42,7 @@ final class CTABlock extends AbstractBlock
         return [
             'classic' => new BlockTemplate('classic', 'قالب ساده', 'partials.blocks.cta'),
             'image' => new BlockTemplate('image', 'قالب تصویری', 'partials.blocks.cta'),
+            'blueprint' => new BlockTemplate('blueprint', 'فراخوان با پس‌زمینه شبکه‌ای', 'partials.blocks.cta'),
         ];
     }
 
@@ -72,24 +73,27 @@ final class CTABlock extends AbstractBlock
             Forms\Components\Hidden::make('schema_version')->default(CTADataNormalizer::SCHEMA_VERSION),
             Forms\Components\Select::make('template')
                 ->label($page ? 'قالب دعوت به اقدام' : __('CTA template'))
-                ->options($page ? ['classic' => 'قالب ساده', 'image' => 'قالب تصویری'] : ['classic' => 'قالب فعلی', 'image' => 'قالب تصویری'])
+                ->options($page ? ['classic' => 'قالب ساده', 'image' => 'قالب تصویری', 'blueprint' => 'فراخوان با پس‌زمینه شبکه‌ای'] : ['classic' => 'قالب فعلی', 'image' => 'قالب تصویری', 'blueprint' => 'فراخوان با پس‌زمینه شبکه‌ای'])
                 ->default('classic')->required()->live(),
             Forms\Components\TextInput::make('settings.content_width')
                 ->label($page ? 'عرض بخش متن' : __('Content width'))->numeric()->minValue(240)->maxValue(1400)->default(580)->suffix('px')
-                ->visible(fn (Get $get): bool => $get('template') === 'image'),
+                ->visible(fn (Get $get): bool => $get('template') === 'image')->dehydratedWhenHidden(),
             Forms\Components\Select::make('settings.background')
                 ->label($page ? 'پس‌زمینه بخش' : __('Section background'))
                 ->options($page ? ['default' => 'پیش‌فرض', 'muted' => 'ملایم', 'dark' => 'تیره'] : ['default' => __('Default'), 'muted' => __('Muted'), 'dark' => __('Dark')])
-                ->default('default')->visible(fn (Get $get): bool => $get('template') === 'classic'),
+                ->default('default')->visible(fn (Get $get): bool => $get('template') !== 'image')->dehydratedWhenHidden(),
             Forms\Components\Select::make('settings.alignment')
-                ->label($page ? 'چیدمان' : __('Alignment'))->options($page ? ['left' => 'چپ', 'center' => 'وسط'] : ['left' => __('Left'), 'center' => __('Center')])
-                ->default('center')->visible(fn (Get $get): bool => $get('template') === 'classic'),
+                ->label($page ? 'چیدمان' : __('Alignment'))
+                ->options(fn (Get $get): array => $get('template') === 'blueprint'
+                    ? ['left' => 'متن و دکمه‌ها در کنار هم', 'center' => 'مرکزی']
+                    : ($page ? ['left' => 'چپ', 'center' => 'وسط'] : ['left' => __('Left'), 'center' => __('Center')]))
+                ->default('center')->visible(fn (Get $get): bool => $get('template') !== 'image')->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('content.eyebrow')->label($page ? 'برچسب بالای عنوان' : __('Eyebrow'))->maxLength(255)
-                ->visible(fn (Get $get): bool => $get('template') === 'classic'),
+                ->visible(fn (Get $get): bool => $get('template') !== 'image')->dehydratedWhenHidden(),
             Forms\Components\ViewField::make('content.media.url')->label($page ? 'تصویر پس‌زمینه' : __('Background image'))
                 ->view('filament.forms.components.media-library-url-picker')
                 ->viewData(fn (): array => ['images' => self::mediaLibraryImageItems()])
-                ->visible(fn (Get $get): bool => $get('template') === 'image')->columnSpanFull(),
+                ->visible(fn (Get $get): bool => $get('template') === 'image')->dehydratedWhenHidden()->columnSpanFull(),
             $this->mediaSettings($page),
             Forms\Components\TextInput::make('content.title')
                 ->label($page ? 'عنوان' : __('Title'))
@@ -106,13 +110,13 @@ final class CTABlock extends AbstractBlock
     private function actionFields(string $name, bool $page, bool $secondary): array
     {
         $prefix = "content.{$name}";
-        $visible = fn (Get $get): bool => ! $secondary || $get('template') === 'image';
+        $visible = fn (Get $get): bool => ! $secondary || in_array($get('template'), ['image', 'blueprint'], true);
 
         return [
             Forms\Components\TextInput::make("{$prefix}.label")
                 ->label($secondary ? __('Secondary button label') : __('Primary button label'))
                 ->maxLength(255)
-                ->visible($visible),
+                ->visible($visible)->dehydratedWhenHidden(),
             ActionPicker::make("{$prefix}.action")
                 ->label($secondary ? __('Secondary button destination') : __('Primary button destination'))
                 ->allowedTypes([
@@ -126,7 +130,7 @@ final class CTABlock extends AbstractBlock
                     'email',
                     'phone',
                 ])
-                ->visible($visible)
+                ->visible($visible)->dehydratedWhenHidden()
                 ->columnSpanFull(),
         ];
     }
@@ -147,7 +151,7 @@ final class CTABlock extends AbstractBlock
                     $this->deviceSettings('settings.media.mobile', $page ? 'موبایل' : __('Mobile'), $page),
                 ]),
             ])->collapsible()->collapsed()->columnSpanFull()
-            ->visible(fn (Get $get): bool => $get('template') === 'image');
+            ->visible(fn (Get $get): bool => $get('template') === 'image')->dehydratedWhenHidden();
     }
 
     private function deviceSettings(string $path, string $label, bool $page): Component

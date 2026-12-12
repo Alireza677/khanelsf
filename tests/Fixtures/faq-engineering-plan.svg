@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#e9efed"/>
+  <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#cfdad5" stroke-width=".6"/></pattern></defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <g fill="none" stroke="#47695c" stroke-width="3" stroke-linejoin="round">
+    <path d="M160 360V185L400 75l240 110v175ZM160 185l240 110 240-110M400 295v175M160 360l240 110 240-110"/>
+    <path d="M160 185v175m60-147v175m60-148v176m60-148v176m60-149v175m60-203v175m60-202v175m60-203v175m60-203v175" stroke-width="1.5"/>
+    <path d="M160 185l240 285m-240-110 240-65m0 175 240-285M400 295l240 65M280 130l240 110M400 75l240 285M160 360 400 75" stroke-width="1.2"/>
+  </g>
+  <g stroke="#8c9f96" stroke-width="1" fill="none"><path d="M118 186v174m-8-174h16m-16 174h16M160 400l220 102M655 382l-220 102" stroke-dasharray="4 5"/><circle cx="400" cy="75" r="8"/><circle cx="160" cy="185" r="8"/><circle cx="640" cy="185" r="8"/></g>
+  <g fill="#47695c" font-family="Arial,sans-serif" font-size="13" letter-spacing="3"><text x="38" y="43">STRUCTURAL STUDY / 01</text><text x="38" y="467">FRAME · AXONOMETRIC VIEW</text></g>
+</svg>

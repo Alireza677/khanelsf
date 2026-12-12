@@ -11,6 +11,7 @@ import { initIranLocations } from './components/form-iran-locations';
 import { initFormSelects } from './components/form-selects';
 import { initProjectGalleryFilters } from './components/project-gallery-filters';
 import { initFeatureGridVideos } from './components/feature-grid-videos';
+import { initContentTabs } from './components/content-tabs';
 
 const initJalaliMonthFilters = () => {
     document.querySelectorAll('[data-jalali-month-filter]').forEach((form) => {
@@ -941,6 +942,7 @@ const initPublicInteractions = () => {
         if (submit) submit.hidden = true;
     });
     initFeatureGridVideos();
+    initContentTabs();
     initFaqAccordions();
     initProjectGalleryFilters();
     initJalaliMonthFilters();

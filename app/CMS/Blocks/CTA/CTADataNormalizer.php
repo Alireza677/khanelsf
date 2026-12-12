@@ -115,7 +115,7 @@ final class CTADataNormalizer implements BlockNormalizer
 
     private function template(mixed $value): string
     {
-        return in_array($value, ['classic', 'image'], true) ? $value : 'classic';
+        return in_array($value, ['classic', 'image', 'blueprint'], true) ? $value : 'classic';
     }
 
     private function headingTag(mixed $value): string

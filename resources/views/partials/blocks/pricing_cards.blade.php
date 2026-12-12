@@ -2,12 +2,16 @@
     $content = $pricing['content'];
     $settings = $pricing['settings'];
     $cards = $pricing['cards'];
+    $models = $pricing['template'] === 'pricing_models';
 @endphp
 
 @if ($cards !== [])
-    <section class="content-block block-pricing-cards" dir="rtl">
-        @if ($content['title'] || $content['description'])
+    <section @class(['content-block', 'block-pricing-cards', 'block-pricing-cards--models' => $models])>
+        @if ($content['eyebrow'] || $content['title'] || $content['description'])
             <div class="block-pricing-cards__heading">
+                @if ($content['eyebrow'])
+                    <p class="block-eyebrow">{{ $content['eyebrow'] }}</p>
+                @endif
                 @if ($content['title'])
                     @include('partials.blocks._heading', ['title' => $content['title'], 'tag' => $settings['heading_tag']])
                 @endif
@@ -18,14 +22,25 @@
         <div class="block-pricing-cards__grid">
             @foreach ($cards as $card)
                 <article @class(['block-pricing-cards__card', 'block-pricing-cards__card--featured' => $card['featured']])>
+                    @if ($models && ($card['icon'] || $card['badge']))<div class="block-pricing-cards__top">@endif
+                    @if ($card['icon'])
+                        <div class="block-pricing-cards__icon" aria-hidden="true">
+                            @include('partials.blocks._icon', ['icon' => $card['icon'], 'size' => 28])
+                        </div>
+                    @endif
                     @if ($card['badge'])
                         <span class="block-pricing-cards__badge">{{ $card['badge'] }}</span>
                     @endif
+                    @if ($models && ($card['icon'] || $card['badge']))</div>@endif
                     <h3 class="block-pricing-cards__title">{{ $card['title'] }}</h3>
+                    @if ($card['subtitle'])
+                        <p class="block-pricing-cards__subtitle">{{ $card['subtitle'] }}</p>
+                    @endif
                     @if ($card['description'])
                         <p class="block-pricing-cards__description">{{ $card['description'] }}</p>
                     @endif
 
+                    @if ($card['price_display_mode'] !== 'hidden')
                     <div class="block-pricing-cards__price">
                         @if ($card['formatted_amount'] !== null)
                             <span class="block-pricing-cards__amount" dir="ltr">{{ $card['formatted_amount'] }}</span>
@@ -37,6 +52,7 @@
                             <span class="block-pricing-cards__enquiry">استعلام قیمت</span>
                         @endif
                     </div>
+                    @endif
 
                     @if ($card['outputs'])
                         <p class="block-pricing-cards__outputs">{{ $card['outputs'] }}</p>

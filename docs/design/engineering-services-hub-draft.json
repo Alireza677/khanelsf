@@ -1,0 +1,868 @@
+{
+    "_review": {
+        "status": "review_only_not_import_ready",
+        "target": {
+            "entity_type": null,
+            "id": null,
+            "slug": null,
+            "url": null,
+            "template": null,
+            "publication_status": null
+        },
+        "hero_is_confirmed_source_copy": false,
+        "tokens_source": "SettingsService code defaults; operational settings unavailable",
+        "gemini_source": null,
+        "approved_complete_copy_source": null,
+        "media_references_verified": 0,
+        "action_destinations_verified": 0,
+        "blockers": [
+            "target_and_frozen_hero_unknown",
+            "local_database_offline",
+            "king_mcp_unavailable",
+            "gemini_missing",
+            "approved_complete_copy_missing",
+            "services_forms_calculators_unverified",
+            "media_unverified",
+            "stable_roadmap_anchor_unavailable"
+        ]
+    },
+    "blocks": [
+        {
+            "type": "hero",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2P9",
+                "schema_version": 2,
+                "template": "default",
+                "content": {
+                    "eyebrow": {
+                        "text": null,
+                        "icon": null
+                    },
+                    "title": "خدمات مهندسی و مدیریت",
+                    "title_secondary": null,
+                    "lead": null,
+                    "description": "Hero تأییدشده صفحه هدف هنوز شناسایی نشده است. این نمایش با Renderer موجود صرفاً جایگاه Hero را نشان می‌دهد و جایگزین Hero هیچ صفحه‌ای نیست.",
+                    "media": {
+                        "kind": "image",
+                        "source_id": null,
+                        "url": null,
+                        "alt": null,
+                        "video_url": null,
+                        "poster_source_id": null,
+                        "poster_url": null
+                    },
+                    "primary_cta": {
+                        "enabled": false,
+                        "label": null,
+                        "action": null
+                    },
+                    "secondary_cta": {
+                        "enabled": false,
+                        "label": null,
+                        "action": null
+                    },
+                    "selector": null,
+                    "stats": [],
+                    "social_links": [],
+                    "scroll_label": null
+                },
+                "settings": {
+                    "heading_tag": "h1",
+                    "alignment": "center",
+                    "height": {
+                        "desktop": null,
+                        "mobile": null
+                    },
+                    "color_mode": "default",
+                    "background_treatment": "image",
+                    "overlay_opacity": 45,
+                    "media": {
+                        "desktop": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        },
+                        "mobile": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        }
+                    },
+                    "background_effect": {
+                        "type": "none",
+                        "enabled": true,
+                        "interactive": true,
+                        "speed": "slow",
+                        "density": "medium",
+                        "opacity": 0.45,
+                        "background_color_override": null,
+                        "foreground_color_override": null,
+                        "settings": []
+                    },
+                    "title_decoration": "none",
+                    "eyebrow_icon_size": null
+                }
+            }
+        },
+        {
+            "type": "feature_grid",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PA",
+                "schema_version": 1,
+                "template": "default",
+                "content": {
+                    "section_title": "چرا بیشتر پروژه‌های ساختمانی دچار کسری بودجه و تأخیر می‌شوند؟",
+                    "section_description": "در سیستم سنتی ساخت‌وساز و مهندسی، کارفرمایان معمولاً با چهار دردسر تکراری روبرو هستند.",
+                    "items_mode": "static",
+                    "dynamic_source": "posts",
+                    "video_category_id": null,
+                    "video_sort": "newest",
+                    "dynamic_button_label": "مشاهده بیشتر",
+                    "dynamic_button_overrides": [],
+                    "items": [
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "برآوردهای مالی غیرواقعی",
+                            "description": "بودجه پیش‌بینی‌شده در میانه راه تمام می‌شود چون دفتر مهندسی، آنالیز دقیق متریال و پرت مصالح را محاسبه نکرده است.",
+                            "icon": "icon-chart-2",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "دوباره‌کاری‌های هزینه‌بر",
+                            "description": "عدم تطابق نقشه‌های سازه و معماری با خط تولید و شرایط واقعی اجرا.",
+                            "icon": "icon-rulerpen",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "تأخیر در تحویل نقشه‌ها و مجوزها",
+                            "description": "کندی در فرآیند تصویب نظام مهندسی و سردرگمی در مدیریت فازها.",
+                            "icon": "icon-timer",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "پرت سنگین مصالح",
+                            "description": "عدم استفاده از سیستم‌های مدولار و صنعتی‌سازی مانند LSF که سالانه میلیاردها تومان سرمایه را می‌سوزاند.",
+                            "icon": "icon-buildings",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        }
+                    ]
+                },
+                "settings": {
+                    "variant": "horizontal_cards",
+                    "show_numbers": true,
+                    "eyebrow": null,
+                    "heading_tag": "h2",
+                    "section_background": "default",
+                    "alignment": "center",
+                    "columns_desktop": 2,
+                    "columns_tablet": null,
+                    "columns_mobile": null,
+                    "card_height": null,
+                    "incomplete_row_alignment": null,
+                    "gap": null,
+                    "card_padding": null,
+                    "dynamic_rows": 1,
+                    "video_limit": 6,
+                    "dynamic_columns": 3,
+                    "dynamic_grid_width": 1180,
+                    "dynamic_item_width": 280
+                }
+            }
+        },
+        {
+            "type": "cta",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PB",
+                "schema_version": 2,
+                "template": "blueprint",
+                "content": {
+                    "eyebrow": "مدیریت بهینه سرمایه",
+                    "title": "در خانه LSF، مهندسی فقط رسم نقشه نیست؛ مدیریت بهینه سرمایه شماست.",
+                    "description": "ما فرآیند مهندسی را به یک خط تولید دقیق و کنترل‌شده با مدل‌سازی نرم‌افزاری پیشرفته تبدیل کرده‌ایم تا قبل از ورود حتی یک قطعه فولاد به کارگاه، تمام هزینه‌ها و زمان‌بندی شفاف شده باشد.",
+                    "primary_cta": {
+                        "label": null,
+                        "action": null
+                    },
+                    "secondary_cta": {
+                        "label": null,
+                        "action": null
+                    },
+                    "media": {
+                        "url": null
+                    }
+                },
+                "settings": {
+                    "heading_tag": "h2",
+                    "alignment": "left",
+                    "background": "muted",
+                    "content_width": null,
+                    "media": {
+                        "desktop": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        },
+                        "mobile": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "content_tabs",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PC",
+                "schema_version": 1,
+                "template": "steps",
+                "content": {
+                    "eyebrow": "مسیر همکاری",
+                    "title": "نقشه راه مهندسی",
+                    "description": null,
+                    "items": [
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P1",
+                            "title": "مشاوره و امکان‌سنجی فنی-اقتصادی",
+                            "badge": null,
+                            "icon": "icon-chart-2",
+                            "panel_title": "مشاوره و امکان‌سنجی فنی-اقتصادی",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": "پرسش محوری یا متن برجسته این مرحله نیز نیازمند دریافت متن تأییدشده است.",
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        },
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P2",
+                            "title": "خدمات جامع طراحی مهندسی",
+                            "badge": null,
+                            "icon": "icon-ruler",
+                            "panel_title": "خدمات جامع طراحی مهندسی",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": "پرسش محوری یا متن برجسته این مرحله نیز نیازمند دریافت متن تأییدشده است.",
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        },
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P3",
+                            "title": "تعیین ساختار، متره، برنامه زمان‌بندی و برآورد",
+                            "badge": null,
+                            "icon": "icon-timer",
+                            "panel_title": "تعیین ساختار، متره، برنامه زمان‌بندی و برآورد",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": "پرسش محوری یا متن برجسته این مرحله نیز نیازمند دریافت متن تأییدشده است.",
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        },
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P4",
+                            "title": "نظارت و مدیریت یکپارچه اجرا",
+                            "badge": null,
+                            "icon": "icon-buildings",
+                            "panel_title": "نظارت و مدیریت یکپارچه اجرا",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": "پرسش محوری یا متن برجسته این مرحله نیز نیازمند دریافت متن تأییدشده است.",
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "heading_tag": "h2",
+                    "default_item_id": "01M9MPFN4KWKCJ06RRAGBTC2P1",
+                    "image_position": "end",
+                    "section_background": "default"
+                }
+            }
+        },
+        {
+            "type": "pricing_cards",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PD",
+                "schema_version": 2,
+                "template": "pricing_models",
+                "content": {
+                    "eyebrow": "مدل‌های همکاری",
+                    "title": "روش مناسب همکاری با پروژه شما",
+                    "description": "<p>مدل ارائه خدمات را متناسب با ابعاد و نیازهای پروژه انتخاب کنید.</p>",
+                    "cards": [
+                        {
+                            "title": "تعرفه متری",
+                            "subtitle": "مبتنی بر زیربنا برای طراحی، مدل‌سازی سازه و برآورد",
+                            "icon": "icon-ruler",
+                            "description": "مناسب سازندگان تک‌پروژه‌ای که نقشه‌های دقیق و دفترچه محاسبات تأییدشده می‌خواهند.",
+                            "amount": null,
+                            "currency": "تومان",
+                            "period": "monthly",
+                            "period_label": null,
+                            "price_display_mode": "hidden",
+                            "outputs": null,
+                            "features": [],
+                            "badge": null,
+                            "featured": false,
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "پکیج‌های اختصاصی",
+                            "subtitle": "بر اساس پیچیدگی معماری و طراحی",
+                            "icon": "icon-buildings",
+                            "description": "ویژه پروژه‌های خاص، اضافه‌اشکوب‌های حساس یا سازه‌های ترکیبی.",
+                            "amount": null,
+                            "currency": "تومان",
+                            "period": "monthly",
+                            "period_label": null,
+                            "price_display_mode": "hidden",
+                            "outputs": null,
+                            "features": [],
+                            "badge": null,
+                            "featured": true,
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "درصدی از هزینه ساخت",
+                            "subtitle": "مدیریت پیمان و نظارت",
+                            "icon": "icon-chart-2",
+                            "description": "مناسب سرمایه‌گذاران و شرکت‌های پیمانکاری که خواهان مدیریت صفر تا صد پروژه با گزارش‌دهی ریالی شفاف هستند.",
+                            "amount": null,
+                            "currency": "تومان",
+                            "period": "monthly",
+                            "period_label": null,
+                            "price_display_mode": "hidden",
+                            "outputs": null,
+                            "features": [],
+                            "badge": null,
+                            "featured": false,
+                            "button_label": null,
+                            "action": null
+                        }
+                    ]
+                },
+                "settings": {
+                    "heading_tag": "h2"
+                }
+            }
+        },
+        {
+            "type": "content_tabs",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PE",
+                "schema_version": 1,
+                "template": "default",
+                "content": {
+                    "eyebrow": null,
+                    "title": "مسیر متناسب با شرایط شما",
+                    "description": null,
+                    "items": [
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P5",
+                            "title": "مالک ساختمان یا سازنده تک‌پروژه‌ای",
+                            "badge": null,
+                            "icon": null,
+                            "panel_title": "مالک ساختمان یا سازنده تک‌پروژه‌ای",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": null,
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        },
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P6",
+                            "title": "شرکت پیمانکاری",
+                            "badge": null,
+                            "icon": null,
+                            "panel_title": "شرکت پیمانکاری",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": null,
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        },
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P7",
+                            "title": "سرمایه‌گذار غیرمتخصص",
+                            "badge": null,
+                            "icon": null,
+                            "panel_title": "سرمایه‌گذار غیرمتخصص",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": null,
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        },
+                        {
+                            "id": "01M9MPFN4KWKCJ06RRAGBTC2P8",
+                            "title": "انبوه‌ساز",
+                            "badge": null,
+                            "icon": null,
+                            "panel_title": "انبوه‌ساز",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "highlight": null,
+                            "media_id": null,
+                            "button": {
+                                "label": null,
+                                "action": null
+                            },
+                            "secondary_button": {
+                                "label": null,
+                                "action": null
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "heading_tag": "h2",
+                    "default_item_id": "01M9MPFN4KWKCJ06RRAGBTC2P5",
+                    "image_position": "end",
+                    "section_background": "default"
+                }
+            }
+        },
+        {
+            "type": "feature_grid",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PF",
+                "schema_version": 1,
+                "template": "default",
+                "content": {
+                    "section_title": "تناسب همکاری",
+                    "section_description": null,
+                    "items_mode": "static",
+                    "dynamic_source": "posts",
+                    "video_category_id": null,
+                    "video_sort": "newest",
+                    "dynamic_button_label": "مشاهده بیشتر",
+                    "dynamic_button_overrides": [],
+                    "items": [
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "خانه LSF مناسب شماست اگر...",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "icon": "icon-buildings",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "ما مناسب شما نیستیم اگر...",
+                            "description": "متن کامل تأییدشده کارفرما برای این بخش در منابع موجود نیست؛ این متن صرفاً نشانه جای خالی محتوا در پیش‌نمایش است.",
+                            "icon": "icon-ruler",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        }
+                    ]
+                },
+                "settings": {
+                    "variant": "horizontal_cards",
+                    "show_numbers": false,
+                    "eyebrow": null,
+                    "heading_tag": "h2",
+                    "section_background": "default",
+                    "alignment": "center",
+                    "columns_desktop": 2,
+                    "columns_tablet": 2,
+                    "columns_mobile": null,
+                    "card_height": null,
+                    "incomplete_row_alignment": null,
+                    "gap": null,
+                    "card_padding": null,
+                    "dynamic_rows": 1,
+                    "video_limit": 6,
+                    "dynamic_columns": 3,
+                    "dynamic_grid_width": 1180,
+                    "dynamic_item_width": 280
+                }
+            }
+        },
+        {
+            "type": "feature_grid",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PG",
+                "schema_version": 1,
+                "template": "default",
+                "content": {
+                    "section_title": "نقشه راه مهندسی خود را همین حالا مشخص کنید",
+                    "section_description": null,
+                    "items_mode": "static",
+                    "dynamic_source": "posts",
+                    "video_category_id": null,
+                    "video_sort": "newest",
+                    "dynamic_button_label": "مشاهده بیشتر",
+                    "dynamic_button_overrides": [],
+                    "items": [
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "راهنمای جامع انتخاب روش ساخت",
+                            "description": "نیاز محتوایی یا عملیاتی باز: وجود و آمادگی این مقصد هنوز احراز نشده است؛ ابزار فعال یا امکان دریافت خدمت از این کارت ادعا نمی‌شود.",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "ابزار مقایسه سیستم‌های ساختمانی",
+                            "description": "نیاز محتوایی یا عملیاتی باز: وجود و آمادگی این مقصد هنوز احراز نشده است؛ ابزار فعال یا امکان دریافت خدمت از این کارت ادعا نمی‌شود.",
+                            "icon": "icon-ruler",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "برآوردگر آنلاین هزینه و زمان",
+                            "description": "نیاز محتوایی یا عملیاتی باز: وجود و آمادگی این مقصد هنوز احراز نشده است؛ ابزار فعال یا امکان دریافت خدمت از این کارت ادعا نمی‌شود.",
+                            "icon": "icon-chart-2",
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "default",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "media_type": "image",
+                            "video_id": null,
+                            "video_text_mode": "dynamic",
+                            "title": "جلسه ارزیابی فنی",
+                            "description": "نیاز محتوایی یا عملیاتی باز: وجود و آمادگی این مقصد هنوز احراز نشده است؛ ابزار فعال یا امکان دریافت خدمت از این کارت ادعا نمی‌شود.",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "card_background": "dark",
+                            "image_width_value": null,
+                            "image_width_unit": null,
+                            "image_height_value": null,
+                            "image_height_unit": null,
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": null,
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": null,
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        }
+                    ]
+                },
+                "settings": {
+                    "variant": "bento_grid",
+                    "show_numbers": false,
+                    "eyebrow": null,
+                    "heading_tag": "h2",
+                    "section_background": "default",
+                    "alignment": "center",
+                    "columns_desktop": null,
+                    "columns_tablet": null,
+                    "columns_mobile": null,
+                    "card_height": null,
+                    "incomplete_row_alignment": null,
+                    "gap": null,
+                    "card_padding": null,
+                    "dynamic_rows": 1,
+                    "video_limit": 6,
+                    "dynamic_columns": 3,
+                    "dynamic_grid_width": 1180,
+                    "dynamic_item_width": 280
+                }
+            }
+        },
+        {
+            "type": "faq",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PH",
+                "schema_version": 1,
+                "template": "split",
+                "content": {
+                    "eyebrow": "پاسخ به پرسش‌های کلیدی کارفرمایان",
+                    "title": "سوالات متداول بنیادین",
+                    "description": "شفافیت از نخستین گام تصمیم‌گیری آغاز می‌شود. پاسخ مهم‌ترین ابهامات فنی و مالی پیش از شروع همکاری با خانه LSF را اینجا بخوانید.",
+                    "media_id": null,
+                    "items": [
+                        {
+                            "question": "آیا هزینه خدمات مهندسی در سازه LSF با کاهش وزن سازه جبران می‌شود؟",
+                            "answer": "بله؛ یک طراحی بهینه در نرم‌افزارهای تخصصی می‌تواند مصرف فولاد را بین ۱۰ تا ۲۰ درصد کاهش دهد که چندین برابر کل حق‌الزحمه مهندسی است."
+                        },
+                        {
+                            "question": "تفاوت خانه LSF با دفاتر مهندسی سنتی چیست؟",
+                            "answer": "ما مهندسی را جدا از فرآیند تولید صنعتی و اجرا نمی‌بینیم. نقشه‌های ما از روز اول مطابق با ماشین‌آلات رول‌فرمینگ و بدون پرت آهن تولید می‌شوند."
+                        },
+                        {
+                            "question": "برای شروع، آیا باید نقشه‌های معماری کامل داشته باشم؟",
+                            "answer": "خیر، حتی با یک طرح اولیه یا ایده روی زمین، در فاز امکان‌سنجی به شما مشاوره می‌دهیم."
+                        }
+                    ]
+                },
+                "settings": {
+                    "heading_tag": "h2",
+                    "section_background": "default",
+                    "alignment": "center",
+                    "intro_position": "start",
+                    "first_open": true
+                }
+            }
+        },
+        {
+            "type": "cta",
+            "data": {
+                "block_id": "01M9MPFN4KWKCJ06RRAGBTC2PJ",
+                "schema_version": 2,
+                "template": "blueprint",
+                "content": {
+                    "eyebrow": "شروع همکاری شفاف و مهندسی‌شده",
+                    "title": "هنوز مطمئن نیستید از کجا شروع کنید؟",
+                    "description": "اطلاعات اولیه پروژه خود را در کمتر از ۳ دقیقه ثبت کنید تا تیم فنی خانه LSF مناسب‌ترین فرآیند ساخت و برآورد اولیه را در اختیارتان بگذارد.",
+                    "primary_cta": {
+                        "label": null,
+                        "action": null
+                    },
+                    "secondary_cta": {
+                        "label": null,
+                        "action": null
+                    },
+                    "media": {
+                        "url": null
+                    }
+                },
+                "settings": {
+                    "heading_tag": "h2",
+                    "alignment": "center",
+                    "background": "dark",
+                    "content_width": null,
+                    "media": {
+                        "desktop": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        },
+                        "mobile": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

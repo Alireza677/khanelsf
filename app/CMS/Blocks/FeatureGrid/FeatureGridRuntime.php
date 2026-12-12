@@ -7,6 +7,7 @@ use App\CMS\Actions\Data\ResolutionContext;
 use App\CMS\Actions\Enums\ResolutionMode;
 use App\CMS\Actions\Presentation\ActionPresentation;
 use App\CMS\Actions\Resolution\RuntimeActionResolver;
+use App\Models\Media;
 use App\Models\Post;
 use App\Models\Project;
 
@@ -36,6 +37,18 @@ final class FeatureGridRuntime
         $items = $dynamic
             ? $this->dynamicItems($content, $settings)
             : $this->videos->resolve($content['items'], $preview);
+        $images = [];
+        foreach ($items as $index => $item) {
+            if (($item['media_type'] ?? 'image') === 'video' || empty($item['media_id'])) {
+                continue;
+            }
+            $id = $item['media_id'];
+            if (! array_key_exists($id, $images)) {
+                $images[$id] = Media::reusableImage($id);
+            }
+            $items[$index]['image'] = $images[$id]?->getUrl();
+            $items[$index]['image_alt'] = $images[$id]?->altText();
+        }
         $destinations = array_map(
             fn (array $item): ActionDestination => ActionDestination::fromArray(
                 is_array($item['action'] ?? null) ? $item['action'] : [],
@@ -80,7 +93,8 @@ final class FeatureGridRuntime
     /** Presentation only: dynamic query limits continue to use the legacy settings. */
     private function layout(array $settings, array $context): array
     {
-        $custom = collect(['columns_desktop', 'columns_tablet', 'columns_mobile', 'card_height', 'incomplete_row_alignment', 'gap', 'card_padding'])
+        $newVariant = in_array($settings['variant'], ['horizontal_cards', 'bento_grid'], true);
+        $custom = $newVariant || collect(['columns_desktop', 'columns_tablet', 'columns_mobile', 'card_height', 'incomplete_row_alignment', 'gap', 'card_padding'])
             ->contains(fn (string $key): bool => $settings[$key] !== null);
         $style = '';
 
@@ -88,9 +102,14 @@ final class FeatureGridRuntime
         // Product cards retain their four-column desktop default when opting in.
         $productList = ! empty($context['isProductStandard']) && $settings['variant'] === 'icon_list';
         if ($custom) {
-            $defaults = [$productList ? 4 : ($settings['variant'] === 'icon_list' ? 2 : 3), 2, 1];
+            $defaults = [$productList ? 4 : ($newVariant || $settings['variant'] === 'icon_list' ? 2 : 3), 2, 1];
             foreach (['desktop', 'tablet', 'mobile'] as $index => $device) {
                 $columns = $settings["columns_{$device}"] ?? $defaults[$index];
+                if ($newVariant && $device === 'mobile') {
+                    $columns = 1;
+                } elseif ($settings['variant'] === 'bento_grid') {
+                    $columns = min(2, $columns);
+                }
                 $style .= " --feature-grid-columns-{$device}: {$columns};";
             }
         }

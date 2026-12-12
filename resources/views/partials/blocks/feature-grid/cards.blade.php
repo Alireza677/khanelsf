@@ -1,4 +1,7 @@
 @php($settings = $grid['settings'])
+@if (in_array($settings['variant'] ?? null, ['horizontal_cards', 'bento_grid'], true))
+    @include('partials.blocks.feature-grid.presentation-cards')
+@else
 <div @class(['block-grid', 'block-grid--dynamic' => $grid['dynamic'], 'block-grid--responsive' => ! empty($grid['custom_layout'])])
     @if (($settings['card_height'] ?? null) !== null) data-feature-card-height="{{ $settings['card_height'] }}" @endif
     @if (($settings['card_padding'] ?? null) !== null) data-feature-card-padding @endif
@@ -20,7 +23,7 @@
                     </button>
                 @elseif (! empty($item['image']))
                     <img @class(['block-configured-image' => ! $grid['dynamic']])
-                        src="{{ $item['image'] }}" alt="{{ $item['title'] ?? '' }}"
+                        src="{{ $item['image'] }}" alt="{{ $item['image_alt'] ?? $item['title'] ?? '' }}"
                         @if (! $grid['dynamic']) style="{{ \App\Support\BlockImageStyle::imageVariables($item, 'image') }}" @endif>
                 @elseif (! empty($item['icon']))
                     <div class="block-card__icon">
@@ -46,3 +49,4 @@
         </article>
     @endforeach
 </div>
+@endif

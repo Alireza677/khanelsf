@@ -102,6 +102,7 @@ class PageResource extends Resource
                                     app(BlockRegistry::class)->find('hero')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('cta')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('text_image')->filamentBlock(HeroBlock::CONTEXT_PAGE),
+                                    app(BlockRegistry::class)->find('content_tabs')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('form')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('feature_grid')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('pricing_cards')->filamentBlock(HeroBlock::CONTEXT_PAGE),
@@ -153,34 +154,7 @@ class PageResource extends Resource
                                                 ->reorderable(),
                                         ])
                                         ->columns(2),
-                                    Forms\Components\Builder\Block::make('faq')
-                                        ->label('پرسش‌های متداول')
-                                        ->icon('heroicon-o-question-mark-circle')
-                                        ->schema([
-                                            ...static::blockStyleFields(eyebrow: true),
-                                            Forms\Components\TextInput::make('section_title')
-                                                ->label('عنوان بخش')
-                                                ->required()
-                                                ->maxLength(255),
-                                            static::headingTagField(),
-                                            Forms\Components\RichEditor::make('section_description')
-                                                ->label('توضیح کوتاه بخش (اختیاری)')
-                                                ->columnSpanFull(),
-                                            Forms\Components\Repeater::make('items')
-                                                ->label('پرسش‌ها')
-                                                ->cloneable()
-                                                ->schema([
-                                                    Forms\Components\TextInput::make('question')
-                                                        ->label('پرسش')
-                                                        ->required()
-                                                        ->maxLength(255),
-                                                    Forms\Components\RichEditor::make('answer')
-                                                        ->label('پاسخ')
-                                                        ->required(),
-                                                ])
-                                                ->columnSpanFull()
-                                                ->reorderable(),
-                                        ]),
+                                    app(BlockRegistry::class)->find('faq')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     Forms\Components\Builder\Block::make('gallery')
                                         ->label('گالری')
                                         ->icon('heroicon-o-photo')

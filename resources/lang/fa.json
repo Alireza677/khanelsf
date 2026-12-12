@@ -305,5 +305,9 @@
     "Archived": "بایگانی‌شده",
     "Leave empty to publish immediately when status is Published. Public view actions are shown only for published records.": "برای انتشار فوری در وضعیت «منتشرشده»، زمان انتشار را خالی بگذارید. دکمه نمایش در سایت فقط برای نوشته‌های منتشرشده نمایش داده می‌شود.",
     "View": "نمایش",
-    "View public post": "نمایش نوشته در سایت"
+    "View public post": "نمایش نوشته در سایت",
+    "Content tabs": "محتوای تب‌بندی‌شده",
+    "Tab": "تب",
+    "Previous step": "مرحله قبل",
+    "Next step": "مرحله بعد"
 }
