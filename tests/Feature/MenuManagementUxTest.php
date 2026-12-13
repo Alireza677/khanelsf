@@ -268,6 +268,8 @@ class MenuManagementUxTest extends TestCase
 
     public function test_menu_renderer_excludes_inactive_and_disabled_source_items(): void
     {
+        $post = \App\Models\Post::factory()->published()->create(['slug' => 'active']);
+        $inactivePost = \App\Models\Post::factory()->published()->create(['slug' => 'inactive']);
         $menu = Menu::query()->create([
             'title' => 'منوی اصلی',
             'slug' => 'main',
@@ -279,7 +281,7 @@ class MenuManagementUxTest extends TestCase
             [
                 'type' => MenuItem::TYPE_POST,
                 'title' => 'نوشته فعال',
-                'url' => '/blog/active',
+                'reference_type' => $post->getMorphClass(), 'reference_id' => $post->id, 'url' => null,
                 'target' => '_self',
                 'sort_order' => 0,
                 'status' => 'active',
@@ -287,7 +289,7 @@ class MenuManagementUxTest extends TestCase
             [
                 'type' => MenuItem::TYPE_POST,
                 'title' => 'نوشته غیرفعال',
-                'url' => '/blog/inactive',
+                'reference_type' => $inactivePost->getMorphClass(), 'reference_id' => $inactivePost->id, 'url' => null,
                 'target' => '_self',
                 'sort_order' => 1,
                 'status' => 'inactive',

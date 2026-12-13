@@ -19,6 +19,13 @@ class Revision extends Model
         'restored_from_revision_id',
     ];
 
+    protected static function booted(): void
+    {
+        static::updating(function (self $revision): never {
+            throw new \LogicException('Revision history is append-only; create a new revision instead.');
+        });
+    }
+
     protected function casts(): array
     {
         return ['snapshot' => 'array'];

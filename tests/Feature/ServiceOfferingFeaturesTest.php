@@ -136,6 +136,9 @@ class ServiceOfferingFeaturesTest extends TestCase
         $cycleBefore = $cycle->fresh()->getAttributes();
         $changed = $features;
         $changed[1]['value'] = 'شرایط دوره آینده';
+        // Current amendments declare precision explicitly; historical snapshots above stay byte-identical.
+        $changed[2]['numeric_format'] = 'decimal';
+        $changed[3]['numeric_format'] = 'decimal';
         try {
             app(ClientProjectAgreementManager::class)->append($project, $published, ['features' => $changed], 'اصلاح', today()->toDateString(), $this->admin);
             $this->fail('Feature amendment entered current cycle.');

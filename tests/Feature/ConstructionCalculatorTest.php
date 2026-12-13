@@ -44,9 +44,9 @@ class ConstructionCalculatorTest extends TestCase
             ->assertSee('حجم پروژه شما چیست؟')
             ->assertSee('name="project_volume"', false)
             ->assertSee('value="single_unit"', false)
-            ->assertSee('data-multi-step-form', false)
-            ->assertSee('data-step-next', false)
-            ->assertSee('data-step-back', false)
+            ->assertSee('data-form-page', false)
+            ->assertSee('data-page-next', false)
+            ->assertSee('data-page-back', false)
             ->assertSee('name="phone"', false);
     }
 
@@ -64,8 +64,9 @@ class ConstructionCalculatorTest extends TestCase
         $this->assertStringContainsString('aria-hidden="false"', $matches[0][0]);
 
         foreach (array_slice($matches[0], 1) as $hiddenStep) {
-            $this->assertStringContainsString(' hidden', $hiddenStep);
-            $this->assertStringContainsString('aria-hidden="true"', $hiddenStep);
+            // Progressive enhancement: standalone page panels stay usable without JavaScript.
+            $this->assertStringNotContainsString(' hidden', $hiddenStep);
+            $this->assertStringContainsString('aria-hidden="false"', $hiddenStep);
         }
 
         $this->assertStringNotContainsString('name="project_profile"', $html);
@@ -126,7 +127,7 @@ class ConstructionCalculatorTest extends TestCase
             ->assertSee('data-initial-step="last"', false)
             ->assertSee('نتیجه ارزیابی شما')
             ->assertSee('calculator-result-card__hero', false)
-            ->assertSee('اطلاعات وارد شده توسط کاربر')
+            ->assertSee('اطلاعات وارد شده توسط شما')
             ->assertSee('حجم پروژه شما چیست؟')
             ->assertSee('تک واحد')
             ->assertSee('مقایسه نتایج')

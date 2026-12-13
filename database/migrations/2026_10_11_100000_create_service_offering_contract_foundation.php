@@ -93,12 +93,12 @@ return new class extends Migration
             return;
         }
 
-        $blueprint = new Blueprint($name);
+        $connection = Schema::getConnection();
+        $blueprint = new Blueprint($connection, $name);
         $blueprint->create();
         $definition($blueprint);
-        $connection = Schema::getConnection();
         // Expand fluent indexes exactly as the framework does during creation.
-        $blueprint->toSql($connection, $connection->getSchemaGrammar());
+        $blueprint->toSql();
         $columns = Schema::getColumnListing($name);
         foreach ($blueprint->getColumns() as $column) {
             if (! in_array($column->name, $columns, true)) {

@@ -30,7 +30,8 @@ class DatabaseSeeder extends Seeder
 
             $prefix = DB::connection()->getTablePrefix();
             $migrationsTable = (string) config('database.migrations.table', 'migrations');
-            foreach (Schema::getTableListing() as $physicalTable) {
+            // Laravel 13 defaults to schema-qualified names (e.g. main.migrations).
+            foreach (Schema::getTableListing(schemaQualified: false) as $physicalTable) {
                 $table = $prefix !== '' && str_starts_with($physicalTable, $prefix)
                     ? substr($physicalTable, strlen($prefix)) : $physicalTable;
                 if ($table === $migrationsTable || str_starts_with($table, 'sqlite_')) {

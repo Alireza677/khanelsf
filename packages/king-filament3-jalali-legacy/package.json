@@ -1,0 +1,16 @@
+{
+  "name": "@king-cms/filament3-jalali-legacy",
+  "version": "1.0.1",
+  "description": "Add Jalali datetime to your filament tables",
+  "type": "module",
+  "scripts": {
+    "build": "node bin/build.js"
+  },
+  "dependencies": {
+    "dayjs": "1.11.23",
+    "jalaliday": "3.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

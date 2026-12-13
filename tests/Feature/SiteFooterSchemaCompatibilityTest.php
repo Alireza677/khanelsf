@@ -18,6 +18,7 @@ use Tests\TestCase;
 class SiteFooterSchemaCompatibilityTest extends TestCase
 {
     use RefreshDatabase;
+    use \Tests\Support\CreatesCanonicalMedia;
 
     public function test_v1_and_normalized_data_keep_the_same_runtime_and_html_without_writing_the_template(): void
     {
@@ -203,6 +204,17 @@ class SiteFooterSchemaCompatibilityTest extends TestCase
 
     private function fixture(string $name): array
     {
-        return json_decode(file_get_contents(__DIR__.'/../Fixtures/site-footer/'.$name.'.json'), true, flags: JSON_THROW_ON_ERROR);
+        $data = json_decode(file_get_contents(__DIR__.'/../Fixtures/site-footer/'.$name.'.json'), true, flags: JSON_THROW_ON_ERROR);
+        $replace = function (array $value) use (&$replace): array {
+            foreach ($value as $key => $item) {
+                if (is_array($item)) {
+                    $value[$key] = $replace($item);
+                } elseif (in_array($key, ['media_id', 'logo_media_id'], true) && $item !== null) {
+                    $value[$key] = $this->canonicalImage()->id;
+                }
+            }
+            return $value;
+        };
+        return $replace($data);
     }
 }

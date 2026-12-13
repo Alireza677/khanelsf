@@ -1,0 +1,29 @@
+{
+  "version": "1.0.1",
+  "build_toolchain": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
+  "files": {
+    "CHANGELOG.md": "0373e9deb7523938c8b027f31a0c5138934cd990c90384657bc6e0aa336104b1",
+    "composer.json": "690419f4ada7f46a1adc8c21ebefb39e06d63f4e0dc399f7ea3223e88b270a2e",
+    "KING-FORK-PROVENANCE.md": "88ffbd37f1e7fef9508ba642dddeb28439ed6b9553aad4e73e88ff44406e39a1",
+    "LICENSE.md": "1dbf9675c192a793877a2c0332cbfc8d03fb3664b26436ea982079e0739d3d24",
+    "package-lock.json": "d1bd0ff388574284251530fc451307f7a6f1b7dc8be15776df2bb638bb531f1e",
+    "package.json": "5f72d9d19888b43d770be050f84d300c8ddd932b601ae3ac739f86f178ac1a92",
+    "README-KING.md": "0d8bfd20d80e8452f899518c6f821ee63313d4614964f323cf4d42114af30042",
+    "README.md": "428533eba38de39c93408f8bd1e793edca5305f98ca625984a3ddfeb5bca9eaa",
+    "SYNC.md": "909c3800f98efb72bb9c19d9c067ce93fea43886fd9a18243ddf8fe46320bcff",
+    "THIRD-PARTY-NOTICES.md": "3cc4565d40e31d82209131656c481082c46c53f7ae0eb552bf8aff45976fa626",
+    "_ide_helper.php": "be5e5da97273f0f08fffe4f0654a7afcba74d7065546ae0e3bf55562f9a36a23",
+    "bin/build.js": "dc86f715e773711698cfe12c8a5943db5d74682b13dcc62e57e5859ab4ca4653",
+    "config/filament-jalali.php": "1be008383a1eb24bf94afd8eef9f2fc6788b6153533a535a29ffb2989ccabd02",
+    "src/FilamentJalali.php": "df99b71d6508f14603eee14c729a539f5a798f4a4397f272ddbdf894be164a7e",
+    "src/FilamentJalaliServiceProvider.php": "bc0e70fd3dc2c910acb1ea54b67e8e47c31dde053d618ec3a93c3170cc4251fa",
+    "src/Commands/FilamentJalaliCommand.php": "55113a54084de20691bb852390f9f719187505a77914d23758a4330712f60388",
+    "src/Facades/FilamentJalali.php": "dc5e5a3a39ddc3912c3769139fb218cd0c2bc192b8af9d591975e8e6d2fb2685",
+    "resources/views/jalali-date-time-picker.blade.php": "3aecd1f1066dfad21e336637e3ae7c811a46967eb9d2ebcab249aa16fb93d5c3",
+    "resources/js/components/filament-jalali.js": "d8ee9d123fd5185026ca027c10cb9b0064ec91373dfa4dc6cf41a819544d0891",
+    "resources/js/dist/components/filament-jalali.js": "9a33f2567a17f3a0978e2ac2968e07a4f897cdd4ddb2625179c9bccd44a030b2"
+  }
+}

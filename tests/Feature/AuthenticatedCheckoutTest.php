@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Services\CartService;
 use App\Services\CheckoutIdempotency;
 use App\Services\OrderConfirmationUrl;
-use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -256,7 +256,7 @@ class AuthenticatedCheckoutTest extends TestCase
     public function test_modal_csrf_expiration_has_a_safe_json_contract_without_authenticating(): void
     {
         $this->cart();
-        $this->app->bind(ValidateCsrfToken::class, EnforceClientAuthCsrf::class);
+        $this->app->bind(PreventRequestForgery::class, EnforceClientAuthCsrf::class);
         $this->withSession(['_token' => 'expected-token'])->postJson(route('client.register.store'), $this->registration())
             ->assertStatus(419)->assertJsonPath('code', 'session_expired');
         $this->assertGuest('client');
@@ -306,7 +306,7 @@ class AuthenticatedCheckoutTest extends TestCase
     }
 }
 
-class EnforceClientAuthCsrf extends ValidateCsrfToken
+class EnforceClientAuthCsrf extends PreventRequestForgery
 {
     protected function runningUnitTests()
     {

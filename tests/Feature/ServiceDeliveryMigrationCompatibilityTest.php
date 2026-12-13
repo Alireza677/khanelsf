@@ -22,7 +22,19 @@ class ServiceDeliveryMigrationCompatibilityTest extends TestCase
 
     public function test_mysql_ddl_for_all_delivery_phases_has_no_identifiers_over_64_characters(): void
     {
-        $connection = new MySqlConnection(fn () => throw new \LogicException('SQL compilation must not connect to MySQL.'), 'service_delivery_testing', '', ['driver' => 'mysql']);
+        // Pin grammar metadata explicitly; the PDO resolver must never run.
+        $connection = new class(fn () => throw new \LogicException('SQL compilation must not connect to MySQL.'), 'service_delivery_testing', '', ['driver' => 'mysql']) extends MySqlConnection
+        {
+            public function isMaria(): bool
+            {
+                return false;
+            }
+
+            public function getServerVersion(): string
+            {
+                return '8.0.36';
+            }
+        };
         $connection->useDefaultSchemaGrammar();
         $builder = Mockery::mock(MySqlBuilder::class, [$connection])->makePartial();
         $builder->shouldReceive('hasTable')->andReturn(false);

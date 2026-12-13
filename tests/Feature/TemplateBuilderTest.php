@@ -94,15 +94,13 @@ class TemplateBuilderTest extends TestCase
 
     public function test_gallery_single_template_fully_replaces_default_gallery_layout(): void
     {
-        $gallery = Gallery::factory()->create(['title' => 'Template Gallery']);
-        $this->publishedTemplate('gallery_single', [
-            ['type' => 'custom_html', 'data' => ['code' => '<div>Gallery Override Only</div>']],
-        ]);
-
-        $this->get(route('galleries.show', $gallery->slug))
-            ->assertOk()
-            ->assertSee('Gallery Override Only')
-            ->assertDontSee('Images');
+        $gallery = Gallery::factory()->create(['title' => 'Retired Gallery']);
+        $this->publishedTemplate('gallery_single', $this->htmlBlock('Retired Gallery Override'));
+        $this->get(route('galleries.show', $gallery->slug))->assertNotFound();
+        $project = Project::factory()->published()->create(['title' => 'Canonical Project']);
+        $this->publishedTemplate('project_single', $this->htmlBlock('Project Override Only'));
+        $this->get(route('projects.show', $project->slug))->assertOk()->assertSee('Project Override Only')
+            ->assertDontSee('Retired Gallery Override')->assertDontSee('Project Gallery');
     }
 
     public function test_no_template_fallback_still_uses_original_blade_view(): void
@@ -413,14 +411,18 @@ class TemplateBuilderTest extends TestCase
     {
         $category = GalleryCategory::factory()->create();
         $gallery = Gallery::factory()->create(['gallery_category_id' => $category->id]);
-
-        $this->publishedTemplate('gallery_single', $this->htmlBlock('Gallery Category Template'), [
+        $this->publishedTemplate('gallery_single', $this->htmlBlock('Retired Gallery Category'), [
             'conditions' => ['type' => 'category', 'category_id' => $category->id],
         ]);
-
-        $this->get(route('galleries.show', $gallery->slug))
-            ->assertOk()
-            ->assertSee('Gallery Category Template');
+        $this->get(route('galleries.show', $gallery->slug))->assertNotFound();
+        $projectCategory = \App\Models\ProjectCategory::factory()->create();
+        $project = Project::factory()->published()->create(['project_category_id' => $projectCategory->id]);
+        $other = Project::factory()->published()->create();
+        $this->publishedTemplate('project_single', $this->htmlBlock('Project Category Template'), [
+            'conditions' => ['type' => 'category', 'category_id' => $projectCategory->id],
+        ]);
+        $this->get(route('projects.show', $project->slug))->assertOk()->assertSee('Project Category Template')->assertDontSee('Retired Gallery Category');
+        $this->get(route('projects.show', $other->slug))->assertOk()->assertDontSee('Project Category Template');
     }
 
     public function test_specific_category_template_applies_to_category_archive(): void

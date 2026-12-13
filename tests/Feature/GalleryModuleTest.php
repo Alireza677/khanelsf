@@ -22,20 +22,13 @@ class GalleryModuleTest extends TestCase
 
     public function test_galleries_index_loads_and_published_gallery_loads(): void
     {
-        $gallery = Gallery::factory()->create([
-            'slug' => 'published-gallery',
-            'title' => 'Published Gallery',
-        ]);
-
-        $this->get(route('galleries.index'))
-            ->assertOk()
-            ->assertSee('Published Gallery');
-
-        $this->get(route('galleries.show', $gallery->slug))
-            ->assertOk()
-            ->assertSee('Published Gallery')
-            ->assertSee('rel="canonical"', false)
-            ->assertSee('property="og:title"', false);
+        // /galleries is the project-owned archive; independent Gallery URLs are retired.
+        $gallery = Gallery::factory()->create(['slug' => 'published-gallery', 'title' => 'Legacy Gallery']);
+        $project = Project::factory()->published()->create(['slug' => 'published-project', 'title' => 'Published Project']);
+        $this->get(route('galleries.index'))->assertOk()->assertSee('Published Project')->assertDontSee('Legacy Gallery');
+        $this->get(route('galleries.show', $gallery->slug))->assertNotFound();
+        $this->get(route('projects.show', $project->slug))->assertOk()->assertSee('Published Project')
+            ->assertSee('rel="canonical"', false)->assertSee('property="og:title"', false);
     }
 
     public function test_draft_gallery_returns_404(): void
@@ -50,17 +43,16 @@ class GalleryModuleTest extends TestCase
     {
         Page::factory()->published()->create(['slug' => 'home']);
         Gallery::factory()->create(['slug' => 'hidden-gallery']);
+        $project = Project::factory()->published()->create(['slug' => 'project-flag']);
         $this->menuWithGalleryLinks();
-
         $this->setting('galleries_enabled', '0', 'galleries', 'boolean');
-
-        $this->get(route('home'))
-            ->assertOk()
-            ->assertDontSee('/galleries', false);
-
+        $this->get(route('galleries.index'))->assertOk();
+        $this->get(route('home'))->assertOk()->assertSee('href="/galleries"', false);
+        $this->setting('projects_enabled', '0', 'projects', 'boolean');
+        $this->get(route('home'))->assertOk()->assertDontSee('/galleries', false);
         $this->get(route('galleries.index'))->assertNotFound();
+        $this->get(route('projects.show', $project->slug))->assertNotFound();
         $this->get(route('galleries.show', 'hidden-gallery'))->assertNotFound();
-
         $this->assertDatabaseHas('galleries', ['slug' => 'hidden-gallery']);
         $this->assertFalse(GalleryResource::shouldRegisterNavigation());
         $this->assertFalse(GalleryCategoryResource::shouldRegisterNavigation());
@@ -80,20 +72,17 @@ class GalleryModuleTest extends TestCase
 
     public function test_disabled_and_noindex_galleries_are_excluded_from_sitemap(): void
     {
-        Gallery::factory()->create(['slug' => 'visible-gallery']);
-        Gallery::factory()->noindex()->create(['slug' => 'noindex-gallery']);
-
-        $this->get(route('sitemap'))
-            ->assertOk()
-            ->assertSee(route('galleries.index'), false)
-            ->assertSee(route('galleries.show', 'visible-gallery'), false)
-            ->assertDontSee('noindex-gallery');
-
+        Gallery::factory()->create(['slug' => 'legacy-gallery']);
+        Project::factory()->published()->create(['slug' => 'visible-project']);
+        Project::factory()->published()->create(['slug' => 'noindex-project', 'robots_index' => false]);
+        Project::factory()->create(['slug' => 'draft-project', 'status' => 'draft', 'published_at' => null]);
+        $this->get(route('sitemap'))->assertOk()->assertSee(route('galleries.index'), false)
+            ->assertSee(route('projects.show', 'visible-project'), false)->assertDontSee('noindex-project')
+            ->assertDontSee('draft-project')->assertDontSee('legacy-gallery');
         $this->setting('galleries_enabled', '0', 'galleries', 'boolean');
-
-        $this->get(route('sitemap'))
-            ->assertOk()
-            ->assertDontSee('/galleries', false);
+        $this->get(route('sitemap'))->assertOk()->assertSee(route('galleries.index'), false);
+        $this->setting('projects_enabled', '0', 'projects', 'boolean');
+        $this->get(route('sitemap'))->assertOk()->assertDontSee('/galleries', false)->assertDontSee('/projects/visible-project', false);
     }
 
     public function test_gallery_redirect_suggestions_can_be_created(): void
@@ -172,8 +161,11 @@ class GalleryModuleTest extends TestCase
             'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
         ]);
 
-        $this->get(route('galleries.show', $youtube->slug))
-            ->assertOk()
+        $this->get(route('galleries.show', $youtube->slug))->assertNotFound();
+        $this->get(route('admin.preview.galleries.show', $youtube))->assertNotFound();
+        $this->actingAs(User::factory()->admin()->create());
+        $this->get(route('admin.preview.galleries.show', $youtube))
+            ->assertOk()->assertSee('content="noindex, nofollow"', false)
             ->assertSee('https://www.youtube.com/embed/dQw4w9WgXcQ', false)
             ->assertSee('<iframe', false);
 
@@ -184,8 +176,9 @@ class GalleryModuleTest extends TestCase
             'video_url' => 'https://example.com/video-page',
         ]);
 
-        $this->get(route('galleries.show', $external->slug))
-            ->assertOk()
+        $this->get(route('galleries.show', $external->slug))->assertNotFound();
+        $this->get(route('admin.preview.galleries.show', $external))
+            ->assertOk()->assertSee('content="noindex, nofollow"', false)
             ->assertSee('This video opens on the external video provider.')
             ->assertSee('https://example.com/video-page', false);
     }

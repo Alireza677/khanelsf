@@ -12,11 +12,13 @@ use Tests\TestCase;
 class HeroV2AuditCommandTest extends TestCase
 {
     use RefreshDatabase;
+    use \Tests\Support\CreatesCanonicalMedia;
 
     private const ID = '01ARZ3NDEKTSV4RRFFQ69G5FAV';
 
     public function test_json_audit_detects_versions_media_identity_and_templates_without_writes(): void
     {
+        $media = $this->canonicalImage();
         $page = Page::factory()->create(['blocks' => [
             ['type' => 'hero', 'data' => [
                 'block_id' => self::ID, 'template' => 'hero_1', 'title' => 'Legacy',
@@ -26,7 +28,7 @@ class HeroV2AuditCommandTest extends TestCase
                 'block_id' => self::ID, 'schema_version' => 2, 'template' => 'custom_future',
                 'content' => [
                     'title' => 'V2',
-                    'media' => ['url' => '/missing.jpg', 'source_id' => 999, 'video_url' => 'not a url', 'poster_url' => null],
+                    'media' => ['url' => '/missing.jpg', 'source_id' => $media->id, 'video_url' => 'not a url', 'poster_url' => null],
                     'primary_cta' => ['label' => 'Only label', 'url' => null],
                     'selector' => ['items' => []], 'stats' => [], 'social_links' => [],
                 ],
@@ -40,6 +42,11 @@ class HeroV2AuditCommandTest extends TestCase
                 'schema_version' => 9, 'template' => null, 'title' => null,
             ]]],
         ]);
+        // Simulate legacy persisted corruption after a valid canonical write.
+        // Audit must still detect stale IDs; normal writes retain the unchanged Media Guard.
+        $corrupt = $page->blocks;
+        $corrupt[1]['data']['content']['media']['source_id'] = (int) \App\Models\Media::max('id') + 1;
+        DB::table('pages')->where('id', $page->id)->update(['blocks' => json_encode($corrupt, JSON_THROW_ON_ERROR)]);
         $pageBefore = $page->fresh()->blocks;
         $templateBefore = $template->fresh()->blocks;
         $writes = [];

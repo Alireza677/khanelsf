@@ -45,14 +45,14 @@ class ClientProjectTaskDeliveryTest extends TestCase
         $this->admin = User::factory()->admin()->create();
     }
 
-    private function project(string $mode = 'tasks', bool $approval = false, string $quantity = '5', string $schedule = 'recurring', bool $mixedUnits = false, ?int $minutes = 60): ClientProject
+    private function project(string $mode = 'tasks', bool $approval = false, string $quantity = '5', string $schedule = 'recurring', bool $mixedUnits = false, ?int $minutes = 60, string $unit = 'session'): ClientProject
     {
         $service = Service::create(['name' => 'خدمت عمومی', 'slug' => 'service-'.uniqid(), 'status' => 'draft']);
         $offering = ServiceOffering::create(['service_id' => $service->id, 'name' => 'بسته', 'code' => uniqid(), 'status' => 'active']);
-        $type = DeliverableType::create(['name' => 'تحویل عمومی', 'code' => uniqid(), 'unit' => 'session']);
+        $type = DeliverableType::create(['name' => 'تحویل عمومی', 'code' => uniqid(), 'unit' => $unit]);
         $draft = app(ServiceOfferingPublisher::class)->newDraft($offering, $this->admin);
         $draft->update(['delivery_mode' => $mode, 'schedule_mode' => $schedule, 'amount' => '12345678901234.1234', 'scheduling_defaults' => []]);
-        $draft->deliverables()->create(['deliverable_type_id' => $type->id, 'name' => 'تعهد مستقل', 'quantity' => $quantity, 'unit' => 'session', 'approval_required' => $approval, 'revision_allowance' => 2, 'scheduling_rules' => ['due_day_offset' => 7]]);
+        $draft->deliverables()->create(['deliverable_type_id' => $type->id, 'name' => 'تعهد مستقل', 'quantity' => $quantity, 'unit' => $unit, 'approval_required' => $approval, 'revision_allowance' => 2, 'scheduling_rules' => ['due_day_offset' => 7]]);
         if ($mixedUnits) {
             $other = DeliverableType::create(['name' => 'نوع مستقل دوم', 'code' => uniqid(), 'unit' => 'report']);
             $draft->deliverables()->create(['deliverable_type_id' => $other->id, 'name' => 'تعهد دوم', 'quantity' => '2', 'unit' => 'report']);
@@ -124,7 +124,7 @@ class ClientProjectTaskDeliveryTest extends TestCase
 
     public function test_generation_and_reconciliation_are_idempotent_and_cancelled_work_is_retained(): void
     {
-        $project = $this->project(quantity: '5.5000');
+        $project = $this->project(quantity: '5.5000', unit: 'hour');
         $cycle = $project->cycles()->firstOrFail();
         $generator = app(ClientProjectWorkItemGenerator::class);
         $this->assertSame(6, $generator->generate($cycle, $this->admin));
@@ -132,6 +132,7 @@ class ClientProjectTaskDeliveryTest extends TestCase
         $item = $cycle->workItems()->first();
         $this->transition($item, 'cancelled', 'لغو اجرایی');
         $this->assertSame(0, $generator->generate($cycle, $this->admin));
+        $this->assertSame(\App\Enums\ClientProjectWorkItemStatus::Cancelled, $item->fresh()->status);
         app(ClientProjectCycleReconciler::class)->reconcile($project);
         app(ClientProjectCycleReconciler::class)->reconcile($project);
         $this->assertSame(1, $project->cycles()->count());

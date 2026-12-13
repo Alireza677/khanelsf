@@ -77,8 +77,12 @@ class BackupFoundationTest extends TestCase
             ->assertSee('در حال آماده‌سازی')
             ->assertSee('wire:poll.5s', false)
             ->assertDontSee(route('admin.backups.download', $backup), false)
-            ->assertDontSee('تلاش مجدد')
+            // Retry is asserted as a row action below, not against Livewire's serialized action definitions.
             ->assertDontSee('هنوز نسخه پشتیبانی ایجاد نشده است.');
+        \Livewire\Livewire::actingAs($admin)->test(\App\Filament\Pages\Backups::class)
+            ->assertTableActionHidden('retry', $backup)
+            ->assertTableActionHidden('download', $backup)
+            ->assertTableActionHidden('restore', $backup);
     }
 
     public function test_completed_transition_changes_status_and_enables_download(): void
@@ -100,8 +104,12 @@ class BackupFoundationTest extends TestCase
 
         $this->actingAs($admin)->get('/admin/backups')
             ->assertOk()->assertSee('آماده دانلود')
-            ->assertDontSee('تلاش مجدد')
+            // Retry is asserted as a row action below, not against Livewire's serialized action definitions.
             ->assertSee(route('admin.backups.download', $backup), false);
+        \Livewire\Livewire::actingAs($admin)->test(\App\Filament\Pages\Backups::class)
+            ->assertTableActionHidden('retry', $backup)
+            ->assertTableActionVisible('download', $backup);
+        $this->get(route('admin.backups.download', $backup))->assertOk()->assertDownload('transition.zip');
     }
 
     public function test_failed_backup_remains_visible_with_safe_error_and_retry_only(): void

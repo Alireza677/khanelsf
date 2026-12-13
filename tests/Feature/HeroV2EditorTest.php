@@ -116,7 +116,7 @@ class HeroV2EditorTest extends TestCase
 
         $component
             ->set("{$path}.settings.background_treatment", 'image')
-            ->assertSee('تصویر تیره، نمای پیش‌فرض Hero 1 است.')
+            ->assertSee('تصویر تیره، نمای پیش‌فرض سربرگ ۱ است.')
             ->assertDontSee('تنظیمات مسیرهای متحرک')
             ->set("{$path}.settings.background_treatment", 'animated_paths')
             ->assertSee('تنظیمات مسیرهای متحرک')
@@ -133,7 +133,7 @@ class HeroV2EditorTest extends TestCase
             ->assertDontSee('تنظیمات پس‌زمینه نقطه‌ای متحرک')
             ->assertDontSee('تنظیمات مسیرهای متحرک')
             ->set("{$path}.settings.background_treatment", 'image')
-            ->assertSee('تصویر تیره، نمای پیش‌فرض Hero 1 است.')
+            ->assertSee('تصویر تیره، نمای پیش‌فرض سربرگ ۱ است.')
             ->set("{$path}.settings.background_treatment", 'animated_paths')
             ->assertSet("{$path}.settings.background_effect.settings.line_width", 1.7)
             ->set("{$path}.settings.background_treatment", 'animated_dotted_surface')
@@ -198,8 +198,8 @@ class HeroV2EditorTest extends TestCase
             ->assertDontSee('مقصد دکمه اصلی');
 
         Livewire::test(EditTemplate::class, ['record' => $template->getRouteKey()])
-            ->assertSee('Destination')
-            ->assertDontSee('Primary button destination');
+            ->assertSee(__('Destination'))
+            ->assertDontSee(__('Primary button destination'));
     }
 
     public function test_nested_required_fields_report_nested_validation_paths(): void

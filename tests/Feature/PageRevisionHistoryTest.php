@@ -14,6 +14,7 @@ use Tests\TestCase;
 class PageRevisionHistoryTest extends TestCase
 {
     use RefreshDatabase;
+    use \Tests\Support\CreatesCanonicalMedia;
 
     private const BLOCK_ID = '01ARZ3NDEKTSV4RRFFQ69G5FAV';
 
@@ -35,6 +36,17 @@ class PageRevisionHistoryTest extends TestCase
         $this->assertSame(2, $page->revisions()->count());
         $this->assertArrayNotHasKey('status', $page->revisions()->first()->snapshot);
         $this->assertArrayNotHasKey('published_at', $page->revisions()->first()->snapshot);
+        $baseline = $page->revisions()->first();
+        $immutable = $baseline->getAttributes();
+        foreach (['snapshot' => ['title' => 'Tampered'], 'checksum' => str_repeat('0', 64), 'revision_number' => 999] as $field => $value) {
+            try {
+                $baseline->fresh()->update([$field => $value]);
+                $this->fail('Existing revision history was rewritten through the model.');
+            } catch (\LogicException) {
+                $this->assertSame($immutable, $baseline->fresh()->getAttributes());
+            }
+        }
+
     }
 
     public function test_edit_page_exposes_the_rtl_history_slide_over_with_separate_tabs(): void
@@ -69,12 +81,16 @@ class PageRevisionHistoryTest extends TestCase
             ->assertSet('data.status', 'published');
 
         $restoredBlocks = array_values($component->get('data')['blocks']);
-        $this->assertSame(125, data_get($restoredBlocks, '0.data.content.media.source_id'));
+        $this->assertSame(data_get($baseline->snapshot, 'blocks.0.data.content.media.source_id'), data_get($restoredBlocks, '0.data.content.media.source_id'));
+        $this->assertSame(data_get($baseline->snapshot, 'blocks.0.data.content.primary_cta.action'), data_get($restoredBlocks, '0.data.content.primary_cta.action'));
+        $this->assertSame(['preserved' => 'future value'], data_get($restoredBlocks, '0.data.content.future_payload'));
 
         $this->assertSame('Version 3', $page->fresh()->title);
         $this->assertSame(3, $page->revisions()->count());
 
+        $immutableBaseline = $baseline->getAttributes();
         $component->call('save')->assertHasNoFormErrors();
+        $this->assertSame($immutableBaseline, $baseline->fresh()->getAttributes());
 
         $this->assertSame('Version 1', $page->fresh()->title);
         $this->assertSame([1, 2, 3, 4], $page->revisions()->pluck('revision_number')->all());
@@ -177,6 +193,8 @@ class PageRevisionHistoryTest extends TestCase
 
     private function page(string $title, string $status = 'draft'): Page
     {
+        $media = $this->canonicalImage();
+        $destination = Page::factory()->published()->create(['blocks' => []]);
         return Page::factory()->create([
             'title' => $title,
             'status' => $status,
@@ -189,7 +207,9 @@ class PageRevisionHistoryTest extends TestCase
                     'template' => 'default',
                     'content' => [
                         'title' => 'Hero',
-                        'media' => ['source_id' => 125, 'url' => '/media.jpg'],
+                        'future_payload' => ['preserved' => 'future value'],
+                            'media' => ['source_id' => $media->id, 'url' => $media->getUrl()],
+                        'primary_cta' => ['enabled' => true, 'label' => 'Consultation', 'action' => ['schema_version' => 1, 'type' => 'page', 'reference_id' => $destination->id, 'value' => null, 'display' => null, 'open_in_new_tab' => false]],
                     ],
                     'settings' => [],
                 ],

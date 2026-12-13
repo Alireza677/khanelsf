@@ -50,8 +50,9 @@ class ModuleService
             return false;
         }
 
-        if ($path === '/galleries' && (! $this->projectsEnabled() || ! $this->galleriesEnabled())) {
-            return false;
+        // The canonical project archive is independent of the retired Gallery module.
+        if ($path === '/galleries') {
+            return $this->projectsEnabled();
         }
 
         if (! $this->galleriesEnabled() && $this->matchesAny($path, ['/galleries'])) {

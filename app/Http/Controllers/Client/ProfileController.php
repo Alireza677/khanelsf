@@ -27,7 +27,7 @@ class ProfileController extends Controller
         $user = $request->user('client');
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user)],
+            'email' => ['nullable', 'max:255', 'email', Rule::unique('users', 'email')->ignore($user)],
         ]);
 
         $user->update($validated);

@@ -233,7 +233,8 @@ class CalculatorWeightedConfigurationTest extends TestCase
         $reportData = app(CalculatorSubmissionReport::class)->data($submission->fresh());
         $this->assertSame('۱۰۰٪', $reportData['weighted']['suitability_label']);
         $this->assertSame('سرعت', $reportData['weighted']['factors'][0]['label']);
-        $this->assertStringContainsString('میزان تطابق: ۱۰۰٪', view('reports.calculator-submission', $reportData)->render());
+        $reportHtml = view('reports.calculator-submission', $reportData)->render();
+        $this->assertStringContainsString('میزان تطابق: ۱۰۰٪', html_entity_decode(strip_tags($reportHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $this->assertSame($snapshot, $submission->fresh()->calculation_result);
         $changed['fields'][0]['options'][0]['criterion_weights'][$id] = 0;
         $form->schema = $changed;
