@@ -20,4 +20,9 @@ final class KingMcpToken extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function issuer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'issued_by_user_id');
+    }
 }

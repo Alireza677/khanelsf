@@ -28,7 +28,7 @@ final class KingMcpServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        if (! $this->app->environment(['local', 'testing']) || ! class_exists(Server::class)) {
+        if (! class_exists(Server::class)) {
             return;
         }
         $this->app->register(McpServiceProvider::class);

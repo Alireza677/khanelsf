@@ -29,7 +29,7 @@ final class McpFixture
         self::assertIsolation(); // precedes every schema/data mutation in this fixture.
         foreach (['0001_01_01_000000_create_users_table.php', '2026_05_30_000000_create_cms_tables.php', '2026_05_30_000001_create_media_table.php',
             '2026_06_11_000000_add_seo_core_fields_to_pages_and_posts.php', '2026_06_11_000001_add_published_at_to_pages.php', '2026_06_11_000002_add_blocks_to_pages.php',
-            '2026_06_13_000000_create_templates_table.php', '2026_08_26_000001_create_media_usages_table.php', '2026_08_26_000002_add_canonical_identity_to_media_table.php', '2026_12_02_000001_create_king_mcp_tokens_table.php'] as $file) {
+            '2026_06_13_000000_create_templates_table.php', '2026_08_26_000001_create_media_usages_table.php', '2026_08_26_000002_add_canonical_identity_to_media_table.php', '2026_12_02_000001_create_king_mcp_tokens_table.php', '2026_12_12_000001_add_remote_identity_to_king_mcp_tokens.php'] as $file) {
             (require database_path('migrations/'.$file))->up();
         }
         Schema::table('users', function (Blueprint $t): void {

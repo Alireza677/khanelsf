@@ -7,6 +7,7 @@ $values = [
     'APP_URL' => 'http://localhost', 'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => ':memory:', 'DB_URL' => '',
     'CACHE_STORE' => 'array', 'SESSION_DRIVER' => 'array', 'QUEUE_CONNECTION' => 'sync', 'MAIL_MAILER' => 'array',
     'KING_MCP_ENABLED' => 'true', 'KING_MCP_INSTALLATION_ID' => 'king-mcp-isolated-testing-installation',
+    'KING_MCP_REMOTE_ENABLED' => 'false',
     'APP_CONFIG_CACHE' => 'storage/framework/testing/mcp-config-unused.php',
     'APP_ROUTES_CACHE' => 'storage/framework/testing/mcp-routes-unused.php',
     'APP_SERVICES_CACHE' => 'storage/framework/testing/mcp-services.php',

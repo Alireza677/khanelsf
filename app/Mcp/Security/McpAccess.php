@@ -26,36 +26,52 @@ final class McpAccess
         $authorizationPresent = $request->hasHeader('Authorization');
         $bearerFormatValid = preg_match('/\A(?i:Bearer) [a-f0-9]{64}\z/D', (string) $request->header('Authorization')) === 1;
         $authFailure = null;
+        $restoreHttps = false;
+        $originalHttps = $request->server->get('HTTPS');
         $guard = app(McpReadOnlyGuard::class);
         $limiter = app(McpRateLimiter::class);
         $guard->active = true;
         try {
-            if (! app()->environment(['local', 'testing']) || ! config('king-mcp.enabled')
-                || ! is_string(config('king-mcp.installation_id')) || strlen(config('king-mcp.installation_id')) < 16
-                || ! in_array($request->ip(), ['127.0.0.1', '::1'], true)
-                || ! in_array($request->getHost(), ['127.0.0.1', 'localhost', '::1'], true)) {
+            $policy = app(McpAccessPolicy::class);
+            $mode = $policy->mode($request);
+            if ($mode === null) {
                 return $this->failure($request, $status = 404, 'not_found');
             }
-            // No browser-origin access or sessions on this development-only bearer endpoint.
-            if ($request->hasHeader('Origin') || strlen($request->getContent()) > config('king-mcp.max_input_bytes')) {
+            $request->attributes->set('king_mcp_mode', $mode);
+            if ($mode === 'remote') {
+                // TLS offload was validated against our own explicit proxy policy.
+                // Keep generated action/media URLs HTTPS without changing global proxy trust.
+                $request->server->set('HTTPS', 'on');
+                app('url')->setRequest($request);
+                $restoreHttps = true;
+            }
+            if (! $policy->originAllowed($request, $mode) || strlen($request->getContent()) > config('king-mcp.max_input_bytes')) {
                 return $this->failure($request, $status = 400, 'invalid_request');
             }
-            $ipKey = 'king-mcp:ip:'.hash('sha256', (string) $request->ip());
-            if ($limiter->tooManyAttempts($ipKey, 180)) {
+            $session = $request->header('MCP-Session-Id');
+            if ($session !== null && (! is_string($session) || ! preg_match('/\A[\x21-\x7e]{1,128}\z/D', $session))) {
+                return $this->failure($request, $status = 400, 'invalid_request');
+            }
+            $ipKey = 'king-mcp:ip:'.hash('sha256', $request->attributes->get('king_mcp_client_ip'));
+            if ($limiter->tooManyAttempts($ipKey, config('king-mcp.ip_requests_per_minute'))) {
                 return $this->failure($request, $status = 429, 'rate_limited');
             }
             $limiter->hit($ipKey, 60);
             $secret = $request->bearerToken();
             if (! is_string($secret) || ! preg_match('/\A[a-f0-9]{64}\z/D', $secret)) {
                 $authFailure = $authorizationPresent ? 'invalid_bearer' : 'missing_authorization';
+
                 return $this->failure($request, $status = 401, 'unauthenticated');
             }
-            $token = KingMcpToken::with('user')->where('token_hash', hash('sha256', $secret))
+            $token = KingMcpToken::with(['user', 'issuer'])->where('token_hash', hash('sha256', $secret))
                 ->where('installation_id', config('king-mcp.installation_id'))->first();
             if (! $token || $token->revoked_at || $token->expires_at->isPast()
-                || ! $token->user?->isAdmin() || ! $token->user?->isActive()) {
+                || ! $token->user?->isAdmin() || ! $token->user?->isActive()
+                || $mode === 'remote' && ($token->audience !== $policy->remoteOrigin() || ! $token->issuer?->isAdmin() || ! $token->issuer?->isActive())
+                || $mode === 'local' && $token->audience !== null) {
                 $authFailure = ! $token ? 'unknown_or_wrong_installation'
                     : ($token->revoked_at ? 'revoked' : ($token->expires_at->isPast() ? 'expired' : 'actor_ineligible'));
+
                 return $this->failure($request, $status = 401, 'unauthenticated');
             }
             $actor = new McpActor($token);
@@ -71,7 +87,9 @@ final class McpAccess
                 }
                 $rpc = json_decode($request->getContent(), true, 32);
                 if (! is_array($rpc) || array_is_list($rpc) || ($rpc['jsonrpc'] ?? null) !== '2.0'
-                    || ! is_string($rpc['method'] ?? null)) {
+                    || ! is_string($rpc['method'] ?? null)
+                    || isset($rpc['id']) && ! is_int($rpc['id']) && ! is_string($rpc['id'])
+                    || isset($rpc['params']) && (! is_array($rpc['params']) || $rpc['params'] !== [] && array_is_list($rpc['params']))) {
                     return $this->failure($request, $status = 400, 'invalid_request');
                 }
                 $method = in_array($rpc['method'], ['initialize', 'notifications/initialized', 'ping', 'tools/list', 'tools/call'], true) ? $rpc['method'] : null;
@@ -102,8 +120,12 @@ final class McpAccess
             return $this->failure($request, $status = 500, 'internal_error');
         } finally {
             $guard->active = false;
+            if ($restoreHttps) {
+                $originalHttps === null ? $request->server->remove('HTTPS') : $request->server->set('HTTPS', $originalHttps);
+                app('url')->setRequest($request);
+            }
             try {
-                Log::build(['driver' => 'single', 'path' => storage_path('logs/king-mcp-audit.log')])->info('king_mcp_request', [
+                Log::build(['driver' => 'single', 'path' => storage_path('logs/king-mcp-audit.log'), 'locking' => true])->info('king_mcp_request', [
                     'request_id' => $requestId, 'actor_id' => $actor?->token->user_id, 'token_id' => $actor?->token->id,
                     'method' => $method, 'tool' => $tool, 'status' => $status,
                     'outcome' => $toolOutcome, 'installation' => hash('sha256', (string) config('king-mcp.installation_id')),
@@ -121,9 +143,10 @@ final class McpAccess
     {
         $response = response()->json(['error' => ['code' => $code, 'message' => $code, 'retryable' => $status === 429],
             'request_id' => $request->attributes->get('king_mcp_request_id')], $status)
-            ->header('Cache-Control', 'no-store, private');
+            ->header('Cache-Control', 'no-store, private')
+            ->header('X-Content-Type-Options', 'nosniff');
         if ($status === 401) {
-            $response->header('WWW-Authenticate', 'Bearer realm="King MCP local"');
+            $response->header('WWW-Authenticate', 'Bearer realm="King MCP"');
         }
         if ($status === 429) {
             $response->header('Retry-After', '60');

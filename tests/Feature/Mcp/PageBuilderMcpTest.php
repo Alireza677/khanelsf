@@ -13,6 +13,7 @@ use App\Models\Media;
 use App\Models\User;
 use App\Services\SettingsService;
 use Filament\Forms\Form;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -24,14 +25,29 @@ final class PageBuilderMcpTest extends TestCase
 {
     private array $fixture;
 
+    private string $sandbox;
+
     protected function setUp(): void
     {
         parent::setUp();
+        $this->sandbox = sys_get_temp_dir().'/king-mcp-local-test-'.bin2hex(random_bytes(8));
+        foreach (['', '/logs', '/framework', '/framework/cache', '/framework/views'] as $directory) {
+            mkdir($this->sandbox.$directory, 0700);
+        }
+        app()->useStoragePath($this->sandbox);
         config()->set('king-mcp.limiter_driver', 'array');
         McpFixture::assertIsolation();
         McpFixture::schema();
         $this->fixture = McpFixture::seed();
         Storage::fake('public');
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        if (isset($this->sandbox) && str_starts_with(str_replace('\\', '/', $this->sandbox), str_replace('\\', '/', sys_get_temp_dir()).'/king-mcp-local-test-')) {
+            (new Filesystem)->deleteDirectory($this->sandbox);
+        }
     }
 
     private function rpc(string $method, array $params = [], ?string $secret = null)
@@ -84,6 +100,7 @@ final class PageBuilderMcpTest extends TestCase
         $audit = function (): array {
             $lines = file(storage_path('logs/king-mcp-audit.log'), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
             $last = end($lines);
+
             return json_decode(substr($last, strpos($last, '{')), true, flags: JSON_THROW_ON_ERROR);
         };
         $this->postJson('/mcp/page-builder', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'])->assertUnauthorized();
@@ -253,7 +270,7 @@ final class PageBuilderMcpTest extends TestCase
         }
     }
 
-    public function test_production_and_non_loopback_are_denied_even_with_valid_token(): void
+    public function test_production_default_off_and_non_loopback_are_denied_even_with_valid_local_token(): void
     {
         $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.3'])->rpc('tools/list')->assertNotFound();
         $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1']);
