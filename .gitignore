@@ -1,5 +1,6 @@
 /vendor
 /node_modules
+/packages/*/node_modules/
 /public/build
 /public/hot
 /public/storage
