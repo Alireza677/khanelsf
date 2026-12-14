@@ -41,8 +41,9 @@
 - صفحه آزمایشی ساخته شود؛ ترتیب بلوک، media picker، Action، Save/Reload، baseline/no-op/revision/restore و تاریخ جلالی بررسی شوند. پس از آزمون، پاک‌سازی داده آزمایشی مطابق مجوز همان Staging انجام شود.
 - Preview و خروجی عمومی Content Tabs Default/Steps، Pricing Models، Horizontal Cards، Bento Grid، Split FAQ و CTA Blueprint روشن/تیره بررسی شوند؛ draft/disabled و لینک نامعتبر عمومی نشوند.
 - فرم، Calculator/Stepper، Submission/Lead/Attribution، media خصوصی، دانلود Backup، auth/CSRF و Checkout idempotence/locking در شرایط کنترل‌شده آزموده شوند؛ تراکنش بانکی واقعی ایجاد نشود.
-- مجموعه اصلی 1642 تست با Baseline ثبت‌شده تطبیق داده شود؛ 27 مشکل تاریخی با همان علت‌ها قابل ردیابی‌اند. هیچ fail تازه یا تبدیل pass به skip پذیرفته نیست. ده تست دائمی Upgrade جداگانه نیز باید موفق باشند.
-- 32 تست MCP با حداقل 255 assertion، HTTPS مستقل، تقویم، Auditهای Composer/NPM و Build باید موفق باشند. چهار skip نیازمند workbook واقعی و Zarinpal Sandbox در پرونده محدودیت باقی‌اند؛ بدون اجرای مجاز، موفق اعلام نشوند.
+- مجموعه اصلی 1642 تست با Baseline ثبت‌شده تطبیق داده شود؛ فهرست 27 مشکل تاریخی نگهداری شود. در Integration فعلی 26 مورد با همان علت شکست دارند و مورد Testimonials به تفاوت CRLF/LF حساس است؛ موفقیت آن به معنای توسعه رفع بدهی نیست. هیچ fail تازه یا تبدیل pass به skip پذیرفته نیست. ده تست دائمی Upgrade جداگانه نیز باید موفق باشند.
+- 32 تست MCP با حداقل 255 assertion، HTTPS مستقل، تقویم، Auditهای Composer/NPM و Build باید موفق باشند. در Integration فعلی Workbook موجود در Git روی دیتابیس ایزوله آزموده و موفق شد؛ سه skip درگاه Zarinpal Sandbox باقی است و بدون اجرای مجاز، موفق اعلام نشود.
+- آزمون تعاملی محلی پنل به علت خرابی ابزار دسترسی مرورگر کامل نشده است. پیش از Staging Go، Save/Reload ترتیب بلوک و Media/Action، Revision Restore، Template Editor و مشاهده و تعامل با Preview تمام قالب‌های جدید باید در مرورگر واقعی تکمیل و ثبت شوند. موفقیت PHPUnit و Chrome headless جای این پذیرش تعاملی را نمی‌گیرد.
 
 ## Rollback و معیار تصمیم
 
