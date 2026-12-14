@@ -110,7 +110,7 @@ final class AiIntegrations extends Page
             })
             ->steps([
                 Step::make('معرفی')->id('intro')->icon('heroicon-o-information-circle')->schema([
-                    Placeholder::make('intro')->hiddenLabel()->content('Codex می‌تواند اطلاعات مجاز این وب‌سایت را بخواند. اتصال با ورود به حساب مدیر کینگ و تأیید شما انجام می‌شود. هیچ فرمان ترمینال یا توکن دستی لازم نیست.'),
+                    Placeholder::make('intro')->hiddenLabel()->content('Codex می‌تواند اطلاعات مجاز این وب‌سایت را بخواند. اتصال با ورود به حساب مدیر کینگ و تأیید شما انجام می‌شود. توکن دستی لازم نیست؛ روش آغاز احراز هویت به نسخه Codex بستگی دارد و در مرحله راهنما توضیح داده می‌شود.'),
                     Placeholder::make('privacy')->hiddenLabel()->content('داده‌های انتخاب‌شده در اختیار کلاینتی قرار می‌گیرند که به آن اجازه می‌دهید. نوشتن و انتشار محتوا در این اتصال فعال نیست.')]),
                 Step::make('انتخاب مجوزها')->id('permissions')->icon('heroicon-o-shield-check')->schema($this->permissions())
                     ->afterValidation(function (Get $get): void {

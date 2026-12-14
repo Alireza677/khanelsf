@@ -40,6 +40,7 @@ IFS= read -r DATABASE_NAME < "$BACKUP/database-name.txt"
     "$DATABASE_NAME" | gzip > "$BACKUP/database.sql.gz"
 [[ -s $BACKUP/database.sql.gz ]] || exit 1
 cleanup
+# New payload directories receive explicit 0755/app-user ownership despite umask 077.
 "$KING_PHP_BIN" "$BUNDLE/ops/files.php" install "$APP" "$BUNDLE" "$KING_APP_USER"
 autoload
 artisan config:clear
@@ -48,7 +49,8 @@ artisan view:clear
 artisan filament:clear-cached-components
 # Only the new additive migration; no seed, fresh, rollback or unrelated pending migrations.
 artisan migrate --force --path=database/migrations/2026_12_14_000001_create_king_ai_oauth_tables.php
-"$KING_PHP_BIN" "$BUNDLE/ops/files.php" enable "$APP" "$BUNDLE"
+# Add this installation's canonical APP_URL to the explicit allowlist, preserving other origins.
+"$KING_PHP_BIN" "$BUNDLE/ops/files.php" enable "$APP" "$BUNDLE" "$BACKUP/oauth-environment.json"
 artisan config:cache
 artisan route:cache
 systemctl reload "$KING_FPM_SERVICE"

@@ -9,7 +9,7 @@
     <input id="king-mcp-connection-url" type="url" readonly dir="ltr" value="{{ app(\App\AI\OAuth\OAuthPolicy::class)->resource() }}"
         class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-800" onclick="this.select()">
     <ol start="4" class="list-decimal space-y-3 ps-5">
-        <li>ذخیره و گزینه Restart یا Restart extension را انتخاب کنید. سپس <b dir="ltr">Authenticate</b> را بزنید.</li>
+        <li>ذخیره و گزینه Restart یا Restart extension را انتخاب کنید. اگر <b dir="ltr">Authenticate</b> نمایش داده می‌شود، آن را بزنید. اگر نمایش داده نمی‌شود، در ترمینال <code dir="ltr">codex mcp login SERVER_NAME</code> را اجرا کنید؛ به‌جای <code dir="ltr">SERVER_NAME</code> نام همین سرور ثبت‌شده در Codex را بگذارید.</li>
         <li>در صفحه کینگ با حساب همین مدیر وارد شوید و مجوزها و نشانی بازگشت را بررسی و تأیید کنید.</li>
         <li>در Codex فهرست ابزارهای سرور را باز کنید یا درخواست خواندن اطلاعات وب‌سایت بدهید، سپس به مرحله بعد برگردید.</li>
     </ol>

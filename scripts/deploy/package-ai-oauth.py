@@ -1,4 +1,4 @@
-"""Export only committed runtime differences from the confirmed C2 deployment.
+"""Export committed runtime differences from the original confirmed C2 deployment.
 
 This is packaging, not a test/build/audit/deployment command. It never includes Git
 history, SQL, environment files, vendor, media, node_modules or generated assets.
@@ -56,7 +56,7 @@ for name in ['composer.json', 'composer.lock', 'package.json', 'package-lock.jso
         raise SystemExit('Existing upgrade/Remote foundation changed unexpectedly: '+name)
     anchors.append({'path': name, 'sha256': before[name]['sha256']})
 manifest = {'schema_version': 1, 'branch': branch, 'base_commit': base, 'target_commit': target,
-    'baseline_confirmation': 'User confirmed king-c2-feba7df2949d-no-dev.zip as current Production source.',
+    'baseline_confirmation': 'User confirmed king-c2-feba7df2949d-no-dev.zip as the original pre-OAuth Production base; this exporter retains that historical overlay base.',
     'baseline_manifest_sha256': hashlib.sha256(baseline_bytes).hexdigest(),
     'dependency_changes': False, 'frontend_build_required': False, 'tests_executed_for_this_transfer': False,
     'migration': 'database/migrations/2026_12_14_000001_create_king_ai_oauth_tables.php',

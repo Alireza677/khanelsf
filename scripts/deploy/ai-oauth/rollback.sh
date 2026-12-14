@@ -14,7 +14,8 @@ flock -n 9 || exit 1
 artisan() { (cd -- "$APP" && sudo -u "$KING_APP_USER" -- "$KING_PHP_BIN" artisan "$@"); }
 artisan down --retry=60
 # Revoke only OAuth credentials before restoring the old middleware, preserving legacy Bearer.
-sudo -u "$KING_APP_USER" -- "$KING_PHP_BIN" "$BUNDLE/ops/database.php" revoke-oauth "$APP"
+# Root opens the helper; the app user need not traverse the private upload/extraction directory.
+sudo -u "$KING_APP_USER" -- "$KING_PHP_BIN" /dev/stdin revoke-oauth "$APP" < "$BUNDLE/ops/database.php"
 "$KING_PHP_BIN" "$BUNDLE/ops/files.php" disable "$APP" "$BUNDLE"
 "$KING_PHP_BIN" "$BUNDLE/ops/files.php" restore "$APP" "$BUNDLE" "$BACKUP"
 (cd -- "$APP" && sudo -u "$KING_APP_USER" -- "$KING_PHP_BIN" "$KING_COMPOSER_BIN" dump-autoload --no-dev --optimize --no-scripts)

@@ -25,6 +25,7 @@ return [
         'origin' => env('KING_MCP_REMOTE_ORIGIN'),
         // Explicit IPs/CIDRs only; never trust every proxy or a client-supplied chain.
         'trusted_proxies' => array_values(array_filter(array_map('trim', explode(',', (string) env('KING_MCP_TRUSTED_PROXIES', ''))))),
+        // Explicit allowlist: deployment includes this installation's canonical origin for OAuth consent.
         'allowed_origins' => array_values(array_filter(array_map('trim', explode(',', (string) env('KING_MCP_ALLOWED_ORIGINS', ''))))),
     ],
 ];

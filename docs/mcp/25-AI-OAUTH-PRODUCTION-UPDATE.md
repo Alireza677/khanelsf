@@ -1,8 +1,10 @@
 # بسته به‌روزرسانی AI Integrations و OAuth
 
-مبنای Production با تأیید مالک: `king-c2-feba7df2949d-no-dev.zip`، Commit `feba7df2949d995c2fac59cdee2e71c710f54c50`. سورس Local اکنون روی شاخه `upgrade/laravel13-c2` و شامل همان مبنای Laravel 13/C2 و Remote MCP، سپس تغییرات OAuth است. شناسه دقیق Commit مقصد در `manifest.json` بسته درج شده است. این بسته فقط اختلاف اجرایی این دو نسخه است.
+مبنای نخستین بسته OAuth با تأیید مالک، `king-c2-feba7df2949d-no-dev.zip` و Commit `feba7df2949d995c2fac59cdee2e71c710f54c50` بود؛ مقصد آن بسته `cd8ff583057279bc4ae083d33a6f7a8828fa133a` است. این دو شناسه مربوط به بسته اولیه‌اند. مالک پس از استقرار آن و سه اصلاح روی سرور، موفقیت اتصال OAuth واقعی و نمایش Connected را گزارش کرده است. وضعیت فعلی در [گزارش پذیرش شماره ۲۶](26-AI-OAUTH-PRODUCTION-ACCEPTANCE.md) ثبت شده است.
 
-در این مرحله هیچ تست خودکار، تست مرورگر، ممیزی، Build، Push یا Force Push انجام نشده است. نتایج تست گزارش شماره ۲۴ مربوط به مرحله قبلی روی مبنای Local پیش از انتقال هستند و نتیجه آزمون Laravel 13 یا Production محسوب نمی‌شوند. پذیرش عملکرد را مالک از GUI روی سرور انجام می‌دهد. دستورهای زیر توسط مسئول استقرار اجرا می‌شوند؛ عامل آن‌ها را روی Production اجرا نکرده است.
+راهنمای حاضر برای سورس و اسکریپت‌های اصلاح‌شده روی شاخه `upgrade/laravel13-c2` به‌روز شده است. آرشیو اولیه `king-ai-oauth-cd8ff5830572.tar.gz`، manifest و checksum آن دست‌نخورده‌اند و اصلاحات پس از پذیرش در آن آرشیو نیستند. در این نوبت بسته جدید ساخته نشده است؛ راهنمای مستقل کنار آرشیو برای ثبت وضعیت به‌روز می‌شود. از اجرای دوباره بسته اولیه برای اعمال این اصلاحات استفاده نکنید.
+
+در انتقال اولیه و ثبت اصلاحات پس از پذیرش، هیچ تست خودکار، تست مرورگر، ممیزی، Build، Push یا Force Push اجرا نشده است. نتایج تست گزارش شماره ۲۴ مربوط به مرحله قبلی Local هستند. مالک اکنون موفقیت اجرای `get_site_context` از OAuth و نمایش Connected در پنل Production را گزارش کرده است. در نسخه دسکتاپ او Authenticate نمایش داده نشد و شروع اتصال از طریق `codex mcp login` موفق بود. عامل برای ثبت این نتیجه هیچ درخواست یا استقراری روی Production انجام نداده است.
 
 ## محتویات و چیزهایی که حفظ می‌شوند
 
@@ -13,7 +15,7 @@
 
 بسته شامل `.env` واقعی، vendor، Composer/Node lock جایگزین، SQL یا تاریخچه Git، رسانه، session، cache، تست، seed و build frontend نیست. Composer install/update و npm لازم نیست. فقط autoload کلاس‌های جدید بازتولید می‌شود؛ این عملیات وابستگی نصب یا به‌روزرسانی نمی‌کند. فایل `composer.json` و Lockها همان نسخه مستقر C2 باقی می‌مانند.
 
-بسته env را جایگزین نمی‌کند. اسکریپت فقط `KING_MCP_OAUTH_ENABLED=true` را اضافه/به‌روز می‌کند. APP_KEY، DB، شناسه Installation، Scope/Tool policy، proxyها و تنظیمات فعال Remote تغییر نمی‌کنند. Bearer فعلی revoke یا rotate نمی‌شود. اطلاعات سایت و فایل‌های بارگذاری‌شده دست‌نخورده‌اند. اگر فایل‌های هدف یا فایل‌های مرجع سرور با مبنای تأییدشده متفاوت باشند، نصب پیش از تغییر فایل و Schema متوقف می‌شود تا اصلاح دستی سرور بازنویسی نشود.
+بسته env را جایگزین نمی‌کند. اسکریپت اصلاح‌شده `KING_MCP_OAUTH_ENABLED=true` را اضافه/به‌روز می‌کند و canonical origin همان نصب را به `KING_MCP_ALLOWED_ORIGINS` می‌افزاید؛ originهای مجاز قبلی حفظ می‌شوند. مقدار canonical از APP_URL معتبر و منطبق با Remote Origin گرفته می‌شود، نه از دامنه ثابت در کد یا ورودی کاربر کلاینت. APP_KEY، DB، شناسه Installation، Scope/Tool policy، proxyها و دیگر تنظیمات فعال Remote تغییر نمی‌کنند. Bearer فعلی revoke یا rotate نمی‌شود. اگر فایل‌های سرور با مبنای بسته متفاوت باشند، نصب پیش از تغییر فایل و Schema متوقف می‌شود تا اصلاح دستی سرور بازنویسی نشود.
 
 ## ۱. انتقال از Windows
 
@@ -134,14 +136,14 @@ sudo env \
 1. صحت بسته و مبنای فایل‌های مستقر را بررسی و قبل از overwrite ناسازگاری را متوقف می‌کند.
 2. فایل‌های جایگزین‌شونده و `.env` فعلی را در backup خصوصی بیرون document root کپی می‌کند.
 3. credential دیتابیس را از config/cache واقعی همان نصب در فایل موقت 0600 می‌گذارد؛ credential در argv، stdout، history یا URL قرار نمی‌گیرد. سایت را موقتاً maintenance می‌کند و dump کامل transaction-consistent را فشرده و نگهداری می‌کند. کاربر DB باید مجوز dump routine/trigger/event موجود را داشته باشد؛ شکست dump باعث ادامه نصب نمی‌شود. config موقت client پس از dump پاک می‌شود.
-4. فقط فایل‌های payload را بدون `--delete` جایگزین می‌کند؛ فایل جدید مالک app user و فایل موجود مالک/مجوز قبلی را حفظ می‌کند. autoload و cacheهای مسیر/View/Filament را برای کشف صفحه جدید تازه می‌کند.
+4. فقط فایل‌های payload را بدون `--delete` جایگزین می‌کند. پوشه‌های تازه سورس با chmod صریح `0755` و مالک app user ایجاد می‌شوند تا `umask 077` آن‌ها را برای www-data غیرقابل عبور نکند. فایل جدید `0644` دارد و فایل موجود مالک/مجوز قبلی را حفظ می‌کند؛ chmod/chown بازگشتی روی کل برنامه یا پوشه‌های خصوصی انجام نمی‌شود. autoload و cacheهای مسیر/View/Filament برای کشف صفحه جدید تازه می‌شوند.
 5. فقط دستور زیر را اجرا می‌کند؛ Migrationهای دیگر و seeder اجرا نمی‌شوند:
 
 ```bash
 php artisan migrate --force --path=database/migrations/2026_12_14_000001_create_king_ai_oauth_tables.php
 ```
 
-6. فقط `KING_MCP_OAUTH_ENABLED=true` را در env فعلی تنظیم و config/route cache را بازسازی می‌کند، FPM موجود را reload و سایت را از maintenance خارج می‌کند. مقدار Emergency Disable موجود را حذف نمی‌کند.
+6. `KING_MCP_OAUTH_ENABLED=true` و allowlist شامل canonical origin را در env فعلی تنظیم می‌کند. canonical از تنظیمات معتبر همان نصب در `oauth-environment.json` خصوصی به helper تحویل می‌شود؛ allowlist واقعی env بر cache قدیمی اولویت دارد و مقادیر قبلی حذف نمی‌شوند. سپس config/route cache بازسازی، FPM موجود reload و سایت از maintenance خارج می‌شود. Emergency Disable حذف نمی‌شود.
 
 پیش‌نیاز: چون Bearer Remote فعلی برقرار است، `APP_ENV=production`، `APP_DEBUG=false`، APP_URL و Remote Origin یکسان HTTPS، Installation ID و دو کلید فعال‌سازی MCP موجود باید از قبل درست باشند. اسکریپت در غیر این صورت متوقف می‌شود و آن‌ها را بازنویسی نمی‌کند. کلید تازه‌ای برای APP_KEY یا Installation ID تولید نکنید. برای Codex بومی، `KING_MCP_OAUTH_REDIRECT_URIS` نیاز به افزودن مقدار ندارد؛ اگر از قبل برای کلاینت hosted مقدار دارد، همان حفظ می‌شود.
 
@@ -149,7 +151,13 @@ php artisan migrate --force --path=database/migrations/2026_12_14_000001_create_
 
 ## ۴. بررسی شخصی از پنل
 
-در `https://khanelsf.ir/admin/ai-integrations` با حساب مدیر فعال وارد شوید. ویزارد اتصال را طی کنید و URL HTTPS همان سایت را در رابط Codex برای یک اتصال OAuth وارد کنید. ورودی Bearer آن اتصال جدید باید خالی باشد؛ تنظیم و توکن اتصال Bearer قبلی را حذف نکنید. پس از Authenticate و یک ارتباط موفق MCP، Connected باید در کینگ ظاهر شود. قطع اتصال و مدیریت دسترسی مربوط به OAuth جدیدند؛ دکمه ابطال Bearer موجود را در پذیرش OAuth نزنید. هیچ URL callback یا token را در چت، screenshot یا تیکت منتشر نکنید.
+در مسیر `/admin/ai-integrations` روی APP_URL همان نصب با حساب مدیر فعال وارد شوید. ویزارد را طی کنید و URL HTTPS همان سایت را در رابط Codex برای اتصال OAuth وارد کنید. ورودی Bearer اتصال جدید باید خالی باشد؛ تنظیم و توکن Bearer قبلی را حذف نکنید. اگر Authenticate نمایش داده می‌شود از آن استفاده کنید. در نسخه دسکتاپ گزارش‌شده توسط مالک، این گزینه نبود و فرمان زیر با نام سرور ثبت‌شده موفق بود:
+
+```bash
+codex mcp login SERVER_NAME
+```
+
+`SERVER_NAME` نام همان اتصال در تنظیمات Codex است و دامنه یا شناسه عددی کاربر نیست. پس از login، اجرای `get_site_context` از اتصال OAuth و نمایش Connected در کینگ توسط مالک تأیید شد. مسیر کاملاً گرافیکی برای آن نسخه دسکتاپ تأیید نشده است. قطع اتصال و مدیریت دسترسی مربوط به OAuth جدیدند؛ دکمه ابطال Bearer موجود را در پذیرش OAuth نزنید. هیچ URL callback یا token را در چت، screenshot یا تیکت منتشر نکنید.
 
 ## بازگشت سورس بدون از دست‌دادن داده سایت
 
@@ -165,6 +173,8 @@ sudo env \
 ```
 
 بازگشت ابتدا فقط خانواده‌ها و Access Tokenهای OAuth همین Installation را باطل می‌کند، OAuth را خاموش و سورس قبلی را برمی‌گرداند. فایل‌های تازه به backup quarantine منتقل می‌شوند؛ اطلاعات سایت و Bearerهای قدیمی لغو نمی‌شوند. تنظیمات جدید دیگر env بازنویسی نمی‌شوند. جدول‌ها و ستون‌های افزایشی باقی می‌مانند و هیچ restore دیتابیس یا downgrade وابستگی انجام نمی‌شود. dump دیتابیس برای بازیابی مستقل نگهداری شده است؛ restore کامل آن خودکار نیست تا تغییرات جدید سایت از دست نروند. تنظیم log امن Nginx را نگه دارید.
+
+در اسکریپت اصلاح‌شده rollback، root فایل helper را از پوشه خصوصی بسته باز و از stdin به PHP با هویت app user می‌دهد. بنابراین www-data به مجوز عبور از پوشه خصوصی upload/استخراج بسته نیاز ندارد و آن پوشه‌ها `0700` می‌مانند. Referrer-Policy نیز فقط روی GET مسیر `oauth/king/authorize` برابر `strict-origin` است؛ POST همین مسیر و سایر مسیرها `no-referrer` باقی می‌مانند.
 
 ## ثبت انتقال محلی
 

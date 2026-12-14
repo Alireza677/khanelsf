@@ -55,7 +55,9 @@ final class OAuthBoundary
         }
         $response->headers->set('Cache-Control', 'no-store, private');
         $response->headers->set('Pragma', 'no-cache');
-        $response->headers->set('Referrer-Policy', 'no-referrer');
+        // Keep the consent form's canonical Origin available without forwarding query parameters.
+        $authorizePage = $request->isMethod('GET') && $request->path() === 'oauth/king/authorize';
+        $response->headers->set('Referrer-Policy', $authorizePage ? 'strict-origin' : 'no-referrer');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');
         $callbackOrigin = $request->attributes->get('king_oauth_callback_origin', '');

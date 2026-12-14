@@ -41,8 +41,14 @@ try {
         umask(0077);
         if (file_put_contents($backup.'/mysql-client.cnf', $bytes) === false
             || file_put_contents($backup.'/database-name.txt', $connection['database']."\n") === false) { throw new RuntimeException; }
+        // Non-secret deployment settings come from this installation, never a site-specific domain.
+        if (file_put_contents($backup.'/oauth-environment.json', json_encode([
+            'canonical_origin' => rtrim((string) $config->get('app.url'), '/'),
+            'allowed_origins' => $config->get('king-mcp.remote.allowed_origins', []),
+        ], JSON_THROW_ON_ERROR)) === false) { throw new RuntimeException; }
         chmod($backup.'/mysql-client.cnf', 0600);
         chmod($backup.'/database-name.txt', 0600);
+        chmod($backup.'/oauth-environment.json', 0600);
         echo "Private dump configuration prepared from existing Production settings.\n";
     } elseif ($operation === 'revoke-oauth') {
         $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();

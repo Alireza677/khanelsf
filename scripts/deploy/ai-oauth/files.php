@@ -28,11 +28,28 @@ function localPath(string $root, string $relative): string
     return $target;
 }
 
+function sourceDirectory(string $directory, ?string $owner): void
+{
+    if (is_dir($directory)) {
+        return;
+    }
+    sourceDirectory(dirname($directory), $owner);
+    if (! mkdir($directory, 0755) || ! chmod($directory, 0755)) {
+        stop('Unable to create readable source directory.');
+    }
+    // mkdir's mode is reduced by the deploy script's umask 077; chmod must be explicit.
+    // Only directories created for payload source are changed; private backups stay private.
+    if ($owner !== null) {
+        $account = posix_getpwnam($owner);
+        if ($account === false || ! chown($directory, $owner) || ! chgrp($directory, $account['gid'])) {
+            stop('Unable to assign source directory ownership.');
+        }
+    }
+}
+
 function replaceFile(string $path, string $bytes, ?string $owner = null): void
 {
-    if (! is_dir(dirname($path)) && ! mkdir(dirname($path), 0755, true)) {
-        stop('Unable to create source directory.');
-    }
+    sourceDirectory(dirname($path), $owner);
     $previous = is_file($path) ? stat($path) : null;
     $temporary = tempnam(dirname($path), '.king-oauth-');
     if ($temporary === false || file_put_contents($temporary, $bytes) !== strlen($bytes)) {
@@ -51,6 +68,20 @@ function replaceFile(string $path, string $bytes, ?string $owner = null): void
     if (! rename($temporary, $path)) { stop('Unable to install source file.'); }
 }
 
+function environmentValue(string $contents, string $key, string $value): string
+{
+    $seen = false;
+    $line = $key.'='.$value;
+    $updated = preg_replace_callback('/^[\t ]*(?:export[\t ]+)?'.preg_quote($key, '/').'[\t ]*=[^\r\n]*/m',
+        function () use (&$seen, $line): string {
+            if ($seen) { return ''; }
+            $seen = true;
+            return $line;
+        }, $contents);
+
+    return $seen ? $updated : rtrim($updated, "\r\n")."\n".$line."\n";
+}
+
 try {
     [$script, $operation, $root, $bundle] = $argv + [null, null, null, null];
     $root = realpath((string) $root);
@@ -61,18 +92,34 @@ try {
         $envFile = realpath($root.'/.env');
         if ($envFile === false) { stop('Existing Production environment file is required.'); }
         $original = file_get_contents($envFile);
-        $line = 'KING_MCP_OAUTH_ENABLED='.($operation === 'enable' ? 'true' : 'false');
-        $seen = false;
-        $updated = preg_replace_callback('/^[\t ]*(?:export[\t ]+)?KING_MCP_OAUTH_ENABLED[\t ]*=[^\r\n]*/m',
-            function () use (&$seen, $line): string {
-                if ($seen) { return ''; }
-                $seen = true;
-                return $line;
-            }, $original);
-        if (! $seen) { $updated = rtrim($updated, "\r\n")."\n".$line."\n"; }
+        $updated = environmentValue($original, 'KING_MCP_OAUTH_ENABLED', $operation === 'enable' ? 'true' : 'false');
+        if ($operation === 'enable') {
+            $settings = json_decode(file_get_contents($argv[4] ?? ''), true, flags: JSON_THROW_ON_ERROR);
+            $origin = $settings['canonical_origin'] ?? null;
+            if (! is_string($origin) || ! preg_match('~\Ahttps://(?:[a-zA-Z0-9.-]+|\[[0-9a-fA-F:]+\])(?::[0-9]{1,5})?\z~D', $origin)) {
+                stop('Validated canonical deployment origin is required.');
+            }
+            require_once $root.'/vendor/autoload.php';
+            $environment = Dotenv\Dotenv::parse($original);
+            // Prefer the actual env value, even if an older config cache is still present.
+            $origins = array_key_exists('KING_MCP_ALLOWED_ORIGINS', $environment)
+                ? explode(',', $environment['KING_MCP_ALLOWED_ORIGINS']) : ($settings['allowed_origins'] ?? []);
+            if (! is_array($origins)) { stop('Invalid existing allowed origins.'); }
+            $origins = array_values(array_filter(array_map('trim', $origins), fn ($value) => $value !== ''));
+            $origins[] = $origin;
+            $origins = array_values(array_unique($origins));
+            foreach ($origins as $allowed) {
+                if (! preg_match('~\Ahttps?://(?:[a-zA-Z0-9.-]+|\[[0-9a-fA-F:]+\])(?::[0-9]{1,5})?\z~D', $allowed)) {
+                    stop('Existing allowed origins require private operator review.');
+                }
+            }
+            $updated = environmentValue($updated, 'KING_MCP_ALLOWED_ORIGINS', '"'.implode(',', $origins).'"');
+        }
         // Preserve a shared .env symlink and the ownership/mode of its real destination.
         replaceFile($envFile, $updated);
-        echo 'Only KING_MCP_OAUTH_ENABLED changed; all other environment settings retained.' . "\n";
+        echo $operation === 'enable'
+            ? "OAuth enabled and canonical origin included; existing allowed origins and other environment settings retained.\n"
+            : "Only KING_MCP_OAUTH_ENABLED changed; all other environment settings retained.\n";
         exit;
     }
     if ($operation === 'verify') {
