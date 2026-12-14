@@ -1,0 +1,885 @@
+{
+  "date": "2026-12-14",
+  "branch": "upgrade/laravel13-c2",
+  "artifact": {
+    "path": "D:\\khanelsf\\king-c2-integration-20261213\\artifacts\\king-c2-feba7df2949d-no-dev.zip",
+    "bytes": 91266545,
+    "sha256": "6b6375713d1a4b166acda826ec74e7e58fa447d1eb8767f28ffe391f8237e1b6",
+    "manifest": "D:\\khanelsf\\king-c2-integration-20261213\\artifacts\\king-c2-files.json",
+    "manifest_sha256": "2368983361c608ac616efdb1fbef9c13eb1bacdf28ab9470f4305e0849a20724",
+    "file_count": 15736,
+    "source_commit": "feba7df2949d995c2fac59cdee2e71c710f54c50",
+    "source_matches_worktree": true,
+    "zip_crc_and_all_sha256_verified": true,
+    "excluded_count": 345
+  },
+  "main_integrity": {
+    "protected_files": 1630,
+    "changed_protected_paths": [],
+    "head_same": true,
+    "branch_same": true,
+    "status_same": true,
+    "staged_diff_same": true
+  },
+  "comparison": {
+    "baseline_count": 1642,
+    "current_count": 1652,
+    "baseline_subset_count": 1642,
+    "original_assertions": 16152,
+    "added_assertions": 89,
+    "original_statuses": {
+      "pass": 1613,
+      "failure": 22,
+      "error": 4,
+      "skip": 3
+    },
+    "added_statuses": {
+      "pass": 10
+    },
+    "missing": [],
+    "added": [
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_golden_jalali_conversion_leap_and_month_year_boundaries",
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_null_and_empty_values_remain_null",
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_persian_column_infolist_and_timezone_display_contract",
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_picker_saves_gregorian_database_reopens_and_converts_timezone",
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_server_rejects_invalid_and_out_of_bound_gregorian_dates",
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_server_rejects_reversed_filter_dates",
+      "Tests.Feature.Upgrade.JalaliCompatibilityTest::test_view_has_translated_calendar_payload_and_stable_livewire_identity",
+      "Tests.Feature.Upgrade.RuntimeSmokeTest::test_admin_panel_page_builder_and_template_editor_load",
+      "Tests.Feature.Upgrade.RuntimeSmokeTest::test_laravel13_csrf_middleware_enforced_outside_unit_test_bypass",
+      "Tests.Feature.Upgrade.RuntimeSmokeTest::test_real_order_resource_date_filter_keeps_gregorian_query_contract"
+    ],
+    "new_regressions": [],
+    "status_differences": [
+      {
+        "name": "Tests.Feature.ProductImportTest::test_real_lsf_workbook_in_isolated_test_database",
+        "before": "skip",
+        "after": "pass",
+        "baseline_assertions": 0,
+        "current_assertions": 240
+      },
+      {
+        "name": "Tests.Feature.TestimonialsSliderTest::test_multiple_items_render_first_active_navigation_indicators_and_accessibility_contract",
+        "before": "failure",
+        "after": "pass",
+        "baseline_assertions": 17,
+        "current_assertions": 18
+      }
+    ],
+    "remaining_failure_causes": [
+      {
+        "name": "Tests.Feature.AdminSalesNavigationTest::test_sales_navigation_has_the_five_entries_in_order_without_a_separate_shop_group",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/AdminSalesNavigationTest.php:36"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/AdminSalesNavigationTest.php:36"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.AdminSalesNavigationTest::test_denied_order_permission_hides_orders_and_keeps_the_other_sales_entries",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/AdminSalesNavigationTest.php:87"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/AdminSalesNavigationTest.php:87"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlockBuilderEditorTest::test_registered_static_and_dynamic_blocks_render_as_canvas_cards_with_inspectors",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlockBuilderEditorTest.php:185"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<div wire:snapshot=\"{&quot;data&quot;:{&quot;sessionHistoryEntries&quot;:[[[{&quot;id&quot;:&quot;<uuid>&quot;,&quot;label&quot;:&quot;\\u0634\\u0631\\u0648\\u0639 \\u062c\\u0644\\u0633\\u0647 \\u0648\\u06cc\\u0631\\u0627\\u06cc\\u0634&quot;,&quot;kind&quot;:&quot;initial&quot;,&quot;at&quot;:<timestamp>},"
+          ],
+          "expected": [
+            "contains \"<small>hero</small>\" [ASCII](length: 19)."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlockBuilderEditorTest.php:185"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<div wire:snapshot=\"{&quot;data&quot;:{&quot;sessionHistoryEntries&quot;:[[[{&quot;id&quot;:&quot;<uuid>&quot;,&quot;label&quot;:&quot;\\u0634\\u0631\\u0648\\u0639 \\u062c\\u0644\\u0633\\u0647 \\u0648\\u06cc\\u0631\\u0627\\u06cc\\u0634&quot;,&quot;kind&quot;:&quot;initial&quot;,&quot;at&quot;:<timestamp>},"
+          ],
+          "expected": [
+            "contains \"<small>hero</small>\" [ASCII](length: 19)."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlockFoundationTest::test_registry_resolves_the_explicit_hero_definition_and_metadata",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlockFoundationTest.php:36"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlockFoundationTest.php:36"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlockFoundationTest::test_page_builder_keeps_the_current_hero_block_schema_and_data_shape",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlockFoundationTest.php:114"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that an array contains 'title'."
+          ],
+          "expected": [
+            "contains 'title'."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlockFoundationTest.php:114"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that an array contains 'title'."
+          ],
+          "expected": [
+            "contains 'title'."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlockFoundationTest::test_template_builder_keeps_the_current_hero_block_schema",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlockFoundationTest.php:144"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that an array contains 'title'."
+          ],
+          "expected": [
+            "contains 'title'."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlockFoundationTest.php:144"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that an array contains 'title'."
+          ],
+          "expected": [
+            "contains 'title'."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlogCollectionFoundationTest::test_adapter_maps_real_post_fields_without_queries_or_blog_specific_dto",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlogCollectionFoundationTest.php:39"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlogCollectionFoundationTest.php:39"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlogCollectionFoundationTest::test_category_archive_eager_loads_media_once_for_multiple_posts",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlogCollectionFoundationTest.php:221"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that actual size 6 matches expected size 1."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlogCollectionFoundationTest.php:221"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that actual size 6 matches expected size 1."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.BlogCollectionFoundationTest::test_search_eager_loads_media_once_for_multiple_results",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/BlogCollectionFoundationTest.php:345"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that actual size 6 matches expected size 1."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/BlogCollectionFoundationTest.php:345"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that actual size 6 matches expected size 1."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.CTAV2Test::test_image_cta_uses_a_viewport_surface_with_a_bounded_inner_container",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/CTAV2Test.php:59"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<!doctype html>\\n"
+          ],
+          "expected": [
+            "matches PCRE pattern \"/<main>\\s*<div class=\"container\">\\s*@yield\\('content'\\)/s\"."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/CTAV2Test.php:59"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<!doctype html>\\n"
+          ],
+          "expected": [
+            "matches PCRE pattern \"/<main>\\s*<div class=\"container\">\\s*@yield\\('content'\\)/s\"."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.CTAV2Test::test_modal_form_action_is_lazy_and_fragment_contains_cta_attribution",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/CTAV2Test.php:224"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<!doctype html>\\n"
+          ],
+          "expected": [
+            "does not contain \"name=\"email\"\" [ASCII](length: 12)."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/CTAV2Test.php:224"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<!doctype html>\\n"
+          ],
+          "expected": [
+            "does not contain \"name=\"email\"\" [ASCII](length: 12)."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.HeroNormalizedRenderingTest::test_hero_three_legacy_and_v2_render_with_stats_icon_and_media_parity",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/HeroNormalizedRenderingTest.php:46"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<section class=\"content-block hero-template-3 hero-template-3--right\" dir=\"rtl\">\\n"
+          ],
+          "expected": [
+            "contains \"hero-template-3--left\" [ASCII](length: 21)."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/HeroNormalizedRenderingTest.php:46"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<section class=\"content-block hero-template-3 hero-template-3--right\" dir=\"rtl\">\\n"
+          ],
+          "expected": [
+            "contains \"hero-template-3--left\" [ASCII](length: 21)."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.HeroViewLoadingTest::test_theme_sections_follow_the_same_builder_item_without_a_full_render",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:57"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<div wire:snapshot=\"{&quot;data&quot;:{&quot;sessionHistoryEntries&quot;:[[[{&quot;id&quot;:&quot;<uuid>&quot;,&quot;label&quot;:&quot;\\u0634\\u0631\\u0648\\u0639 \\u062c\\u0644\\u0633\\u0647 \\u0648\\u06cc\\u0631\\u0627\\u06cc\\u0634&quot;,&quot;kind&quot;:&quot;initial&quot;,&quot;at&quot;:<timestamp>},"
+          ],
+          "expected": [
+            "contains \"$wire.entangle(&#039;data.blocks.<uuid>.data.hero_1_theme&#039;)\" [ASCII](length: 94)."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:57"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<div wire:snapshot=\"{&quot;data&quot;:{&quot;sessionHistoryEntries&quot;:[[[{&quot;id&quot;:&quot;<uuid>&quot;,&quot;label&quot;:&quot;\\u0634\\u0631\\u0648\\u0639 \\u062c\\u0644\\u0633\\u0647 \\u0648\\u06cc\\u0631\\u0627\\u06cc\\u0634&quot;,&quot;kind&quot;:&quot;initial&quot;,&quot;at&quot;:<timestamp>},"
+          ],
+          "expected": [
+            "contains \"$wire.entangle(&#039;data.blocks.<uuid>.data.hero_1_theme&#039;)\" [ASCII](length: 94)."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.HeroViewLoadingTest::test_dotted_theme_settings_persist_reload_and_render_on_frontend",
+        "baseline_status": "error",
+        "status": "error",
+        "baseline": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:80"
+          ],
+          "exception": [
+            "ErrorException: Undefined array key \"hero_1_theme\""
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:80"
+          ],
+          "exception": [
+            "ErrorException: Undefined array key \"hero_1_theme\""
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.HeroViewLoadingTest::test_paths_theme_settings_persist_reload_and_render_on_frontend",
+        "baseline_status": "error",
+        "status": "error",
+        "baseline": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:116"
+          ],
+          "exception": [
+            "ErrorException: Undefined array key \"hero_1_theme\""
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:116"
+          ],
+          "exception": [
+            "ErrorException: Undefined array key \"hero_1_theme\""
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.HeroViewLoadingTest::test_rapid_theme_changes_persist_only_the_last_livewire_state",
+        "baseline_status": "error",
+        "status": "error",
+        "baseline": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:147"
+          ],
+          "exception": [
+            "ErrorException: Undefined array key \"hero_1_theme\""
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/HeroViewLoadingTest.php:147"
+          ],
+          "exception": [
+            "ErrorException: Undefined array key \"hero_1_theme\""
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.LeadGenerationFoundationTest::test_crm_placeholders_are_replaced_by_real_resources",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/LeadGenerationFoundationTest.php:213"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two strings are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/LeadGenerationFoundationTest.php:213"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two strings are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.ProductFilamentFoundationTest::test_admin_can_save_a_product_specification_from_filament",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/ProductFilamentFoundationTest.php:40"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that a row in the table [product_specifications] matches the attributes {"
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/ProductFilamentFoundationTest.php:40"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that a row in the table [product_specifications] matches the attributes {"
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.ProjectCollectionFoundationTest::test_adapter_maps_real_project_fields_without_queries_or_project_specific_dto",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/ProjectCollectionFoundationTest.php:42"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/ProjectCollectionFoundationTest.php:42"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.PublicRoutesTest::test_frontend_layout_includes_the_canonical_custom_font_styles",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/PublicRoutesTest.php:52"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that 2 is identical to 1."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/PublicRoutesTest.php:52"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that 2 is identical to 1."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.PublicRoutesTest::test_hero_three_split_stats_template_renders",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/PublicRoutesTest.php:511"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<!doctype html>\\n"
+          ],
+          "expected": [
+            "contains \"hero-template-3 hero-template-3--left\" [ASCII](length: 37)."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/PublicRoutesTest.php:511"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '<!doctype html>\\n"
+          ],
+          "expected": [
+            "contains \"hero-template-3 hero-template-3--left\" [ASCII](length: 37)."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.ServiceBlocksTemplateRuntimeTest::test_visual_project_cards_keep_one_two_three_and_five_items_in_the_same_grid",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/ServiceBlocksTemplateRuntimeTest.php:238"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/ServiceBlocksTemplateRuntimeTest.php:238"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.ServiceCollectionFoundationTest::test_adapter_maps_service_to_model_free_nullable_item_without_queries",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/ServiceCollectionFoundationTest.php:32"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/ServiceCollectionFoundationTest.php:32"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two arrays are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.ServiceRecipePreviewIntegrationTest::test_admin_can_preview_all_service_lifecycle_states_through_the_same_runtime",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/ServiceRecipePreviewIntegrationTest.php:72"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two strings are identical."
+          ],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/ServiceRecipePreviewIntegrationTest.php:72"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that two strings are identical."
+          ],
+          "expected": []
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.SettingsServiceTest::test_font_css_cannot_be_injected_through_name_or_file_value",
+        "baseline_status": "failure",
+        "status": "failure",
+        "baseline": {
+          "location": [
+            "tests/Feature/SettingsServiceTest.php:227"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '@font-face{font-family:\"CMS Default Persian\";src:url(\"/fonts/cms-default-persian.woff2\") format(\"woff2\");font-display:swap;font-style:normal;font-weight:100 900;}:root{--site-font-family:\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;--theme-font-f"
+          ],
+          "expected": [
+            "does not contain \"@font-face\" [ASCII](length: 10)."
+          ]
+        },
+        "current": {
+          "location": [
+            "tests/Feature/SettingsServiceTest.php:227"
+          ],
+          "exception": [],
+          "assertion": [
+            "Failed asserting that '@font-face{font-family:\"CMS Default Persian\";src:url(\"/fonts/cms-default-persian.woff2\") format(\"woff2\");font-display:swap;font-style:normal;font-weight:100 900;}:root{--site-font-family:\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;--theme-font-f"
+          ],
+          "expected": [
+            "does not contain \"@font-face\" [ASCII](length: 10)."
+          ]
+        },
+        "same_signature": true
+      },
+      {
+        "name": "Tests.Feature.SiteFooterTemplateTest::test_draft_preview_seed_and_scoped_responsive_contract_are_available",
+        "baseline_status": "error",
+        "status": "error",
+        "baseline": {
+          "location": [
+            "tests/Feature/SiteFooterTemplateTest.php:216"
+          ],
+          "exception": [
+            "Illuminate\\Database\\Eloquent\\ModelNotFoundException: No query results for model [App\\Models\\Template]."
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "current": {
+          "location": [
+            "tests/Feature/SiteFooterTemplateTest.php:216"
+          ],
+          "exception": [
+            "Illuminate\\Database\\Eloquent\\ModelNotFoundException: No query results for model [App\\Models\\Template]."
+          ],
+          "assertion": [],
+          "expected": []
+        },
+        "same_signature": true
+      }
+    ]
+  },
+  "native_ui_checks": [
+    {
+      "name": "admin_login_dashboard",
+      "status": "pass",
+      "evidence": "Observed successful native Chrome login and dashboard in this session"
+    },
+    {
+      "name": "page_list",
+      "status": "pass",
+      "initial_records": 3
+    },
+    {
+      "name": "create_save_page",
+      "status": "pass",
+      "page_id": 4,
+      "slug": "c2-ui-created",
+      "publication": "draft"
+    },
+    {
+      "name": "jalali_date_select_save",
+      "status": "pass",
+      "page_id": 4,
+      "selected_jalali": "1405/09/15 00:00",
+      "saved_gregorian": "2026-12-06 00:00:00"
+    },
+    {
+      "name": "action_picker",
+      "status": "interaction_only",
+      "selected_published_page_id": 2,
+      "drafts_excluded": true,
+      "saved": false
+    },
+    {
+      "name": "media_picker",
+      "status": "interaction_only",
+      "selected_media_id": 1,
+      "canonical_image_http": 200,
+      "saved": false,
+      "note": "Initial broken thumbnail was an external fixture-router public/storage junction issue; direct canonical JPEG subsequently returned HTTP 200. No product source changed."
+    },
+    {
+      "name": "block_reorder",
+      "status": "interaction_only",
+      "observed_order": [
+        "feature_grid",
+        "hero"
+      ],
+      "saved": false
+    },
+    {
+      "name": "template_editor_native_ui",
+      "status": "not_completed"
+    },
+    {
+      "name": "revision_save_reload_restore_native_ui",
+      "status": "not_completed"
+    },
+    {
+      "name": "preview_variants_native_ui",
+      "status": "not_completed"
+    }
+  ],
+  "browser_blockers": [
+    "The browser access host is unavailable",
+    "could not capture accessibility state for browser window 1246546"
+  ],
+  "staging_decision": "NO-GO: incomplete mandatory interactive browser acceptance",
+  "production_contacted": false,
+  "merged": false,
+  "pushed": false,
+  "evidence_hashes": {
+    "manifest-preflight.json": "561399b42a076fa673868e0edf1fa68a79279bec6ad325e499b0443731243118",
+    "manifest-final.json": "997ff0fd868550510e24845e0163cf878450e0db63ee8f1e9ffa89d789d23b89",
+    "checkpoint.json": "7e0e74bf57d0791d566250d7cba8e91600debc77787cca9072aa2f277b90b3f8",
+    "main-integrity.json": "0feb246807672c2a06b5c909c2edf153c28843b1f55fa16b6966f510abed25c7",
+    "integration-comparison.json": "e4f3772d712073baa284db4e6eeddb41b59b61fe0d942b5dbccd1168c1ee0f81",
+    "css-line-endings.json": "3fab342f12efe886cfe2206bed5a013a76f4f735886bfbb30bb2742ad0dcde1d",
+    "generated-asset-changes.json": "ee6ddd2cc2d22677c0e41586fb2e5ab20a71bc79b9990956ac414b98a1ead4a4",
+    "full.xml": "ef3b99c46580dff69725126f430f4f3cde7eea63f45bd75c668e67361d7513df",
+    "mcp.xml": "73535d249b209690b92c870725cc88feb28fe4e235437c915de47561a7313a5d",
+    "https.txt": "8a612bd3eac7606a1c3fe794474818c8d89d0b006388375beac67e0c6024fd49",
+    "calendar-runtime.xml": "23efc341c2b6965067613eeb31203715ce1848d3a52b8b42341ba0aabf0ae862",
+    "critical.xml": "ecc4fae4042246cb0e75ac156eb4b60ad14a42bb891845d179254edcee0f8afc",
+    "new-blocks.xml": "42663582133efba20a2869336f43c74b3691b34f2f6ee3f2c748bef0ff062726",
+    "mysql-migration-bootstrap.xml": "fb754aa61562ae199df6046c0a35e7f1d32e2e8a071ba394f4c6fc433baa763f",
+    "mysql-instance.json": "fbc93532507b5ed1970fa2bc8cd20a5e40cf49f917bd7d19a81c405aada723a4",
+    "native-ui.json": "588ccd6c3872336ea20f03d2d91a5cdcfae60c21c61d52283f9385e803ddf634",
+    "calendar-browser.json": "e5147c492ce9353c7fb387e772061a97744e4dbedb5c05a11b6b5faba77bda65",
+    "stepper-browser.json": "0a9d41fb6d38ed5ff96693a927ab30ee773abbeb03881f9a48d0d6517b4e0dda",
+    "release-artifact.json": "89671b6c65166da6e7325fa12cc0c4c6f466a0f015fb082bb83898244f1386f8",
+    "release-content-check.json": "d540706e63196480e25196ee45b492969486782d256cacaf9e7eac39b341f5c9",
+    "production-inventory.json": "a63be300635dfd89bb94467121bef1344fa8cc5b4febbe28bf9010f9d4bda680",
+    "runtime-isolation.json": "024d93d65cf67efcd8a27c6a50d1ab0bacfb201c09a76858831be29e1f8569c5",
+    "relocated-defaults.txt": "b1e9ffc31d499becfe389a57410560d0fbabfa58387e42c0f8a3c1d4673b1d30",
+    "shutdown.json": "385738239bd13585f1b7a6af480766c1465b111e4508c41f810e51eb34049179",
+    "composer-audit-all.txt": "851e471fba40aa9f3097e61faea3df7fb5583a200d95e5dd571aabfc22cc75d7",
+    "composer-audit-prod.txt": "851e471fba40aa9f3097e61faea3df7fb5583a200d95e5dd571aabfc22cc75d7",
+    "production-audit.txt": "851e471fba40aa9f3097e61faea3df7fb5583a200d95e5dd571aabfc22cc75d7",
+    "frontend-audit.txt": "8456761b0eb44dc1bbb51d83a276177d05d0eb05cbff04163daafd525dd7c649",
+    "calendar-audit.txt": "5a6e3b56f831b14e1d3927220756e80d49e84d43a9160f6f1391f8b79e72d4b6"
+  }
+}
