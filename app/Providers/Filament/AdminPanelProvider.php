@@ -89,6 +89,7 @@ class AdminPanelProvider extends PanelProvider
                 'فروش و ارتباط با مشتری',
                 'پرتال مشتریان',
                 'ساختار و طراحی وب‌سایت',
+                'تنظیمات',
                 'نگهداری سیستم',
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')

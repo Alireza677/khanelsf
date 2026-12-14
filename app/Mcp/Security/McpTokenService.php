@@ -3,9 +3,11 @@
 namespace App\Mcp\Security;
 
 use App\Mcp\Tools\ReadTool;
+use App\Models\KingAiConnection;
 use App\Models\KingMcpToken;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 final class McpTokenService
@@ -86,6 +88,7 @@ final class McpTokenService
         return DB::transaction(function () use ($id, $issuer, $minutes): array {
             $old = KingMcpToken::whereKey($id)->where('installation_id', config('king-mcp.installation_id'))->lockForUpdate()->first();
             if (! $old || $old->revoked_at || ! $old->expires_at || $old->expires_at->isPast()
+                || $old->getAttribute('oauth_connection_id') !== null
                 || $old->audience !== null && $old->audience !== app(McpAccessPolicy::class)->remoteOrigin()) {
                 throw ValidationException::withMessages(['token' => 'Credential cannot be rotated.']);
             }
@@ -110,6 +113,7 @@ final class McpTokenService
         return $this->manage(fn () => DB::transaction(function () use ($issuer): int {
             $count = KingMcpToken::where('installation_id', config('king-mcp.installation_id'))->whereNotNull('audience')
                 ->whereNull('revoked_at')->update(['revoked_at' => now()]);
+            $this->revokeRemoteOAuthConnections();
             app(McpSecurityAudit::class)->record('remote_disabled_and_revoked', $issuer->id);
 
             return $count;
@@ -133,10 +137,21 @@ final class McpTokenService
         DB::transaction(function () use ($issuer): void {
             KingMcpToken::where('installation_id', config('king-mcp.installation_id'))->whereNotNull('audience')
                 ->whereNull('revoked_at')->update(['revoked_at' => now()]);
+            $this->revokeRemoteOAuthConnections();
             app(McpSecurityAudit::class)->record('remote_resumed', $issuer->id);
         });
         if (is_file($policy->emergencyFile()) && ! unlink($policy->emergencyFile())) {
             throw new \RuntimeException('Unable to remove emergency disable.');
+        }
+    }
+
+    private function revokeRemoteOAuthConnections(): void
+    {
+        // Keep pre-OAuth installations and legacy token management operational before the additive migration.
+        if (Schema::hasTable('king_ai_connections')) {
+            KingAiConnection::where('installation_id', config('king-mcp.installation_id'))
+                ->where('resource', app(McpAccessPolicy::class)->remoteOrigin().'/mcp/page-builder')
+                ->whereNull('revoked_at')->update(['revoked_at' => now()]);
         }
     }
 

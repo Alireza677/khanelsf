@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit bootstrap="mcp-bootstrap.php" colors="true" cacheDirectory="../storage/framework/testing/mcp-phpunit-cache">
-    <testsuites><testsuite name="MCP"><file>Feature/Mcp/PageBuilderMcpTest.php</file><file>Feature/Mcp/RemoteMcpTest.php</file></testsuite></testsuites>
+    <testsuites>
+        <testsuite name="MCP"><file>Feature/Mcp/PageBuilderMcpTest.php</file><file>Feature/Mcp/RemoteMcpTest.php</file></testsuite>
+        <testsuite name="AI Integrations"><file>Feature/Mcp/AiOAuthTest.php</file></testsuite>
+    </testsuites>
 </phpunit>

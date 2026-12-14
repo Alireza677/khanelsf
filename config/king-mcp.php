@@ -10,6 +10,15 @@ return [
     'max_output_bytes' => 1048576,
     'limiter_driver' => 'file',
     'public_media_disks' => ['public'],
+    // Deployment configuration only. The admin page never edits environment files.
+    'oauth' => [
+        'enabled' => (bool) env('KING_MCP_OAUTH_ENABLED', false),
+        'scopes' => ['site:read', 'catalog:read', 'pages:read', 'templates:read', 'media:read', 'actions:read', 'links:read'],
+        'record_grants' => null, // Same contract as existing MCP credentials; [] denies all records.
+        'redirect_uris' => array_values(array_filter(array_map('trim', explode(',', (string) env('KING_MCP_OAUTH_REDIRECT_URIS', ''))))),
+        'access_minutes' => 15,
+        'connection_days' => 30, // Absolute family lifetime; refresh never extends this deadline.
+    ],
     // A deployment operator must explicitly opt in. No client input selects a site.
     'remote' => [
         'enabled' => (bool) env('KING_MCP_REMOTE_ENABLED', false),

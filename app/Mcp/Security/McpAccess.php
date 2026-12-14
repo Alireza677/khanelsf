@@ -2,6 +2,8 @@
 
 namespace App\Mcp\Security;
 
+use App\AI\OAuth\OAuthConnectionService;
+use App\AI\OAuth\OAuthPolicy;
 use App\CMS\Application\DTOs\McpActor;
 use App\Mcp\Tools\ReadTool;
 use App\Models\KingMcpToken;
@@ -22,6 +24,7 @@ final class McpAccess
         $method = null;
         $tool = null;
         $toolOutcome = null;
+        $payload = null;
         // Only classifications are audited; never retain header values or secrets.
         $authorizationPresent = $request->hasHeader('Authorization');
         $bearerFormatValid = preg_match('/\A(?i:Bearer) [a-f0-9]{64}\z/D', (string) $request->header('Authorization')) === 1;
@@ -74,6 +77,9 @@ final class McpAccess
 
                 return $this->failure($request, $status = 401, 'unauthenticated');
             }
+            if (! app(OAuthConnectionService::class)->accepts($token)) {
+                return $this->failure($request, $status = 401, 'unauthenticated');
+            }
             $actor = new McpActor($token);
             $request->attributes->set('king_mcp_actor', $actor);
             $key = 'king-mcp:token:'.$token->id;
@@ -106,9 +112,11 @@ final class McpAccess
             }
             $response = $next($request);
             $status = $response->getStatusCode();
-            if ($tool !== null && method_exists($response, 'getContent')) {
+            if (method_exists($response, 'getContent')) {
                 $payload = json_decode($response->getContent() ?: '{}', true);
-                $toolOutcome = ! empty($payload['result']['isError']) || isset($payload['error']) ? 'error' : 'success';
+                if ($tool !== null) {
+                    $toolOutcome = ! empty($payload['result']['isError']) || isset($payload['error']) ? 'error' : 'success';
+                }
             }
             $response->headers->set('Cache-Control', 'no-store, private');
             $response->headers->set('X-Content-Type-Options', 'nosniff');
@@ -132,6 +140,10 @@ final class McpAccess
                     'authorization_present' => $authorizationPresent, 'bearer_format_valid' => $bearerFormatValid,
                     'auth_failure' => $authFailure,
                 ]);
+                if ($status === 200 && $actor && in_array($method, ['initialize', 'tools/list', 'tools/call'], true)
+                    && isset($payload['result']) && ! isset($payload['error']) && empty($payload['result']['isError'])) {
+                    app(OAuthConnectionService::class)->observe($actor->token);
+                }
             } catch (Throwable) {
                 // Fail closed without passing logger exceptions to the debug renderer.
                 return $this->failure($request, 503, 'audit_unavailable');
@@ -146,7 +158,10 @@ final class McpAccess
             ->header('Cache-Control', 'no-store, private')
             ->header('X-Content-Type-Options', 'nosniff');
         if ($status === 401) {
-            $response->header('WWW-Authenticate', 'Bearer realm="King MCP"');
+            $oauth = app(OAuthPolicy::class);
+            $response->header('WWW-Authenticate', $oauth->ready()
+                ? 'Bearer realm="King MCP", resource_metadata="'.$oauth->issuer().'/.well-known/oauth-protected-resource/mcp/page-builder"'
+                : 'Bearer realm="King MCP"');
         }
         if ($status === 429) {
             $response->header('Retry-After', '60');

@@ -2,11 +2,15 @@
 
 namespace App\Providers;
 
+use App\AI\OAuth\OAuthBoundary;
 use App\CMS\Capabilities\BlockCapabilityCatalog;
 use App\CMS\Capabilities\SourceSchemaReader;
+use App\Http\Controllers\KingOAuthController;
+use App\Http\Middleware\ResolveRedirects;
 use App\Mcp\Security\McpAccess;
 use App\Mcp\Security\McpRateLimiter;
 use App\Mcp\Security\McpReadOnlyGuard;
+use App\Mcp\Security\McpTokenService;
 use App\Mcp\Servers\KingPageBuilderServer;
 use Illuminate\Database\Events\ConnectionEstablished;
 use Illuminate\Support\Facades\Event;
@@ -22,6 +26,7 @@ final class KingMcpServiceProvider extends ServiceProvider
     {
         $this->app->scoped(McpReadOnlyGuard::class);
         $this->app->scoped(McpRateLimiter::class);
+        $this->app->scoped(McpTokenService::class);
         $this->app->scoped(SourceSchemaReader::class);
         $this->app->scoped(BlockCapabilityCatalog::class);
     }
@@ -37,6 +42,19 @@ final class KingMcpServiceProvider extends ServiceProvider
         });
         Route::middleware(McpAccess::class)->group(function (): void {
             Mcp::web('/mcp/page-builder', KingPageBuilderServer::class)->name('king-mcp.page-builder');
+        });
+        Route::middleware(OAuthBoundary::class)->group(function (): void {
+            $controller = KingOAuthController::class;
+            Route::get('/.well-known/oauth-protected-resource', [$controller, 'resource']);
+            Route::get('/.well-known/oauth-protected-resource/mcp/page-builder', [$controller, 'resource']);
+            Route::get('/.well-known/oauth-authorization-server', [$controller, 'metadata']);
+            Route::post('/oauth/king/register', [$controller, 'register']);
+            Route::post('/oauth/king/token', [$controller, 'token']);
+            Route::post('/oauth/king/revoke', [$controller, 'revoke']);
+            Route::middleware('web')->withoutMiddleware(ResolveRedirects::class)->group(function () use ($controller): void {
+                Route::get('/oauth/king/authorize', [$controller, 'authorizeClient']);
+                Route::post('/oauth/king/consent', [$controller, 'consent']);
+            });
         });
     }
 }
