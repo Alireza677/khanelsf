@@ -2,7 +2,7 @@
 
 namespace App\Mcp\Security;
 
-use App\Mcp\Tools\ReadTool;
+use App\Mcp\Tools\ToolCatalog;
 use App\Models\KingAiConnection;
 use App\Models\KingMcpToken;
 use App\Models\User;
@@ -14,7 +14,7 @@ final class McpTokenService
 {
     private int $managementLockDepth = 0;
 
-    public const SCOPES = ['site:read', 'catalog:read', 'pages:read', 'pages:drafts:read', 'templates:read', 'templates:drafts:read', 'media:read', 'actions:read', 'links:read'];
+    public const SCOPES = ['site:read', 'catalog:read', 'pages:read', 'pages:drafts:read', 'templates:read', 'templates:drafts:read', 'media:read', 'actions:read', 'links:read', 'pages:create', 'pages:write', 'pages:validate', 'pages:preview', 'references:read'];
 
     /** Returns the secret once to the operator; never logs or persists it. */
     public function issue(User $user, string $name, array $scopes, array $tools, int $minutes = 60, ?array $grants = null, ?User $issuer = null, string $mode = 'local'): array
@@ -30,19 +30,18 @@ final class McpTokenService
             || ! in_array($mode, ['local', 'remote'], true)
             || $mode === 'local' && ! app()->environment(['local', 'testing'])
             || $mode === 'remote' && ! $policy->remoteEnabled()
-            || $scopes === [] || $tools === [] || array_diff($scopes, self::SCOPES) || array_diff($tools, ReadTool::names())
+            || $scopes === [] || $tools === [] || array_diff($scopes, self::SCOPES) || array_diff($tools, ToolCatalog::names())
             || $minutes < 1 || $minutes > 1440 || $name === '' || strlen($name) > 100) {
             throw ValidationException::withMessages(['token' => 'Invalid MCP credential request.']);
         }
         foreach ($tools as $tool) {
-            if (! in_array(ReadTool::CONTRACTS[$tool][0], $scopes, true)
-                || config('king-mcp.tools') !== null && ! in_array($tool, config('king-mcp.tools'), true)) {
+            if (! in_array(ToolCatalog::contracts()[$tool][0], $scopes, true) || ! ToolCatalog::enabled($tool)) {
                 throw ValidationException::withMessages(['token' => 'Tool exceeds requested or installation permissions.']);
             }
         }
         if ($grants !== null) {
             foreach ($grants as $kind => $ids) {
-                if (! in_array($kind, ['pages', 'templates', 'media', 'page', 'project', 'product', 'service', 'form'], true)
+                if (! in_array($kind, ['pages', 'templates', 'media', 'page', 'project', 'product', 'service', 'form', 'page_writes', 'video', 'video_category', 'post', 'project_category', 'product_category'], true)
                     || ! is_array($ids) || count(array_filter($ids, fn ($id) => is_int($id) && $id > 0)) !== count($ids)) {
                     throw ValidationException::withMessages(['record_grants' => 'Invalid record grants.']);
                 }

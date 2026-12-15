@@ -45,7 +45,9 @@ final class AiIntegrations extends Page
         return ['site:read' => 'اطلاعات عمومی وب‌سایت', 'catalog:read' => 'کاتالوگ بلوک‌ها و قالب‌های چیدمان',
             'pages:read' => 'صفحه‌های منتشرشده', 'pages:drafts:read' => 'پیش‌نویس صفحه‌ها',
             'templates:read' => 'قالب‌های منتشرشده', 'templates:drafts:read' => 'پیش‌نویس قالب‌ها',
-            'media:read' => 'رسانه‌های عمومی', 'actions:read' => 'مقصدهای دکمه‌ها و فرم‌ها', 'links:read' => 'مقصدهای لینک داخلی'];
+            'media:read' => 'رسانه‌های عمومی', 'actions:read' => 'مقصدهای دکمه‌ها و فرم‌ها', 'links:read' => 'مقصدهای لینک داخلی',
+            'pages:create' => 'ساخت صفحه پیش‌نویس', 'pages:write' => 'ویرایش Draft صفحه‌ها (بدون انتشار)',
+            'pages:validate' => 'اعتبارسنجی صفحه', 'pages:preview' => 'دریافت پیش‌نمایش مدیریتی', 'references:read' => 'مرجع‌های تخصصی Page'];
     }
 
     public static function toolLabels(): array
@@ -54,7 +56,10 @@ final class AiIntegrations extends Page
             'list_block_types' => 'فهرست بلوک‌ها', 'get_block_schema' => 'ساختار بلوک', 'get_block_capabilities' => 'قابلیت‌های بلوک',
             'list_block_templates' => 'طرح‌های نمایشی بلوک', 'list_templates' => 'فهرست قالب‌ها', 'list_recipes' => 'دستورهای چیدمان',
             'search_media' => 'جست‌وجوی رسانه', 'get_media' => 'اطلاعات رسانه', 'list_action_targets' => 'مقصدهای اکشن',
-            'list_internal_link_targets' => 'مقصدهای لینک داخلی'];
+            'list_internal_link_targets' => 'مقصدهای لینک داخلی',
+            'create_page' => 'ساخت پیش‌نویس', 'update_page' => 'ویرایش اتمیک پیش‌نویس', 'add_block' => 'افزودن بلوک',
+            'update_block' => 'ویرایش بلوک', 'remove_block' => 'حذف بلوک', 'reorder_blocks' => 'ترتیب بلوک‌ها',
+            'validate_page' => 'اعتبارسنجی صفحه', 'preview_page' => 'پیش‌نمایش واقعی', 'list_page_references' => 'مرجع‌های تخصصی صفحه'];
     }
 
     public static function stateLabels(): array
@@ -93,7 +98,7 @@ final class AiIntegrations extends Page
         return [CheckboxList::make('scopes')->label('داده‌های مجاز')->options(fn () => array_intersect_key(self::scopeLabels(),
             array_flip(app(OAuthPolicy::class)->scopes())))->required()->minItems(1)->live()->columns(['default' => 1, 'md' => 2])
             ->afterStateUpdated(fn ($state, Set $set) => $set('tools', app(OAuthPolicy::class)->tools($state ?? []))),
-            CheckboxList::make('tools')->label('ابزارهای خواندنی مجاز')->options(fn (Get $get) => array_intersect_key(self::toolLabels(),
+            CheckboxList::make('tools')->label('ابزارهای مجاز')->options(fn (Get $get) => array_intersect_key(self::toolLabels(),
                 array_flip(app(OAuthPolicy::class)->tools($get('scopes') ?? []))))->required()->minItems(1)->columns(['default' => 1, 'md' => 2]),
             Placeholder::make('record_policy')->label('محدودیت رکوردها')->content('سقف دسترسی رکوردها را مسئول استقرار تعیین می‌کند و در تمام درخواست‌ها اعمال می‌شود.')];
     }
@@ -104,14 +109,15 @@ final class AiIntegrations extends Page
             ->fillForm(function (array $arguments): array {
                 $user = app(OAuthPolicy::class)->administrator(auth()->user());
                 $latest = app(OAuthConnectionService::class)->latest($user, $arguments['provider'] ?? 'openai_codex');
-                $scopes = array_values(array_intersect($latest?->scopes ?? app(OAuthPolicy::class)->scopes(), app(OAuthPolicy::class)->scopes()));
+                $defaultScopes = array_diff(app(OAuthPolicy::class)->scopes(), ['pages:create', 'pages:write', 'pages:validate', 'pages:preview', 'references:read']);
+                $scopes = array_values(array_intersect($latest?->scopes ?? $defaultScopes, app(OAuthPolicy::class)->scopes()));
 
                 return ['scopes' => $scopes, 'tools' => array_values(array_intersect($latest?->allowed_tools ?? app(OAuthPolicy::class)->tools($scopes), app(OAuthPolicy::class)->tools($scopes)))];
             })
             ->steps([
                 Step::make('معرفی')->id('intro')->icon('heroicon-o-information-circle')->schema([
                     Placeholder::make('intro')->hiddenLabel()->content('Codex می‌تواند اطلاعات مجاز این وب‌سایت را بخواند. اتصال با ورود به حساب مدیر کینگ و تأیید شما انجام می‌شود. توکن دستی لازم نیست؛ روش آغاز احراز هویت به نسخه Codex بستگی دارد و در مرحله راهنما توضیح داده می‌شود.'),
-                    Placeholder::make('privacy')->hiddenLabel()->content('داده‌های انتخاب‌شده در اختیار کلاینتی قرار می‌گیرند که به آن اجازه می‌دهید. نوشتن و انتشار محتوا در این اتصال فعال نیست.')]),
+                    Placeholder::make('privacy')->hiddenLabel()->content('داده‌های انتخاب‌شده در اختیار کلاینت مجاز قرار می‌گیرند. اگر مجوز Write را صریح انتخاب کنید، تغییرات فقط روی Draft انجام می‌شوند. انتشار خودکار در این اتصال وجود ندارد.')]),
                 Step::make('انتخاب مجوزها')->id('permissions')->icon('heroicon-o-shield-check')->schema($this->permissions())
                     ->afterValidation(function (Get $get): void {
                         $arguments = $this->getMountedAction()?->getArguments() ?? [];

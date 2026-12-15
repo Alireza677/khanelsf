@@ -4,7 +4,7 @@ namespace App\AI\OAuth;
 
 use App\Mcp\Security\McpAccessPolicy;
 use App\Mcp\Security\McpTokenService;
-use App\Mcp\Tools\ReadTool;
+use App\Mcp\Tools\ToolCatalog;
 use App\Models\User;
 
 final class OAuthPolicy
@@ -48,8 +48,7 @@ final class OAuthPolicy
 
     public function tools(array $scopes): array
     {
-        return array_values(array_filter(ReadTool::names(), fn ($name) => in_array(ReadTool::CONTRACTS[$name][0], $scopes, true)
-            && (config('king-mcp.tools') === null || in_array($name, config('king-mcp.tools'), true))));
+        return array_values(array_filter(ToolCatalog::names(), fn ($name) => in_array(ToolCatalog::contracts()[$name][0], $scopes, true) && ToolCatalog::enabled($name)));
     }
 
     public function redirectAllowed(mixed $uri): bool

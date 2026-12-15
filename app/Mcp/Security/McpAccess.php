@@ -5,7 +5,7 @@ namespace App\Mcp\Security;
 use App\AI\OAuth\OAuthConnectionService;
 use App\AI\OAuth\OAuthPolicy;
 use App\CMS\Application\DTOs\McpActor;
-use App\Mcp\Tools\ReadTool;
+use App\Mcp\Tools\ToolCatalog;
 use App\Models\KingMcpToken;
 use Closure;
 use Illuminate\Http\Request;
@@ -104,7 +104,7 @@ final class McpAccess
                 }
                 if ($method === 'tools/call') {
                     $name = $rpc['params']['name'] ?? null;
-                    if (! is_string($name) || ! in_array($name, ReadTool::names(), true) || ! ReadTool::allowed($name, $actor)) {
+                    if (! is_string($name) || ! ToolCatalog::allowed($name, $actor)) {
                         return $this->failure($request, $status = 403, 'forbidden');
                     }
                     $tool = $name;

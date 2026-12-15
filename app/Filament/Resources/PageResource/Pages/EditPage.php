@@ -264,18 +264,7 @@ class EditPage extends EditRecord
             return DB::transaction(function () use ($record, $data): Model {
                 /** @var Page $locked */
                 $locked = Page::query()->whereKey($record->getKey())->lockForUpdate()->firstOrFail();
-                $snapshots = app(PageRevisionSnapshot::class);
-                $before = $snapshots->fromPage($locked);
-
-                $locked->update($data);
-
-                app(RevisionService::class)->recordPageSave(
-                    $locked,
-                    $before,
-                    $snapshots->fromPage($locked->fresh()),
-                    Auth::id(),
-                    $this->restoredFromRevisionId,
-                );
+                $locked = app(\App\CMS\Application\Pages\PagePersistence::class)->update($locked, $data, Auth::id(), $this->restoredFromRevisionId);
 
                 $this->restoredFromRevisionId = null;
 

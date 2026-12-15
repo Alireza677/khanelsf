@@ -38,15 +38,15 @@ use Illuminate\Support\Facades\Auth;
 
 class PreviewController extends Controller
 {
-    public function page(Page $page, SeoService $seoService): View
+    public function page(Page $page, SeoService $seoService): \Illuminate\Http\Response
     {
         $this->authorizePreview();
 
-        return view('page', [
+        return response()->view('page', [
             'page' => $page,
             'seo' => $this->noindex($seoService->forPage($page)),
             'isPreview' => true,
-        ]);
+        ])->header('Cache-Control', 'private, no-store')->header('X-Robots-Tag', 'noindex, nofollow')->header('Referrer-Policy', 'no-referrer');
     }
 
     public function post(Post $post, SeoService $seoService): View
@@ -299,7 +299,7 @@ class PreviewController extends Controller
 
     private function authorizePreview(): void
     {
-        abort_unless(Auth::user()?->is_admin, 403);
+        abort_unless(Auth::user()?->isAdmin() && Auth::user()->isActive(), 403);
     }
 
     private function noindex(SeoData $seo): SeoData

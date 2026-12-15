@@ -217,6 +217,8 @@ final class AiOAuthTest extends TestCase
         $this->assertSame(['pages' => []], $token->record_grants);
         $this->assertSame(['list_pages'], $token->allowed_tools);
         config()->set('king-mcp.tools', ['get_site_context']);
+        $this->assertSame(['get_site_context'], app(\App\AI\OAuth\OAuthPolicy::class)->tools(['site:read', 'pages:read']));
+        $this->assertFalse(app(OAuthConnectionService::class)->eligible($connection->fresh()));
         $this->rpc($new['access_token'])->assertUnauthorized();
         $this->assertSame('disabled', app(OAuthConnectionService::class)->state($connection->fresh()));
     }

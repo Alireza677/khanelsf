@@ -18,14 +18,14 @@
         @foreach ($providers as $item)
             @php($provider = $item['provider'])
             @php($connection = $item['connection'])
-            <x-filament::section :icon="$provider->icon()" :heading="$provider->label()" description="اتصال امن OAuth · دسترسی خواندنی">
+            <x-filament::section :icon="$provider->icon()" :heading="$provider->label()" description="اتصال امن OAuth · دسترسی مطابق مجوزها">
                 <div class="king-ai-provider-content">
                     <x-filament::badge :color="$item['state'] === 'connected' ? 'success' : 'gray'">
                         {{ \App\Filament\Pages\AiIntegrations::stateLabels()[$item['state']] }}
                     </x-filament::badge>
                     <dl class="king-ai-details text-sm">
                         <div><dt class="text-gray-500 dark:text-gray-400">حساب مدیر کینگ</dt><dd><bdi>{{ auth()->user()->name }}</bdi> · <bdi dir="ltr">{{ auth()->user()->email }}</bdi></dd></div>
-                        <div><dt class="text-gray-500 dark:text-gray-400">سطح دسترسی</dt><dd class="mt-1">خواندنی، مطابق مجوزها و محدودیت‌های این نصب</dd></div>
+                        <div><dt class="text-gray-500 dark:text-gray-400">سطح دسترسی</dt><dd class="mt-1">مطابق مجوزها و محدودیت‌های این نصب؛ بدون انتشار خودکار</dd></div>
                         <div><dt class="text-gray-500 dark:text-gray-400">آخرین فعالیت موفق MCP</dt><dd class="mt-1" dir="auto">{{ $connection?->last_activity_at?->timezone(config('app.timezone'))->format('Y/m/d H:i:s') ?? 'هنوز فعالیتی ثبت نشده است' }}</dd></div>
                         <div><dt class="text-gray-500 dark:text-gray-400">پایان اعتبار اتصال</dt><dd class="mt-1" dir="auto">{{ $connection?->expires_at?->timezone(config('app.timezone'))->format('Y/m/d H:i') ?? '—' }}</dd></div>
                         <div><dt class="text-gray-500 dark:text-gray-400">اعتبارنامه تازه‌سازی</dt><dd class="mt-1">{{ $item['refresh'] ? 'فعال؛ با هر استفاده تعویض می‌شود' : 'اعتبارنامه فعالی وجود ندارد' }}</dd></div>

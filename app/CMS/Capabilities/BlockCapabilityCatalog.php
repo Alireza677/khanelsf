@@ -9,6 +9,7 @@ use App\CMS\Blocks\Hero\HeroDataNormalizer;
 use App\CMS\Blocks\Hero\HeroV2EditorSchema;
 use App\Services\ModuleService;
 use ReflectionClass;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final class BlockCapabilityCatalog
 {
@@ -33,6 +34,7 @@ final class BlockCapabilityCatalog
             $files = [$pageFile, $templateFile];
             $files[] = (new ReflectionClass(BlockDesignMetadata::class))->getFileName();
             $files[] = (new ReflectionClass(SourceSchemaReader::class))->getFileName();
+            $files = [...$files, ...$this->schemaSupportFiles()];
             $files[] = app_path('CMS/Blocks/Support/HeadingLevel.php');
             $constructor = (new ReflectionClass($definition))->getConstructor();
             foreach ($constructor?->getParameters() ?? [] as $parameter) {
@@ -46,6 +48,7 @@ final class BlockCapabilityCatalog
             }
             for ($class = new ReflectionClass($definition); $class && str_starts_with($class->getName(), 'App\\CMS\\Blocks\\'); $class = $class->getParentClass()) {
                 $file = $class->getFileName();
+                $files[] = $file;
                 // Follow the active schema delegation instead of the dead legacy Hero helpers.
                 if ($class->getName() === HeroBlock::class) {
                     $file = (new ReflectionClass(HeroV2EditorSchema::class))->getFileName();
@@ -88,7 +91,7 @@ final class BlockCapabilityCatalog
                 'supported_targets' => isset($templateInline[$key]) ? $templateInline[$key]['targets'] : ['page'], 'page_builder_eligible' => isset($pageInline[$key]),
                 'template_only' => ! isset($pageInline[$key]), 'domain_specific' => [], 'module_dependent' => false, 'available' => true,
                 'availability_condition' => null, 'legacy' => true, 'capabilities' => [], 'templates' => [], 'default_template' => null,
-                'source_hash' => hash('sha256', hash_file('sha256', $pageFile).hash_file('sha256', $templateFile)),
+                'source_hash' => hash('sha256', implode('', array_map(fn ($file) => hash_file('sha256', $file), [$pageFile, $templateFile, ...$this->schemaSupportFiles()]))),
             ]);
         }
 
@@ -109,6 +112,43 @@ final class BlockCapabilityCatalog
     public function version(): string
     {
         return hash('sha256', json_encode(array_map(fn ($b) => [$b['source_hash'], $b['available']], $this->all()), JSON_THROW_ON_ERROR));
+    }
+
+    private function schemaSupportFiles(): array
+    {
+        return array_map(fn ($file) => app_path($file), [
+            'CMS/Capabilities/EditorBlockSchemaReader.php', 'CMS/Capabilities/SchemaExpressionReader.php',
+            'CMS/Capabilities/EditorSchemaHost.php', 'CMS/Actions/Filament/ActionPicker.php',
+            'CMS/Capabilities/BlockCapabilityCatalog.php', 'CMS/Capabilities/BlockDesignMetadata.php',
+            'CMS/Capabilities/SourceSchemaReader.php', 'CMS/Blocks/Support/HeadingLevel.php',
+            'CMS/Actions/Filament/ActionPickerService.php', 'CMS/Actions/Filament/ReferenceTargetPicker.php',
+            'CMS/Actions/Data/ActionDestination.php', 'CMS/Actions/Enums/CoreActionType.php',
+            'CMS/Actions/Enums/FormDisplay.php', 'CMS/Actions/Validation/ActionDestinationValidator.php',
+            'CMS/Actions/Normalizers/ActionDestinationNormalizer.php',
+            'CMS/Blocks/SiteFooter/SiteFooterCompositionNormalizer.php', 'CMS/Blocks/SiteFooter/SiteFooterEditorState.php',
+            'Filament/Resources/Concerns/UsesIconsaxIconPicker.php', 'Filament/Resources/Concerns/UsesMediaLibraryImages.php',
+            'Media/BlockMediaReferences.php',
+        ]);
+    }
+
+    /** Full editor projection is lazy: listing types never expands every form/schema. */
+    public function schema(string $key, string $context, ?string $target): array
+    {
+        $block = collect($this->forContext($context, $target))->firstWhere('key', $key);
+        if ($block === null) {
+            throw new NotFoundHttpException;
+        }
+        $schemaContext = in_array($context, $block['supported_contexts'], true) ? $context : $block['supported_contexts'][0];
+        $projection = app(EditorBlockSchemaReader::class)->read($key, $schemaContext, $target);
+
+        return array_replace($block, $projection, [
+            'schema_context' => $schemaContext,
+            'content_fields' => array_values(array_filter($projection['fields'], fn ($f) => str_starts_with($f['path'], 'content.'))),
+            'settings_fields' => array_values(array_filter($projection['fields'], fn ($f) => str_starts_with($f['path'], 'settings.'))),
+            'layout' => array_values(array_filter($projection['fields'], fn ($f) => preg_match('/alignment|columns|ratio|position|container|gap|padding|spacing|layout|width/', $f['path']))),
+            'media' => array_values(array_filter($projection['fields'], fn ($f) => $f['reference'] !== null && $f['reference'] !== 'action')),
+            'actions' => array_values(array_filter($projection['fields'], fn ($f) => $f['reference'] === 'action')),
+        ]);
     }
 
     private function describe(string $key, string $label, array $fields, array $metadata): array

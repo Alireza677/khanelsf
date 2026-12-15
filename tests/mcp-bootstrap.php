@@ -21,4 +21,17 @@ foreach ($values as $key => $value) {
 if (file_exists($values['APP_CONFIG_CACHE']) || file_exists($values['APP_ROUTES_CACHE'])) {
     throw new RuntimeException('Unexpected cached configuration in MCP test sandbox.');
 }
-require $root.'/vendor/autoload.php';
+$loader = require getenv('KING_MCP_TEST_AUTOLOAD') ?: $root.'/vendor/autoload.php';
+// Allow an isolated dependency tree matching composer.lock without changing the local installation.
+$loader->addPsr4('App\\', $root.'/app/', prepend: true);
+$loader->addPsr4('Tests\\', $root.'/tests/', prepend: true);
+foreach ($loader->getClassMap() as $class => $file) {
+    foreach (['App\\' => 'app/', 'Tests\\' => 'tests/'] as $prefix => $directory) {
+        if (str_starts_with($class, $prefix)) {
+            $local = $root.'/'.$directory.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
+            if (is_file($local)) {
+                $loader->addClassMap([$class => $local]);
+            }
+        }
+    }
+}

@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\AI\OAuth\OAuthBoundary;
 use App\CMS\Capabilities\BlockCapabilityCatalog;
+use App\CMS\Capabilities\EditorBlockSchemaReader;
+use App\CMS\Capabilities\SchemaExpressionReader;
 use App\CMS\Capabilities\SourceSchemaReader;
 use App\Http\Controllers\KingOAuthController;
 use App\Http\Middleware\ResolveRedirects;
@@ -29,6 +31,8 @@ final class KingMcpServiceProvider extends ServiceProvider
         $this->app->scoped(McpTokenService::class);
         $this->app->scoped(SourceSchemaReader::class);
         $this->app->scoped(BlockCapabilityCatalog::class);
+        $this->app->scoped(EditorBlockSchemaReader::class);
+        $this->app->scoped(SchemaExpressionReader::class);
     }
 
     public function boot(): void

@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Mcp\Security\McpTokenService;
-use App\Mcp\Tools\ReadTool;
+use App\Mcp\Tools\ToolCatalog;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +15,7 @@ final class ManageKingMcpToken extends Command
         {--user=} {--issuer=} {--mode=local} {--name=client} {--scope=*} {--tool=*}
         {--minutes=60} {--id=} {--grants-file=} {--secret-file=}';
 
-    protected $description = 'Manage installation-bound, read-only MCP credentials as a trusted server operator';
+    protected $description = 'Manage installation-bound MCP credentials with explicit scopes as a trusted server operator';
 
     public function handle(McpTokenService $tokens): int
     {
@@ -59,7 +59,7 @@ final class ManageKingMcpToken extends Command
                     }
                 } else {
                     $scopes = $this->option('scope');
-                    $tools = $this->option('tool') ?: array_values(array_filter(ReadTool::names(), fn ($name) => in_array(ReadTool::CONTRACTS[$name][0], $scopes, true)));
+                    $tools = $this->option('tool') ?: array_values(array_filter(ToolCatalog::names(), fn ($name) => in_array(ToolCatalog::contracts()[$name][0], $scopes, true) && ToolCatalog::enabled($name)));
                     $grants = null;
                     if ($path = $this->option('grants-file')) {
                         if (! is_file($path) || filesize($path) > 32768) {

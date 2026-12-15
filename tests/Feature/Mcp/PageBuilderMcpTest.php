@@ -186,7 +186,7 @@ final class PageBuilderMcpTest extends TestCase
         $this->assertFalse(collect($blocks)->firstWhere('key', 'service_process')['page_builder_eligible']);
         $this->assertFalse(collect($blocks)->firstWhere('key', 'faq')['legacy']);
         $schema = $this->invokeTool('get_block_schema', ['type' => 'hero'])->assertOk()->json('result.structuredContent.data');
-        $this->assertSame('source_declarations', $schema['completeness']);
+        $this->assertSame('complete', $schema['completeness']);
         $this->assertNotEmpty(array_filter($schema['fields'], fn ($f) => $f['conditional']));
         $json = json_encode($schema);
         $this->assertStringNotContainsString('<?php', $json);

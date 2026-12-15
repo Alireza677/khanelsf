@@ -1,0 +1,223 @@
+<?php
+
+namespace Tests\Feature\Mcp;
+
+use App\CMS\Actions\Data\ActionDestination;
+use App\CMS\Actions\Validation\ActionDestinationValidator;
+use App\CMS\Blocks\BlockRegistry;
+use App\CMS\Blocks\Contracts\BlockNormalizer;
+use App\CMS\Capabilities\BlockCapabilityCatalog;
+use App\CMS\Capabilities\EditorBlockSchemaReader;
+use App\CMS\Capabilities\EditorSchemaHost;
+use App\CMS\Capabilities\SourceSchemaReader;
+use App\Filament\Resources\TemplateResource;
+use Filament\Forms\Form;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Tests\Support\McpFixture;
+use Tests\TestCase;
+
+final class BlockSchemaCompletionTest extends TestCase
+{
+    private array $fixture;
+
+    private string $sandbox;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->sandbox = sys_get_temp_dir().'/king-schema-test-'.bin2hex(random_bytes(8));
+        foreach (['', '/logs', '/framework', '/framework/views', '/framework/cache'] as $directory) {
+            mkdir($this->sandbox.$directory, 0700);
+        }
+        app()->useStoragePath($this->sandbox);
+        config()->set('king-mcp.limiter_driver', 'array');
+        McpFixture::schema();
+        $this->fixture = McpFixture::seed();
+        DB::table('forms')->insert(['id' => 1, 'name' => 'Fixture form', 'slug' => 'schema-fixture', 'status' => 'published']);
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        if (isset($this->sandbox) && str_starts_with($this->sandbox, sys_get_temp_dir().'/king-schema-test-')) {
+            (new Filesystem)->deleteDirectory($this->sandbox);
+        }
+    }
+
+    private function schema(string $key, ?string $context = null, ?string $target = null): array
+    {
+        $catalog = app(BlockCapabilityCatalog::class);
+        $metadata = $catalog->all()[$key];
+
+        return $catalog->schema($key, $context ?? $metadata['supported_contexts'][0], $target ?? $metadata['supported_targets'][0] ?? 'page');
+    }
+
+    private function tool(string $tool, array $arguments = [])
+    {
+        return $this->withHeaders(['Authorization' => 'Bearer '.$this->fixture['secret'], 'Accept' => 'application/json, text/event-stream'])
+            ->postJson('/mcp/page-builder', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call', 'params' => ['name' => $tool, 'arguments' => $arguments === [] ? (object) [] : $arguments]]);
+    }
+
+    public function test_every_registered_and_inline_block_has_resolved_editor_paths_and_deterministic_schema_without_writes(): void
+    {
+        $catalog = app(BlockCapabilityCatalog::class);
+        $registry = app(BlockRegistry::class);
+        $source = app(SourceSchemaReader::class);
+        $expected = array_unique([...$registry->keys(), ...array_keys($source->inline(app_path('Filament/Resources/PageResource.php'))), ...array_keys($source->inline(app_path('Filament/Resources/TemplateResource.php')))]);
+        $this->assertEqualsCanonicalizing($expected, array_keys($catalog->all()));
+        $before = McpFixture::snapshot();
+        foreach ($expected as $key) {
+            $schema = $this->schema($key);
+            $this->assertSame('complete', $schema['completeness'], $key);
+            $this->assertNotEmpty($schema['purpose'], $key);
+            $this->assertNotEmpty($schema['supported_contexts'], $key);
+            foreach ($schema['fields'] as $field) {
+                $this->assertTrue($field['path_resolved'], $key);
+                $this->assertStringNotContainsString('{$', $field['path'], $key);
+                $this->assertArrayHasKey('rules', $field);
+                $this->assertArrayHasKey('default', $field);
+            }
+            foreach ($schema['expressions'] as $expression) {
+                $this->assertSame('resolved', $expression['status'], $key);
+            }
+            $this->assertSame($schema, $this->schema($key), $key);
+            $this->assertLessThan(config('king-mcp.max_output_bytes'), strlen(json_encode($schema)), $key);
+        }
+        $this->assertSame($before, McpFixture::snapshot());
+    }
+
+    public function test_examples_pass_actual_editor_validation_and_existing_normalizers_in_all_contexts(): void
+    {
+        $errors = [];
+        $before = McpFixture::snapshot();
+        $registry = app(BlockRegistry::class);
+        foreach (app(BlockCapabilityCatalog::class)->all() as $key => $meta) {
+            foreach ($meta['supported_contexts'] as $context) {
+                $schema = $this->schema($key, $context);
+                $data = $schema['example']['editor_input'];
+                if ($registry->has($key)) {
+                    $definition = $registry->find($key);
+                    $components = $definition->filamentSchema($context);
+                } elseif ($context === 'page') {
+                    $components = app(EditorBlockSchemaReader::class)->pageBlocks()[$key]->getChildComponents();
+                } else {
+                    $blocks = (new \ReflectionMethod(TemplateResource::class, 'blockDefinitions'))->invoke(null, $meta['supported_targets'][0] ?? 'page', [['type' => $key]]);
+                    $components = collect($blocks)->first(fn ($b) => $b->getName() === $key)->getChildComponents();
+                }
+                $form = Form::make(new EditorSchemaHost)->statePath('data')->schema($components);
+                try {
+                    $form->fill($data);
+                    $form->getState();
+                    if ($registry->has($key) && $registry->find($key) instanceof BlockNormalizer) {
+                        $normalizer = $registry->find($key);
+                        $payload = $schema['example']['payload']['data'];
+                        $this->assertSame($payload, $normalizer->normalize($payload), $key);
+                    }
+                } catch (ValidationException $e) {
+                    $errors[$key.':'.$context] = $e->errors();
+                }
+                $this->assertSame($key, $schema['example']['payload']['type']);
+            }
+        }
+        $this->assertSame([], $errors, json_encode($errors, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+        $this->assertSame($before, McpFixture::snapshot());
+    }
+
+    public function test_nested_helpers_variants_conditions_and_context_specific_required_fields_match_the_editor(): void
+    {
+        $hero = $this->schema('hero');
+        $this->assertContains('settings.media.desktop.width.value', array_column($hero['fields'], 'path'));
+        $this->assertContains('content.stats.*.label', array_column($hero['fields'], 'path'));
+        $this->assertNotEmpty(collect($hero['fields'])->firstWhere('path', 'content.primary_cta.action')['children']);
+        $this->assertSame(['url_path' => 'content.media.poster_url', 'id_path' => 'content.media.poster_source_id'], collect($hero['fields'])->firstWhere('path', 'content.media.poster_url')['media_binding']);
+        $this->assertSame(['default', 'hero_1', 'hero_2', 'hero_3'], array_column($hero['templates'], 'key'));
+        $pricing = $this->schema('pricing_cards');
+        $amount = collect($pricing['fields'])->firstWhere('path', 'content.cards.*.amount');
+        $this->assertSame(0, $amount['limits']['min']);
+        $this->assertFalse($amount['normalizer_default_available']);
+        $this->assertTrue($amount['conditional']);
+        $this->assertTrue($amount['dehydrated_when_hidden']);
+        $this->assertSame(['amount', 'inquiry', 'hidden'], collect($pricing['fields'])->firstWhere('path', 'content.cards.*.price_display_mode')['allowed_values']);
+        $grid = $this->schema('feature_grid');
+        $this->assertSame(['default', 'icon_list', 'horizontal_cards', 'bento_grid'], collect($grid['fields'])->firstWhere('path', 'settings.variant')['allowed_values']);
+        $this->assertTrue(collect($this->schema('cta', 'page')['fields'])->firstWhere('path', 'content.title')['required']);
+        $this->assertFalse(collect($this->schema('cta', 'template')['fields'])->firstWhere('path', 'content.title')['required']);
+        $header = $this->schema('product_header');
+        $cta = collect($header['fields'])->firstWhere('path', 'settings.show_cta');
+        $this->assertTrue($cta['default']);
+        $this->assertFalse($cta['normalizer_default']);
+    }
+
+    public function test_footer_finite_structural_branches_and_reference_contracts_are_exposed_without_running_editor_actions(): void
+    {
+        $footer = $this->schema('site_footer');
+        $paths = array_column($footer['fields'], 'path');
+        $this->assertContains('content.menu_columns.*.menu_id', $paths);
+        $this->assertContains('content.composition.main.columns.*.elements.*.content.logo_media_id', $paths);
+        $this->assertContains('content.composition.bottom.elements.*.content.show_year', $paths);
+        $this->assertNotContains('mode', $paths); // conversion modal is an editor action, not block state.
+        $this->assertNotContains('content.composition.main.columns.*.elements.*.content.form_id', $paths);
+        $action = $footer['reference_contracts']['action'];
+        $destination = ActionDestination::fromArray($action['example']);
+        $this->assertTrue(app(ActionDestinationValidator::class)->validate($destination)->isValid());
+        $text = $this->schema('text_image');
+        $this->assertSame('media_id', collect($text['fields'])->firstWhere('path', 'content.media_id')['reference']);
+        $this->assertSame(['search_media', 'get_media'], $text['reference_contracts']['media']['discovery']);
+        $this->assertSame(48, $footer['aggregate_validation']['constants']['MAX_ELEMENTS']);
+        $this->assertSame(['form'], $footer['preserve_only']['element_types']);
+        $this->assertSame('integer', collect($footer['fields'])->firstWhere('path', 'schema_version')['field_type']);
+    }
+
+    public function test_every_registered_template_and_exposed_variant_accepts_the_example_through_the_real_editor(): void
+    {
+        $errors = [];
+        $registry = app(BlockRegistry::class);
+        foreach ($registry->keys() as $key) {
+            $schema = $this->schema($key);
+            $definition = $registry->find($key);
+            $choices = ['template' => array_keys($definition->templates())];
+            foreach ($schema['variants'] as $variant) {
+                $choices[$variant['path']] = $variant['allowed_values'];
+            }
+            foreach ($choices as $path => $values) {
+                foreach ($values as $value) {
+                    $data = $schema['example']['editor_input'];
+                    data_set($data, $path, $value);
+                    $form = Form::make(new EditorSchemaHost)->statePath('data')->schema($definition->filamentSchema($schema['schema_context']));
+                    try {
+                        $form->fill($data);
+                        $form->getState();
+                        if ($definition instanceof BlockNormalizer) {
+                            $normalized = $definition->normalize($data);
+                            $default = collect($schema['fields'])->firstWhere('path', $path)['default'];
+                            $this->assertSame($value, data_get($normalized, $path, $default), $key.':'.$path);
+                        }
+                    } catch (ValidationException $e) {
+                        $errors[$key.':'.$path.':'.$value] = $e->errors();
+                    }
+                }
+            }
+        }
+        $this->assertSame([], $errors, json_encode($errors, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+    }
+
+    public function test_existing_read_tools_keep_summary_small_and_expand_only_one_requested_schema_without_page_mutation(): void
+    {
+        $before = McpFixture::snapshot();
+        $items = $this->tool('list_block_types')->assertOk()->assertJsonPath('result.isError', false)->json('result.structuredContent.data.items');
+        $this->assertCount(count(app(BlockCapabilityCatalog::class)->all()), $items);
+        foreach ($items as $item) {
+            $this->assertArrayNotHasKey('fields', $item);
+            $this->assertArrayNotHasKey('expressions', $item);
+        }
+        $this->tool('get_block_schema', ['type' => 'pricing_cards'])->assertOk()->assertJsonPath('result.structuredContent.data.completeness', 'complete')->assertJsonPath('result.structuredContent.data.version', 2);
+        $this->tool('get_block_capabilities', ['type' => 'text_image'])->assertJsonPath('result.isError', false);
+        $this->tool('list_block_templates', ['type' => 'pricing_cards'])->assertJsonCount(2, 'result.structuredContent.data.items');
+        $this->tool('get_block_schema', ['type' => 'service_process'])->assertJsonPath('result.structuredContent.data.eligible', false);
+        $this->tool('get_block_schema', ['type' => 'pricing_cards', 'version' => 99])->assertJsonPath('result.isError', true);
+        $this->tool('get_block_schema', ['type' => 'missing'])->assertJsonPath('result.isError', true);
+        $this->assertSame($before, McpFixture::snapshot());
+    }
+}

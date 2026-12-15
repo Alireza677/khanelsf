@@ -9,16 +9,16 @@
 </head>
 <body><main>
     <h1>تأیید دسترسی به کینگ</h1>
-    <p>کلاینت <b dir="auto">{{ $auth['client']->name }}</b> درخواست دسترسی خواندنی به این وب‌سایت دارد.</p>
+    <p>کلاینت <b dir="auto">{{ $auth['client']->name }}</b> درخواست اتصال با مجوزهای زیر به این وب‌سایت دارد.</p>
     <p>حساب کینگ: <b dir="auto">{{ $user->name }}</b> <span dir="ltr">{{ $user->email }}</span></p>
     <p>این نام را کلاینت اعلام کرده است و تأیید هویت حساب OpenAI محسوب نمی‌شود. فقط اگر این درخواست را از Codex خودتان آغاز کرده‌اید، ادامه دهید.</p>
     <p>مقصد بازگشت: <code>{{ $auth['redirect_uri'] }}</code></p>
     <ul>@foreach ($auth['scopes'] as $scope)<li>{{ \App\Filament\Pages\AiIntegrations::scopeLabels()[$scope] ?? $scope }}</li>@endforeach</ul>
-    <p>دسترسی به رکوردها و ابزارها به مجوزهای انتخاب‌شده و سیاست امنیتی این نصب محدود است. مجوز نوشتن یا انتشار صادر نمی‌شود.</p>
+    <p>دسترسی به رکوردها و ابزارها به مجوزهای انتخاب‌شده و سیاست امنیتی این نصب محدود است. مجوزهای Write، در صورت انتخاب صریح، فقط Draft را تغییر می‌دهند. مجوز انتشار صادر نمی‌شود.</p>
     <form method="post" action="{{ app(\App\AI\OAuth\OAuthPolicy::class)->issuer() }}/oauth/king/consent">
         @csrf
         <input type="hidden" name="ticket" value="{{ $ticket }}">
-        <button class="approve" type="submit" name="decision" value="approve">تأیید اتصال خواندنی</button>
+        <button class="approve" type="submit" name="decision" value="approve">تأیید مجوزهای اتصال</button>
         <button type="submit" name="decision" value="deny">رد درخواست</button>
     </form>
 </main></body></html>

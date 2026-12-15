@@ -136,22 +136,23 @@ final class PageBuilderDiscovery
 
         return ['id' => $page->id, 'title' => $page->title, 'slug' => $page->slug, 'status' => $page->status,
             'published_at' => $page->published_at?->toAtomString(), 'updated_at' => $page->updated_at?->toAtomString(),
-            'version' => hash('sha256', json_encode($version, JSON_THROW_ON_ERROR)), 'public_url' => $visible ? $page->resolveNavigationUrl() : null];
+            'version' => hash('sha256', json_encode($version, JSON_THROW_ON_ERROR)),
+            'fingerprint' => app(\App\CMS\Application\Pages\PagePersistence::class)->fingerprint($page), 'public_url' => $visible ? $page->resolveNavigationUrl() : null];
     }
 
-    private function block(array $input): array
+    private function block(array $input, bool $expand = true): array
     {
         $block = collect($this->catalog->forContext($input['context'] ?? 'page', $input['target'] ?? null))->firstWhere('key', $input['type']);
         if (! $block || (isset($input['version']) && $input['version'] !== $block['version'])) {
             throw new NotFoundHttpException;
         }
 
-        return $block;
+        return $expand ? $this->catalog->schema($input['type'], $input['context'] ?? 'page', $input['target'] ?? null) : $block;
     }
 
     private function blockTemplates(array $input): array
     {
-        $b = $this->block($input);
+        $b = $this->block($input, false);
 
         return ['type' => $b['key'], 'default_template' => $b['default_template'], 'items' => $b['templates'], 'legacy_renderer_only' => $b['origin'] === 'inline'];
     }
