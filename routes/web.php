@@ -218,7 +218,7 @@ Route::middleware('auth')
         Route::get('/projects/{project}', [PreviewController::class, 'project'])->name('projects.show');
         Route::get('/galleries/{gallery}', [PreviewController::class, 'gallery'])->name('galleries.show');
         Route::get('/products/{product}', [PreviewController::class, 'product'])->name('products.show');
-        Route::get('/templates/{template}', [PreviewController::class, 'template'])->name('templates.show');
+        Route::get('/templates/{template}', [PreviewController::class, 'template'])->middleware(\App\Http\Middleware\PrivateAdminPreview::class)->name('templates.show');
     });
 
 // TEMP DEBUG - remove after production save issue is fixed.

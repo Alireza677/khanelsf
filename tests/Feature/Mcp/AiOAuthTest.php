@@ -120,7 +120,7 @@ final class AiOAuthTest extends TestCase
             ->assertJsonPath('resource', $this->origin.'/mcp/page-builder')->assertJsonPath('authorization_servers.0', $this->origin);
         $this->http('GET', '/.well-known/oauth-authorization-server')->assertOk()
             ->assertJsonPath('code_challenge_methods_supported.0', 'S256')->assertJsonPath('token_endpoint_auth_methods_supported.0', 'none');
-        $this->rpc(str_repeat('b', 64))->assertUnauthorized()->assertHeader('WWW-Authenticate', 'Bearer realm="King MCP", resource_metadata="'.$this->origin.'/.well-known/oauth-protected-resource/mcp/page-builder"');
+        $this->rpc(str_repeat('b', 64))->assertUnauthorized()->assertHeader('WWW-Authenticate', 'Bearer realm="King MCP", resource_metadata="'.$this->origin.'/.well-known/oauth-protected-resource/mcp/page-builder", error="invalid_token"');
         config()->set('king-mcp.oauth.enabled', false);
         $this->http('GET', '/.well-known/oauth-authorization-server')->assertNotFound();
         $this->rpc($this->fixture['secret'])->assertUnauthorized(); // A local bearer never gains remote access.
@@ -201,6 +201,67 @@ final class AiOAuthTest extends TestCase
         $this->travel(31)->days();
         $this->refresh($body['refresh_token'], $client)->assertStatus(400);
         $this->travelBack();
+    }
+
+    public function test_persistent_refresh_survives_access_expiry_and_new_requests_without_reconsent(): void
+    {
+        (require database_path('migrations/2026_12_15_000001_allow_persistent_king_oauth_connections.php'))->up();
+        config()->set('king-mcp.oauth.connection_days', null);
+        $connection = $this->prepare();
+        $client = $this->client();
+        $tokens = $this->exchange($this->code($client), $client)->assertOk()->json();
+        $this->assertNull($connection->fresh()->expires_at);
+        $this->assertNull(KingOAuthArtifact::where('kind', 'refresh')->firstOrFail()->expires_at);
+        $this->assertLessThanOrEqual(900, $tokens['expires_in']);
+        $this->travel(16)->minutes();
+        $this->rpc($tokens['access_token'])->assertUnauthorized()->assertHeader('WWW-Authenticate',
+            'Bearer realm="King MCP", resource_metadata="'.$this->origin.'/.well-known/oauth-protected-resource/mcp/page-builder", error="invalid_token"');
+        // Native clients can omit resource on refresh. The stored artifact retains exact resource binding.
+        $next = $this->http('POST', '/oauth/king/token', ['grant_type' => 'refresh_token', 'refresh_token' => $tokens['refresh_token'], 'client_id' => $client['client_id']])->assertOk()->json();
+        $this->assertNotSame($tokens['refresh_token'], $next['refresh_token']);
+        $this->travel(366)->days();
+        $latest = $this->refresh($next['refresh_token'], $client)->assertOk()->json();
+        $this->rpc($latest['access_token'])->assertOk();
+        $this->assertSame('connected', app(OAuthConnectionService::class)->state($connection->fresh()));
+        foreach ([$next['refresh_token'], $latest['refresh_token'], $latest['access_token']] as $secret) {
+            $this->assertStringNotContainsString($secret, DB::table('king_oauth_artifacts')->get()->toJson());
+            $this->assertStringNotContainsString($secret, file_get_contents($this->sandbox.'/logs/king-mcp-audit.log'));
+        }
+        app(OAuthConnectionService::class)->disconnect($this->fixture['user'], 'openai_codex');
+        $this->refresh($latest['refresh_token'], $client)->assertStatus(400);
+        $this->rpc($latest['access_token'])->assertUnauthorized();
+        $this->travelBack();
+    }
+
+    public function test_refresh_without_resource_still_rejects_wrong_client_resource_and_replay(): void
+    {
+        $connection = $this->prepare();
+        $client = $this->client();
+        $tokens = $this->exchange($this->code($client), $client)->assertOk()->json();
+        $this->refresh($tokens['refresh_token'], $client, ['resource' => 'https://other.example.test/mcp/page-builder'])->assertStatus(400);
+        $this->http('POST', '/oauth/king/token', ['grant_type' => 'refresh_token', 'refresh_token' => $tokens['refresh_token'], 'client_id' => 'wrong-client'])->assertStatus(400);
+        $rotated = $this->http('POST', '/oauth/king/token', ['grant_type' => 'refresh_token', 'refresh_token' => $tokens['refresh_token'], 'client_id' => $client['client_id']])->assertOk()->json();
+        $this->refresh($tokens['refresh_token'], $client)->assertStatus(400);
+        $this->assertNotNull($connection->fresh()->revoked_at);
+        $this->rpc($rotated['access_token'])->assertUnauthorized();
+    }
+
+    public function test_persistent_migration_preserves_existing_deadlines_and_down_expires_only_persistent_families(): void
+    {
+        $finite = $this->prepare();
+        $deadline = $finite->expires_at;
+        $migration = require database_path('migrations/2026_12_15_000001_allow_persistent_king_oauth_connections.php');
+        $migration->up();
+        $this->assertEquals($deadline, $finite->fresh()->expires_at);
+        config()->set('king-mcp.oauth.connection_days', null);
+        $persistent = $this->prepare();
+        $client = $this->client();
+        $tokens = $this->exchange($this->code($client), $client)->assertOk()->json();
+        $migration->down();
+        $this->assertNotNull($persistent->fresh()->revoked_at);
+        $this->assertEquals($deadline, $finite->fresh()->expires_at);
+        $this->rpc($tokens['access_token'])->assertUnauthorized();
+        $this->refresh($tokens['refresh_token'], $client)->assertStatus(400);
     }
 
     public function test_selected_scopes_tools_and_record_ceiling_are_preserved(): void

@@ -45,7 +45,11 @@ final class KingMcpServiceProvider extends ServiceProvider
             $event->connection->beforeExecuting(fn ($sql) => app(McpReadOnlyGuard::class)->check($sql));
         });
         Route::middleware(McpAccess::class)->group(function (): void {
-            Mcp::web('/mcp/page-builder', KingPageBuilderServer::class)->name('king-mcp.page-builder');
+            // King owns OAuth discovery. C2's package middleware also runs globally and would
+            // otherwise overwrite our challenge with one for the package's unrelated OAuth routes.
+            Mcp::web('/mcp/page-builder', KingPageBuilderServer::class)
+                ->withoutMiddleware(\Laravel\Mcp\Server\Middleware\AddWwwAuthenticateHeader::class)
+                ->name('king-mcp.page-builder');
         });
         Route::middleware(OAuthBoundary::class)->group(function (): void {
             $controller = KingOAuthController::class;

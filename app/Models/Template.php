@@ -6,6 +6,7 @@ use App\Models\Concerns\GuardsBlockMediaReferences;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Template extends Model
 {
@@ -97,6 +98,11 @@ class Template extends Model
     public function hasBlocks(): bool
     {
         return collect($this->blocks)->isNotEmpty();
+    }
+
+    public function revisions(): MorphMany
+    {
+        return $this->morphMany(Revision::class, 'revisionable');
     }
 
     public function setConditionsAttribute(mixed $value): void

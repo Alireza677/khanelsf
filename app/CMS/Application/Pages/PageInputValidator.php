@@ -4,7 +4,6 @@ namespace App\CMS\Application\Pages;
 
 use App\CMS\Application\DTOs\McpActor;
 use App\CMS\Blocks\BlockEditorSaveManager;
-use App\CMS\Blocks\BlockRegistry;
 use App\CMS\Capabilities\BlockCapabilityCatalog;
 use App\CMS\Capabilities\EditorBlockSchemaReader;
 use App\CMS\Capabilities\EditorSchemaHost;
@@ -21,7 +20,7 @@ final class PageInputValidator
 {
     public const FIELDS = ['title', 'slug', 'content', 'template', 'seo_title', 'seo_description', 'seo_image', 'seo_keywords', 'robots_index', 'robots_follow'];
 
-    public function __construct(private readonly BlockCapabilityCatalog $catalog, private readonly BlockRegistry $registry, private readonly PageReferenceValidator $references) {}
+    public function __construct(private readonly BlockCapabilityCatalog $catalog, private readonly PageReferenceValidator $references) {}
 
     public static function merge(array $base, array $patch): array
     {
@@ -72,15 +71,15 @@ final class PageInputValidator
         }
     }
 
-    public function block(array $block, McpActor $actor, array $input, string $path): array
+    public function block(array $block, McpActor $actor, array $input, string $path, string $context = 'page', ?string $target = null): array
     {
         $type = $block['type'] ?? null;
         if (! is_string($type) || ! isset($this->catalog->all()[$type]) || $type === 'custom_html') {
             $this->fail($path.'.type', 'نوع بلوک برای نوشتن پشتیبانی نمی‌شود.');
         }
-        $schema = $this->catalog->schema($type, 'page', null);
+        $schema = $this->catalog->schema($type, $context, $target);
         if (! $schema['eligible'] || ! $schema['render_modules_available'] || $schema['completeness'] !== 'complete') {
-            $this->fail($path.'.type', 'بلوک یا ماژول آن در Page فعلی قابل استفاده نیست.');
+            $this->fail($path.'.type', 'بلوک یا ماژول آن در context و target فعلی قابل استفاده نیست.');
         }
         $data = $block['data'];
         if (! is_string($data['block_id'] ?? null) || ! Str::isUlid($data['block_id'])) {
@@ -174,7 +173,7 @@ final class PageInputValidator
         if (filled($data['button_url'] ?? null)) {
             $this->references->action(['schema_version' => 1, 'type' => 'custom_url', 'value' => $data['button_url']], ['required' => false, 'allowed_values' => ['custom_url']], $actor, $path.'.data.button_url');
         }
-        $components = $this->registry->has($type) ? $this->registry->find($type)->filamentSchema('page') : app(EditorBlockSchemaReader::class)->pageBlocks()[$type]->getChildComponents();
+        $components = app(EditorBlockSchemaReader::class)->components($type, $context, $target);
         $form = Form::make(new EditorSchemaHost)->statePath('data')->schema(array_map(fn ($field) => $field->getClone(), $components));
         // Defaults come from the real form. Caller values always take precedence.
         $form->fill();

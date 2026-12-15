@@ -4,6 +4,7 @@ namespace App\Services\Revisions;
 
 use App\Models\Page;
 use App\Models\Revision;
+use App\Models\Template;
 use Illuminate\Database\Eloquent\Collection;
 
 final class RevisionService
@@ -59,8 +60,28 @@ final class RevisionService
             ->get();
     }
 
+    public function recordTemplateSave(Template $template, array $before, array $after, ?int $actorId, ?int $restoredFromRevisionId = null, ?array $draftOwner = null): ?Revision
+    {
+        $latest = $template->revisions()->latest('revision_number')->first();
+        if (! $latest) {
+            // Ownership is server-generated, append-only metadata on the baseline revision.
+            $baseline = $draftOwner === null ? $before : [...$before, '_mcp_draft' => $draftOwner];
+            $latest = $this->create($template, $baseline, $actorId, 'baseline');
+        }
+        if (hash_equals($this->templateChecksum($after), $this->templateChecksum(array_diff_key($latest->snapshot, ['_mcp_draft' => true])))) {
+            return null;
+        }
+
+        return $this->create($template, $after, $actorId, $restoredFromRevisionId ? 'restore' : 'save', $restoredFromRevisionId);
+    }
+
+    private function templateChecksum(array $snapshot): string
+    {
+        return hash('sha256', json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    }
+
     private function create(
-        Page $page,
+        Page|Template $page,
         array $snapshot,
         ?int $actorId,
         string $event,
@@ -72,7 +93,7 @@ final class RevisionService
             'revision_number' => $number,
             'created_by' => $actorId,
             'snapshot' => $snapshot,
-            'checksum' => $this->snapshots->checksum($snapshot),
+            'checksum' => $page instanceof Template ? $this->templateChecksum($snapshot) : $this->snapshots->checksum($snapshot),
             'event' => $event,
             'restored_from_revision_id' => $restoredFromRevisionId,
         ]);

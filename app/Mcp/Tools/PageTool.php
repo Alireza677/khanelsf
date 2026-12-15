@@ -18,6 +18,10 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class PageTool extends Tool
 {
     public const CONTRACTS = [
+        'get_template' => ['templates:read', 'Read an authorized service_index Template, including persisted blocks and fingerprint. Omit template_id to resolve the actual active archive Template.'],
+        'update_template' => ['templates:write', 'Apply stable-ID block operations to a service archive draft. Published Templates fork into a non-default draft; no publication or activation. Same operations, idempotency and conflict contract as update_page.'],
+        'validate_template' => ['templates:validate', 'Validate a service archive Template candidate without saving.'],
+        'preview_template' => ['templates:preview', 'Return the real authenticated admin Template preview URL; no public capability.'],
         'create_page' => ['pages:create', 'Create an unpublished Page with validated blocks. Requires idempotency_key; dry_run returns changes without persistence.'],
         'update_page' => ['pages:write', 'Atomically patch metadata and block operations by stable IDs. Requires expected_fingerprint and idempotency_key. Published Pages are copied to a distinct draft, never published. restore_revision_id restores a draft revision.'],
         'add_block' => ['pages:write', 'Add a validated block to a draft. after_block_id omitted appends; null prepends.'],
@@ -49,7 +53,7 @@ final class PageTool extends Tool
     {
         return ['name' => $this->name, 'description' => $this->description, 'inputSchema' => $this->inputContract(),
             'outputSchema' => (new ReadTool('get_page'))->toArray()['outputSchema'],
-            'annotations' => ['readOnlyHint' => in_array($this->name, ['validate_page', 'preview_page', 'list_page_references'], true),
+            'annotations' => ['readOnlyHint' => in_array($this->name, ['validate_page', 'preview_page', 'list_page_references', 'get_template', 'validate_template', 'preview_template'], true),
                 'destructiveHint' => $this->name === 'remove_block', 'idempotentHint' => true, 'openWorldHint' => false]];
     }
 
@@ -67,7 +71,12 @@ final class PageTool extends Tool
         $operations = ['type' => 'array', 'maxItems' => 50, 'items' => ['type' => 'object', 'required' => ['op'], 'additionalProperties' => false,
             'properties' => ['op' => ['type' => 'string', 'enum' => ['add', 'update', 'remove', 'reorder', 'assign_block_ids']], 'block' => $block,
                 'block_id' => $ulid, 'data' => ['type' => 'object'], 'after_block_id' => ['type' => ['string', 'null']], 'block_ids' => ['type' => 'array', 'maxItems' => 100, 'items' => $ulid], 'upgrade_legacy' => ['type' => 'boolean']]]];
+        $templateTarget = ['template_id' => $id, 'expected_fingerprint' => ['type' => 'string', 'pattern' => '^[a-f0-9]{64}$']];
         $properties = match ($this->name) {
+            'get_template' => ['template_id' => $id, 'target' => ['type' => 'string', 'enum' => ['service_index']]],
+            'update_template' => [...$mutation, ...$templateTarget, 'operations' => $operations, 'restore_revision_id' => $id],
+            'validate_template' => [...$templateTarget, 'operations' => $operations],
+            'preview_template' => ['template_id' => $id],
             'create_page' => [...$mutation, 'fields' => $fields, 'blocks' => ['type' => 'array', 'maxItems' => 100, 'items' => $block]],
             'update_page' => [...$mutation, ...$target, 'fields' => $fields, 'operations' => $operations, 'restore_revision_id' => $id],
             'add_block' => [...$mutation, ...$target, 'block' => $block, 'after_block_id' => ['type' => ['string', 'null']]],
@@ -79,6 +88,7 @@ final class PageTool extends Tool
             'list_page_references' => ['kind' => ['type' => 'string', 'enum' => PageSpecialReferences::KINDS], 'query' => ['type' => 'string', 'maxLength' => 200], 'page' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 1000], 'per_page' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 50]],
         };
         $required = match ($this->name) {
+            'get_template' => [], 'update_template' => ['template_id', 'expected_fingerprint'], 'validate_template', 'preview_template' => ['template_id'],
             'create_page' => ['fields'], 'validate_page' => [], 'preview_page' => ['page_id'], 'list_page_references' => ['kind'],
             'add_block' => ['page_id', 'expected_fingerprint', 'block'], 'update_block' => ['page_id', 'expected_fingerprint', 'block_id', 'data'],
             'remove_block' => ['page_id', 'expected_fingerprint', 'block_id'], 'reorder_blocks' => ['page_id', 'expected_fingerprint', 'block_ids'],
@@ -97,7 +107,9 @@ final class PageTool extends Tool
         try {
             $input = $request->all();
             $this->shape($input, $this->inputContract(), '');
-            $result = app(PageWritingService::class)->execute($this->name, $input, $actor);
+            $result = str_ends_with($this->name, '_template')
+                ? app(\App\CMS\Application\Pages\TemplateWritingService::class)->execute($this->name, $input, $actor)
+                : app(PageWritingService::class)->execute($this->name, $input, $actor);
             $envelope = ['schema_version' => 1, 'request_id' => request()->attributes->get('king_mcp_request_id', ''), 'data' => $result, 'warnings' => []];
             if (strlen(json_encode($envelope, JSON_THROW_ON_ERROR)) > config('king-mcp.max_output_bytes')) {
                 return $this->error('response_too_large');

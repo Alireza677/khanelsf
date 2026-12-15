@@ -27,6 +27,8 @@ final class McpFixture
     public static function schema(): void
     {
         self::assertIsolation(); // precedes every schema/data mutation in this fixture.
+        // Historical fixtures use the pre-persistent OAuth schema and finite family policy.
+        config()->set('king-mcp.oauth.connection_days', 30);
         // Eloquent caches table columns across application instances; these isolated schemas vary.
         (new \ReflectionProperty(\Illuminate\Database\Eloquent\Model::class, 'guardableColumns'))->setValue(null, []);
         foreach (['0001_01_01_000000_create_users_table.php', '2026_05_30_000000_create_cms_tables.php', '2026_05_30_000001_create_media_table.php',

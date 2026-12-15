@@ -50,7 +50,8 @@ final class OAuthConnectionService
             $connection = KingAiConnection::create(['user_id' => $user->id, 'installation_id' => config('king-mcp.installation_id'),
                 'provider' => $provider, 'resource' => $this->policy->resource(), 'scopes' => array_values(array_unique($scopes)),
                 'allowed_tools' => array_values(array_unique($tools)), 'record_grants' => config('king-mcp.oauth.record_grants'),
-                'pending_until' => now()->addMinutes(20), 'expires_at' => now()->addDays(max(1, min(90, (int) config('king-mcp.oauth.connection_days', 30))))]);
+                'pending_until' => now()->addMinutes(20), 'expires_at' => config('king-mcp.oauth.connection_days') === null
+                    ? null : now()->addDays(max(1, min(90, (int) config('king-mcp.oauth.connection_days'))))]);
             app(McpSecurityAudit::class)->record('oauth_permissions_prepared', $user->id);
 
             return $connection;
@@ -178,8 +179,11 @@ final class OAuthConnectionService
         // All lifecycle operations share the existing cross-process management lock.
         $result = $this->atomic(function () use ($input, $secret, $kind): array {
             $artifact = KingOAuthArtifact::where('secret_hash', hash('sha256', $secret))->where('kind', $kind)->lockForUpdate()->first();
+            // A refresh may omit resource: its opaque artifact already binds the exact audience.
+            // Explicit mismatches and missing resource on code exchange are always rejected.
+            $resource = array_key_exists('resource', $input) ? $input['resource'] : ($kind === 'refresh' ? $artifact?->resource : null);
             $this->policy->demand($artifact !== null && $artifact->client_id === ($input['client_id'] ?? null)
-                && $artifact->resource === ($input['resource'] ?? null) && $artifact->resource === $this->policy->resource(), 'invalid_grant');
+                && $artifact->resource === $resource && $artifact->resource === $this->policy->resource(), 'invalid_grant');
             $connection = KingAiConnection::with('user')->find($artifact->connection_id);
             $this->policy->demand($connection !== null && $this->eligible($connection), 'invalid_grant');
             if ($kind === 'code') {
@@ -195,7 +199,7 @@ final class OAuthConnectionService
 
                 return ['error' => 'invalid_grant'];
             }
-            $this->policy->demand($artifact->expires_at->isFuture(), 'invalid_grant');
+            $this->policy->demand($artifact->expires_at?->isFuture() ?? ($kind === 'refresh' && $connection->expires_at === null), 'invalid_grant');
             if (isset($input['scope'])) {
                 $this->policy->demand(is_string($input['scope']) && strlen($input['scope']) <= 1024, 'invalid_scope');
                 $scopes = explode(' ', trim($input['scope']));
@@ -212,7 +216,7 @@ final class OAuthConnectionService
             [$token, $access] = $this->tokens->issue($connection->user, 'AI: '.$connection->provider, $connection->scopes,
                 $connection->allowed_tools, $minutes, $connection->record_grants, $connection->user,
                 app(McpAccessPolicy::class)->remoteEnabled() ? 'remote' : 'local');
-            $expiry = $token->expires_at->min($connection->expires_at);
+            $expiry = $connection->expires_at === null ? $token->expires_at : $token->expires_at->min($connection->expires_at);
             $token->update(['oauth_connection_id' => $connection->id, 'oauth_resource' => $connection->resource, 'expires_at' => $expiry]);
             $refresh = $this->artifact($connection, 'refresh', $connection->expires_at);
             app(McpSecurityAudit::class)->record('oauth_exchanged', $connection->user_id, $token->id);
@@ -230,7 +234,7 @@ final class OAuthConnectionService
     public function eligible(KingAiConnection $connection): bool
     {
         return $this->policy->ready() && $connection->installation_id === config('king-mcp.installation_id')
-            && $connection->resource === $this->policy->resource() && ! $connection->revoked_at && $connection->expires_at->isFuture()
+            && $connection->resource === $this->policy->resource() && ! $connection->revoked_at && ($connection->expires_at === null || $connection->expires_at->isFuture())
             && $connection->user?->isAdmin() && $connection->user?->isActive()
             && ! array_diff($connection->scopes, $this->policy->scopes())
             && ! array_diff($connection->allowed_tools, $this->policy->tools($connection->scopes))
@@ -292,7 +296,7 @@ final class OAuthConnectionService
         if (! $connection || $connection->revoked_at) {
             return 'disconnected';
         }
-        if ($connection->expires_at->isPast() || ! $connection->authorized_at && $connection->pending_until->isPast()) {
+        if ($connection->expires_at?->isPast() || ! $connection->authorized_at && $connection->pending_until->isPast()) {
             return 'expired';
         }
         if (! $this->eligible($connection)) {

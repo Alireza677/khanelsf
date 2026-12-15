@@ -23,6 +23,11 @@ class EditTemplate extends EditRecord
 
     protected static string $resource = TemplateResource::class;
 
+    protected function handleRecordUpdate(\Illuminate\Database\Eloquent\Model $record, array $data): \Illuminate\Database\Eloquent\Model
+    {
+        return app(\App\CMS\Application\Pages\PagePersistence::class)->updateTemplate($record, $data, auth()->id());
+    }
+
     protected function mutateFormDataBeforeSave(array $data): array
     {
         return $this->validateTemplatePublication(

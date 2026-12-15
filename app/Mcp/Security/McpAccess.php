@@ -160,7 +160,7 @@ final class McpAccess
         if ($status === 401) {
             $oauth = app(OAuthPolicy::class);
             $response->header('WWW-Authenticate', $oauth->ready()
-                ? 'Bearer realm="King MCP", resource_metadata="'.$oauth->issuer().'/.well-known/oauth-protected-resource/mcp/page-builder"'
+                ? 'Bearer realm="King MCP", resource_metadata="'.$oauth->issuer().'/.well-known/oauth-protected-resource/mcp/page-builder"'.($request->hasHeader('Authorization') ? ', error="invalid_token"' : '')
                 : 'Bearer realm="King MCP"');
         }
         if ($status === 429) {

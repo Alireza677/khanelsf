@@ -52,16 +52,7 @@ final class EditorBlockSchemaReader
         $this->expressions->reset();
         $this->issues = [];
         $definition = $this->registry->has($key) ? $this->registry->find($key) : null;
-        if ($definition) {
-            $components = $definition->filamentSchema($context);
-        } elseif ($context === 'page') {
-            $components = $this->pageBlocks()[$key]->getChildComponents();
-        } else {
-            // Same factory used by Template Editor; retaining this key also exposes incompatible stored blocks honestly.
-            $blocks = (new ReflectionMethod(TemplateResource::class, 'blockDefinitions'))->invoke(null, $target, [['type' => $key]]);
-            $block = collect($blocks)->first(fn ($b) => $b->getName() === $key);
-            $components = $block?->getChildComponents() ?? [];
-        }
+        $components = $this->components($key, $context, $target);
         $fields = $this->fields($components);
         $normalizer = match ($key) {
             'hero' => app(HeroDataNormalizer::class), 'cta' => app(CTADataNormalizer::class),
@@ -114,6 +105,22 @@ final class EditorBlockSchemaReader
                 'Normalizer defaults and editor defaults are reported separately; existing differences are preserved.',
             ],
         ];
+    }
+
+    public function components(string $key, string $context, ?string $target): array
+    {
+        $definition = $this->registry->has($key) ? $this->registry->find($key) : null;
+        if ($definition) {
+            $components = $definition->filamentSchema($context);
+        } elseif ($context === 'page') {
+            $components = $this->pageBlocks()[$key]->getChildComponents();
+        } else {
+            // Same factory used by Template Editor; retaining this key also exposes incompatible stored blocks honestly.
+            $blocks = (new ReflectionMethod(TemplateResource::class, 'blockDefinitions'))->invoke(null, $target, [['type' => $key]]);
+            $block = collect($blocks)->first(fn ($b) => $b->getName() === $key);
+            $components = $block?->getChildComponents() ?? [];
+        }
+        return $components;
     }
 
     public function pageBlocks(): array

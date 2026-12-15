@@ -43,7 +43,8 @@ final class PageWritingTest extends TestCase
         (require database_path('migrations/2026_08_19_000000_create_revisions_table.php'))->up();
         (require database_path('migrations/2026_12_14_000002_create_king_mcp_page_writing_tables.php'))->up();
         $this->fixture = McpFixture::seed();
-        [, $this->secret] = app(McpTokenService::class)->issue($this->fixture['user'], 'isolated page author', McpTokenService::SCOPES, ToolCatalog::names());
+        [, $this->secret] = app(McpTokenService::class)->issue($this->fixture['user'], 'isolated page author', McpTokenService::SCOPES,
+            $this->enabledTools());
     }
 
     protected function tearDown(): void
@@ -52,6 +53,11 @@ final class PageWritingTest extends TestCase
         if (isset($this->sandbox) && str_starts_with($this->sandbox, sys_get_temp_dir().'/king-writing-test-')) {
             (new Filesystem)->deleteDirectory($this->sandbox);
         }
+    }
+
+    private function enabledTools(): array
+    {
+        return array_values(array_filter(ToolCatalog::names(), fn ($tool) => ToolCatalog::enabled($tool)));
     }
 
     private function tool(string $name, array $input = [], ?string $secret = null)
@@ -197,7 +203,7 @@ final class PageWritingTest extends TestCase
         $this->assertSame($this->fixture['public']->id, data_get($page->blocks, '2.data.content.primary_cta.action.reference_id'));
         $private = $this->image(true);
         $this->tool('add_block', ['page_id' => $page->id, 'expected_fingerprint' => $result['fingerprint'], 'block' => ['type' => 'text_image', 'data' => ['schema_version' => 1, 'template' => 'default', 'content' => ['title' => 'private', 'media_id' => (int) $private->id]]], 'idempotency_key' => 'private-media-0001'])->assertJsonPath('result.structuredContent.error.code', 'validation_failed');
-        [, $restricted] = app(McpTokenService::class)->issue($this->fixture['user'], 'reference restriction', McpTokenService::SCOPES, ToolCatalog::names(), 60,
+        [, $restricted] = app(McpTokenService::class)->issue($this->fixture['user'], 'reference restriction', McpTokenService::SCOPES, $this->enabledTools(), 60,
             ['pages' => [$this->fixture['public']->id], 'page' => [], 'page_writes' => [], 'media' => []]);
         $this->tool('create_page', ['fields' => ['title' => 'deny', 'slug' => 'denied-reference'], 'blocks' => [$cta], 'idempotency_key' => 'restricted-action-0001'], $restricted)->assertJsonPath('result.structuredContent.error.code', 'validation_failed');
         $this->assertSame(3, count($page->fresh()->blocks));
@@ -282,7 +288,7 @@ final class PageWritingTest extends TestCase
         config()->set('king-mcp.oauth.scopes', McpTokenService::SCOPES);
         $service = app(OAuthConnectionService::class);
         $client = $service->register(['client_name' => 'Isolated writer', 'redirect_uris' => ['http://127.0.0.1:51841/callback']]);
-        $connection = $service->prepare($this->fixture['user'], 'openai_codex', McpTokenService::SCOPES, ToolCatalog::names());
+        $connection = $service->prepare($this->fixture['user'], 'openai_codex', McpTokenService::SCOPES, $this->enabledTools());
         $verifier = str_repeat('a', 64);
         $auth = ['response_type' => 'code', 'client_id' => $client['client_id'], 'redirect_uri' => $client['redirect_uris'][0], 'resource' => 'http://localhost/mcp/page-builder',
             'scope' => implode(' ', McpTokenService::SCOPES), 'code_challenge_method' => 'S256', 'code_challenge' => rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=')];

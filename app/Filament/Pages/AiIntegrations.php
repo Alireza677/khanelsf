@@ -47,7 +47,8 @@ final class AiIntegrations extends Page
             'templates:read' => 'قالب‌های منتشرشده', 'templates:drafts:read' => 'پیش‌نویس قالب‌ها',
             'media:read' => 'رسانه‌های عمومی', 'actions:read' => 'مقصدهای دکمه‌ها و فرم‌ها', 'links:read' => 'مقصدهای لینک داخلی',
             'pages:create' => 'ساخت صفحه پیش‌نویس', 'pages:write' => 'ویرایش Draft صفحه‌ها (بدون انتشار)',
-            'pages:validate' => 'اعتبارسنجی صفحه', 'pages:preview' => 'دریافت پیش‌نمایش مدیریتی', 'references:read' => 'مرجع‌های تخصصی Page'];
+            'pages:validate' => 'اعتبارسنجی صفحه', 'pages:preview' => 'دریافت پیش‌نمایش مدیریتی', 'references:read' => 'مرجع‌های تخصصی Page',
+            'templates:write' => 'ویرایش پیش‌نویس آرشیو خدمات (بدون انتشار)', 'templates:validate' => 'اعتبارسنجی قالب آرشیو خدمات', 'templates:preview' => 'پیش‌نمایش مدیریتی قالب'];
     }
 
     public static function toolLabels(): array
@@ -59,7 +60,8 @@ final class AiIntegrations extends Page
             'list_internal_link_targets' => 'مقصدهای لینک داخلی',
             'create_page' => 'ساخت پیش‌نویس', 'update_page' => 'ویرایش اتمیک پیش‌نویس', 'add_block' => 'افزودن بلوک',
             'update_block' => 'ویرایش بلوک', 'remove_block' => 'حذف بلوک', 'reorder_blocks' => 'ترتیب بلوک‌ها',
-            'validate_page' => 'اعتبارسنجی صفحه', 'preview_page' => 'پیش‌نمایش واقعی', 'list_page_references' => 'مرجع‌های تخصصی صفحه'];
+            'validate_page' => 'اعتبارسنجی صفحه', 'preview_page' => 'پیش‌نمایش واقعی', 'list_page_references' => 'مرجع‌های تخصصی صفحه',
+            'get_template' => 'خواندن قالب فعال و بلوک‌ها', 'update_template' => 'ویرایش بلوک‌های پیش‌نویس قالب', 'validate_template' => 'اعتبارسنجی قالب', 'preview_template' => 'پیش‌نمایش قالب'];
     }
 
     public static function stateLabels(): array
@@ -84,7 +86,7 @@ final class AiIntegrations extends Page
             $connection = $ready ? $service->latest($user, $provider->id()) : null;
             $providers[] = ['provider' => $provider, 'connection' => $connection,
                 'refresh' => $connection && ! $connection->revoked_at ? KingOAuthArtifact::where('connection_id', $connection->id)
-                    ->where('kind', 'refresh')->whereNull('used_at')->where('expires_at', '>', now())->latest('id')->first() : null,
+                    ->where('kind', 'refresh')->whereNull('used_at')->where(fn ($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))->latest('id')->first() : null,
                 'state' => $ready ? $service->state($connection) : 'disabled'];
         }
 
