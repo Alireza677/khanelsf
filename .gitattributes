@@ -1,0 +1,2 @@
+# Preserve generated asset bytes and embedded shader whitespace.
+public/build/** -text -whitespace

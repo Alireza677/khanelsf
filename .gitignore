@@ -1,7 +1,7 @@
 /vendor
 /node_modules
 /packages/*/node_modules/
-/public/build
+# Track Vite production output for deployments that pull assets without Node.
 /public/hot
 /public/storage
 /storage/*.key

@@ -1,0 +1,33 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-SRdzAjwH.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/components/form-selects.css": {
+    "file": "assets/form-selects-DUshkdac.css",
+    "src": "resources/css/components/form-selects.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app--G9oQ1HI.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/components/hero-dotted-surface.js"
+    ]
+  },
+  "resources/js/components/form-selects.js": {
+    "file": "assets/form-selects-CN7VQKFK.js",
+    "name": "form-selects",
+    "src": "resources/js/components/form-selects.js",
+    "isEntry": true
+  },
+  "resources/js/components/hero-dotted-surface.js": {
+    "file": "assets/hero-dotted-surface-CxsvNZzn.js",
+    "name": "hero-dotted-surface",
+    "src": "resources/js/components/hero-dotted-surface.js",
+    "isDynamicEntry": true
+  }
+}

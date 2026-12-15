@@ -109,7 +109,7 @@ class FeatureGridPresentationBrowserTest extends TestCase
         }
         $items = [
             ['title' => 'First card', 'description' => '<p>Card description</p>', 'icon' => 'heroicon-o-home', 'icon_size' => 16],
-            ['title' => 'Second card', 'description' => '<p>Card description</p>', 'icon' => 'icon-clock', 'icon_size' => 24],
+            ['title' => 'Second card', 'description' => '<p>'.str_repeat('Longer card description. ', 12).'</p>', 'icon' => 'icon-clock', 'icon_size' => 24],
             ['title' => 'Third card', 'icon' => 'heroicon-o-home'],
             ['title' => 'Fourth card', 'icon' => 'icon-clock'],
         ];
@@ -118,7 +118,7 @@ class FeatureGridPresentationBrowserTest extends TestCase
         $body = '<div id="legacy">'.$this->render($base).'</div>';
         foreach (['right', 'center', 'left'] as $alignment) {
             $data = $base;
-            $data['settings'] += ['heading_alignment' => $alignment, 'icon_size' => 40, 'icon_number_layout' => 'row'];
+            $data['settings'] += ['heading_alignment' => $alignment, 'icon_size' => 40, 'icon_number_layout' => 'row', 'card_height' => 'auto', 'gap' => 24, 'card_padding' => 24];
             $body .= '<div data-align="'.$alignment.'">'.$this->render($data).'</div>';
         }
         $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);
@@ -145,12 +145,27 @@ class FeatureGridPresentationBrowserTest extends TestCase
         const columns=cards.filter(card=>Math.abs(card.getBoundingClientRect().top-first.top)<1).length;
         const expected=innerWidth>900?4:(innerWidth>560?2:1);
         if(columns!==expected) errors.push('columns '+columns);
+        if(cards[1].getBoundingClientRect().height<=first.height+1) errors.push('content height');
         for(const card of cards) {
             const icon=card.querySelector('.block-card__icon');
             const number=card.querySelector('.feature-grid-card__number');
             const i=icon.getBoundingClientRect(), n=number.getBoundingClientRect();
             if(Math.abs((i.top+i.height/2)-(n.top+n.height/2))>1) errors.push('not same row');
             if(document.documentElement.dir==='rtl' ? i.left<n.right : i.right>n.left) errors.push('icon/number order');
+            const media=card.querySelector('.feature-grid-card__media').getBoundingClientRect();
+            const content=card.querySelector('.feature-grid-card__content').getBoundingClientRect();
+            const title=card.querySelector('h3');
+            const heading=title.getBoundingClientRect();
+            if(heading.top<media.bottom-1 || Math.abs(heading.width-content.width)>1 || Math.abs(content.width-media.width)>1) errors.push('full-width title below media');
+            const description=card.querySelector('.block-card__description');
+            if(description) {
+                const box=description.getBoundingClientRect();
+                if(box.top<heading.bottom-1 || Math.abs(box.width-content.width)>1) errors.push('full-width description below title');
+                for(const element of [title, description]) {
+                    const alignment=getComputedStyle(element).textAlign;
+                    if(alignment!=='start' && alignment!==(document.documentElement.dir==='rtl'?'right':'left')) errors.push('card text alignment');
+                }
+            }
             const glyph=icon.firstElementChild;
             const size=getComputedStyle(glyph);
             if(glyph.tagName.toLowerCase()==='svg' ? Math.abs(glyph.getBoundingClientRect().width-40)>1 : size.fontSize!=='40px') errors.push('uniform size');
