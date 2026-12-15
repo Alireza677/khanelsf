@@ -150,6 +150,29 @@ final class BlockSchemaCompletionTest extends TestCase
         $this->assertFalse($cta['normalizer_default']);
     }
 
+    public function test_feature_grid_heading_and_icon_settings_are_readable_through_mcp_in_both_editors(): void
+    {
+        foreach (['page' => 'page', 'template' => 'service_index'] as $context => $target) {
+            $schema = $this->tool('get_block_schema', ['type' => 'feature_grid', 'context' => $context, 'target' => $target])
+                ->assertJsonPath('result.isError', false)->assertJsonPath('result.structuredContent.data.completeness', 'complete')
+                ->json('result.structuredContent.data');
+            $fields = collect($schema['fields'])->keyBy('path');
+            $this->assertSame(['right', 'center', 'left'], $fields['settings.heading_alignment']['allowed_values']);
+            $this->assertNull($fields['settings.heading_alignment']['normalizer_default']);
+            $this->assertSame(['stacked', 'row'], $fields['settings.icon_number_layout']['allowed_values']);
+            $this->assertSame('stacked', $fields['settings.icon_number_layout']['default']);
+            $this->assertTrue($fields['settings.icon_number_layout']['conditional']);
+            $this->assertTrue($fields['settings.icon_number_layout']['dehydrated_when_hidden']);
+            $this->assertSame(1, $fields['settings.icon_size']['limits']['min']);
+            $this->assertSame(240, $fields['settings.icon_size']['limits']['max']);
+            $this->assertNull($fields['settings.icon_size']['normalizer_default']);
+            foreach (['heading_alignment', 'icon_number_layout', 'icon_size'] as $key) {
+                $this->assertTrue($fields['settings.'.$key]['persisted']);
+                $this->assertFalse($fields['settings.'.$key]['hidden']);
+            }
+        }
+    }
+
     public function test_footer_finite_structural_branches_and_reference_contracts_are_exposed_without_running_editor_actions(): void
     {
         $footer = $this->schema('site_footer');

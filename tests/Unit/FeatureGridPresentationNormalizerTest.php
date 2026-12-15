@@ -42,9 +42,37 @@ class FeatureGridPresentationNormalizerTest extends TestCase
         $this->assertSame([], $queries);
         $legacy = $normalizer->normalize(['items' => [['title' => 'Legacy', 'image' => '/old.png']]]);
         $this->assertFalse($legacy['settings']['show_numbers']);
+        $this->assertSame('stacked', $legacy['settings']['icon_number_layout']);
+        $this->assertNull($legacy['settings']['icon_size']);
+        $this->assertNull($legacy['settings']['heading_alignment']);
         $this->assertSame('default', $legacy['settings']['variant']);
         $this->assertArrayNotHasKey('media_id', $legacy['content']['items'][0]);
         $this->assertSame($legacy, $normalizer->normalize($legacy));
         $this->assertFalse(app(FeatureGridRuntime::class)->prepare($legacy)['custom_layout']);
+    }
+
+    public function test_optional_heading_and_icon_settings_preserve_item_sizes_and_legacy_alignment(): void
+    {
+        $normalizer = app(FeatureGridDataNormalizer::class);
+        foreach (['right', 'center', 'left'] as $alignment) {
+            $data = $normalizer->normalize(['settings' => [
+                'alignment' => 'left', 'heading_alignment' => $alignment,
+                'icon_number_layout' => 'row', 'icon_size' => '40',
+            ], 'content' => ['items' => [['title' => 'One', 'icon_size' => 16], ['title' => 'Two', 'icon_size' => 28]]]]);
+            $this->assertSame($alignment, $data['settings']['heading_alignment']);
+            $this->assertSame('left', $data['settings']['alignment']);
+            $this->assertSame('row', $data['settings']['icon_number_layout']);
+            $this->assertSame(40, $data['settings']['icon_size']);
+            $this->assertSame([16, 28], array_column($data['content']['items'], 'icon_size'));
+            $this->assertSame($data, $normalizer->normalize($data));
+        }
+        $invalid = $normalizer->normalize(['settings' => [
+            'heading_alignment' => 'right; color:red', 'icon_number_layout' => [], 'icon_size' => '40px',
+        ]]);
+        $this->assertNull($invalid['settings']['heading_alignment']);
+        $this->assertNull($invalid['settings']['icon_size']);
+        $this->assertSame('stacked', $invalid['settings']['icon_number_layout']);
+        $this->assertSame(240, $normalizer->normalize(['settings' => ['icon_size' => 999]])['settings']['icon_size']);
+        $this->assertSame(1, $normalizer->normalize(['settings' => ['icon_size' => 0]])['settings']['icon_size']);
     }
 }

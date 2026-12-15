@@ -27,7 +27,7 @@
                         @if (! $grid['dynamic']) style="{{ \App\Support\BlockImageStyle::imageVariables($item, 'image') }}" @endif>
                 @elseif (! empty($item['icon']))
                     <div class="block-card__icon">
-                        @include('partials.blocks._icon', ['icon' => $item['icon'], 'size' => $item['icon_size'] ?? null])
+                        @include('partials.blocks._icon', ['icon' => $item['icon'], 'size' => $settings['icon_size'] ?? $item['icon_size'] ?? null])
                     </div>
                 @endif
             @if ($settings['variant'] === 'icon_list' && $hasMedia)</div>@endif

@@ -87,7 +87,14 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->live()
                 ->required(),
             Forms\Components\Toggle::make('settings.show_numbers')->label('شماره‌گذاری کارت‌ها')->default(false)
+                ->live()
                 ->visible(fn (Get $get): bool => $get('settings.variant') === 'horizontal_cards')
+                ->dehydratedWhenHidden(),
+            Forms\Components\Select::make('settings.icon_number_layout')->label('چیدمان آیکن و شماره')
+                ->options(['stacked' => 'روی هم (پیش‌فرض فعلی)', 'row' => 'یک ردیف؛ آیکن در ابتدا و شماره در انتها'])
+                ->default('stacked')
+                ->helperText('در کارت‌های دارای آیکن، در حالت راست‌به‌چپ آیکن سمت راست و شماره سمت چپ قرار می‌گیرد. تصویر و ویدئو تغییر نمی‌کنند.')
+                ->visible(fn (Get $get): bool => $get('settings.variant') === 'horizontal_cards' && (bool) $get('settings.show_numbers'))
                 ->dehydratedWhenHidden(),
             Forms\Components\Placeholder::make('bento_layout_note')->label('الگوی چیدمان')
                 ->content('در دسکتاپ کارت‌ها به‌ترتیب عریض/معمولی و معمولی/عریض نمایش داده می‌شوند. Bento حداکثر دو کارت در هر ردیف دارد؛ تبلت ساده و موبایل تک‌ستونی است. ترتیب محتوا حفظ می‌شود.')
@@ -100,6 +107,13 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->default('default'),
             // Retain legacy state on save; alignment is no longer an editable presentation setting.
             Forms\Components\Hidden::make('settings.alignment')->default('center'),
+            Forms\Components\Select::make('settings.heading_alignment')->label('تراز عنوان و توضیحات بخش')
+                ->options(['right' => 'راست', 'center' => 'وسط', 'left' => 'چپ'])
+                ->placeholder('پیش‌فرض فعلی (وسط)')
+                ->helperText('با خالی‌ماندن، نمایش فعلی بخش حفظ می‌شود.'),
+            self::iconsaxIconSizeInput('settings.icon_size', 'اندازه یکسان آیکن‌ها')
+                ->integer()->placeholder('اندازه هر آیتم')
+                ->helperText('اختیاری؛ اندازه همه آیکن‌های این بخش را یکسان می‌کند. خالی بماند تا اندازه هر آیتم حفظ شود.'),
             ...$this->layoutFields(),
             Forms\Components\TextInput::make('settings.eyebrow')
                 ->label($page ? 'برچسب بالای عنوان' : __('Eyebrow'))

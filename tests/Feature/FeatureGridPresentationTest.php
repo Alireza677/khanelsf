@@ -185,6 +185,75 @@ class FeatureGridPresentationTest extends TestCase
         }
     }
 
+    public function test_both_editors_save_and_clear_the_optional_heading_and_icon_settings(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $blocks = [['type' => 'feature_grid', 'data' => ['section_title' => 'Existing section',
+            'alignment' => 'left', 'variant' => 'horizontal_cards', 'show_numbers' => true,
+            'items' => [['title' => 'Card', 'icon' => 'icon-clock', 'icon_size' => 18]]]]];
+        $page = Page::factory()->create(['blocks' => $blocks]);
+        $template = Template::create(['title' => 'Settings', 'slug' => 'grid-optional-settings', 'type' => 'service_index', 'status' => 'draft', 'blocks' => $blocks]);
+        foreach ([[EditPage::class, $page], [EditTemplate::class, $template]] as [$class, $record]) {
+            $editor = Livewire::test($class, ['record' => $record->getRouteKey()])->assertOk();
+            $editor->call('save')->assertHasNoFormErrors();
+            $baseline = $record->fresh()->blocks[0]['data'];
+            $this->assertSame('left', $baseline['settings']['alignment']);
+            $this->assertNull($baseline['settings']['heading_alignment']);
+            $this->assertNull($baseline['settings']['icon_size']);
+            $this->assertSame('stacked', $baseline['settings']['icon_number_layout']);
+            $key = array_key_first($editor->get('data.blocks'));
+            foreach (['right', 'center', 'left'] as $alignment) {
+                $editor->set("data.blocks.{$key}.data.settings.heading_alignment", $alignment)
+                    ->set("data.blocks.{$key}.data.settings.icon_size", 40)
+                    ->set("data.blocks.{$key}.data.settings.icon_number_layout", 'row')
+                    ->call('save')->assertHasNoFormErrors();
+                $saved = $record->fresh()->blocks[0]['data'];
+                $this->assertSame($baseline['content'], $saved['content']);
+                $this->assertSame($baseline['block_id'], $saved['block_id']);
+                $this->assertSame($alignment, $saved['settings']['heading_alignment']);
+                $this->assertSame(40, $saved['settings']['icon_size']);
+                $this->assertSame('row', $saved['settings']['icon_number_layout']);
+            }
+            $editor = Livewire::test($class, ['record' => $record->getRouteKey()])->assertOk();
+            $key = array_key_first($editor->get('data.blocks'));
+            $editor->assertSet("data.blocks.{$key}.data.settings.icon_number_layout", 'row')
+                ->assertSet("data.blocks.{$key}.data.settings.icon_size", 40)
+                ->set("data.blocks.{$key}.data.settings.heading_alignment", null)
+                ->set("data.blocks.{$key}.data.settings.icon_size", null)
+                ->set("data.blocks.{$key}.data.settings.icon_number_layout", 'stacked')
+                ->call('save')->assertHasNoFormErrors();
+            $this->assertSame($baseline, $record->fresh()->blocks[0]['data']);
+        }
+    }
+
+    public function test_icon_number_row_is_opt_in_and_does_not_rearrange_image_cards(): void
+    {
+        $data = ['settings' => ['variant' => 'horizontal_cards', 'show_numbers' => true],
+            'content' => ['section_title' => 'Heading', 'items' => [
+                ['title' => 'Icon', 'icon' => 'icon-clock', 'icon_size' => 18],
+                ['title' => 'Image', 'image' => '/image.png', 'icon' => 'icon-clock'],
+                ['title' => 'No media'],
+            ]]];
+        $baseline = $this->renderBlock($data);
+        $this->assertStringNotContainsString('data-feature-heading-alignment', $baseline);
+        $this->assertStringNotContainsString('data-feature-icon-size', $baseline);
+        $this->assertStringNotContainsString('feature-grid-card--icon-number-row', $baseline);
+        $data['settings'] += ['heading_alignment' => 'right', 'icon_size' => 40, 'icon_number_layout' => 'row'];
+        $html = $this->renderBlock($data);
+        $this->assertSame(1, substr_count($html, 'feature-grid-card--icon-number-row'));
+        $this->assertSame(3, substr_count($html, 'class="feature-grid-card__number"'));
+        $this->assertStringContainsString('data-feature-heading-alignment="right"', $html);
+        $this->assertStringContainsString('--feature-grid-icon-size: 40px', $html);
+        $this->assertStringContainsString('font-size: 40px', $html);
+        $this->assertLessThan(strpos($html, 'feature-grid-card__number'), strpos($html, 'icon-clock'));
+        $data['settings']['show_numbers'] = false;
+        $this->assertStringNotContainsString('feature-grid-card--icon-number-row', $this->renderBlock($data));
+        foreach (['default', 'icon_list', 'bento_grid'] as $variant) {
+            $data['settings']['variant'] = $variant;
+            $this->assertStringContainsString('font-size: 40px', $this->renderBlock($data));
+        }
+    }
+
     private function renderBlock(array $data): string
     {
         return view('partials.blocks.feature_grid', ['data' => $data])->render();

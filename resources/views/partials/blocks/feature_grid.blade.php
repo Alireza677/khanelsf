@@ -15,7 +15,8 @@
     'block-feature-grid--horizontal-cards' => $settings['variant'] === 'horizontal_cards',
     'block-feature-grid--bento-grid' => $settings['variant'] === 'bento_grid',
     "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default',
-])>
+]) @if ($settings['heading_alignment'] !== null) data-feature-heading-alignment="{{ $settings['heading_alignment'] }}" @endif
+    @if ($settings['icon_size'] !== null) data-feature-icon-size style="--feature-grid-icon-size: {{ $settings['icon_size'] }}px" @endif>
     <div class="block-feature-grid__inner">
         <div class="block-heading">
             @if (! empty($settings['eyebrow']))

@@ -101,6 +101,78 @@ class FeatureGridPresentationBrowserTest extends TestCase
         }
     }
 
+    public function test_optional_heading_alignment_icon_sizes_and_number_rows_in_rtl_and_ltr(): void
+    {
+        $binary = getenv('CHROME_PATH') ?: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+        if (! is_file($binary)) {
+            $this->markTestSkipped('Set CHROME_PATH for the browser preview.');
+        }
+        $items = [
+            ['title' => 'First card', 'description' => '<p>Card description</p>', 'icon' => 'heroicon-o-home', 'icon_size' => 16],
+            ['title' => 'Second card', 'description' => '<p>Card description</p>', 'icon' => 'icon-clock', 'icon_size' => 24],
+            ['title' => 'Third card', 'icon' => 'heroicon-o-home'],
+            ['title' => 'Fourth card', 'icon' => 'icon-clock'],
+        ];
+        $base = ['content' => ['section_title' => 'Section heading', 'section_description' => '<p>Section description</p>', 'items' => $items],
+            'settings' => ['variant' => 'horizontal_cards', 'show_numbers' => true, 'columns_desktop' => 4, 'columns_tablet' => 2, 'columns_mobile' => 1]];
+        $body = '<div id="legacy">'.$this->render($base).'</div>';
+        foreach (['right', 'center', 'left'] as $alignment) {
+            $data = $base;
+            $data['settings'] += ['heading_alignment' => $alignment, 'icon_size' => 40, 'icon_number_layout' => 'row'];
+            $body .= '<div data-align="'.$alignment.'">'.$this->render($data).'</div>';
+        }
+        $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);
+        $css = file_get_contents(public_path('build/'.$manifest['resources/css/app.css']['file']));
+        $html = '<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>'.$css.'</style></head><body><main style="padding:16px">'.$body.'</main></body></html>';
+        $browser = (new BrowserFactory($binary))->createBrowser(['headless' => true, 'windowSize' => [1440, 1000]]);
+        try {
+            $page = $browser->createPage();
+            $page->setHtml(preg_replace('/<script\b[^>]*>.*?<\/script>/si', '', $html));
+            foreach ([1440, 768, 390] as $width) {
+                $page->setViewport($width, 1000)->await();
+                foreach (['rtl', 'ltr'] as $direction) {
+                    $page->evaluate('document.documentElement.dir='.json_encode($direction).';new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')->getReturnValue();
+                    $errors = $page->evaluate(<<<'JS'
+(() => {
+    const errors=[];
+    for(const fixture of document.querySelectorAll('[data-align]')) {
+        const heading=fixture.querySelector('.block-heading');
+        for(const element of [heading, heading.querySelector('h2'), heading.querySelector('p')]) {
+            if(getComputedStyle(element).textAlign!==fixture.dataset.align) errors.push('heading '+fixture.dataset.align);
+        }
+        const cards=[...fixture.querySelectorAll('article')];
+        const first=cards[0].getBoundingClientRect();
+        const columns=cards.filter(card=>Math.abs(card.getBoundingClientRect().top-first.top)<1).length;
+        const expected=innerWidth>900?4:(innerWidth>560?2:1);
+        if(columns!==expected) errors.push('columns '+columns);
+        for(const card of cards) {
+            const icon=card.querySelector('.block-card__icon');
+            const number=card.querySelector('.feature-grid-card__number');
+            const i=icon.getBoundingClientRect(), n=number.getBoundingClientRect();
+            if(Math.abs((i.top+i.height/2)-(n.top+n.height/2))>1) errors.push('not same row');
+            if(document.documentElement.dir==='rtl' ? i.left<n.right : i.right>n.left) errors.push('icon/number order');
+            const glyph=icon.firstElementChild;
+            const size=getComputedStyle(glyph);
+            if(glyph.tagName.toLowerCase()==='svg' ? Math.abs(glyph.getBoundingClientRect().width-40)>1 : size.fontSize!=='40px') errors.push('uniform size');
+            if(card.scrollWidth>card.clientWidth+1) errors.push('overflow');
+        }
+    }
+    const legacy=document.querySelector('#legacy');
+    if(getComputedStyle(legacy.querySelector('h2')).textAlign!=='center') errors.push('legacy heading');
+    const number=legacy.querySelector('.feature-grid-card__number').getBoundingClientRect();
+    const icon=legacy.querySelector('.block-card__icon').getBoundingClientRect();
+    if(number.bottom>icon.top+1) errors.push('legacy number moved');
+    return errors;
+})()
+JS)->getReturnValue();
+                    $this->assertSame([], $errors, "{$width}px {$direction}");
+                }
+            }
+        } finally {
+            $browser->close();
+        }
+    }
+
     private function render(array $data): string
     {
         return view('partials.blocks.feature_grid', compact('data'))->render();

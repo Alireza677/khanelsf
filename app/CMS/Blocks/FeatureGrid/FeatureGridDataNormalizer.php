@@ -49,6 +49,10 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                     ? $settings['variant']
                     : 'default',
                 'show_numbers' => filter_var($settings['show_numbers'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                'icon_number_layout' => ($settings['icon_number_layout'] ?? null) === 'row' ? 'row' : 'stacked',
+                'icon_size' => $this->optionalInteger($settings['icon_size'] ?? null, 1, 240),
+                'heading_alignment' => in_array($settings['heading_alignment'] ?? null, ['right', 'center', 'left'], true)
+                    ? $settings['heading_alignment'] : null,
                 'eyebrow' => $this->stringOrNull($settings['eyebrow'] ?? null),
                 'heading_tag' => HeadingLevel::normalize($settings['heading_tag'] ?? null),
                 'section_background' => in_array(

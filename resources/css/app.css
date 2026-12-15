@@ -3711,6 +3711,33 @@ article:not(.blog-card):not(.post-card) :where(p, li) a:not(.button):not(.header
 .block-feature-grid .feature-grid-card :is(a, button, [tabindex]):focus-visible { outline: 3px solid var(--feature-card-accent); outline-offset: 3px; }
 .block-feature-grid--horizontal-cards .feature-grid-card { flex-direction: row; }
 .block-feature-grid--horizontal-cards .feature-grid-card--with-image .feature-grid-card__media { flex-basis: 27%; max-width: 8rem; }
+.block-feature-grid[data-feature-heading-alignment="right"] .block-heading,
+.block-feature-grid[data-feature-heading-alignment="right"] .block-heading :where(h1, h2, h3, p, ul, ol, li) { text-align: right; }
+.block-feature-grid[data-feature-heading-alignment="right"] .block-heading { margin-left: auto; margin-right: 0; }
+.block-feature-grid[data-feature-heading-alignment="center"] .block-heading,
+.block-feature-grid[data-feature-heading-alignment="center"] .block-heading :where(h1, h2, h3, p, ul, ol, li) { text-align: center; }
+.block-feature-grid[data-feature-heading-alignment="left"] .block-heading,
+.block-feature-grid[data-feature-heading-alignment="left"] .block-heading :where(h1, h2, h3, p, ul, ol, li) { text-align: left; }
+.block-feature-grid[data-feature-heading-alignment="left"] .block-heading { margin-left: 0; margin-right: auto; }
+.block-feature-grid[data-feature-icon-size] .block-card__icon {
+    flex-shrink: 0;
+    height: max(2.25rem, var(--feature-grid-icon-size));
+    min-width: max(2.25rem, var(--feature-grid-icon-size));
+}
+.block-feature-grid[data-feature-icon-size] .block-card__icon svg {
+    width: var(--feature-grid-icon-size);
+    height: var(--feature-grid-icon-size);
+}
+.block-feature-grid--horizontal-cards .feature-grid-card--icon-number-row { flex-direction: column; }
+.block-feature-grid .feature-grid-card--icon-number-row .feature-grid-card__media {
+    align-items: center;
+    display: flex;
+    gap: .75rem;
+    justify-content: space-between;
+    width: 100%;
+}
+.block-feature-grid .feature-grid-card--icon-number-row .feature-grid-card__number { flex-shrink: 0; margin-block-end: 0; }
+.block-feature-grid .feature-grid-card--icon-number-row .feature-grid-card__content { flex-basis: auto; width: 100%; }
 .block-feature-grid--bento-grid .block-grid.block-grid--responsive {
     --feature-bento-columns: var(--feature-grid-effective-columns, var(--feature-grid-requested-columns));
     --feature-bento-offset: calc(var(--feature-bento-columns) - 1);
