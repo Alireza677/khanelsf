@@ -213,7 +213,9 @@ final class AiOAuthTest extends TestCase
         $this->assertNull($connection->fresh()->expires_at);
         $this->assertNull(KingOAuthArtifact::where('kind', 'refresh')->firstOrFail()->expires_at);
         $this->assertLessThanOrEqual(900, $tokens['expires_in']);
+        $this->rpc($tokens['access_token'])->assertOk();
         $this->travel(16)->minutes();
+        $this->assertSame('connected', app(OAuthConnectionService::class)->state($connection->fresh()));
         $this->rpc($tokens['access_token'])->assertUnauthorized()->assertHeader('WWW-Authenticate',
             'Bearer realm="King MCP", resource_metadata="'.$this->origin.'/.well-known/oauth-protected-resource/mcp/page-builder", error="invalid_token"');
         // Native clients can omit resource on refresh. The stored artifact retains exact resource binding.
@@ -228,8 +230,30 @@ final class AiOAuthTest extends TestCase
             $this->assertStringNotContainsString($secret, file_get_contents($this->sandbox.'/logs/king-mcp-audit.log'));
         }
         app(OAuthConnectionService::class)->disconnect($this->fixture['user'], 'openai_codex');
+        $this->assertSame('disconnected', app(OAuthConnectionService::class)->state($connection->fresh()));
         $this->refresh($latest['refresh_token'], $client)->assertStatus(400);
         $this->rpc($latest['access_token'])->assertUnauthorized();
+        $this->travelBack();
+    }
+
+    public function test_idle_connection_requires_reauthorization_only_when_refresh_is_unusable(): void
+    {
+        $connection = $this->prepare();
+        $client = $this->client();
+        $tokens = $this->exchange($this->code($client), $client)->assertOk()->json();
+        $this->rpc($tokens['access_token'])->assertOk();
+        $this->travel(16)->minutes();
+        $service = app(OAuthConnectionService::class);
+        $this->assertSame('connected', $service->state($connection->fresh()));
+        $refresh = KingOAuthArtifact::where('connection_id', $connection->id)->where('kind', 'refresh')->firstOrFail();
+        $refresh->update(['expires_at' => now()->subSecond()]);
+        $this->assertSame('reauthorize', $service->state($connection->fresh()));
+        $refresh->update(['expires_at' => $connection->expires_at, 'used_at' => now()]);
+        $this->assertSame('reauthorize', $service->state($connection->fresh()));
+        $refresh->update(['used_at' => null, 'client_id' => 'different-client']);
+        $this->assertSame('reauthorize', $service->state($connection->fresh()));
+        $refresh->update(['client_id' => $client['client_id']]);
+        $this->assertSame('connected', $service->state($connection->fresh()));
         $this->travelBack();
     }
 

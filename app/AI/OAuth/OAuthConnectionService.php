@@ -306,7 +306,16 @@ final class OAuthConnectionService
             return 'pending';
         }
         $live = KingMcpToken::where('oauth_connection_id', $connection->id)->whereNull('revoked_at')->where('expires_at', '>', now())->exists();
+        // An idle client renews on its next request; access expiry alone does not end its grant.
+        $refreshable = KingOAuthArtifact::where('connection_id', $connection->id)->where('kind', 'refresh')
+            ->where('client_id', $connection->client_id)->where('resource', $connection->resource)->whereNull('used_at')
+            ->where(function ($query) use ($connection): void {
+                $query->where('expires_at', '>', now());
+                if ($connection->expires_at === null) {
+                    $query->orWhereNull('expires_at');
+                }
+            })->exists();
 
-        return $live ? 'connected' : 'reauthorize';
+        return $live || $refreshable ? 'connected' : 'reauthorize';
     }
 }
