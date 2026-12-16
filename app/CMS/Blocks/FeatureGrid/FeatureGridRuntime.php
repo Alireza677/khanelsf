@@ -87,6 +87,10 @@ final class FeatureGridRuntime
                 ? $this->effectiveColumns($settings)
                 : 3,
             'grid_style' => ($dynamic ? $this->gridStyle($settings) : '').$layout['style'],
+            'appearance_style' => collect(['icon_size', 'card_background_color', 'number_size', 'number_color', 'number_background_color'])
+                ->filter(fn (string $key): bool => $settings[$key] !== null)
+                ->map(fn (string $key): string => '--feature-grid-'.str_replace('_', '-', $key).': '.$settings[$key].(in_array($key, ['icon_size', 'number_size'], true) ? 'px' : '').';')
+                ->implode(' '),
         ];
     }
 

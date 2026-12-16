@@ -213,6 +213,69 @@ JS)->getReturnValue();
         }
     }
 
+    public function test_optional_card_appearance_and_cta_alignment_across_responsive_rows(): void
+    {
+        $binary = getenv('CHROME_PATH') ?: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+        if (! is_file($binary)) {
+            $this->markTestSkipped('Set CHROME_PATH for the browser preview.');
+        }
+        $items = [];
+        foreach ([1, 8, 3, 5] as $index => $length) {
+            $items[] = ['title' => 'Stage '.($index + 1), 'description' => '<p>'.str_repeat('Description text. ', $length).'</p>',
+                'icon' => 'icon-clock', 'button_label' => $index === 1 ? str_repeat('Longer link label ', 5) : 'Details', 'button_url' => '/details'];
+        }
+        $data = ['settings' => ['variant' => 'horizontal_cards', 'columns_desktop' => 2, 'columns_tablet' => 2, 'columns_mobile' => 1,
+            'card_height' => 'equal_height', 'show_numbers' => true, 'icon_number_layout' => 'row', 'heading_alignment' => 'right',
+            'card_background_color' => '#f8fafc', 'number_size' => 56, 'number_color' => '#cbd5e1', 'number_background_color' => 'transparent',
+            'cta_style' => 'text_link', 'cta_separator' => true, 'cta_position' => 'bottom', 'card_padding' => 24, 'gap' => 24],
+            'content' => ['section_title' => 'Section', 'items' => $items]];
+        $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);
+        $css = file_get_contents(public_path('build/'.$manifest['resources/css/app.css']['file']));
+        $html = '<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>'.$css.'</style></head><body><main style="padding:16px">'.$this->render($data).'</main></body></html>';
+        $browser = (new BrowserFactory($binary))->createBrowser(['headless' => true, 'windowSize' => [1440, 1000]]);
+        try {
+            $page = $browser->createPage();
+            $page->setHtml(preg_replace('/<script\b[^>]*>.*?<\/script>/si', '', $html));
+            foreach ([1440, 768, 390] as $width) {
+                $page->setViewport($width, 1000)->await();
+                foreach (['rtl', 'ltr'] as $direction) {
+                    $page->evaluate('document.documentElement.dir='.json_encode($direction).';new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')->getReturnValue();
+                    $errors = $page->evaluate(<<<'JS'
+(() => {
+    const errors=[], rows=[];
+    for(const card of document.querySelectorAll('article')) {
+        const box=card.getBoundingClientRect(), number=card.querySelector('.feature-grid-card__number');
+        const link=card.querySelector('.feature-grid-card__link'), cta=card.querySelector('.feature-grid-card__cta');
+        const numberStyle=getComputedStyle(number), linkStyle=getComputedStyle(link);
+        if(getComputedStyle(card).backgroundColor!=='rgb(248, 250, 252)') errors.push('card background');
+        if(numberStyle.fontSize!=='56px' || numberStyle.color!=='rgb(203, 213, 225)' || numberStyle.backgroundColor!=='rgba(0, 0, 0, 0)') errors.push('number appearance');
+        if(link.classList.contains('button') || linkStyle.backgroundColor!=='rgba(0, 0, 0, 0)' || link.getAttribute('href')!=='/details') errors.push('link contract');
+        if(getComputedStyle(cta).borderTopWidth!=='1px') errors.push('separator');
+        const arrow=getComputedStyle(link,'::after').content;
+        if(!arrow.includes(document.documentElement.dir==='rtl'?'←':'→')) errors.push('arrow direction');
+        if(Math.abs(link.getBoundingClientRect().bottom-(box.bottom-parseFloat(getComputedStyle(card).paddingBottom)-parseFloat(getComputedStyle(card).borderBottomWidth)))>1) errors.push('CTA not at bottom');
+        let row=rows.find(row=>Math.abs(row.top-box.top)<1);
+        if(!row) rows.push(row={top:box.top,heights:[],bottoms:[]});
+        row.heights.push(box.height); row.bottoms.push(link.getBoundingClientRect().bottom);
+        const media=card.querySelector('.feature-grid-card__media').getBoundingClientRect(), title=card.querySelector('h3').getBoundingClientRect();
+        if(title.top<media.bottom-1 || Math.abs(title.width-media.width)>1) errors.push('content layout');
+        if(card.scrollWidth>card.clientWidth+1) errors.push('overflow');
+    }
+    if(rows[0].heights.length!==(innerWidth>560?2:1)) errors.push('columns');
+    for(const row of rows) {
+        if(Math.max(...row.heights)-Math.min(...row.heights)>1 || Math.max(...row.bottoms)-Math.min(...row.bottoms)>1) errors.push('row alignment');
+    }
+    return errors;
+})()
+JS)->getReturnValue();
+                    $this->assertSame([], $errors, "{$width}px {$direction}");
+                }
+            }
+        } finally {
+            $browser->close();
+        }
+    }
+
     private function render(array $data): string
     {
         return view('partials.blocks.feature_grid', compact('data'))->render();

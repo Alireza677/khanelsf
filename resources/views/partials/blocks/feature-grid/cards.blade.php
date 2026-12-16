@@ -40,11 +40,7 @@
                 <p role="status">{{ $item['video_unavailable'] }}</p>
             @endif
             @include('partials.blocks._rich_text', ['content' => $item['description'] ?? null, 'class' => 'block-card__description'])
-            @include('partials.actions.render', [
-                'label' => $item['button_label'] ?? null,
-                'class' => 'button block-card__button',
-                'presentation' => $item['presentation'] ?? null,
-            ])
+            @include('partials.blocks.feature-grid.cta')
             @if ($settings['variant'] === 'icon_list')</div>@endif
         </article>
     @endforeach

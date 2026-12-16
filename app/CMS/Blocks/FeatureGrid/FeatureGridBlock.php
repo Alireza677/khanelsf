@@ -114,6 +114,19 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
             self::iconsaxIconSizeInput('settings.icon_size', 'اندازه یکسان آیکن‌ها')
                 ->integer()->placeholder('اندازه هر آیتم')
                 ->helperText('اختیاری؛ اندازه همه آیکن‌های این بخش را یکسان می‌کند. خالی بماند تا اندازه هر آیتم حفظ شود.'),
+            Forms\Components\ColorPicker::make('settings.card_background_color')->label('رنگ پس‌زمینه کارت‌ها')
+                ->regex('/^#[0-9a-fA-F]{6}$/')->helperText('اختیاری؛ مستقل از پس‌زمینه بخش. خالی بماند تا ظاهر فعلی حفظ شود.'),
+            Forms\Components\TextInput::make('settings.number_size')->label('اندازه شماره کارت')
+                ->integer()->minValue(12)->maxValue(120)->suffix('px')->placeholder('پیش‌فرض فعلی'),
+            Forms\Components\ColorPicker::make('settings.number_color')->label('رنگ شماره کارت')
+                ->regex('/^#[0-9a-fA-F]{6}$/'),
+            Forms\Components\ColorPicker::make('settings.number_background_color')->label('پس‌زمینه شماره کارت')
+                ->regex('/^(#[0-9a-fA-F]{6}|transparent)$/')->helperText('برای حذف پس‌زمینه، transparent وارد کنید.'),
+            Forms\Components\Select::make('settings.cta_style')->label('نمایش اقدام کارت')
+                ->options(['button' => 'دکمه', 'text_link' => 'لینک متنی همراه فلش'])->placeholder('پیش‌فرض فعلی'),
+            Forms\Components\Toggle::make('settings.cta_separator')->label('خط جداکننده بالای اقدام')->default(false),
+            Forms\Components\Select::make('settings.cta_position')->label('جایگاه اقدام کارت')
+                ->options(['bottom' => 'پایین کارت؛ هم‌تراز در هر ردیف'])->placeholder('پیش‌فرض فعلی'),
             ...$this->layoutFields(),
             Forms\Components\TextInput::make('settings.eyebrow')
                 ->label($page ? 'برچسب بالای عنوان' : __('Eyebrow'))

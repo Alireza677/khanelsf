@@ -51,6 +51,15 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                 'show_numbers' => filter_var($settings['show_numbers'] ?? false, FILTER_VALIDATE_BOOLEAN),
                 'icon_number_layout' => ($settings['icon_number_layout'] ?? null) === 'row' ? 'row' : 'stacked',
                 'icon_size' => $this->optionalInteger($settings['icon_size'] ?? null, 1, 240),
+                'card_background_color' => $this->color($settings['card_background_color'] ?? null),
+                'number_size' => $this->optionalInteger($settings['number_size'] ?? null, 12, 120),
+                'number_color' => $this->color($settings['number_color'] ?? null),
+                'number_background_color' => ($settings['number_background_color'] ?? null) === 'transparent'
+                    ? 'transparent' : $this->color($settings['number_background_color'] ?? null),
+                'cta_style' => in_array($settings['cta_style'] ?? null, ['button', 'text_link'], true)
+                    ? $settings['cta_style'] : null,
+                'cta_separator' => filter_var($settings['cta_separator'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                'cta_position' => ($settings['cta_position'] ?? null) === 'bottom' ? 'bottom' : null,
                 'heading_alignment' => in_array($settings['heading_alignment'] ?? null, ['right', 'center', 'left'], true)
                     ? $settings['heading_alignment'] : null,
                 'eyebrow' => $this->stringOrNull($settings['eyebrow'] ?? null),
@@ -210,6 +219,12 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
             && ($item['media_id'] ?? null) === null
             && blank($item['button_label'])
             && $item['action'] === null;
+    }
+
+    private function color(mixed $value): ?string
+    {
+        return is_string($value) && preg_match('/^#[0-9a-fA-F]{6}$/D', $value)
+            ? strtolower($value) : null;
     }
 
     private function positiveId(mixed $value): ?int

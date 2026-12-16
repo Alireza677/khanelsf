@@ -254,6 +254,56 @@ class FeatureGridPresentationTest extends TestCase
         }
     }
 
+    public function test_optional_card_appearance_round_trips_in_both_editors_and_mcp_schema(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $blocks = [['type' => 'feature_grid', 'data' => ['section_title' => 'Existing', 'variant' => 'horizontal_cards',
+            'show_numbers' => true, 'items' => [['title' => 'Card', 'icon' => 'icon-clock', 'button_label' => 'Details', 'button_url' => '/details']]]]];
+        $values = ['card_background_color' => '#f8fafc', 'number_size' => 56, 'number_color' => '#cbd5e1',
+            'number_background_color' => 'transparent', 'cta_style' => 'text_link', 'cta_separator' => true, 'cta_position' => 'bottom'];
+        $page = Page::factory()->create(['blocks' => $blocks]);
+        $template = Template::create(['title' => 'Appearance', 'slug' => 'grid-appearance', 'type' => 'service_index', 'status' => 'draft', 'blocks' => $blocks]);
+        foreach ([[EditPage::class, $page, 'page', null], [EditTemplate::class, $template, 'template', 'service_index']] as [$class, $record, $context, $target]) {
+            $editor = Livewire::test($class, ['record' => $record->getRouteKey()]);
+            $editor->call('save')->assertHasNoFormErrors();
+            $baseline = $record->fresh()->blocks[0]['data'];
+            $key = array_key_first($editor->get('data.blocks'));
+            foreach ($values as $name => $value) {
+                $editor->set("data.blocks.{$key}.data.settings.{$name}", $value);
+            }
+            $editor->call('save')->assertHasNoFormErrors();
+            $saved = $record->fresh()->blocks[0]['data'];
+            $this->assertSame($baseline['content'], $saved['content']);
+            $schema = app(\App\CMS\Capabilities\BlockCapabilityCatalog::class)->schema('feature_grid', $context, $target);
+            $this->assertSame('complete', $schema['completeness']);
+            $fields = collect($schema['fields'])->keyBy('path');
+            foreach ($values as $name => $value) {
+                $this->assertSame($value, $saved['settings'][$name]);
+                $this->assertTrue($fields->has('settings.'.$name), $name);
+            }
+            $html = $this->renderBlock($saved);
+            $this->assertStringContainsString('feature-grid-card__link', $html);
+            $this->assertStringContainsString('feature-grid-card__cta--separator', $html);
+            $this->assertStringContainsString('href="/details"', $html);
+            $this->assertStringNotContainsString('class="button block-card__button"', $html);
+            $editor = Livewire::test($class, ['record' => $record->getRouteKey()]);
+            $key = array_key_first($editor->get('data.blocks'));
+            foreach ($values as $name => $value) {
+                $editor->assertSet("data.blocks.{$key}.data.settings.{$name}", $value)
+                    ->set("data.blocks.{$key}.data.settings.{$name}", $name === 'cta_separator' ? false : null);
+            }
+            $editor->call('save')->assertHasNoFormErrors();
+            $this->assertSame($baseline, $record->fresh()->blocks[0]['data']);
+        }
+        $normalizer = app(\App\CMS\Blocks\FeatureGrid\FeatureGridDataNormalizer::class);
+        $invalid = $normalizer->normalize(['settings' => ['card_background_color' => '#fff; display:none', 'number_color' => 'url(x)',
+            'number_background_color' => [], 'number_size' => '50px', 'cta_style' => 'html', 'cta_position' => 'fixed']]);
+        foreach (['card_background_color', 'number_color', 'number_background_color', 'number_size', 'cta_style', 'cta_position'] as $name) {
+            $this->assertNull($invalid['settings'][$name]);
+        }
+        $this->assertSame($invalid, $normalizer->normalize($invalid));
+    }
+
     private function renderBlock(array $data): string
     {
         return view('partials.blocks.feature_grid', ['data' => $data])->render();
