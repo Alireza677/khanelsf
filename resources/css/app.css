@@ -3610,8 +3610,9 @@ article:not(.blog-card):not(.post-card) :where(p, li) a:not(.button):not(.header
     white-space: normal;
 }
 
-.block-feature-grid.block-feature-grid--custom-layout .block-grid[data-feature-card-height="equal_height"] {
-    align-items: stretch;
+.block-feature-grid.block-feature-grid--custom-layout .block-grid[data-feature-card-height="equal_height"] > .block-card {
+    /* Stretch only the cards, using the tallest content in each wrapped row. */
+    align-self: stretch;
 }
 
 .block-feature-grid.block-feature-grid--custom-layout .block-grid[data-feature-card-height="auto"] {

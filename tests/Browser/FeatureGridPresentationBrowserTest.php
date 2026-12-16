@@ -117,9 +117,11 @@ class FeatureGridPresentationBrowserTest extends TestCase
             'settings' => ['variant' => 'horizontal_cards', 'show_numbers' => true, 'columns_desktop' => 4, 'columns_tablet' => 2, 'columns_mobile' => 1]];
         $body = '<div id="legacy">'.$this->render($base).'</div>';
         foreach (['right', 'center', 'left'] as $alignment) {
-            $data = $base;
-            $data['settings'] += ['heading_alignment' => $alignment, 'icon_size' => 40, 'icon_number_layout' => 'row', 'card_height' => 'auto', 'gap' => 24, 'card_padding' => 24];
-            $body .= '<div data-align="'.$alignment.'">'.$this->render($data).'</div>';
+            foreach (['auto', 'equal_height'] as $height) {
+                $data = $base;
+                $data['settings'] += ['heading_alignment' => $alignment, 'icon_size' => 40, 'icon_number_layout' => 'row', 'card_height' => $height, 'gap' => 24, 'card_padding' => 24];
+                $body .= '<div data-align="'.$alignment.'" data-height="'.$height.'">'.$this->render($data).'</div>';
+            }
         }
         $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);
         $css = file_get_contents(public_path('build/'.$manifest['resources/css/app.css']['file']));
@@ -145,7 +147,30 @@ class FeatureGridPresentationBrowserTest extends TestCase
         const columns=cards.filter(card=>Math.abs(card.getBoundingClientRect().top-first.top)<1).length;
         const expected=innerWidth>900?4:(innerWidth>560?2:1);
         if(columns!==expected) errors.push('columns '+columns);
-        if(cards[1].getBoundingClientRect().height<=first.height+1) errors.push('content height');
+        if(fixture.dataset.height==='auto') {
+            if(cards[1].getBoundingClientRect().height<=first.height+1) errors.push('content height');
+        } else {
+            const natural=[...document.querySelector(`[data-align="${fixture.dataset.align}"][data-height="auto"]`).querySelectorAll('article')];
+            const rows=[];
+            cards.forEach((card,index)=>{
+                const box=card.getBoundingClientRect();
+                let row=rows.find(row=>Math.abs(row.top-box.top)<1);
+                if(!row) rows.push(row={top:box.top,indices:[]});
+                row.indices.push(index);
+            });
+            for(const row of rows) {
+                const tallest=Math.max(...row.indices.map(index=>natural[index].getBoundingClientRect().height));
+                for(const index of row.indices) {
+                    if(Math.abs(cards[index].getBoundingClientRect().height-tallest)>1) errors.push('tallest card in same row');
+                }
+            }
+            for(let index=0;index<cards.length;index++) {
+                for(const selector of ['.feature-grid-card__media','h3','.block-card__description']) {
+                    const element=cards[index].querySelector(selector), original=natural[index].querySelector(selector);
+                    if(element && original && Math.abs((element.getBoundingClientRect().top-cards[index].getBoundingClientRect().top)-(original.getBoundingClientRect().top-natural[index].getBoundingClientRect().top))>1) errors.push('content position changed');
+                }
+            }
+        }
         for(const card of cards) {
             const icon=card.querySelector('.block-card__icon');
             const number=card.querySelector('.feature-grid-card__number');
