@@ -37,14 +37,10 @@ final class CustomHtmlBlock extends AbstractBlock
 
     public function filamentSchema(string $context): array
     {
-        // Supply missing publication metadata for legacy flat documents on load.
-        // Preserve supplied values so publication validation still rejects invalid ones.
         return [
             Hidden::make('block_id'),
-            Hidden::make('schema_version')->default($this->version())
-                ->afterStateHydrated(static fn (Hidden $component, $state) => $state === null ? $component->state(1) : null),
-            Hidden::make('template')->default($this->defaultTemplate())
-                ->afterStateHydrated(static fn (Hidden $component, $state) => $state === null ? $component->state('default') : null),
+            $this->metadataField('schema_version', $this->version()),
+            $this->metadataField('template', $this->defaultTemplate()),
             Textarea::make('code')
                 ->label(__('Code'))
                 ->rows(18)
@@ -52,5 +48,21 @@ final class CustomHtmlBlock extends AbstractBlock
                 ->helperText(__('Trusted admins only. This code is rendered raw and can include HTML, CSS, and JavaScript.'))
                 ->columnSpanFull(),
         ];
+    }
+
+    private function metadataField(string $name, int|string $default): Hidden
+    {
+        $fillMissing = static function (Hidden $component, mixed $state): void {
+            if ($state === null) {
+                $component->state($component->getDefaultState());
+            }
+        };
+
+        // Filament fill hooks do not run when Livewire restores an existing
+        // snapshot. Initialize absent/blank legacy metadata at both boundaries.
+        // Non-empty unsupported values remain subject to publication validation.
+        return Hidden::make($name)->default($default)
+            ->afterStateHydrated($fillMissing)
+            ->beforeStateDehydrated($fillMissing);
     }
 }
