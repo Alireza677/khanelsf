@@ -517,7 +517,8 @@ class TemplateResource extends Resource
         ));
 
         $blocks = [
-            ...$registry->filamentBlocks($registeredKeys, HeroBlock::CONTEXT_TEMPLATE),
+            // Custom code retains its existing position at the end of the picker.
+            ...$registry->filamentBlocks(array_values(array_diff($registeredKeys, ['custom_html'])), HeroBlock::CONTEXT_TEMPLATE),
             TemplateBlock::make('gallery')
                 ->label(__('Static: Gallery'))
                 ->schema(static::sectionFields([
@@ -811,17 +812,7 @@ class TemplateResource extends Resource
                         ->content(__('Only renders on product single templates. It is hidden safely in other contexts.'))
                         ->columnSpanFull(),
                 ]),
-            TemplateBlock::make('custom_html')
-                ->label(__('Trusted: Custom HTML / CSS / JS'))
-                ->icon('heroicon-o-code-bracket-square')
-                ->schema([
-                    Forms\Components\Textarea::make('code')
-                        ->label(__('Code'))
-                        ->rows(18)
-                        ->required()
-                        ->helperText(__('Trusted admins only. This code is rendered raw and can include HTML, CSS, and JavaScript.'))
-                        ->columnSpanFull(),
-                ]),
+            $registry->find('custom_html')->filamentBlock(HeroBlock::CONTEXT_TEMPLATE),
         ];
 
         $available = $registry->filterForTemplate($blocks, $target);

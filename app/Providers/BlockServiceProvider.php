@@ -8,6 +8,7 @@ use App\CMS\Blocks\BusinessNetwork\BusinessNetworkRuntime;
 use App\CMS\Blocks\ContentTabs\ContentTabsBlock;
 use App\CMS\Blocks\ContentTabs\ContentTabsRuntime;
 use App\CMS\Blocks\CTA\CTABlock;
+use App\CMS\Blocks\CustomHtml\CustomHtmlBlock;
 use App\CMS\Blocks\Faq\FaqBlock;
 use App\CMS\Blocks\Faq\FaqRuntime;
 use App\CMS\Blocks\FeatureGrid\FeatureGridBlock;
@@ -101,6 +102,7 @@ class BlockServiceProvider extends ServiceProvider
                 'service_projects' => ServiceProjectsBlock::class,
                 'service_gallery' => ServiceGalleryBlock::class,
                 'related_services' => RelatedServicesBlock::class,
+                'custom_html' => CustomHtmlBlock::class,
             ],
         ));
     }
