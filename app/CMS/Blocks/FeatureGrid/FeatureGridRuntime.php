@@ -31,12 +31,17 @@ final class FeatureGridRuntime
     ): array {
         $grid = $this->normalizer->normalize($data);
         $content = $grid['content'];
-        $settings = $grid['settings'];
+        $settings = FeatureGridDesignPresets::resolve($grid['settings']);
+        $preset = FeatureGridDesignPresets::find($settings['design_preset'] ?? null);
         $layout = $this->layout($settings, $context);
         $dynamic = $content['items_mode'] === 'dynamic';
         $items = $dynamic
             ? $this->dynamicItems($content, $settings)
             : $this->videos->resolve($content['items'], $preview);
+        if ($preset !== null) {
+            // Per-item legacy paint is presentation, not content. Keep stored items intact.
+            $items = array_map(fn (array $item): array => [...$item, 'card_background' => 'default'], $items);
+        }
         $images = [];
         foreach ($items as $index => $item) {
             if (($item['media_type'] ?? 'image') === 'video' || empty($item['media_id'])) {
@@ -75,6 +80,7 @@ final class FeatureGridRuntime
         }
 
         return [
+            'design_preset' => $preset['id'] ?? null,
             'block_id' => $grid['block_id'],
             'content' => $content,
             'settings' => $settings,
@@ -104,7 +110,8 @@ final class FeatureGridRuntime
 
         // A single optional presentation path serves every source and variant.
         // Product cards retain their four-column desktop default when opting in.
-        $productList = ! empty($context['isProductStandard']) && $settings['variant'] === 'icon_list';
+        $productList = ! empty($context['isProductStandard']) && $settings['variant'] === 'icon_list'
+            && empty($settings['design_preset']);
         if ($custom) {
             $defaults = [$productList ? 4 : ($newVariant || $settings['variant'] === 'icon_list' ? 2 : 3), 2, 1];
             foreach (['desktop', 'tablet', 'mobile'] as $index => $device) {

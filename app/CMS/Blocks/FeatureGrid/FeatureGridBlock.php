@@ -74,10 +74,20 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
         $this->guardContext($context);
         $page = $context === HeroBlock::CONTEXT_PAGE;
 
-        return [
+        $fields = [
             Forms\Components\Hidden::make('block_id'),
             Forms\Components\Hidden::make('schema_version')->default($this->version()),
             Forms\Components\Hidden::make('template')->default($this->defaultTemplate()),
+            Forms\Components\Radio::make('settings.design_preset')
+                ->label('طرح آماده')
+                ->view('filament.forms.components.feature-grid-design-presets')
+                ->options(FeatureGridDesignPresets::options())
+                ->afterStateHydrated(fn (Forms\Components\Radio $component, mixed $state) => $component->state($state ?? ''))
+                ->live()
+                ->nullable()
+                ->in(array_keys(FeatureGridDesignPresets::options()))
+                ->helperText('با انتخاب طرح، فقط نمایش تغییر می‌کند؛ محتوا و تنظیمات دستی حفظ می‌شوند.')
+                ->columnSpanFull(),
             Forms\Components\Select::make('settings.variant')
                 ->label($page ? 'قالب' : __('Variant'))
                 ->options($page
@@ -161,6 +171,18 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->dehydratedWhenHidden()
                 ->visible(fn (Get $get): bool => ($get('content.items_mode') ?? 'static') === 'static'),
         ];
+
+        $designFields = array_map(fn (string $key): string => 'settings.'.$key, array_keys(FeatureGridDesignPresets::PRESENTATION_DEFAULTS));
+        foreach ($fields as $field) {
+            $name = method_exists($field, 'getName') ? $field->getName() : null;
+            $layout = $field instanceof Forms\Components\Section && $field->getHeading() === 'چیدمان واکنش‌گرا';
+            if ($layout || $name === 'bento_layout_note' || in_array($name, $designFields, true)) {
+                $field->hidden(fn (Get $get): bool => FeatureGridDesignPresets::find($get('settings.design_preset')) !== null)
+                    ->dehydratedWhenHidden();
+            }
+        }
+
+        return $fields;
     }
 
     public function normalize(array $data): array
@@ -282,7 +304,7 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
         return [
             Forms\Components\Select::make('card_background')->label('پس‌زمینه کارت')
                 ->options(['default' => 'پیش‌فرض', 'muted' => 'ملایم', 'dark' => 'تیره'])->default('default')
-                ->visible(fn (Get $get): bool => $get('../../../settings.variant') === 'bento_grid')
+                ->visible(fn (Get $get): bool => $get('../../../settings.variant') === 'bento_grid' && FeatureGridDesignPresets::find($get('../../../settings.design_preset')) === null)
                 ->dehydratedWhenHidden(),
             Forms\Components\Hidden::make('media_id'),
             Forms\Components\Select::make('media_type')->label($page ? 'نوع رسانه' : __('Media type'))
@@ -301,6 +323,8 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
             self::iconsaxIconPicker('icon', $page ? 'آیکن' : __('Icon'))
                 ->visible(fn (Get $get): bool => $get('media_type') !== 'video'),
             self::iconsaxIconSizeInput(label: $page ? 'اندازه آیکن' : __('Icon size'))
+                ->hidden(fn (Get $get): bool => FeatureGridDesignPresets::find($get('../../../settings.design_preset')) !== null)
+                ->dehydratedWhenHidden()
                 ->visible(fn (Get $get): bool => $get('media_type') !== 'video'),
             Forms\Components\ViewField::make('image')
                 ->label($page ? 'تصویر' : __('Image'))

@@ -10,12 +10,14 @@
 <section data-feature-grid-section @class([
     'content-block',
     'block-feature-grid',
+    'block-feature-grid--modern-icon-list' => ($grid['design_preset'] ?? null) === 'modern_icon_list',
     'block-feature-grid--custom-layout' => $grid['custom_layout'],
     'block-feature-grid--icon-list' => $settings['variant'] === 'icon_list',
     'block-feature-grid--horizontal-cards' => $settings['variant'] === 'horizontal_cards',
     'block-feature-grid--bento-grid' => $settings['variant'] === 'bento_grid',
     "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default',
-]) @if ($settings['heading_alignment'] !== null) data-feature-heading-alignment="{{ $settings['heading_alignment'] }}" @endif
+]) @if (! empty($grid['design_preset'])) data-feature-design-preset="{{ $grid['design_preset'] }}" @endif
+    @if ($settings['heading_alignment'] !== null) data-feature-heading-alignment="{{ $settings['heading_alignment'] }}" @endif
     @if ($settings['icon_size'] !== null) data-feature-icon-size @endif
     @if ($settings['card_background_color'] !== null) data-feature-card-background @endif
     @if ($settings['number_size'] !== null) data-feature-number-size @endif

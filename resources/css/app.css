@@ -7,6 +7,7 @@
 @import './components/feature-grid-videos.css';
 @import './components/checkout-auth.css';
 @import './components/product-standard.css';
+@import './components/feature-grid-presets.css';
 
 @tailwind base;
 @tailwind components;

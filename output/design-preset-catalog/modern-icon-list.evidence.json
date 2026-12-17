@@ -1,0 +1,501 @@
+{
+    "label": "Modern Icon List",
+    "catalogue_only": true,
+    "registered_variant": false,
+    "base_variant": "icon_list",
+    "base_renderer_output": "html/icon_list.html",
+    "preview_css": "modern-icon-list.css",
+    "preview_css_sha256": "ec214fa4d4f5e633afac6606e1d0d6650958ff25b630326e6fe56b29ba232913",
+    "block_json": "json/modern_icon_list.json",
+    "content_and_actions_unchanged": true,
+    "note": "The JSON alone retains the original icon_list appearance. The new appearance requires catalogue-only CSS; no application integration exists.",
+    "html": {
+        "rtl": "html/modern_icon_list.html",
+        "ltr": "html/modern_icon_list-ltr.html"
+    },
+    "measurements": {
+        "rtl": {
+            "1440": {
+                "screenshot": "images/modern_icon_list-1440.png",
+                "observed": {
+                    "direction": "rtl",
+                    "videoPlayerInitialized": true,
+                    "width": 1440,
+                    "height": 707,
+                    "columns": 2,
+                    "overflow": false,
+                    "cards": [
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        }
+                    ]
+                },
+                "media_action_geometry_probe": {
+                    "overflowCards": 0,
+                    "imageWidth": 96,
+                    "videoWidth": 96,
+                    "formAction": "#",
+                    "formButtonPresent": true,
+                    "videoHookPresent": true
+                },
+                "theme_probe": {
+                    "iconColor": "rgb(15, 118, 110)",
+                    "iconBackground": "color(srgb 0.890314 0.933804 0.938118)",
+                    "titleFont": "Arial, sans-serif"
+                }
+            },
+            "390": {
+                "screenshot": "images/modern_icon_list-390.png",
+                "observed": {
+                    "direction": "rtl",
+                    "videoPlayerInitialized": true,
+                    "width": 390,
+                    "height": 1096,
+                    "columns": 1,
+                    "overflow": false,
+                    "cards": [
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"←\""
+                        }
+                    ]
+                },
+                "media_action_geometry_probe": {
+                    "overflowCards": 0,
+                    "imageWidth": 72,
+                    "videoWidth": 72,
+                    "formAction": "#",
+                    "formButtonPresent": true,
+                    "videoHookPresent": true
+                },
+                "theme_probe": {
+                    "iconColor": "rgb(15, 118, 110)",
+                    "iconBackground": "color(srgb 0.890314 0.933804 0.938118)",
+                    "titleFont": "Arial, sans-serif"
+                }
+            }
+        },
+        "ltr": {
+            "1440": {
+                "screenshot": "images/modern_icon_list-1440-ltr.png",
+                "observed": {
+                    "direction": "ltr",
+                    "videoPlayerInitialized": true,
+                    "width": 1440,
+                    "height": 707,
+                    "columns": 2,
+                    "overflow": false,
+                    "cards": [
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "20px",
+                            "descriptionSize": "16px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        }
+                    ]
+                },
+                "media_action_geometry_probe": {
+                    "overflowCards": 0,
+                    "imageWidth": 96,
+                    "videoWidth": 96,
+                    "formAction": "#",
+                    "formButtonPresent": true,
+                    "videoHookPresent": true
+                },
+                "theme_probe": {
+                    "iconColor": "rgb(15, 118, 110)",
+                    "iconBackground": "color(srgb 0.890314 0.933804 0.938118)",
+                    "titleFont": "Arial, sans-serif"
+                }
+            },
+            "390": {
+                "screenshot": "images/modern_icon_list-390-ltr.png",
+                "observed": {
+                    "direction": "ltr",
+                    "videoPlayerInitialized": true,
+                    "width": 390,
+                    "height": 1096,
+                    "columns": 1,
+                    "overflow": false,
+                    "cards": [
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        },
+                        {
+                            "iconWidth": 48,
+                            "iconHeight": 48,
+                            "iconBackground": "color(srgb 0.898078 0.927098 0.982235)",
+                            "iconColor": "rgb(37, 99, 235)",
+                            "gap": 16,
+                            "titleAlignment": "start",
+                            "descriptionAlignment": "start",
+                            "titleSize": "18px",
+                            "descriptionSize": "15px",
+                            "shadow": "none",
+                            "background": "rgba(0, 0, 0, 0)",
+                            "borders": [
+                                "0px",
+                                "0px",
+                                "0px",
+                                "1px"
+                            ],
+                            "font": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                            "href": "#",
+                            "actionArrow": "\"→\""
+                        }
+                    ]
+                },
+                "media_action_geometry_probe": {
+                    "overflowCards": 0,
+                    "imageWidth": 72,
+                    "videoWidth": 72,
+                    "formAction": "#",
+                    "formButtonPresent": true,
+                    "videoHookPresent": true
+                },
+                "theme_probe": {
+                    "iconColor": "rgb(15, 118, 110)",
+                    "iconBackground": "color(srgb 0.890314 0.933804 0.938118)",
+                    "titleFont": "Arial, sans-serif"
+                }
+            }
+        }
+    },
+    "protected_sample_sha256": {
+        "html/default.html": "f691ee49e3bb0c962b4abe0943e6b61ed637636bd4d5769c62a8444e351789c9",
+        "json/default.json": "162910fdc3c5fe001fd2a1b41aa33f20ce7cf24b2fb6f9c643e4a2a4b3b68a70",
+        "images/default-1440.png": "3ac83a61303ff19fbaf44504dd2585b8b3ad82af6ca9eac62452588490867145",
+        "images/default-390.png": "162be987180d0c835c9fc3036454b4ab2b403e27fb7fe01e9f6aa0eef7ed81f4",
+        "html/horizontal_cards.html": "ae9e4076afe3d36544bdd4ab1953cceb3fadfe34ce0662bf353f962fc62c5484",
+        "json/horizontal_cards.json": "b547209a6d8e5a6279d33d77391b012cc6d5956834d30353d8d7c8dac33be1da",
+        "images/horizontal_cards-1440.png": "06848759594fec18cc0c3866b08e0d3a114f6e5f1f69bc4422b6d97bf003dd4a",
+        "images/horizontal_cards-390.png": "21abe3425b739938ac1ab833c9dc20eaedae7b6672985cb809cab9deb8a96048",
+        "html/bento_grid.html": "0b535a2e6362bd6c23961bfb437848477d083c7750df98d4a95fe9bef8f217bf",
+        "json/bento_grid.json": "e5df2ffde74256dc3660818c86588f0591fff40867b133cfd9fa7e7cf8d5759a",
+        "images/bento_grid-1440.png": "28587539c5375ac82b82569d34f3d723c07a9f10b596ee380f3378d25064f9dd",
+        "images/bento_grid-390.png": "7c55f6513d77a01d2cf0fd3d92f1f046e2f098069cce55cd18ca36a393cbd2fe",
+        "html/feature_cards.html": "0d47df41b43791ef2e0caaaa6813f32ef1f3f7afed1ba4255ddd6e6103f3d973",
+        "json/feature_cards.json": "7d5e1d51e385e8a22f622545deb88ff9d83a67f1d49414ff39fb788226dfa546",
+        "images/feature_cards-1440.png": "f4aa55482084a239b6bdb229c0a4d1241432c6ca4599ab550dc2ed1a6ef72ef1",
+        "images/feature_cards-390.png": "c94352f0d8120d6bfd984218e1f4a145cd9af3ec45fe1ce6cc103b8b6a2d0fec",
+        "html/process_cards.html": "c2d041eebe877fcc43f8719fe5116b90fe841c94356d9f747c296234acc7b152",
+        "json/process_cards.json": "74df1cee00174fc6bfdfd0ce74a87cf6189380ea66a79e95b2b77063cd376c15",
+        "images/process_cards-1440.png": "36ceac96298239630e9cb60f71414cf81deffd5bf526bcf1eba2fc5bf75ed09a",
+        "images/process_cards-390.png": "24348a6cca74ad265d05a7d249db4f5df54d27b37ea0929fb1f24f07ba138de2"
+    },
+    "protected_samples_unchanged": true
+}

@@ -1,0 +1,601 @@
+{
+    "database": "sqlite :memory:",
+    "migrations": false,
+    "render_queries": 0,
+    "css_source": "public/build/assets/app-CYHLpDZl.css",
+    "css_sha256": "8ce39b8bd4c21b666f2ca081b99be67f5eede7a1495368daab02b69af1add320",
+    "renderer": "resources/views/partials/blocks/feature_grid.blade.php",
+    "theme_variables": {
+        "--theme-primary": "#2563eb",
+        "--theme-primary-hover": "#1d4ed8",
+        "--theme-secondary": "#111827",
+        "--theme-accent": "#0f766e",
+        "--theme-text": "#1f2937",
+        "--theme-link": "#2563eb",
+        "--theme-heading": "#111827",
+        "--theme-background": "#f8fafc",
+        "--theme-button-radius": "10px",
+        "--theme-container-width": "1200px",
+        "--theme-font-family": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "--theme-base-font-size": "16px",
+        "--theme-h1-font-size": "24px",
+        "--theme-h2-font-size": "22px",
+        "--theme-h3-font-size": "20px",
+        "--theme-h4-font-size": "18px",
+        "--theme-button-font-size": "16px",
+        "--theme-base-font-size-mobile": "15px",
+        "--theme-h1-font-size-mobile": "22px",
+        "--theme-h2-font-size-mobile": "20px",
+        "--theme-h3-font-size-mobile": "18px",
+        "--theme-h4-font-size-mobile": "16px",
+        "--theme-button-font-size-mobile": "15px",
+        "--theme-button-radius-mobile": "10px",
+        "--theme-container-width-mobile": "343px"
+    },
+    "samples": {
+        "default": {
+            "label": "کارت‌های پیش‌فرض",
+            "base_variant": "default",
+            "input_settings": {
+                "variant": "default"
+            },
+            "normalized_settings": {
+                "variant": "default",
+                "show_numbers": false,
+                "icon_number_layout": "stacked",
+                "icon_size": null,
+                "card_background_color": null,
+                "number_size": null,
+                "number_color": null,
+                "number_background_color": null,
+                "cta_style": null,
+                "cta_separator": false,
+                "cta_position": null,
+                "heading_alignment": null,
+                "eyebrow": null,
+                "heading_tag": "h2",
+                "section_background": "default",
+                "alignment": "center",
+                "columns_desktop": null,
+                "columns_tablet": null,
+                "columns_mobile": null,
+                "card_height": null,
+                "incomplete_row_alignment": null,
+                "gap": null,
+                "card_padding": null,
+                "dynamic_rows": 1,
+                "video_limit": 6,
+                "dynamic_columns": 3,
+                "dynamic_grid_width": 1180,
+                "dynamic_item_width": 280
+            },
+            "html": "html/default.html",
+            "json": "json/default.json",
+            "screenshots": {
+                "1440": {
+                    "path": "images/default-1440.png",
+                    "observed": {
+                        "width": 1440,
+                        "height": 847,
+                        "cards": 4,
+                        "columns": 3,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "20px",
+                        "cardHeights": [
+                            281,
+                            281,
+                            281,
+                            281
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                },
+                "390": {
+                    "path": "images/default-390.png",
+                    "observed": {
+                        "width": 390,
+                        "height": 1423,
+                        "cards": 4,
+                        "columns": 1,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "18px",
+                        "cardHeights": [
+                            272,
+                            272,
+                            272,
+                            272
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                }
+            }
+        },
+        "icon_list": {
+            "label": "لیست ساده آیکن",
+            "base_variant": "icon_list",
+            "input_settings": {
+                "variant": "icon_list"
+            },
+            "normalized_settings": {
+                "variant": "icon_list",
+                "show_numbers": false,
+                "icon_number_layout": "stacked",
+                "icon_size": null,
+                "card_background_color": null,
+                "number_size": null,
+                "number_color": null,
+                "number_background_color": null,
+                "cta_style": null,
+                "cta_separator": false,
+                "cta_position": null,
+                "heading_alignment": null,
+                "eyebrow": null,
+                "heading_tag": "h2",
+                "section_background": "default",
+                "alignment": "center",
+                "columns_desktop": null,
+                "columns_tablet": null,
+                "columns_mobile": null,
+                "card_height": null,
+                "incomplete_row_alignment": null,
+                "gap": null,
+                "card_padding": null,
+                "dynamic_rows": 1,
+                "video_limit": 6,
+                "dynamic_columns": 3,
+                "dynamic_grid_width": 1180,
+                "dynamic_item_width": 280
+            },
+            "html": "html/icon_list.html",
+            "json": "json/icon_list.json",
+            "screenshots": {
+                "1440": {
+                    "path": "images/icon_list-1440.png",
+                    "observed": {
+                        "width": 1440,
+                        "height": 665,
+                        "cards": 4,
+                        "columns": 2,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "20px",
+                        "cardHeights": [
+                            203,
+                            203,
+                            178,
+                            178
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                },
+                "390": {
+                    "path": "images/icon_list-390.png",
+                    "observed": {
+                        "width": 390,
+                        "height": 1111,
+                        "cards": 4,
+                        "columns": 1,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "18px",
+                        "cardHeights": [
+                            194,
+                            194,
+                            194,
+                            194
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                }
+            }
+        },
+        "horizontal_cards": {
+            "label": "کارت‌های افقی",
+            "base_variant": "horizontal_cards",
+            "input_settings": {
+                "variant": "horizontal_cards"
+            },
+            "normalized_settings": {
+                "variant": "horizontal_cards",
+                "show_numbers": false,
+                "icon_number_layout": "stacked",
+                "icon_size": null,
+                "card_background_color": null,
+                "number_size": null,
+                "number_color": null,
+                "number_background_color": null,
+                "cta_style": null,
+                "cta_separator": false,
+                "cta_position": null,
+                "heading_alignment": null,
+                "eyebrow": null,
+                "heading_tag": "h2",
+                "section_background": "default",
+                "alignment": "center",
+                "columns_desktop": null,
+                "columns_tablet": null,
+                "columns_mobile": null,
+                "card_height": null,
+                "incomplete_row_alignment": null,
+                "gap": null,
+                "card_padding": null,
+                "dynamic_rows": 1,
+                "video_limit": 6,
+                "dynamic_columns": 3,
+                "dynamic_grid_width": 1180,
+                "dynamic_item_width": 280
+            },
+            "html": "html/horizontal_cards.html",
+            "json": "json/horizontal_cards.json",
+            "screenshots": {
+                "1440": {
+                    "path": "images/horizontal_cards-1440.png",
+                    "observed": {
+                        "width": 1440,
+                        "height": 687,
+                        "cards": 4,
+                        "columns": 2,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "20px",
+                        "cardHeights": [
+                            201,
+                            201,
+                            201,
+                            201
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                },
+                "390": {
+                    "path": "images/horizontal_cards-390.png",
+                    "observed": {
+                        "width": 390,
+                        "height": 1169,
+                        "cards": 4,
+                        "columns": 1,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "18px",
+                        "cardHeights": [
+                            194,
+                            222,
+                            194,
+                            222
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                }
+            }
+        },
+        "bento_grid": {
+            "label": "شبکه نامتقارن",
+            "base_variant": "bento_grid",
+            "input_settings": {
+                "variant": "bento_grid"
+            },
+            "normalized_settings": {
+                "variant": "bento_grid",
+                "show_numbers": false,
+                "icon_number_layout": "stacked",
+                "icon_size": null,
+                "card_background_color": null,
+                "number_size": null,
+                "number_color": null,
+                "number_background_color": null,
+                "cta_style": null,
+                "cta_separator": false,
+                "cta_position": null,
+                "heading_alignment": null,
+                "eyebrow": null,
+                "heading_tag": "h2",
+                "section_background": "default",
+                "alignment": "center",
+                "columns_desktop": null,
+                "columns_tablet": null,
+                "columns_mobile": null,
+                "card_height": null,
+                "incomplete_row_alignment": null,
+                "gap": null,
+                "card_padding": null,
+                "dynamic_rows": 1,
+                "video_limit": 6,
+                "dynamic_columns": 3,
+                "dynamic_grid_width": 1180,
+                "dynamic_item_width": 280
+            },
+            "html": "html/bento_grid.html",
+            "json": "json/bento_grid.json",
+            "screenshots": {
+                "1440": {
+                    "path": "images/bento_grid-1440.png",
+                    "observed": {
+                        "width": 1440,
+                        "height": 810,
+                        "cards": 4,
+                        "columns": 2,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "20px",
+                        "cardHeights": [
+                            263,
+                            263,
+                            263,
+                            263
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                },
+                "390": {
+                    "path": "images/bento_grid-390.png",
+                    "observed": {
+                        "width": 390,
+                        "height": 1358,
+                        "cards": 4,
+                        "columns": 1,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "18px",
+                        "cardHeights": [
+                            255,
+                            255,
+                            255,
+                            255
+                        ],
+                        "textLinks": 0,
+                        "separators": 0
+                    }
+                }
+            }
+        },
+        "feature_cards": {
+            "label": "Feature Cards — ترکیب تنظیمات موجود",
+            "base_variant": "default",
+            "input_settings": {
+                "variant": "default",
+                "heading_alignment": "center",
+                "icon_size": 32,
+                "columns_desktop": 2,
+                "columns_tablet": 2,
+                "columns_mobile": 1,
+                "card_height": "equal_height",
+                "incomplete_row_alignment": "center",
+                "gap": 24,
+                "card_padding": 24,
+                "card_background_color": "#ffffff",
+                "cta_style": "text_link",
+                "cta_separator": true,
+                "cta_position": "bottom"
+            },
+            "normalized_settings": {
+                "variant": "default",
+                "show_numbers": false,
+                "icon_number_layout": "stacked",
+                "icon_size": 32,
+                "card_background_color": "#ffffff",
+                "number_size": null,
+                "number_color": null,
+                "number_background_color": null,
+                "cta_style": "text_link",
+                "cta_separator": true,
+                "cta_position": "bottom",
+                "heading_alignment": "center",
+                "eyebrow": null,
+                "heading_tag": "h2",
+                "section_background": "default",
+                "alignment": "center",
+                "columns_desktop": 2,
+                "columns_tablet": 2,
+                "columns_mobile": 1,
+                "card_height": "equal_height",
+                "incomplete_row_alignment": "center",
+                "gap": 24,
+                "card_padding": 24,
+                "dynamic_rows": 1,
+                "video_limit": 6,
+                "dynamic_columns": 3,
+                "dynamic_grid_width": 1180,
+                "dynamic_item_width": 280
+            },
+            "html": "html/feature_cards.html",
+            "json": "json/feature_cards.json",
+            "screenshots": {
+                "1440": {
+                    "path": "images/feature_cards-1440.png",
+                    "observed": {
+                        "width": 1440,
+                        "height": 778,
+                        "cards": 4,
+                        "columns": 2,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "20px",
+                        "cardHeights": [
+                            256,
+                            256,
+                            230,
+                            230
+                        ],
+                        "textLinks": 4,
+                        "separators": 4
+                    }
+                },
+                "390": {
+                    "path": "images/feature_cards-390.png",
+                    "observed": {
+                        "width": 390,
+                        "height": 1352,
+                        "cards": 4,
+                        "columns": 1,
+                        "numbers": [],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "18px",
+                        "cardHeights": [
+                            248,
+                            248,
+                            248,
+                            248
+                        ],
+                        "textLinks": 4,
+                        "separators": 4
+                    }
+                }
+            }
+        },
+        "process_cards": {
+            "label": "Process Cards — ترکیب تنظیمات موجود",
+            "base_variant": "horizontal_cards",
+            "input_settings": {
+                "variant": "horizontal_cards",
+                "heading_alignment": "center",
+                "icon_size": 32,
+                "columns_desktop": 2,
+                "columns_tablet": 2,
+                "columns_mobile": 1,
+                "card_height": "equal_height",
+                "incomplete_row_alignment": "center",
+                "gap": 24,
+                "card_padding": 24,
+                "card_background_color": "#f8fafc",
+                "show_numbers": true,
+                "icon_number_layout": "row",
+                "number_size": 48,
+                "number_color": "#64748b",
+                "number_background_color": "transparent",
+                "cta_style": "text_link",
+                "cta_separator": true,
+                "cta_position": "bottom"
+            },
+            "normalized_settings": {
+                "variant": "horizontal_cards",
+                "show_numbers": true,
+                "icon_number_layout": "row",
+                "icon_size": 32,
+                "card_background_color": "#f8fafc",
+                "number_size": 48,
+                "number_color": "#64748b",
+                "number_background_color": "transparent",
+                "cta_style": "text_link",
+                "cta_separator": true,
+                "cta_position": "bottom",
+                "heading_alignment": "center",
+                "eyebrow": null,
+                "heading_tag": "h2",
+                "section_background": "default",
+                "alignment": "center",
+                "columns_desktop": 2,
+                "columns_tablet": 2,
+                "columns_mobile": 1,
+                "card_height": "equal_height",
+                "incomplete_row_alignment": "center",
+                "gap": 24,
+                "card_padding": 24,
+                "dynamic_rows": 1,
+                "video_limit": 6,
+                "dynamic_columns": 3,
+                "dynamic_grid_width": 1180,
+                "dynamic_item_width": 280
+            },
+            "html": "html/process_cards.html",
+            "json": "json/process_cards.json",
+            "screenshots": {
+                "1440": {
+                    "path": "images/process_cards-1440.png",
+                    "observed": {
+                        "width": 1440,
+                        "height": 850,
+                        "cards": 4,
+                        "columns": 2,
+                        "numbers": [
+                            "1",
+                            "2",
+                            "3",
+                            "4"
+                        ],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "20px",
+                        "cardHeights": [
+                            293,
+                            293,
+                            264,
+                            264
+                        ],
+                        "textLinks": 4,
+                        "separators": 4
+                    }
+                },
+                "390": {
+                    "path": "images/process_cards-390.png",
+                    "observed": {
+                        "width": 390,
+                        "height": 1500,
+                        "cards": 4,
+                        "columns": 1,
+                        "numbers": [
+                            "1",
+                            "2",
+                            "3",
+                            "4"
+                        ],
+                        "links": 4,
+                        "overflow": false,
+                        "fonts": "loaded",
+                        "headingFont": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                        "titleSize": "18px",
+                        "cardHeights": [
+                            285,
+                            285,
+                            285,
+                            285
+                        ],
+                        "textLinks": 4,
+                        "separators": 4
+                    }
+                }
+            }
+        }
+    },
+    "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+}

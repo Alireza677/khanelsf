@@ -1,0 +1,51 @@
+{
+    "section_title": "از ایده تا نتیجه",
+    "section_description": "<p>چهار گام روشن برای سامان‌دهی یک کار؛ محتوای یکسان برای مقایسه طرح‌ها.</p>",
+    "items_mode": "static",
+    "items": [
+        {
+            "title": "شناخت نیاز",
+            "icon": "icon-search-normal",
+            "description": "<p>هدف را روشن کنید و اطلاعات مورد نیاز را در یک جای مشخص گردآوری کنید.</p>",
+            "icon_size": 32,
+            "button_label": "جزئیات بیشتر",
+            "action": {
+                "type": "custom_url",
+                "value": "#"
+            }
+        },
+        {
+            "title": "انتخاب مسیر",
+            "icon": "icon-map",
+            "description": "<p>گزینه‌ها را کنار هم بگذارید و با توجه به زمان و امکانات، مسیر مناسب را انتخاب کنید.</p>",
+            "icon_size": 32,
+            "button_label": "جزئیات بیشتر",
+            "action": {
+                "type": "custom_url",
+                "value": "#"
+            }
+        },
+        {
+            "title": "انجام کار",
+            "icon": "icon-task-square",
+            "description": "<p>کار را به گام‌های کوچک تقسیم کنید و پیشرفت هر گام را به‌سادگی دنبال کنید.</p>",
+            "icon_size": 32,
+            "button_label": "جزئیات بیشتر",
+            "action": {
+                "type": "custom_url",
+                "value": "#"
+            }
+        },
+        {
+            "title": "بررسی نتیجه",
+            "icon": "icon-chart-2",
+            "description": "<p>نتیجه را با هدف اولیه بسنجید و نکته‌های آموخته‌شده را برای ادامه ثبت کنید.</p>",
+            "icon_size": 32,
+            "button_label": "جزئیات بیشتر",
+            "action": {
+                "type": "custom_url",
+                "value": "#"
+            }
+        }
+    ]
+}

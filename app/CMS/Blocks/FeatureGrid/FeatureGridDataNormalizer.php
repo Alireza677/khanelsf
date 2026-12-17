@@ -45,6 +45,9 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                 'items' => $this->items($content['items'] ?? []),
             ],
             'settings' => [
+                // Omit absent/unknown IDs: legacy payloads retain their existing contract.
+                ...(FeatureGridDesignPresets::find($settings['design_preset'] ?? null)
+                    ? ['design_preset' => $settings['design_preset']] : []),
                 'variant' => in_array($settings['variant'] ?? null, self::VARIANTS, true)
                     ? $settings['variant']
                     : 'default',
