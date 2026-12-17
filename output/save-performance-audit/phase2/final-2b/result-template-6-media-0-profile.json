@@ -1,0 +1,584 @@
+{
+    "editor": "template",
+    "blocks": 6,
+    "mode": "media",
+    "library_count": 0,
+    "instrumented": true,
+    "total_http_ms": 1100.9159,
+    "query_count": 19,
+    "query_ms": 1.9200000000000004,
+    "request_json_bytes": 40945,
+    "response_json_bytes": 447478,
+    "html_bytes": 378474,
+    "snapshot_bytes": 35284,
+    "peak_memory_bytes": 167772160,
+    "metrics": {
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update": {
+            "count": 1,
+            "inclusive_ms": 1076.0386,
+            "self_ms": 2.711,
+            "outermost_ms": 1076.0386
+        },
+        "Filament\\Forms\\Concerns\\HasState::dehydrateState": {
+            "count": 93,
+            "inclusive_ms": 1054.8178,
+            "self_ms": 22.913899999999995,
+            "outermost_ms": 241.0455
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods": {
+            "count": 1,
+            "inclusive_ms": 519.2822,
+            "self_ms": 0.5419,
+            "outermost_ms": 519.2822
+        },
+        "Filament\\Resources\\Pages\\EditRecord::save": {
+            "count": 1,
+            "inclusive_ms": 518.7403,
+            "self_ms": 4.1233,
+            "outermost_ms": 518.7403
+        },
+        "Filament\\Forms\\Concerns\\HasState::getState": {
+            "count": 1,
+            "inclusive_ms": 498.1025,
+            "self_ms": 0.0473,
+            "outermost_ms": 498.1025
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render": {
+            "count": 1,
+            "inclusive_ms": 469.3413,
+            "self_ms": 417.2083,
+            "outermost_ms": 469.3413
+        },
+        "App\\Filament\\Forms\\BlockEditorForm::dehydrateState": {
+            "count": 1,
+            "inclusive_ms": 241.0514,
+            "self_ms": 0.0059,
+            "outermost_ms": 241.0514
+        },
+        "App\\Filament\\Forms\\BlockEditorForm::hasDehydratedComponent": {
+            "count": 89,
+            "inclusive_ms": 212.4196,
+            "self_ms": 203.1641999999999,
+            "outermost_ms": 212.4196
+        },
+        "Filament\\Forms\\Concerns\\CanBeValidated::validate": {
+            "count": 1,
+            "inclusive_ms": 180.2216,
+            "self_ms": 154.9567,
+            "outermost_ms": 180.2216
+        },
+        "App\\Filament\\Forms\\Components\\BlockSchemaPrototype::copy": {
+            "count": 4998,
+            "inclusive_ms": 127.54990000000011,
+            "self_ms": 74.69749999999988,
+            "outermost_ms": 74.6975
+        },
+        "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponentContainers": {
+            "count": 100,
+            "inclusive_ms": 121.3092999999999,
+            "self_ms": 4.9176,
+            "outermost_ms": 121.3092999999999
+        },
+        "Filament\\Forms\\Components\\Builder::getChildComponentContainers": {
+            "count": 12,
+            "inclusive_ms": 116.39169999999999,
+            "self_ms": 34.0449,
+            "outermost_ms": 116.39169999999999
+        },
+        "Filament\\Forms\\Concerns\\BelongsToModel::saveRelationships": {
+            "count": 84,
+            "inclusive_ms": 82.3344,
+            "self_ms": 18.217999999999996,
+            "outermost_ms": 23.7936
+        },
+        "Filament\\Forms\\Concerns\\HasState::mutateDehydratedState": {
+            "count": 84,
+            "inclusive_ms": 75.38380000000001,
+            "self_ms": 16.695699999999995,
+            "outermost_ms": 21.5619
+        },
+        "App\\Filament\\Forms\\Components\\BlockSchemaPrototype::getClone": {
+            "count": 97,
+            "inclusive_ms": 75.31869999999999,
+            "self_ms": 0.6211999999999998,
+            "outermost_ms": 75.31869999999999
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::updateProperties": {
+            "count": 1,
+            "inclusive_ms": 59.9555,
+            "self_ms": 2.7476,
+            "outermost_ms": 59.9555
+        },
+        "Filament\\Forms\\Concerns\\HasState::callBeforeStateDehydrated": {
+            "count": 84,
+            "inclusive_ms": 52.71469999999999,
+            "self_ms": 10.666699999999997,
+            "outermost_ms": 16.1255
+        },
+        "Filament\\Forms\\Concerns\\BelongsToModel::loadStateFromRelationships": {
+            "count": 93,
+            "inclusive_ms": 48.9315,
+            "self_ms": 9.785700000000002,
+            "outermost_ms": 15.3012
+        },
+        "App\\Filament\\Forms\\Components\\BlockBuilder::getBlock": {
+            "count": 84,
+            "inclusive_ms": 48.460600000000014,
+            "self_ms": 8.455200000000001,
+            "outermost_ms": 48.460600000000014
+        },
+        "App\\Filament\\Forms\\Components\\BlockBuilder::hasBlock": {
+            "count": 72,
+            "inclusive_ms": 42.46039999999999,
+            "self_ms": 29.124699999999997,
+            "outermost_ms": 42.46039999999999
+        },
+        "Filament\\Forms\\Components\\Builder::getBlocks": {
+            "count": 1,
+            "inclusive_ms": 35.4814,
+            "self_ms": 0.063,
+            "outermost_ms": 35.4814
+        },
+        "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents": {
+            "count": 1,
+            "inclusive_ms": 35.4184,
+            "self_ms": 0.1051,
+            "outermost_ms": 35.4184
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::fromSnapshot": {
+            "count": 1,
+            "inclusive_ms": 21.6716,
+            "self_ms": 0.8598,
+            "outermost_ms": 21.6716
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::hydrateProperties": {
+            "count": 1,
+            "inclusive_ms": 20.8118,
+            "self_ms": 20.8118,
+            "outermost_ms": 20.8118
+        },
+        "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate": {
+            "count": 1,
+            "inclusive_ms": 13.8191,
+            "self_ms": 2.4736,
+            "outermost_ms": 13.8191
+        },
+        "App\\Filament\\Resources\\TemplateResource::blockDefinitions": {
+            "count": 1,
+            "inclusive_ms": 13.3357,
+            "self_ms": 2.1345,
+            "outermost_ms": 13.3357
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::filamentBlocks": {
+            "count": 1,
+            "inclusive_ms": 9.198,
+            "self_ms": 0.059,
+            "outermost_ms": 9.198
+        },
+        "App\\CMS\\Blocks\\Support\\AbstractBlock::filamentBlock": {
+            "count": 8,
+            "inclusive_ms": 8.9236,
+            "self_ms": 8.9236,
+            "outermost_ms": 8.9236
+        },
+        "App\\Models\\Concerns\\GuardsBlockMediaReferences::save": {
+            "count": 1,
+            "inclusive_ms": 7.5067,
+            "self_ms": 7.5067,
+            "outermost_ms": 7.5067
+        },
+        "App\\Services\\Revisions\\RevisionService::recordTemplateSave": {
+            "count": 1,
+            "inclusive_ms": 3.8388,
+            "self_ms": 3.8388,
+            "outermost_ms": 3.8388
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::snapshot": {
+            "count": 1,
+            "inclusive_ms": 3.077,
+            "self_ms": 0.4519,
+            "outermost_ms": 3.077
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::find": {
+            "count": 109,
+            "inclusive_ms": 2.806000000000001,
+            "self_ms": 2.806000000000001,
+            "outermost_ms": 2.806000000000001
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::dehydrateProperties": {
+            "count": 1,
+            "inclusive_ms": 2.6251,
+            "self_ms": 2.6251,
+            "outermost_ms": 2.6251
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable": {
+            "count": 4,
+            "inclusive_ms": 2.0717000000000003,
+            "self_ms": 2.0717000000000003,
+            "outermost_ms": 2.0717000000000003
+        },
+        "App\\CMS\\Blocks\\BlockEditorSaveManager::prepare": {
+            "count": 1,
+            "inclusive_ms": 1.8913,
+            "self_ms": 0.0457,
+            "outermost_ms": 1.8913
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::templateKeys": {
+            "count": 1,
+            "inclusive_ms": 1.4114,
+            "self_ms": 0.5425,
+            "outermost_ms": 1.4114
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::selectedOptionLabel": {
+            "count": 2,
+            "inclusive_ms": 1.3542,
+            "self_ms": 1.3542,
+            "outermost_ms": 1.3542
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::validationMessage": {
+            "count": 6,
+            "inclusive_ms": 1.2225000000000001,
+            "self_ms": 0.1427,
+            "outermost_ms": 1.2225000000000001
+        },
+        "App\\CMS\\Blocks\\BlockEditorHydrator::hydrateV2": {
+            "count": 1,
+            "inclusive_ms": 1.1741,
+            "self_ms": 0.0534,
+            "outermost_ms": 1.1741
+        },
+        "App\\Filament\\Resources\\Concerns\\UsesMediaLibraryImages::mediaLibraryImageItems": {
+            "count": 1,
+            "inclusive_ms": 0.9969,
+            "self_ms": 0.7737,
+            "outermost_ms": 0.9969
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::filterForTemplate": {
+            "count": 2,
+            "inclusive_ms": 0.863,
+            "self_ms": 0.46749999999999997,
+            "outermost_ms": 0.863
+        },
+        "App\\CMS\\Blocks\\CTA\\CTABlock::filamentBlock": {
+            "count": 1,
+            "inclusive_ms": 0.8087,
+            "self_ms": 0.0143,
+            "outermost_ms": 0.8087
+        },
+        "App\\CMS\\Templates\\TemplatePublicationValidator::validate": {
+            "count": 1,
+            "inclusive_ms": 0.8041,
+            "self_ms": 0.1623,
+            "outermost_ms": 0.8041
+        },
+        "App\\CMS\\Blocks\\FeatureGrid\\FeatureGridBlock::normalize": {
+            "count": 6,
+            "inclusive_ms": 0.7021000000000001,
+            "self_ms": 0.0165,
+            "outermost_ms": 0.7021000000000001
+        },
+        "App\\CMS\\Blocks\\FeatureGrid\\FeatureGridDataNormalizer::normalize": {
+            "count": 6,
+            "inclusive_ms": 0.6856000000000001,
+            "self_ms": 0.6019,
+            "outermost_ms": 0.6856000000000001
+        },
+        "App\\CMS\\Blocks\\Hero\\HeroMediaResolver::resolveSourceId": {
+            "count": 2,
+            "inclusive_ms": 0.6715,
+            "self_ms": 0.6715,
+            "outermost_ms": 0.6715
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::normalizers": {
+            "count": 1,
+            "inclusive_ms": 0.6534,
+            "self_ms": 0.0699,
+            "outermost_ms": 0.6534
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::dehydrate": {
+            "count": 14,
+            "inclusive_ms": 0.22540000000000004,
+            "self_ms": 0.17780000000000004,
+            "outermost_ms": 0.22540000000000004
+        },
+        "App\\Models\\Media::isReusableImage": {
+            "count": 1,
+            "inclusive_ms": 0.2232,
+            "self_ms": 0.2232,
+            "outermost_ms": 0.2232
+        },
+        "App\\CMS\\Actions\\Validation\\ActionDestinationValidator::validate": {
+            "count": 36,
+            "inclusive_ms": 0.18509999999999996,
+            "self_ms": 0.18509999999999996,
+            "outermost_ms": 0.18509999999999996
+        },
+        "App\\CMS\\Blocks\\Hero\\HeroDataNormalizer::normalize": {
+            "count": 1,
+            "inclusive_ms": 0.1067,
+            "self_ms": 0.0974,
+            "outermost_ms": 0.1067
+        },
+        "App\\CMS\\Blocks\\TextImage\\TextImageBlock::normalize": {
+            "count": 2,
+            "inclusive_ms": 0.0611,
+            "self_ms": 0.0093,
+            "outermost_ms": 0.0611
+        },
+        "App\\CMS\\Blocks\\TextImage\\TextImageDataNormalizer::normalize": {
+            "count": 2,
+            "inclusive_ms": 0.0518,
+            "self_ms": 0.0518,
+            "outermost_ms": 0.0518
+        }
+    },
+    "queries": [
+        {
+            "sql": "select * from \"templates\" where \"templates\".\"id\" = ? limit 1",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.12,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::fromSnapshot",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::hydrateProperties"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.08,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::updateProperties",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::hasBlock",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select count(*) as aggregate from \"templates\" where \"slug\" = ? and \"templates\".\"id\" <> ?",
+            "binding_hash": "ecf72fc808f3c89e922fa942a7ecfbf72aba753f6cac19d29ff57273cc81087b",
+            "ms": 0.09,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate"
+            ]
+        },
+        {
+            "sql": "select \"id\", \"title\", \"slug\" from \"pages\" where \"status\" = ? and (\"published_at\" is null or \"published_at\" <= ?) and \"pages\".\"id\" = ? limit 1",
+            "binding_hash": "24d3f656a0901bb1dc618da053b66d81e5ef38f9fad01ee1a09fe53ad7532ce3",
+            "ms": 0.09,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::validationMessage",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select \"id\", \"title\", \"slug\" from \"pages\" where \"status\" = ? and (\"published_at\" is null or \"published_at\" <= ?) and \"pages\".\"id\" = ? limit 1",
+            "binding_hash": "f91650bd81b2beb47c7fe4091d87728d13fb99ccda2610dc56fcaeff410bcec6",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select exists(select * from \"forms\" where \"status\" = ? and \"forms\".\"id\" = ?) as \"exists\"",
+            "binding_hash": "386bf15e527bb251223125828fdd86aa82397d4e6da1ae988f211f5ca07b8e92",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::validationMessage",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select exists(select * from \"forms\" where \"status\" = ? and \"forms\".\"id\" = ?) as \"exists\"",
+            "binding_hash": "386bf15e527bb251223125828fdd86aa82397d4e6da1ae988f211f5ca07b8e92",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select * from \"media\" where \"collection_name\" = ?",
+            "binding_hash": "3fb395fd84b29383af7ccdd3cd5bf91eafd02b02a80a4aa56bf35c1e5a28bcab",
+            "ms": 0.14,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Blocks\\BlockEditorSaveManager::prepare",
+                "App\\CMS\\Blocks\\Hero\\HeroMediaResolver::resolveSourceId"
+            ]
+        },
+        {
+            "sql": "select * from \"templates\" where \"templates\".\"id\" = ? limit 1",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.12,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate"
+            ]
+        },
+        {
+            "sql": "select \"id\" from \"media\" where \"id\" in (?) order by \"id\" asc",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Models\\Concerns\\GuardsBlockMediaReferences::save"
+            ]
+        },
+        {
+            "sql": "update \"templates\" set \"blocks\" = ?, \"updated_at\" = ? where \"id\" = ?",
+            "binding_hash": "2881fa8c7601c8f3ebcc983acfa4cfb4963635d761e07eed311c1f21c56bf2d8",
+            "ms": 0.1,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Models\\Concerns\\GuardsBlockMediaReferences::save"
+            ]
+        },
+        {
+            "sql": "select * from \"templates\" where \"id\" = ? limit 1",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.09,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate"
+            ]
+        },
+        {
+            "sql": "select * from \"revisions\" where \"revisions\".\"revisionable_type\" = ? and \"revisions\".\"revisionable_id\" = ? and \"revisions\".\"revisionable_id\" is not null order by \"revision_number\" desc limit 1",
+            "binding_hash": "a0ac6df6ea9afcf23039f9efdba3869bc15d038fd005fedce66df23219773c79",
+            "ms": 0.1,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Services\\Revisions\\RevisionService::recordTemplateSave"
+            ]
+        },
+        {
+            "sql": "select max(\"revision_number\") as aggregate from \"revisions\" where \"revisions\".\"revisionable_type\" = ? and \"revisions\".\"revisionable_id\" = ? and \"revisions\".\"revisionable_id\" is not null",
+            "binding_hash": "a0ac6df6ea9afcf23039f9efdba3869bc15d038fd005fedce66df23219773c79",
+            "ms": 0.08,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Services\\Revisions\\RevisionService::recordTemplateSave"
+            ]
+        },
+        {
+            "sql": "insert into \"revisions\" (\"revision_number\", \"created_by\", \"snapshot\", \"checksum\", \"event\", \"restored_from_revision_id\", \"revisionable_id\", \"revisionable_type\", \"created_at\") values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "binding_hash": "5b13f7f192b4673074c17f9fb434bad77f149eebce654604bae5aef9896653d1",
+            "ms": 0.16,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Services\\Revisions\\RevisionService::recordTemplateSave"
+            ]
+        },
+        {
+            "sql": "select \"id\", \"title\", \"slug\" from \"pages\" where \"status\" = ? and (\"published_at\" is null or \"published_at\" <= ?) and \"pages\".\"id\" = ? limit 1",
+            "binding_hash": "ea093261fd7db4e4a31c36073c92fd934b1e895c04fe0abb0333849e1964af2b",
+            "ms": 0.1,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::selectedOptionLabel"
+            ]
+        },
+        {
+            "sql": "select \"name\" from \"forms\" where \"status\" = ? and \"forms\".\"id\" = ? limit 1",
+            "binding_hash": "386bf15e527bb251223125828fdd86aa82397d4e6da1ae988f211f5ca07b8e92",
+            "ms": 0.1,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::selectedOptionLabel"
+            ]
+        },
+        {
+            "sql": "select * from \"media\" where \"collection_name\" = ? and \"mime_type\" like ? order by \"created_at\" desc",
+            "binding_hash": "b9eccfcd44ec6b141e032678b8b630ec448faba24697950613de222210e3c3b9",
+            "ms": 0.25,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "App\\Filament\\Resources\\Concerns\\UsesMediaLibraryImages::mediaLibraryImageItems"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "f77adf53ea86d14cf6f3aba9214dfd5cf83c3b17ece5b3c64f22bc2934643bbf",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render"
+            ]
+        }
+    ],
+    "error_bag": [],
+    "revision_count": 2,
+    "new_revisions": 1,
+    "fixture_sha256": "78181e308722a5e04dfa749051d62bdf321b1d99eab130974fbc1ee97abae416",
+    "events": {
+        "eloquent.retrieved: App\\Models\\Template": 3,
+        "eloquent.retrieved: App\\Models\\Page": 3,
+        "eloquent.retrieved: Spatie\\MediaLibrary\\MediaCollections\\Models\\Media": 1,
+        "eloquent.retrieved: App\\Models\\Media": 2,
+        "eloquent.saving: App\\Models\\Template": 1,
+        "eloquent.updating: App\\Models\\Template": 1,
+        "eloquent.updated: App\\Models\\Template": 1,
+        "eloquent.saved: App\\Models\\Template": 1,
+        "eloquent.retrieved: App\\Models\\Revision": 1,
+        "eloquent.saving: App\\Models\\Revision": 1,
+        "eloquent.creating: App\\Models\\Revision": 1,
+        "eloquent.created: App\\Models\\Revision": 1,
+        "eloquent.saved: App\\Models\\Revision": 1,
+        "eloquent.retrieved: App\\Models\\Form": 1
+    },
+    "actual_library_count": 1,
+    "request_caches_reset": true,
+    "persisted_content_sha256": "d23a96735b9b64feb358258be6c74ab0db42aafe94680db6fa897e525dd6efd9",
+    "cache_mode": "after"
+}

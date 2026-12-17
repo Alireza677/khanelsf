@@ -1,0 +1,24 @@
+<?php
+if (PHP_SAPI !== 'cli') exit(1);
+if (!is_file(__DIR__.'/browser/browser_testing.sqlite')) touch(__DIR__.'/browser/browser_testing.sqlite');
+if (!is_dir(__DIR__.'/browser/sessions')) mkdir(__DIR__.'/browser/sessions',0777,true);
+$app = require __DIR__.'/browser-bootstrap.php';
+Illuminate\Support\Facades\Artisan::call('migrate', ['--force'=>true]);
+fwrite(STDOUT, 'Migrated'.PHP_EOL);
+if (App\Models\Template::where('slug','phase2-browser')->exists()) throw new RuntimeException('Fixture already seeded');
+config(['hashing.bcrypt.rounds'=>4]);
+$user = App\Models\User::firstOrCreate(['email'=>'phase2@example.test'], ['name'=>'Local fixture','mobile'=>'09123456789','email'=>'phase2@example.test','password'=>Illuminate\Support\Facades\Hash::make('local-phase2-fixture'),'is_admin'=>true,'status'=>'active']);
+fwrite(STDOUT, 'User created'.PHP_EOL);
+$fixture = json_decode(file_get_contents(dirname(__DIR__,2).'/services-template-6-draft-12/template-6-source.json'),true);
+$find = function($node) use (&$find) { if (is_array($node) && isset($node['blocks'],$node['slug'])) return $node; foreach (is_array($node)?$node:[] as $child) if(is_array($child) && ($found=$find($child))) return $found; return null; };
+$doc = $find($fixture);
+config(['cms.hero_v2_editor_runtime'=>true]);
+$doc['blocks']=app(App\CMS\Blocks\BlockEditorSaveManager::class)->prepare($doc['blocks'],true);
+$seed = function($node) use (&$seed) { if (isset($node['type'],$node['reference_id'])) { $id=(int)$node['reference_id']; if ($node['type']==='page' && !App\Models\Page::find($id)) (new App\Models\Page)->forceFill(['id'=>$id,'title'=>'Fixture page','slug'=>'fixture-'.$id,'template'=>'default','status'=>'published','blocks'=>[]])->save(); if ($node['type']==='form' && !App\Models\Form::find($id)) (new App\Models\Form)->forceFill(['id'=>$id,'name'=>'Fixture form','slug'=>'fixture-'.$id,'status'=>'published','schema'=>[],'settings'=>[]])->save(); } foreach ($node as $child) if(is_array($child)) $seed($child); };
+$seed($doc['blocks']);
+$doc['slug']='phase2-browser'; $doc['title']='Phase 2 local fixture';
+$template=App\Models\Template::create($doc);
+$page=App\Models\Page::create(['title'=>'Phase 2 local page','slug'=>'phase2-browser-page','template'=>'default','status'=>'draft','blocks'=>array_slice($doc['blocks'],0,5)]);
+$media=App\Models\Media::create(['model_type'=>App\Models\User::class,'model_id'=>$user->id,'uuid'=>(string)Illuminate\Support\Str::uuid(),'collection_name'=>'media_library','name'=>'Phase 2 pixel','file_name'=>'pixel.png','mime_type'=>'image/png','disk'=>'audit','conversions_disk'=>'audit','size'=>68,'manipulations'=>[],'custom_properties'=>[],'generated_conversions'=>[],'responsive_images'=>[],'order_column'=>1]);
+Illuminate\Support\Facades\Storage::disk('audit')->put($media->getPathRelativeToRoot(),base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1sAAAAASUVORK5CYII='));
+echo json_encode(['template_id'=>$template->id,'page_id'=>$page->id,'media_id'=>$media->id]).PHP_EOL;

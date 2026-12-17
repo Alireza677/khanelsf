@@ -108,6 +108,12 @@ class TemplateResource extends Resource
                         ->label(__('Template blocks'))
                         ->templateTarget(fn (Get $get): ?string => $get('type'))
                         ->blocks(fn (Get $get): array => static::blockDefinitions($get('type'), $get('blocks') ?? []))
+                        ->cacheBlockDefinitionsUsing(static function (Get $get): array {
+                            $types = array_values(array_unique(array_filter(array_column($get('blocks') ?? [], 'type'), 'is_string')));
+                            sort($types);
+
+                            return [$get('type'), $types, HeroBlock::CONTEXT_TEMPLATE, config('cms.hero_v2_editor'), config('cms.hero_v2_editor_runtime')];
+                        })
                         ->cloneable()
                         ->collapsible()
                         ->reorderable()

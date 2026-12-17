@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "checks": [
+    "same_selection_no_request",
+    "inflight_switches_keep_latest",
+    "file_upload_defers_switch",
+    "trix_attachment_defers_switch",
+    "request_error_restores_selection",
+    "clear_selection"
+  ],
+  "requestCount": 5
+}

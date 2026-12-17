@@ -5,6 +5,7 @@ namespace App\Filament\Resources\PageResource\Pages;
 use App\Filament\Resources\Concerns\LogsHeroV2SaveFailures;
 use App\Filament\Resources\Concerns\HasStickyFormActions;
 use App\Filament\Resources\Concerns\ManagesBlockEditorIdentity;
+use App\Filament\Resources\Concerns\InteractsWithBlockInspectors;
 use App\Filament\Resources\Concerns\WarnsAboutMultiplePageHeadings;
 use App\Filament\Resources\PageResource;
 use App\Models\Page;
@@ -27,6 +28,7 @@ class EditPage extends EditRecord
 {
     use HasStickyFormActions;
     use LogsHeroV2SaveFailures;
+    use InteractsWithBlockInspectors;
     use ManagesBlockEditorIdentity;
     use WarnsAboutMultiplePageHeadings;
 

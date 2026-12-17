@@ -1,0 +1,41 @@
+{
+    "php": "8.4.23",
+    "installed_packages": {
+        "filament/filament": "v3.3.52",
+        "laravel/framework": "v11.54.0",
+        "livewire/livewire": "v3.8.0",
+        "spatie/laravel-medialibrary": "11.23.0"
+    },
+    "locked_packages": {
+        "filament/filament": "v3.3.62",
+        "laravel/framework": "v13.46.0",
+        "livewire/livewire": "v3.8.14",
+        "spatie/laravel-medialibrary": "11.23.17"
+    },
+    "locked_sources": {
+        "filament/forms": {
+            "type": "git",
+            "url": "https://github.com/filamentphp/forms.git",
+            "reference": "bb2df090b9b634e1b743910b7ab15e43cfd67213"
+        },
+        "livewire/livewire": {
+            "type": "git",
+            "url": "https://github.com/livewire/livewire.git",
+            "reference": "599e132a1f157990f78da0f6e482a7d29f0eff73"
+        }
+    },
+    "source_sha256": {
+        "app/Filament/Resources/TemplateResource.php": "7148203e01f9b70b2a2ef7b38e35df415ff22b5f67fe3a816c2a3d3e428f7e20",
+        "app/Filament/Resources/TemplateResource/Pages/EditTemplate.php": "69650ad2b5d5f4dce698ffe2b606eb26d053b50a90a952cc954700abfdd7fc58",
+        "app/Filament/Resources/PageResource/Pages/EditPage.php": "9abde2dd449a4fe790bf839b9c3529ea465aa55ad8a56306ffdb2add2cebc7a2",
+        "app/CMS/Blocks/BlockEditorSaveManager.php": "3333ae78d64bf27656c642558e46366f40e449bf101e3f6fc7123271a2664012",
+        "app/CMS/Blocks/BlockEditorHydrator.php": "fe78403153a054656ab8c930d6cb6d983b115d11188c11419bc09278b7ca334f",
+        "app/CMS/Templates/TemplatePublicationValidator.php": "86398738c47567b75e4a2cde28510471a44f87e18c9f16e2b1383ef16816bac5",
+        "app/CMS/Application/Pages/PagePersistence.php": "e38a6dc1092fead55a2fa5a32c44afba69f29b027f283ce801c5ee77cf0fd465",
+        "app/Models/Concerns/GuardsBlockMediaReferences.php": "bb4e9ce0f4d1dfced551ee42b56f65dfcc21eb69870a23e811e151689a48c343",
+        "vendor/filament/forms/src/Components/Builder.php": "361ef18ad09ea7a4d69f6e3707d7a8345116533f8cabb307bed2450ecc623ba4",
+        "vendor/filament/forms/src/Concerns/HasState.php": "0df7a857bbfea0ee852d67496c9d43e74648815ac311190d87a508a829448451",
+        "vendor/filament/forms/src/Components/Concerns/HasState.php": "b7eccbe3664ecd33ac3bbd19fa7057ac520d0534269ff40cc4fdaa9b1f524e43",
+        "resources/views/filament/forms/components/block-builder-editor.blade.php": "7a2fc817abdb2d9991181dda3c7e1765089ea5aab28d4b8528c6f29e24eef330"
+    }
+}

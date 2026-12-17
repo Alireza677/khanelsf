@@ -1,0 +1,1606 @@
+{
+    "editor": "template",
+    "blocks": 1,
+    "mode": "unchanged",
+    "library_count": 0,
+    "instrumented": true,
+    "total_http_ms": 899.2435,
+    "query_count": 78,
+    "query_ms": 4.7799999999999985,
+    "request_json_bytes": 6666,
+    "response_json_bytes": 357250,
+    "html_bytes": 326010,
+    "snapshot_bytes": 5693,
+    "peak_memory_bytes": 100663296,
+    "metrics": {
+        "Filament\\Forms\\Concerns\\HasState::dehydrateState": {
+            "count": 17,
+            "inclusive_ms": 1377.9396000000002,
+            "self_ms": 37.1074,
+            "outermost_ms": 437.9469
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update": {
+            "count": 1,
+            "inclusive_ms": 883.8522,
+            "self_ms": 1.4379,
+            "outermost_ms": 883.8522
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods": {
+            "count": 1,
+            "inclusive_ms": 613.1159,
+            "self_ms": 0.3175,
+            "outermost_ms": 613.1159
+        },
+        "Filament\\Resources\\Pages\\EditRecord::save": {
+            "count": 1,
+            "inclusive_ms": 612.7984,
+            "self_ms": 1.299,
+            "outermost_ms": 612.7984
+        },
+        "Filament\\Forms\\Concerns\\HasState::getState": {
+            "count": 1,
+            "inclusive_ms": 609.2033,
+            "self_ms": 0.0275,
+            "outermost_ms": 609.2033
+        },
+        "Filament\\Forms\\Components\\Builder::getBlocks": {
+            "count": 63,
+            "inclusive_ms": 598.3784999999999,
+            "self_ms": 2.0663,
+            "outermost_ms": 598.3784999999999
+        },
+        "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents": {
+            "count": 63,
+            "inclusive_ms": 596.3122000000001,
+            "self_ms": 2.3378000000000005,
+            "outermost_ms": 596.3122000000001
+        },
+        "App\\Filament\\Resources\\TemplateResource::blockDefinitions": {
+            "count": 63,
+            "inclusive_ms": 593.9744,
+            "self_ms": 110.90440000000001,
+            "outermost_ms": 593.9744
+        },
+        "Filament\\Forms\\Components\\Builder::getChildComponentContainers": {
+            "count": 30,
+            "inclusive_ms": 578.9816999999999,
+            "self_ms": 5.6533,
+            "outermost_ms": 578.9816999999999
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::filamentBlocks": {
+            "count": 63,
+            "inclusive_ms": 428.84560000000016,
+            "self_ms": 2.4089999999999994,
+            "outermost_ms": 428.84560000000016
+        },
+        "App\\CMS\\Blocks\\Support\\AbstractBlock::filamentBlock": {
+            "count": 504,
+            "inclusive_ms": 417.09989999999993,
+            "self_ms": 417.09989999999993,
+            "outermost_ms": 417.09989999999993
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render": {
+            "count": 1,
+            "inclusive_ms": 262.7889,
+            "self_ms": 211.6838,
+            "outermost_ms": 262.7889
+        },
+        "Filament\\Forms\\Concerns\\CanBeValidated::validate": {
+            "count": 1,
+            "inclusive_ms": 94.0597,
+            "self_ms": 11.5165,
+            "outermost_ms": 94.0597
+        },
+        "Filament\\Forms\\Concerns\\HasState::mutateDehydratedState": {
+            "count": 8,
+            "inclusive_ms": 51.04130000000001,
+            "self_ms": 1.4419000000000002,
+            "outermost_ms": 24.8174
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::templateKeys": {
+            "count": 63,
+            "inclusive_ms": 44.398199999999996,
+            "self_ms": 23.080300000000005,
+            "outermost_ms": 44.398199999999996
+        },
+        "Filament\\Forms\\Concerns\\HasState::callBeforeStateDehydrated": {
+            "count": 8,
+            "inclusive_ms": 38.0503,
+            "self_ms": 0.9959999999999999,
+            "outermost_ms": 18.6015
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::find": {
+            "count": 3259,
+            "inclusive_ms": 37.648099999999765,
+            "self_ms": 37.648099999999765,
+            "outermost_ms": 37.648099999999765
+        },
+        "App\\CMS\\Blocks\\CTA\\CTABlock::filamentBlock": {
+            "count": 63,
+            "inclusive_ms": 36.6371,
+            "self_ms": 0.8191999999999999,
+            "outermost_ms": 36.6371
+        },
+        "Filament\\Forms\\Concerns\\BelongsToModel::loadStateFromRelationships": {
+            "count": 17,
+            "inclusive_ms": 35.838300000000004,
+            "self_ms": 0.9967,
+            "outermost_ms": 17.0904
+        },
+        "Filament\\Forms\\Concerns\\BelongsToModel::saveRelationships": {
+            "count": 8,
+            "inclusive_ms": 34.1512,
+            "self_ms": 0.9454,
+            "outermost_ms": 16.6599
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::filterForTemplate": {
+            "count": 64,
+            "inclusive_ms": 9.964599999999999,
+            "self_ms": 2.4860000000000007,
+            "outermost_ms": 9.964599999999999
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::fromSnapshot": {
+            "count": 1,
+            "inclusive_ms": 5.6388,
+            "self_ms": 0.3804,
+            "outermost_ms": 5.6388
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::hydrateProperties": {
+            "count": 1,
+            "inclusive_ms": 5.2584,
+            "self_ms": 5.2584,
+            "outermost_ms": 5.2584
+        },
+        "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate": {
+            "count": 1,
+            "inclusive_ms": 1.51,
+            "self_ms": 0.7367,
+            "outermost_ms": 1.51
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable": {
+            "count": 4,
+            "inclusive_ms": 1.4918999999999998,
+            "self_ms": 1.4918999999999998,
+            "outermost_ms": 1.4918999999999998
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::selectedOptionLabel": {
+            "count": 2,
+            "inclusive_ms": 1.0222,
+            "self_ms": 1.0222,
+            "outermost_ms": 1.0222
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::snapshot": {
+            "count": 1,
+            "inclusive_ms": 0.8694,
+            "self_ms": 0.0765,
+            "outermost_ms": 0.8694
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::validationMessage": {
+            "count": 2,
+            "inclusive_ms": 0.8665,
+            "self_ms": 0.047,
+            "outermost_ms": 0.8665
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::dehydrateProperties": {
+            "count": 1,
+            "inclusive_ms": 0.7929,
+            "self_ms": 0.7929,
+            "outermost_ms": 0.7929
+        },
+        "App\\CMS\\Blocks\\BlockEditorSaveManager::prepare": {
+            "count": 1,
+            "inclusive_ms": 0.7589,
+            "self_ms": 0.0186,
+            "outermost_ms": 0.7589
+        },
+        "App\\Filament\\Resources\\Concerns\\UsesMediaLibraryImages::mediaLibraryImageItems": {
+            "count": 1,
+            "inclusive_ms": 0.4723,
+            "self_ms": 0.4723,
+            "outermost_ms": 0.4723
+        },
+        "App\\CMS\\Blocks\\BlockEditorHydrator::hydrateV2": {
+            "count": 1,
+            "inclusive_ms": 0.445,
+            "self_ms": 0.0168,
+            "outermost_ms": 0.445
+        },
+        "App\\Models\\Concerns\\GuardsBlockMediaReferences::save": {
+            "count": 1,
+            "inclusive_ms": 0.3946,
+            "self_ms": 0.3946,
+            "outermost_ms": 0.3946
+        },
+        "App\\Services\\Revisions\\RevisionService::recordTemplateSave": {
+            "count": 1,
+            "inclusive_ms": 0.3787,
+            "self_ms": 0.3787,
+            "outermost_ms": 0.3787
+        },
+        "App\\CMS\\Blocks\\BlockRegistry::normalizers": {
+            "count": 1,
+            "inclusive_ms": 0.352,
+            "self_ms": 0.0393,
+            "outermost_ms": 0.352
+        },
+        "App\\CMS\\Blocks\\Hero\\HeroMediaResolver::resolveSourceId": {
+            "count": 2,
+            "inclusive_ms": 0.29529999999999995,
+            "self_ms": 0.29529999999999995,
+            "outermost_ms": 0.29529999999999995
+        },
+        "App\\CMS\\Blocks\\Hero\\HeroDataNormalizer::normalize": {
+            "count": 1,
+            "inclusive_ms": 0.0762,
+            "self_ms": 0.0684,
+            "outermost_ms": 0.0762
+        },
+        "App\\CMS\\Actions\\Filament\\ActionPickerService::dehydrate": {
+            "count": 2,
+            "inclusive_ms": 0.049,
+            "self_ms": 0.0363,
+            "outermost_ms": 0.049
+        },
+        "App\\CMS\\Actions\\Validation\\ActionDestinationValidator::validate": {
+            "count": 6,
+            "inclusive_ms": 0.029599999999999998,
+            "self_ms": 0.029599999999999998,
+            "outermost_ms": 0.029599999999999998
+        },
+        "App\\CMS\\Templates\\TemplatePublicationValidator::validate": {
+            "count": 1,
+            "inclusive_ms": 0.0272,
+            "self_ms": 0.0211,
+            "outermost_ms": 0.0272
+        },
+        "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::updateProperties": {
+            "count": 1,
+            "inclusive_ms": 0.0013,
+            "self_ms": 0.0013,
+            "outermost_ms": 0.0013
+        }
+    },
+    "queries": [
+        {
+            "sql": "select * from \"templates\" where \"templates\".\"id\" = ? limit 1",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.08,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::fromSnapshot",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::hydrateProperties"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select count(*) as aggregate from \"templates\" where \"slug\" = ? and \"templates\".\"id\" <> ?",
+            "binding_hash": "ecf72fc808f3c89e922fa942a7ecfbf72aba753f6cac19d29ff57273cc81087b",
+            "ms": 0.09,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate"
+            ]
+        },
+        {
+            "sql": "select \"id\", \"title\", \"slug\" from \"pages\" where \"status\" = ? and (\"published_at\" is null or \"published_at\" <= ?) and \"pages\".\"id\" = ? limit 1",
+            "binding_hash": "51d3e4d773047f1d1f0eb4d8e1af9b1574e80d8e22df7e2ea910746809ec59be",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::validationMessage",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select \"id\", \"title\", \"slug\" from \"pages\" where \"status\" = ? and (\"published_at\" is null or \"published_at\" <= ?) and \"pages\".\"id\" = ? limit 1",
+            "binding_hash": "120d2b7b7c6ee732b15b4ae40a89b5e33ce152e7c9fd8075f4e5d1a2c466b710",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select exists(select * from \"forms\" where \"status\" = ? and \"forms\".\"id\" = ?) as \"exists\"",
+            "binding_hash": "386bf15e527bb251223125828fdd86aa82397d4e6da1ae988f211f5ca07b8e92",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::validationMessage",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select exists(select * from \"forms\" where \"status\" = ? and \"forms\".\"id\" = ?) as \"exists\"",
+            "binding_hash": "386bf15e527bb251223125828fdd86aa82397d4e6da1ae988f211f5ca07b8e92",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\CanBeValidated::validate",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::referenceIsAvailable"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.03,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::callBeforeStateDehydrated",
+                "Filament\\Forms\\Concerns\\HasState::callBeforeStateDehydrated",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::callBeforeStateDehydrated",
+                "Filament\\Forms\\Concerns\\HasState::callBeforeStateDehydrated",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.08,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.08,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.08,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Concerns\\HasState::dehydrateState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::mutateDehydratedState",
+                "Filament\\Forms\\Concerns\\HasState::mutateDehydratedState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\HasState::mutateDehydratedState",
+                "Filament\\Forms\\Concerns\\HasState::mutateDehydratedState",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\BelongsToModel::saveRelationships",
+                "Filament\\Forms\\Concerns\\BelongsToModel::saveRelationships",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\BelongsToModel::saveRelationships",
+                "Filament\\Forms\\Concerns\\BelongsToModel::saveRelationships",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\BelongsToModel::loadStateFromRelationships",
+                "Filament\\Forms\\Concerns\\BelongsToModel::loadStateFromRelationships",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "Filament\\Forms\\Concerns\\HasState::getState",
+                "Filament\\Forms\\Concerns\\BelongsToModel::loadStateFromRelationships",
+                "Filament\\Forms\\Concerns\\BelongsToModel::loadStateFromRelationships",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select * from \"media\" where \"collection_name\" = ?",
+            "binding_hash": "3fb395fd84b29383af7ccdd3cd5bf91eafd02b02a80a4aa56bf35c1e5a28bcab",
+            "ms": 0.11,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Blocks\\BlockEditorSaveManager::prepare",
+                "App\\CMS\\Blocks\\Hero\\HeroMediaResolver::resolveSourceId"
+            ]
+        },
+        {
+            "sql": "select * from \"templates\" where \"templates\".\"id\" = ? limit 1",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.05,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate"
+            ]
+        },
+        {
+            "sql": "select \"id\" from \"media\" where 0 = 1 order by \"id\" asc",
+            "binding_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ms": 0.03,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Models\\Concerns\\GuardsBlockMediaReferences::save"
+            ]
+        },
+        {
+            "sql": "select * from \"templates\" where \"id\" = ? limit 1",
+            "binding_hash": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate"
+            ]
+        },
+        {
+            "sql": "select * from \"revisions\" where \"revisions\".\"revisionable_type\" = ? and \"revisions\".\"revisionable_id\" = ? and \"revisions\".\"revisionable_id\" is not null order by \"revision_number\" desc limit 1",
+            "binding_hash": "a0ac6df6ea9afcf23039f9efdba3869bc15d038fd005fedce66df23219773c79",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::callMethods",
+                "Filament\\Resources\\Pages\\EditRecord::save",
+                "App\\CMS\\Application\\Pages\\PagePersistence::updateTemplate",
+                "App\\Services\\Revisions\\RevisionService::recordTemplateSave"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "Filament\\Forms\\Components\\Builder::getChildComponentContainers",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"id\", \"title\", \"slug\" from \"pages\" where \"status\" = ? and (\"published_at\" is null or \"published_at\" <= ?) and \"pages\".\"id\" = ? limit 1",
+            "binding_hash": "7451ece782d7de50874510747d91fc75d5007bbba8502b699212e4140daf20d0",
+            "ms": 0.09,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::selectedOptionLabel"
+            ]
+        },
+        {
+            "sql": "select \"name\" from \"forms\" where \"status\" = ? and \"forms\".\"id\" = ? limit 1",
+            "binding_hash": "386bf15e527bb251223125828fdd86aa82397d4e6da1ae988f211f5ca07b8e92",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "App\\CMS\\Actions\\Filament\\ActionPickerService::selectedOptionLabel"
+            ]
+        },
+        {
+            "sql": "select * from \"media\" where \"collection_name\" = ? and \"mime_type\" like ? order by \"created_at\" desc",
+            "binding_hash": "b9eccfcd44ec6b141e032678b8b630ec448faba24697950613de222210e3c3b9",
+            "ms": 0.2,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "App\\Filament\\Resources\\Concerns\\UsesMediaLibraryImages::mediaLibraryImageItems"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "f77adf53ea86d14cf6f3aba9214dfd5cf83c3b17ece5b3c64f22bc2934643bbf",
+            "ms": 0.04,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.07,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        },
+        {
+            "sql": "select \"value\" from \"settings\" where \"key\" = ? limit 1",
+            "binding_hash": "eac1afb540258c2340dbd0e05d9a8e1ed3ad7c7bcd34885e50a91103a95e8572",
+            "ms": 0.06,
+            "stack": [
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::update",
+                "Livewire\\Mechanisms\\HandleComponents\\HandleComponents::render",
+                "Filament\\Forms\\Components\\Builder::getBlocks",
+                "App\\Filament\\Forms\\Components\\BlockBuilder::getChildComponents",
+                "App\\Filament\\Resources\\TemplateResource::blockDefinitions",
+                "App\\CMS\\Blocks\\BlockRegistry::templateKeys"
+            ]
+        }
+    ],
+    "error_bag": [],
+    "revision_count": 1,
+    "new_revisions": 0,
+    "fixture_sha256": "78181e308722a5e04dfa749051d62bdf321b1d99eab130974fbc1ee97abae416",
+    "events": {
+        "eloquent.retrieved: App\\Models\\Template": 3,
+        "eloquent.retrieved: App\\Models\\Page": 3,
+        "eloquent.saving: App\\Models\\Template": 1,
+        "eloquent.saved: App\\Models\\Template": 1,
+        "eloquent.retrieved: App\\Models\\Revision": 1,
+        "eloquent.retrieved: App\\Models\\Form": 1
+    },
+    "actual_library_count": 0,
+    "request_caches_reset": true,
+    "cache_mode": "before"
+}

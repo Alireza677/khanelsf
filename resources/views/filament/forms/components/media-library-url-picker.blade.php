@@ -8,7 +8,7 @@
         : null;
 @endphp
 
-@once
+@assets
     <script>
         window.__mediaLibraryImageItems = @js($images);
     </script>
@@ -105,7 +105,7 @@
             }
         }
     </style>
-@endonce
+@endassets
 
 <x-dynamic-component
     :component="$getFieldWrapperView()"

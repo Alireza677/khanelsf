@@ -5,6 +5,7 @@ namespace App\Filament\Resources\TemplateResource\Pages;
 use App\Filament\Resources\Concerns\HasStickyFormActions;
 use App\Filament\Resources\Concerns\LogsHeroV2SaveFailures;
 use App\Filament\Resources\Concerns\ManagesBlockEditorIdentity;
+use App\Filament\Resources\Concerns\InteractsWithBlockInspectors;
 use App\Filament\Resources\Concerns\ValidatesTemplatePublication;
 use App\Filament\Resources\TemplateResource;
 use App\Models\Template;
@@ -16,6 +17,7 @@ class EditTemplate extends EditRecord
 {
     use HasStickyFormActions;
     use LogsHeroV2SaveFailures;
+    use InteractsWithBlockInspectors;
     use ManagesBlockEditorIdentity {
         mutateFormDataBeforeSave as prepareBlockDataBeforeSave;
     }

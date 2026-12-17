@@ -3,7 +3,7 @@
     $images = collect($images ?? [])->values();
 @endphp
 
-@once
+@assets
     <script>
         (() => {
             const registerMediaLibraryInserter = () => {
@@ -382,7 +382,7 @@
             registerResizableEditorImages()
         })()
     </script>
-@endonce
+@endassets
 
 <div
     x-data='mediaLibraryInserter($wire.entangle({{ \Illuminate\Support\Js::encode($contentStatePath) }}), {{ \Illuminate\Support\Js::encode($images) }})'

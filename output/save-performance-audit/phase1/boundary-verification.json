@@ -1,0 +1,11 @@
+{
+    "app/CMS/Blocks/BlockEditorSaveManager.php": true,
+    "app/CMS/Blocks/BlockEditorHydrator.php": true,
+    "app/CMS/Templates/TemplatePublicationValidator.php": true,
+    "app/CMS/Application/Pages/PagePersistence.php": true,
+    "app/Models/Concerns/GuardsBlockMediaReferences.php": true,
+    "vendor/filament/forms/src/Components/Builder.php": true,
+    "vendor/filament/forms/src/Concerns/HasState.php": true,
+    "vendor/filament/forms/src/Components/Concerns/HasState.php": true,
+    "resources/views/filament/forms/components/block-builder-editor.blade.php": true
+}

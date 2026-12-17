@@ -2,13 +2,13 @@
     $statePath = $getStatePath();
 @endphp
 
-@once
+@assets
     <link rel="stylesheet" href="{{ $stylesheet ?? asset('assets/iconsax/outline/style.css') }}">
     <script>
         window.__iconsaxIconPickerSelectionUrl = @js($selectionJsonUrl ?? asset('assets/iconsax/outline/selection.json'));
         window.__iconsaxIconPickerIcons = window.__iconsaxIconPickerIcons || null;
     </script>
-@endonce
+@endassets
 
 <x-dynamic-component
     :component="$getFieldWrapperView()"

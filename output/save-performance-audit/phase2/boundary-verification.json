@@ -1,0 +1,31 @@
+{
+  "protected_hashes_match_original_audit": {
+    "app/CMS/Blocks/BlockEditorSaveManager.php": true,
+    "app/CMS/Blocks/BlockEditorHydrator.php": true,
+    "app/CMS/Templates/TemplatePublicationValidator.php": true,
+    "app/CMS/Application/Pages/PagePersistence.php": true,
+    "app/Models/Concerns/GuardsBlockMediaReferences.php": true,
+    "vendor/filament/forms/src/Components/Builder.php": true,
+    "vendor/filament/forms/src/Concerns/HasState.php": true,
+    "vendor/filament/forms/src/Components/Concerns/HasState.php": true
+  },
+  "prototype_unchanged_since_phase1": true,
+  "installed_packages": {
+    "filament/filament": "v3.3.52",
+    "laravel/framework": "v11.54.0",
+    "livewire/livewire": "v3.8.0",
+    "spatie/laravel-medialibrary": "11.23.0"
+  },
+  "locked_packages": {
+    "filament/filament": "v3.3.62",
+    "laravel/framework": "v13.46.0",
+    "livewire/livewire": "v3.8.14",
+    "spatie/laravel-medialibrary": "11.23.17"
+  },
+  "production_runtime_verified": false,
+  "staging_runtime_verified": false,
+  "read_only_ssh_result": "Authentication unavailable; no shell command executed remotely",
+  "connector_result": "get_site_context succeeded, no PHP or Composer runtime metadata exposed",
+  "no_deployment": true,
+  "no_production_save": true
+}

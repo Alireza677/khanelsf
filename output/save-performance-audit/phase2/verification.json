@@ -1,0 +1,38 @@
+{
+  "php_targeted_tests": 16,
+  "php_assertions": 303,
+  "php_failures": 0,
+  "javascript_checks": 6,
+  "javascript_result": {
+    "ok": true,
+    "checks": [
+      "same_selection_no_request",
+      "inflight_switches_keep_latest",
+      "file_upload_defers_switch",
+      "trix_attachment_defers_switch",
+      "request_error_restores_selection",
+      "clear_selection"
+    ],
+    "requestCount": 5
+  },
+  "pint_selected_files": "passed",
+  "php_lint": "passed",
+  "git_diff_check": "passed",
+  "browser_template_workflow": [
+    "deferred text retained across inspectors",
+    "RichEditor retained across inspectors",
+    "Content/Design/Advanced tabs",
+    "inactive-block required error and navigation",
+    "Action Picker remounted selection",
+    "existing Media Picker selection",
+    "Save and reload persisted text and media"
+  ],
+  "browser_remaining": [
+    "Page workflow",
+    "real attachment upload and upload/switch race",
+    "late first asset mount and error-summary focus after final asset adjustment"
+  ],
+  "staging_required": true,
+  "production_deployed": false,
+  "temporary_headless_profile_cleanup": "automatic tool review rejected; artifacts retained"
+}

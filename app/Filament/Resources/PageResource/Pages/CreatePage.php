@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\PageResource\Pages;
 
 use App\CMS\Application\Pages\PagePersistence;
+use App\Filament\Resources\Concerns\InteractsWithBlockInspectors;
 use App\Filament\Resources\Concerns\LogsHeroV2SaveFailures;
 use App\Filament\Resources\Concerns\ManagesBlockEditorIdentity;
 use App\Filament\Resources\Concerns\WarnsAboutMultiplePageHeadings;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class CreatePage extends CreateRecord
 {
+    use InteractsWithBlockInspectors;
     use LogsHeroV2SaveFailures;
     use ManagesBlockEditorIdentity;
     use WarnsAboutMultiplePageHeadings;

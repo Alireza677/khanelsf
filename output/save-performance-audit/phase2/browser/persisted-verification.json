@@ -1,0 +1,9 @@
+{
+  "template_title_after_browser_save": "Phase 2 browser saved title",
+  "description_after_browser_save": "<p>Phase 2 rich text retained</p>",
+  "source_id_after_browser_save": 1,
+  "revision_count": 2,
+  "blocks": 6,
+  "environment": "local dedicated browser_testing.sqlite",
+  "production_write": false
+}

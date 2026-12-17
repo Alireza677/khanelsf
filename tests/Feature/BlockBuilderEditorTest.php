@@ -58,7 +58,7 @@ class BlockBuilderEditorTest extends TestCase
                 ->assertSeeHtml('data-inspector-tab="design"')
                 ->assertSeeHtml('data-inspector-tab="advanced"')
                 ->assertSeeHtml('x-on:click="selectBlock(')
-                ->assertSeeHtml('x-show="activeItem ===');
+                ->assertSeeHtml('x-show="activeItem !== null"');
 
             $html = $component->html();
             preg_match_all('/<li[^>]+class="block-builder-card"[^>]*>.*?<\/li>/s', $html, $cards);

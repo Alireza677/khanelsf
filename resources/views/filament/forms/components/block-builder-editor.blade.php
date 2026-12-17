@@ -17,30 +17,88 @@
     $isDeletable = $isDeletable();
     $isReorderableWithDragAndDrop = $isReorderableWithDragAndDrop();
     $statePath = $getStatePath();
-    $initialItem = array_key_first($containers);
+    $selectionPath = $field->inspectorSelectionPath();
+    $initialItem = $field->selectedInspectorKey($containers);
+    $inspectorContainers = $selectionPath
+        ? ($initialItem === null ? [] : [$initialItem => $containers[$initialItem]])
+        : $containers;
+    $blockErrors = [];
+    foreach ($containers as $uuid => $item) {
+        $prefix = $item->getStatePath().'.';
+        $blockErrors[$uuid] = array_filter($errors->getMessages(), fn ($path) => str_starts_with($path, $prefix), ARRAY_FILTER_USE_KEY);
+    }
 @endphp
 
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
         wire:key="block-builder-editor-{{ $statePath }}"
         x-data="{
-            activeItem: @js($initialItem),
-            activeInspectorTab: 'content',
-            selectBlock(key) {
+            activeItem: {{ $selectionPath ? '$wire.$entangle('.Illuminate\Support\Js::from($selectionPath).')' : Illuminate\Support\Js::from($initialItem) }},
+            switching: false,
+            uploads: 0,
+            pendingItem: undefined,
+            async selectBlock(key) {
+                if (this.uploads || this.hasPendingAttachments() || this.switching) {
+                    this.pendingItem = key
+                    return
+                }
+                if (this.activeItem === key) return
+                const previous = this.activeItem
                 this.activeItem = key
-                this.activeInspectorTab = 'content'
+                @if ($selectionPath)
+                    this.switching = true
+                    try {
+                        await this.$nextTick()
+                        await $wire.$set(@js($selectionPath), key)
+                    } catch (error) {
+                        this.activeItem = previous
+                    } finally {
+                        this.switching = false
+                        this.flushSelection()
+                    }
+                @endif
+            },
+            hasPendingAttachments() {
+                return Array.from(this.$el.querySelectorAll('trix-editor')).some(editor =>
+                    editor.editor?.getDocument().getAttachments().some(attachment => attachment.file &amp;&amp; !attachment.getURL())
+                )
+            },
+            flushSelection() {
+                if (!this.uploads &amp;&amp; !this.hasPendingAttachments() &amp;&amp; !this.switching &amp;&amp; this.pendingItem !== undefined) {
+                    const key = this.pendingItem
+                    this.pendingItem = undefined
+                    this.selectBlock(key)
+                }
             },
             clearSelection() {
+                if (this.uploads || this.hasPendingAttachments() || this.switching) { this.pendingItem = null; return }
                 this.activeItem = null
-                this.activeInspectorTab = 'content'
             },
         }"
+        x-on:form-validation-error.window="if ($event.detail.livewireId === @js($this->getId())) $nextTick(() => { const summary = $el.querySelector('[data-block-error-summary]'); if (summary) { summary.scrollIntoView({ block: 'nearest' }); summary.focus({ preventScroll: true }) } })"
+        x-on:trix-change="$nextTick(() => flushSelection())"
+        x-on:livewire-upload-start="uploads++"
+        x-on:livewire-upload-finish="uploads = Math.max(0, uploads - 1); flushSelection()"
+        x-on:livewire-upload-error="uploads = Math.max(0, uploads - 1); flushSelection()"
+        x-on:livewire-upload-cancel="uploads = Math.max(0, uploads - 1); flushSelection()"
         data-form-builder-select-overlays
         {{ $attributes->merge($getExtraAttributes(), escape: false)->class(['block-builder-editor']) }}
     >
         <aside class="block-builder-inspector" aria-label="{{ __('Selected Block Inspector') }}">
-            @if (count($containers))
-                @foreach ($containers as $uuid => $item)
+            @if (array_filter($blockErrors))
+                <div role="alert" tabindex="-1" data-block-error-summary class="text-danger-600 p-3">
+                    @foreach ($blockErrors as $errorKey => $messages)
+                        @if ($messages)
+                            <button type="button" class="block underline" x-on:click="selectBlock(@js($errorKey))">
+                                {{ array_search($errorKey, array_keys($containers), true) + 1 }}: {{ implode(' ', array_merge(...array_values($messages))) }}
+                            </button>
+                        @endif
+                    @endforeach
+                </div>
+            @endif
+            <div wire:loading.delay role="status" class="p-3" aria-label="{{ __('Selected Block Inspector') }}"><x-filament::loading-indicator class="h-5 w-5" /></div>
+            @if (count($inspectorContainers))
+                @foreach ($inspectorContainers as $uuid => $item)
                     @php
                         $itemState = $item->getRawState();
                         $itemState = $itemState instanceof \Illuminate\Contracts\Support\Arrayable ? $itemState->toArray() : $itemState;
@@ -49,13 +107,24 @@
                         $type = data_get($builderState, "{$uuid}.type", $block->getName());
                         $label = $block->getLabel($itemState, $uuid);
                         $groups = BlockInspectorTabs::components($item);
+                        $errorTab = BlockInspectorTabs::CONTENT;
+                        foreach ($groups as $tabKey => $tabComponents) {
+                            foreach ($tabComponents as $tabComponent) {
+                                $prefix = $tabComponent->getStatePath();
+                                if (array_filter(array_keys($blockErrors[$uuid]), fn ($path) => $path === $prefix || str_starts_with($path, $prefix.'.'))) {
+                                    $errorTab = $tabKey;
+                                    break 2;
+                                }
+                            }
+                        }
                     @endphp
 
                     <section
-                        x-show="activeItem === @js($uuid)"
+                        x-data="{ activeInspectorTab: @js($errorTab) }"
+                        x-show="{{ $selectionPath ? 'activeItem !== null' : 'activeItem === '.Illuminate\Support\Js::from($uuid) }}"
                         x-cloak
                         class="block-builder-inspector__selection"
-                        wire:key="{{ $this->getId() }}.{{ $item->getStatePath() }}.inspector"
+                        wire:key="{{ $this->getId() }}.{{ $item->getStatePath() }}.inspector.{{ sha1(json_encode($blockErrors[$uuid])) }}"
                     >
                         <header class="block-builder-inspector__header">
                             <span>{{ __('Selected Block') }}</span>
@@ -117,7 +186,7 @@
                 @endforeach
             @endif
 
-            <div x-show="activeItem === null" x-cloak class="block-builder-inspector__empty">
+            <div x-show="activeItem === null || activeItem === ''" x-cloak class="block-builder-inspector__empty">
                 <x-filament::icon icon="heroicon-o-cursor-arrow-rays" />
                 <strong>{{ __('Selected Block') }}</strong>
                 <p>{{ __('Select a block from the canvas to show its settings.') }}</p>
@@ -159,6 +228,10 @@
                             wire:key="{{ $this->getId() }}.{{ $item->getStatePath() }}.canvas"
                             x-sortable-item="{{ $uuid }}"
                             x-on:click="selectBlock(@js($uuid))"
+                            x-on:keydown.enter.self.prevent="selectBlock(@js($uuid))"
+                            x-on:keydown.space.self.prevent="selectBlock(@js($uuid))"
+                            tabindex="0"
+                            data-block-key="{{ $uuid }}"
                             x-bind:class="{ 'is-selected': activeItem === @js($uuid) }"
                             class="block-builder-card"
                         >
@@ -174,6 +247,9 @@
 
                             <span class="block-builder-card__identity">
                                 <strong>{{ $label }}</strong>
+                                @if ($blockErrors[$uuid])
+                                    <span class="text-danger-600" role="status">{{ count($blockErrors[$uuid]) }} <x-filament::icon icon="heroicon-o-exclamation-triangle" class="inline h-4 w-4" /></span>
+                                @endif
                                 @if (app()->environment('local'))
                                     <small>{{ $type }}</small>
                                 @endif
