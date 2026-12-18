@@ -185,11 +185,8 @@
 .block-feature-grid[data-feature-design-preset]:dir(ltr) { direction: ltr; }
 .block-feature-grid[data-feature-design-preset]:dir(rtl) { direction: rtl; }
 .block-feature-grid[data-feature-design-preset] .block-card__description { text-align: start; }
-.block-feature-grid[data-feature-design-preset="feature_cards"][data-feature-card-background] .block-grid > .block-card {
-    background: var(--color-surface, #fff);
-}
-.block-feature-grid[data-feature-design-preset="process_cards"][data-feature-card-background] .block-grid > .block-card {
-    background: var(--theme-background, #f8fafc);
+.block-feature-grid[data-feature-design-preset="process_cards"] {
+    --feature-preset-card-surface: var(--color-surface-muted, var(--theme-background, #f8fafc));
 }
 
 /* Editorial and connected ledgers share the existing card renderer and media/actions. */
@@ -251,6 +248,15 @@
     text-align: start;
     overflow-wrap: anywhere;
 }
+/* Card presets own an opaque surface independently of the section's pattern.
+   List/editorial presets and manual appearance keep their existing paint contract. */
+.block-feature-grid[data-feature-design-preset]:is([data-feature-design-preset="classic_cards"], [data-feature-design-preset="horizontal_cards"], [data-feature-design-preset="bento_grid"], [data-feature-design-preset="feature_cards"], [data-feature-design-preset="process_cards"], [data-feature-design-preset="connected_grid"]) .block-grid > .block-card {
+    --feature-card-surface: var(--feature-preset-card-surface, var(--color-surface, #fff));
+    background: var(--feature-card-surface);
+}
+.block-feature-grid[data-feature-design-preset="connected_grid"].content-block--dark {
+    --feature-preset-card-surface: color-mix(in srgb, var(--theme-secondary, #111827) 92%, var(--color-surface, #fff));
+}
 .block-feature-grid[data-feature-design-preset]:is([data-feature-design-preset="editorial_grid"], [data-feature-design-preset="connected_grid"]) .feature-grid-card__media {
     display: flex;
     align-items: start;
@@ -296,7 +302,6 @@
 /* A quiet paper treatment for connected panels over the shared muted blueprint. */
 .block-feature-grid[data-feature-design-preset="connected_grid"][data-section-surface="muted"][data-section-pattern="blueprint"] {
     --section-pattern-color: color-mix(in srgb, var(--theme-text, #1f2937) 4%, transparent);
-    --ledger-paper: var(--color-surface, #fff);
     --ledger-intro-surface: var(--color-surface-muted, var(--theme-background, #f8fafc));
 }
 .block-feature-grid[data-feature-design-preset="connected_grid"][data-section-surface="muted"][data-section-pattern="blueprint"]::after {
@@ -332,9 +337,6 @@
     max-width: 68ch;
     margin-block-start: .75rem;
     line-height: 1.9;
-}
-.block-feature-grid[data-feature-design-preset="connected_grid"][data-section-surface="muted"][data-section-pattern="blueprint"] .block-grid > .feature-grid-card {
-    background: var(--ledger-paper);
 }
 /* Coordinate only an existing adjacent muted CTA; neither block owns new footer data. */
 .block-feature-grid[data-feature-design-preset="connected_grid"][data-section-surface="muted"][data-section-pattern="blueprint"][data-section-spacing="spacious"][data-section-width="standard"] + .block-cta.content-block--muted {
