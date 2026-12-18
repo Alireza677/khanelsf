@@ -2,17 +2,18 @@
     $content = $textImage['content'];
     $settings = $textImage['settings'];
     $image = $textImage['image'];
+    $sectionBackground = \App\CMS\Blocks\Support\SectionLayout::background($settings);
 @endphp
 
 @if ($image || $content['title'] || $content['eyebrow'] || $content['description'] || $textImage['presentation'])
     <section @class([
         'content-block block-text-image',
-        "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default',
+        "content-block--{$sectionBackground}" => $sectionBackground !== 'default',
         "block-text-image--image-{$settings['image_position']}",
         "block-text-image--{$settings['column_ratio']}",
         "block-text-image--align-{$settings['vertical_alignment']}",
         'block-text-image--without-image' => ! $image,
-    ])>
+    ]) @include('partials.blocks._section_layout_attributes', ['sectionSettings' => $settings])>
         <div class="block-text-image__inner">
             @if ($image)
                 <div class="block-text-image__media" @if ($settings['image_ratio'] !== 'natural') style="aspect-ratio: {{ str_replace(':', ' / ', $settings['image_ratio']) }}" @endif>
@@ -42,4 +43,8 @@
             </div>
         </div>
     </section>
+@endif
+
+@if (! empty($settings['section_layout']))
+    @include('partials.blocks._section_geometry')
 @endif

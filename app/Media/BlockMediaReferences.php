@@ -109,7 +109,7 @@ final class BlockMediaReferences
     private function contractsFor(string $type, array $data): array
     {
         $contracts = $this->contracts[$type] ?? [];
-        if (in_array($type, ['content_tabs', 'feature_grid'], true)) {
+        if (in_array($type, ['content_tabs', 'feature_grid', 'interactive_steps'], true)) {
             $items = data_get($data, 'content.items');
             foreach (is_array($items) ? $items : [] as $key => $item) {
                 if (is_array($item)) {

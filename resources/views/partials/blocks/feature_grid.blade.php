@@ -2,6 +2,7 @@
     $content = $grid['content'];
     $settings = $grid['settings'];
     $items = $grid['items'];
+    $sectionBackground = \App\CMS\Blocks\Support\SectionLayout::background($settings);
 @endphp
 
 @include('partials.blocks._image_control_styles')
@@ -15,8 +16,9 @@
     'block-feature-grid--icon-list' => $settings['variant'] === 'icon_list',
     'block-feature-grid--horizontal-cards' => $settings['variant'] === 'horizontal_cards',
     'block-feature-grid--bento-grid' => $settings['variant'] === 'bento_grid',
-    "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default',
-]) @if (! empty($grid['design_preset'])) data-feature-design-preset="{{ $grid['design_preset'] }}" @endif
+    "content-block--{$sectionBackground}" => $sectionBackground !== 'default',
+]) @include('partials.blocks._section_layout_attributes', ['sectionSettings' => $settings])
+    @if (! empty($grid['design_preset'])) data-feature-design-preset="{{ $grid['design_preset'] }}" @endif
     @if ($settings['heading_alignment'] !== null) data-feature-heading-alignment="{{ $settings['heading_alignment'] }}" @endif
     @if ($settings['icon_size'] !== null) data-feature-icon-size @endif
     @if ($settings['card_background_color'] !== null) data-feature-card-background @endif
@@ -43,5 +45,5 @@
     </div>
 </section>
 
-@include('partials.blocks._feature_grid_full_bleed')
+@include('partials.blocks._section_geometry')
 @endif

@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\Pricing;
 use App\CMS\Actions\Data\ActionDestination;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 use App\Support\FormNumber;
 
 final class PricingCardsDataNormalizer implements BlockNormalizer
@@ -29,6 +30,8 @@ final class PricingCardsDataNormalizer implements BlockNormalizer
                 'cards' => $this->cards($content['cards'] ?? []),
             ],
             'settings' => [
+                ...SectionLayout::settings($settings),
+                ...(($settings['design_preset'] ?? null) === 'comparison_layout' ? ['design_preset' => 'comparison_layout'] : []),
                 'heading_tag' => HeadingLevel::normalize($settings['heading_tag'] ?? null),
             ],
         ];
@@ -89,7 +92,11 @@ final class PricingCardsDataNormalizer implements BlockNormalizer
             $text = is_array($feature) ? $this->text($feature['text'] ?? null) : null;
 
             if ($text !== null) {
-                $normalized[] = ['text' => $text];
+                $marker = $feature['marker'] ?? null;
+                $normalized[] = [
+                    'text' => $text,
+                    ...(in_array($marker, ['positive', 'negative', 'neutral', 'none'], true) ? ['marker' => $marker] : []),
+                ];
             }
         }
 

@@ -1,0 +1,71 @@
+{
+    "draft_id": 11,
+    "status": "draft",
+    "is_default": false,
+    "source_remote_template_id": 6,
+    "source_remote_fingerprint": "ce459c9e5dd9dee7fe1802bdce7011c4a84633a12284f35473b36f52cbe53e04",
+    "local_source_unchanged": true,
+    "global_settings_unchanged": true,
+    "preview_url": "http://localhost:8000/admin/preview/templates/11",
+    "edit_url": "http://localhost:8000/admin/templates/11/edit",
+    "media_map": {
+        "42": {
+            "local_id": 41,
+            "local_url": "http://localhost:8000/storage/media/01M55A25FJ9EXP1H8Z013N4R7B/01M55A25FJ9EXP1H8Z013N4R7B.jpg",
+            "remote_url": "https://khanelsf.ir/storage/media/01M55A25FJ9EXP1H8Z013N4R7B/01M55A25FJ9EXP1H8Z013N4R7B.jpg",
+            "asset_key": "01M55A25FJ9EXP1H8Z013N4R7B"
+        },
+        "45": {
+            "local_id": 42,
+            "local_url": "http://localhost:8000/storage/media/01M55C57872WTEFW80W4J64M5B/01M55C57872WTEFW80W4J64M5B.jpg",
+            "remote_url": "https://khanelsf.ir/storage/media/01M55C57872WTEFW80W4J64M5B/01M55C57872WTEFW80W4J64M5B.jpg",
+            "asset_key": "01M55C57872WTEFW80W4J64M5B"
+        },
+        "65": {
+            "local_id": 43,
+            "local_url": "http://localhost:8000/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+            "remote_url": "https://khanelsf.ir/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+            "asset_key": "01M6JGSER2HYSD8NNMAF2ZAXWV"
+        }
+    },
+    "consultation_form_local_id": 7,
+    "consultation_public_fields_copied": true,
+    "blocks": [
+        {
+            "type": "hero",
+            "id": "01M2HQ3H3DNJ7XKG4M1DCNFG1Z"
+        },
+        {
+            "type": "feature_grid",
+            "id": "01M2HHVYEFQAVA97PXGD1X9CAV"
+        },
+        {
+            "type": "interactive_steps",
+            "id": "01MA2GKJSMBQ5JP9F9P7207NZ0"
+        },
+        {
+            "type": "feature_grid",
+            "id": "01MA2GKJSMBQ5JP9F9P7207NYX"
+        },
+        {
+            "type": "cta",
+            "id": "01MA2GKJSMBQ5JP9F9P7207NYY"
+        },
+        {
+            "type": "content_tabs",
+            "id": "01MA2GKJSMBQ5JP9F9P7207NYZ"
+        },
+        {
+            "type": "pricing_cards",
+            "id": "01M8KCYWM1V727MSBFCVG3G29G"
+        },
+        {
+            "type": "template_content_grid",
+            "id": "01M13K6Y6EKZC8XQTJXXN6REMW"
+        }
+    ],
+    "source_recovery_revision_id": 221,
+    "source_recovery_revision_number": 2,
+    "redesign_revision_id": 222,
+    "redesign_revision_number": 3
+}

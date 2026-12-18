@@ -8,10 +8,16 @@
     $alignment = ($hero['alignment'] ?? null) === 'center' ? 'center' : 'start';
     $imagePosition = ($hero['image_position'] ?? null) === 'end' ? 'end' : 'start';
     $background = in_array($hero['background'] ?? null, ['muted', 'dark'], true) ? $hero['background'] : 'default';
+    $editorial = ($hero['design_preset'] ?? null) === 'editorial_split_hero';
+    $sectionSettings = $editorial ? ['section_layout' => $hero['section_layout'] ?? [], 'section_background' => $background] : [];
+    if ($editorial) {
+        $background = \App\CMS\Blocks\Support\SectionLayout::background($sectionSettings);
+    }
 @endphp
 
 @if ($title !== '')
-    <header @class(['content-block', 'shared-hero', $hero['class'] ?? null, "shared-hero--{$variant}", "shared-hero--align-{$alignment}", "content-block--align-{$alignment}", "content-block--{$background}" => $background !== 'default', "shared-hero--image-{$imagePosition}"]) dir="rtl">
+    <header @class(['content-block', 'shared-hero', $hero['class'] ?? null, "shared-hero--{$variant}", "shared-hero--align-{$alignment}", "content-block--align-{$alignment}", "content-block--{$background}" => $background !== 'default', "shared-hero--image-{$imagePosition}"]) @if ($editorial) data-design-preset="editorial_split_hero" @include('partials.blocks._section_layout_attributes') @else dir="rtl" @endif>
+        @if ($editorial)<div class="hero-editorial__inner">@endif
         <div class="shared-hero__content">
             @if ($variant === 'modern-split' && (filled($hero['eyebrow'] ?? null) || filled($hero['icon'] ?? null)))
                 <div class="shared-hero__eyebrow-line">
@@ -46,5 +52,9 @@
         @if ($image)
             <figure class="shared-hero__media"><img src="{{ $image['url'] }}" alt="{{ $image['alt'] ?? $title }}" loading="{{ $image['loading'] ?? 'eager' }}" @if(filled($image['style'] ?? null)) style="{{ $image['style'] }}" @endif></figure>
         @endif
+        @if ($editorial)</div>@endif
     </header>
+    @if ($editorial && ! empty($hero['section_layout']))
+        @include('partials.blocks._section_geometry')
+    @endif
 @endif

@@ -1,0 +1,37 @@
+{
+  "draft_fingerprint_unchanged": true,
+  "desktop_interaction_geometry_unchanged": true,
+  "viewports": [
+    "1440",
+    "390",
+    "320",
+    "768",
+    "1023"
+  ],
+  "directions": [
+    "rtl",
+    "ltr"
+  ],
+  "pattern_effective_ink_before": 0.11,
+  "pattern_effective_ink_after": 0.026000000000000002,
+  "cta_grid_aligned": true,
+  "cta_gap": 24,
+  "mobile": {
+    "steps": {
+      "control_height_before": 80,
+      "control_height_after": 57,
+      "row_height_before": 92.78125,
+      "row_height_after": 65,
+      "panel_gap_before": 16,
+      "panel_gap_after": 12
+    },
+    "split": {
+      "control_height_before": 77,
+      "control_height_after": 56,
+      "row_height_before": 87.59375,
+      "row_height_after": 65,
+      "panel_gap_before": 16,
+      "panel_gap_after": 12
+    }
+  }
+}

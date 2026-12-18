@@ -35,6 +35,13 @@ final class FeatureGridDesignPresets
                 'icon_number_layout' => 'row', 'number_size' => 48, 'number_color' => '#64748b',
                 'number_background_color' => 'transparent',
             ]),
+            'editorial_grid' => self::preset('editorial_grid', 'شبکه ادیتوریال', 'Editorial Grid', 'عنوان در ستون آغازین و شبکه دو ستونی شماره‌دار در سمت مقابل؛ با خطوط ظریف و بدون قاب مستقل.', 'horizontal_cards', [
+                ...$cards, 'show_numbers' => true, 'icon_number_layout' => 'row', 'icon_size' => 24,
+                'gap' => 0, 'heading_alignment' => null, 'cta_separator' => false,
+            ]),
+            'connected_grid' => self::preset('connected_grid', 'شبکه یکپارچه', 'Connected Grid', 'ستون‌های هم‌عرض بدون فاصله و با جداکننده مشترک؛ انتخاب دو، سه یا چهار ستون در دسکتاپ.', 'horizontal_cards', [
+                ...$cards, 'columns_desktop' => 3, 'gap' => 0, 'heading_alignment' => null,
+            ]),
         ];
     }
 
@@ -53,7 +60,17 @@ final class FeatureGridDesignPresets
     {
         $preset = self::find($settings['design_preset'] ?? null);
 
-        return $preset ? array_replace($settings, $preset['settings']) : $settings;
+        $resolved = $preset ? array_replace($settings, $preset['settings']) : $settings;
+        if (($preset['id'] ?? null) === 'connected_grid') {
+            $resolved['columns_desktop'] = self::connectedColumns($settings['connected_grid_columns'] ?? null) ?? 3;
+        }
+
+        return $resolved;
+    }
+
+    public static function connectedColumns(mixed $value): ?int
+    {
+        return in_array($value, [2, 3, 4, '2', '3', '4'], true) ? (int) $value : null;
     }
 
     private static function preset(string $id, string $fa, string $en, string $description, string $variant, array $settings = []): array

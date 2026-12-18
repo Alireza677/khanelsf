@@ -20,7 +20,7 @@ class FeatureGridDesignPresetBrowserTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_real_renderer_for_six_presets_in_rtl_ltr_and_two_viewports(): void
+    public function test_real_renderer_for_all_presets_in_rtl_ltr_and_two_viewports(): void
     {
         $browser = $this->browser();
         $evidence = [];
@@ -46,8 +46,8 @@ JS)->getReturnValue();
                         $this->assertSame($direction, $observed['direction'], $id);
                         $this->assertFalse($observed['overflow'], $id.' '.$width);
                         $this->assertSame(4, $observed['cards']);
-                        $this->assertSame($width === 390 ? 1 : ($id === 'classic_cards' ? 3 : 2), $observed['columns'], $id);
-                        $this->assertSame($id === 'process_cards' ? 4 : 0, $observed['numbers']);
+                        $this->assertSame($width === 390 ? 1 : (in_array($id, ['classic_cards', 'connected_grid'], true) ? 3 : 2), $observed['columns'], $id);
+                        $this->assertSame(in_array($id, ['process_cards', 'editorial_grid'], true) ? 4 : 0, $observed['numbers']);
                         if ($id === 'modern_icon_list') {
                             $this->assertSame(48, $observed['iconWidth']);
                             $this->assertSame(48, $observed['iconHeight']);
@@ -68,7 +68,7 @@ JS)->getReturnValue();
         file_put_contents($this->directory().'/renderer-evidence.json', json_encode($evidence, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     }
 
-    public function test_both_real_editor_inspectors_show_six_images_and_selected_radio(): void
+    public function test_both_real_editor_inspectors_show_all_images_and_selected_radio(): void
     {
         $this->actingAs(User::factory()->admin()->create());
         $blocks = [['type' => 'feature_grid', 'data' => ['content' => $this->content(), 'settings' => ['design_preset' => 'modern_icon_list']]]];
@@ -86,8 +86,8 @@ JS)->getReturnValue();
             foreach ([['page-builder', EditPage::class, $pageRecord], ['template-editor', EditTemplate::class, $template]] as [$name, $editorClass, $record]) {
                 $editor = Livewire::test($editorClass, ['record' => $record->getRouteKey()])->assertOk();
                 $key = array_key_first($editor->get('data.blocks'));
-                $editor->set("data.blocks.{$key}.data.settings.design_preset", 'process_cards')->call('save')->assertHasNoFormErrors();
-                $this->assertSame('process_cards', $record->fresh()->blocks[0]['data']['settings']['design_preset']);
+                $editor->set("data.blocks.{$key}.data.settings.design_preset", 'connected_grid')->call('save')->assertHasNoFormErrors();
+                $this->assertSame('connected_grid', $record->fresh()->blocks[0]['data']['settings']['design_preset']);
                 $markup = $editor->html();
                 $dom = new \DOMDocument;
                 $previous = libxml_use_internal_errors(true);
@@ -102,7 +102,8 @@ JS)->getReturnValue();
                 $html = $this->embedPublicImages($this->document($body, 'rtl', $css));
                 file_put_contents($this->directory().'/'.$name.'-inspector.html', $html);
                 $page = $browser->createPage();
-                $page->setViewport(1440, 1500)->await();
+                // A tall viewport keeps the entire real Inspector picker inside its scroll frame.
+                $page->setViewport(1440, 4000)->await();
                 $page->setHtml($html);
                 // Select the real Design tab for an offline visual snapshot. Save/reload
                 // behavior is exercised above through Livewire, not mocked browser requests.
@@ -118,13 +119,15 @@ JS)->getReturnValue();
                 $observed = $page->evaluate(<<<'JS'
 (() => {
  const picker=document.querySelector('[data-feature-grid-preset-picker]');
- return {images:picker.querySelectorAll('img').length,loaded:[...picker.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0),selected:picker.querySelector('input:checked')?.value,height:Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+16)};
+ const rect=picker.getBoundingClientRect();
+ return {pickerTop:rect.top+scrollY,pickerHeight:rect.height,images:picker.querySelectorAll('img').length,loaded:[...picker.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0),selected:picker.querySelector('input:checked')?.value,height:Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+16)};
 })()
 JS)->getReturnValue();
-                $this->assertSame(6, $observed['images']);
+                $this->assertSame(8, $observed['images']);
                 $this->assertTrue($observed['loaded']);
-                $this->assertSame('process_cards', $observed['selected']);
+                $this->assertSame('connected_grid', $observed['selected']);
                 $page->screenshot(['captureBeyondViewport' => true, 'clip' => new Clip(0, 0, 1440, min(1500, $observed['height']))])->saveToFile($this->directory().'/'.$name.'-inspector.png');
+                $page->screenshot(['captureBeyondViewport' => true, 'clip' => new Clip(0, max(0, floor($observed['pickerTop']) - 16), 1440, ceil($observed['pickerHeight']) + 220)])->saveToFile($this->directory().'/'.$name.'-presets.png');
                 $page->close();
             }
         } finally {

@@ -1,0 +1,350 @@
+{
+    "id": 6,
+    "title": "قالب استاندارد آرشیو خدمات",
+    "slug": "service-archive-standard-fa-v1",
+    "type": "service_index",
+    "status": "published",
+    "blocks": [
+        {
+            "type": "hero",
+            "data": {
+                "block_id": "01M2HQ3H3DNJ7XKG4M1DCNFG1Z",
+                "schema_version": 2,
+                "template": "hero_3",
+                "content": {
+                    "eyebrow": {
+                        "text": null,
+                        "icon": null,
+                        "enabled": false
+                    },
+                    "title": "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»",
+                    "title_secondary": null,
+                    "lead": null,
+                    "description": "<p dir=\"rtl\">انتخاب سیستم مناسب، طراحی هماهنگ، برآورد واقع‌بینانه و کنترل اجرا، تصمیم‌های جدا از هم نیستند. خانه LSF به شما کمک می‌کند مسیر فنی و اجرایی پروژه را از اولین تصمیم تا مرحله ساخت، شفاف و قابل کنترل پیش ببرید.</p>",
+                    "media": {
+                        "kind": "image",
+                        "source_id": 30,
+                        "url": "http://localhost:8000/storage/media/01M138X0MRGK24S6KZ7J4WVPZ2/01M138X0MRGK24S6KZ7J4WVPZ2.jpg",
+                        "alt": null,
+                        "video_url": null,
+                        "poster_source_id": null,
+                        "poster_url": null
+                    },
+                    "primary_cta": {
+                        "enabled": false,
+                        "label": "شروع ارزیابی آنلاین پروژه و برآورد هزینه",
+                        "action": {
+                            "schema_version": 1,
+                            "type": "custom_url",
+                            "value": "#",
+                            "open_in_new_tab": false
+                        }
+                    },
+                    "secondary_cta": {
+                        "enabled": false,
+                        "label": "درخواست جلسه مشاوره و ارزیابی فنی",
+                        "action": {
+                            "schema_version": 1,
+                            "type": "custom_url",
+                            "value": "#",
+                            "open_in_new_tab": false
+                        }
+                    },
+                    "selector": null,
+                    "stats": [],
+                    "social_links": [],
+                    "scroll_label": null,
+                    "title_secondary_enabled": false,
+                    "title_secondary_underline": false,
+                    "ctas_enabled": false
+                },
+                "settings": {
+                    "heading_tag": "h1",
+                    "alignment": "right",
+                    "height": {
+                        "desktop": null,
+                        "mobile": null
+                    },
+                    "color_mode": "muted",
+                    "background_treatment": "image",
+                    "overlay_opacity": 45,
+                    "media": {
+                        "desktop": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        },
+                        "mobile": {
+                            "width": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "height": {
+                                "value": null,
+                                "unit": null
+                            },
+                            "fit": "normal"
+                        }
+                    },
+                    "background_effect": {
+                        "type": null,
+                        "enabled": true,
+                        "interactive": true,
+                        "speed": "slow",
+                        "density": "medium",
+                        "opacity": null,
+                        "background_color_override": null,
+                        "foreground_color_override": null,
+                        "settings": []
+                    },
+                    "title_decoration": "none",
+                    "eyebrow_icon_size": null
+                }
+            }
+        },
+        {
+            "type": "feature_grid",
+            "data": {
+                "block_id": "01M2HHVYEFQAVA97PXGD1X9CAV",
+                "schema_version": 1,
+                "template": "default",
+                "content": {
+                    "section_title": "چرا بعضی پروژه‌ها بعد از شروع از برنامه اولیه خارج می‌شوند؟",
+                    "section_description": "<blockquote dir=\"rtl\">بسیاری از هزینه‌های پیش‌بینی‌نشده و دوباره‌کاری‌ها نه در زمان اجرا، بلکه به دلیل تصمیم‌هایی ایجاد می‌شوند که قبل از شروع پروژه به اندازه کافی بررسی نشده‌اند.</blockquote><p><br></p>",
+                    "items_mode": "static",
+                    "dynamic_source": "posts",
+                    "dynamic_button_label": "مشاهده بیشتر",
+                    "dynamic_button_overrides": [],
+                    "items": [
+                        {
+                            "title": "برآورد اولیه مبهم",
+                            "description": "<p dir=\"rtl\">&nbsp;وقتی مقدار مصالح، روش ساخت و جزئیات پروژه هنوز مشخص نیست، هزینه نهایی می‌تواند فاصله زیادی با برآورد اولیه پیدا کند.&nbsp;</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "ناهماهنگی طراحی و اجرا",
+                            "description": "<p dir=\"rtl\">اگر معماری، سازه و تأسیسات جدا از یکدیگر طراحی شوند، بخشی از تداخل‌ها تازه در کارگاه مشخص می‌شوند.</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "زمان‌بندی نامشخص",
+                            "description": "<p dir=\"rtl\">پروژه فقط به یک تاریخ پایان نیاز ندارد؛ طراحی، تأمین، تولید و اجرا باید در یک مسیر مشخص برنامه‌ریزی شوند.</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "کنترل ناکافی اجرا",
+                            "description": "<p dir=\"rtl\">طراحی دقیق زمانی ارزش خود را نشان می‌دهد که اجرای واقعی نیز مطابق نقشه و استاندارد پروژه کنترل شود.</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        }
+                    ]
+                },
+                "settings": {
+                    "variant": "default",
+                    "eyebrow": null,
+                    "heading_tag": "h2",
+                    "section_background": "default",
+                    "alignment": "center",
+                    "dynamic_rows": 1,
+                    "dynamic_columns": 3,
+                    "dynamic_grid_width": 1180,
+                    "dynamic_item_width": 280
+                }
+            }
+        },
+        {
+            "type": "template_content_grid",
+            "data": {
+                "empty_message": "هنوز خدمتی منتشر نشده است.",
+                "columns_desktop": 3,
+                "columns_tablet": 2,
+                "image_ratio": "16:10",
+                "card_density": "comfortable",
+                "show_image": true,
+                "show_icon": true,
+                "show_excerpt": true,
+                "show_badges": true,
+                "show_meta": true,
+                "show_action": true,
+                "action_label": "مشاهده جزئیات",
+                "block_id": "01M13K6Y6EKZC8XQTJXXN6REMW",
+                "title": null,
+                "heading_tag": null,
+                "presentation_variant": "clean_grid"
+            }
+        },
+        {
+            "type": "feature_grid",
+            "data": {
+                "block_id": "01M2HJGC3MHHG538RAQKASYMXV",
+                "schema_version": 1,
+                "template": "default",
+                "content": {
+                    "section_title": "هزینه خدمات مهندسی چگونه تعیین می‌شود؟",
+                    "section_description": "<p dir=\"rtl\">نوع خدمت، متراژ، پیچیدگی پروژه، اطلاعات اولیه موجود و سطح مسئولیت مورد نیاز روی هزینه تأثیر دارند. قبل از شروع همکاری، محدوده خدمات و روش محاسبه هزینه مشخص می‌شود.</p>",
+                    "items_mode": "static",
+                    "dynamic_source": "posts",
+                    "dynamic_button_label": "مشاهده بیشتر",
+                    "dynamic_button_overrides": [],
+                    "items": [
+                        {
+                            "title": "تعرفه متری",
+                            "description": "<p dir=\"rtl\">مناسب خدماتی که حجم کار آن‌ها ارتباط مستقیمی با متراژ و ابعاد پروژه دارد.</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "پکیج اختصاصی پروژه",
+                            "description": "<p dir=\"rtl\">برای پروژه‌هایی با معماری خاص، اضافه‌طبقه، شرایط اجرایی ویژه یا سازه‌های ترکیبی.</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "مدیریت و نظارت",
+                            "description": "<p dir=\"rtl\">&nbsp;براساس محدوده مسئولیت، میزان حضور کارشناسان و سطح مدیریت مورد نیاز تعریف می‌شود.&nbsp;</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        },
+                        {
+                            "title": "کنترل ناکافی اجرا",
+                            "description": "<p dir=\"rtl\">طراحی دقیق زمانی ارزش خود را نشان می‌دهد که اجرای واقعی نیز مطابق نقشه و استاندارد پروژه کنترل شود.</p>",
+                            "icon": null,
+                            "icon_size": null,
+                            "image": null,
+                            "image_width_value": null,
+                            "image_width_unit": "%",
+                            "image_height_value": null,
+                            "image_height_unit": "px",
+                            "image_fit": "normal",
+                            "image_mobile_width_value": null,
+                            "image_mobile_width_unit": "%",
+                            "image_mobile_height_value": null,
+                            "image_mobile_height_unit": "px",
+                            "image_mobile_fit": "normal",
+                            "button_label": null,
+                            "action": null
+                        }
+                    ]
+                },
+                "settings": {
+                    "variant": "default",
+                    "eyebrow": null,
+                    "heading_tag": "h2",
+                    "section_background": "default",
+                    "alignment": "center",
+                    "dynamic_rows": 1,
+                    "dynamic_columns": 3,
+                    "dynamic_grid_width": 1180,
+                    "dynamic_item_width": 280
+                }
+            }
+        }
+    ],
+    "priority": 0,
+    "is_default": true,
+    "conditions": {
+        "type": "all"
+    },
+    "created_at": "2026-08-22T06:04:51.000000Z",
+    "updated_at": "2026-09-15T05:17:55.000000Z"
+}

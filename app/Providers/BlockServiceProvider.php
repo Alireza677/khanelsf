@@ -17,6 +17,8 @@ use App\CMS\Blocks\Form\FormBlock;
 use App\CMS\Blocks\Form\FormBlockRuntime;
 use App\CMS\Blocks\Hero\HeroBlock;
 use App\CMS\Blocks\Hero\HeroMediaResolver;
+use App\CMS\Blocks\InteractiveSteps\InteractiveStepsBlock;
+use App\CMS\Blocks\InteractiveSteps\InteractiveStepsRuntime;
 use App\CMS\Blocks\Pricing\PricingCardsBlock;
 use App\CMS\Blocks\Pricing\PricingCardsRuntime;
 use App\CMS\Blocks\Product\ProductDetailsBlock;
@@ -71,6 +73,7 @@ class BlockServiceProvider extends ServiceProvider
                 'cta' => CTABlock::class,
                 'text_image' => TextImageBlock::class,
                 'content_tabs' => ContentTabsBlock::class,
+                'interactive_steps' => InteractiveStepsBlock::class,
                 'form' => FormBlock::class,
                 'feature_grid' => FeatureGridBlock::class,
                 'pricing_cards' => PricingCardsBlock::class,
@@ -119,8 +122,18 @@ class BlockServiceProvider extends ServiceProvider
         BusinessNetworkRuntime $businessNetwork,
         TextImageRuntime $textImages,
         ContentTabsRuntime $contentTabs,
+        InteractiveStepsRuntime $interactiveSteps,
         FaqRuntime $faqs,
     ): void {
+        View::composer('partials.blocks.interactive_steps', function (IlluminateView $view) use ($interactiveSteps): void {
+            $viewData = $view->getData();
+            $context = is_array($viewData['context'] ?? null) ? $viewData['context'] : [];
+            $view->with('steps', $interactiveSteps->prepare(
+                is_array($viewData['data'] ?? null) ? $viewData['data'] : [], $context,
+                ! empty($viewData['isPreview']) || ! empty($context['preview']) || ! empty($context['isPreview']),
+            ));
+        });
+
         View::composer('partials.blocks.faq', function (IlluminateView $view) use ($faqs): void {
             $data = $view->getData()['data'] ?? [];
             $view->with('faq', $faqs->prepare(is_array($data) ? $data : []));

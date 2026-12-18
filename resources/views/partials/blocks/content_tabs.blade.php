@@ -2,16 +2,23 @@
     $content = $tabs['content'];
     $settings = $tabs['settings'];
     $items = $content['items'];
-    $steps = $tabs['template'] === 'steps';
+    $split = ($settings['design_preset'] ?? null) === 'interactive_split_tabs';
+    $steps = ! $split && $tabs['template'] === 'steps';
+    $sectionLayout = ! empty($settings['section_layout']);
+    $wrapped = $split || $sectionLayout;
+    $background = \App\CMS\Blocks\Support\SectionLayout::background($settings);
     $domId = $tabs['dom_id'];
     $panelTag = 'h'.min(6, (int) substr($settings['heading_tag'], 1) + 1);
 @endphp
 
 @if ($content['title'] || $content['eyebrow'] || $content['description'] || count($items))
 <section id="{{ $domId }}" data-content-tabs data-default-item="{{ $settings['default_item_id'] }}"
+    @if ($split) data-design-preset="interactive_split_tabs" data-tabs-orientation="responsive" @endif
     @class(['content-block', 'content-tabs', 'content-tabs--steps' => $steps,
         'content-tabs--image-start' => $settings['image_position'] === 'start',
-        "content-block--{$settings['section_background']}" => $settings['section_background'] !== 'default'])>
+        "content-block--{$background}" => $background !== 'default'])
+    @include('partials.blocks._section_layout_attributes', ['sectionSettings' => $settings])>
+    @if ($wrapped)<div class="content-tabs__inner">@endif
     <header class="content-tabs__heading">
         @if ($content['eyebrow'])<p class="block-eyebrow">{{ $content['eyebrow'] }}</p>@endif
         @if ($content['title'])
@@ -21,6 +28,7 @@
     </header>
 
     @if (count($items))
+        @if ($split)<div class="content-tabs__split">@endif
         {{-- Ordinary anchor navigation and visible panels are the no-JavaScript fallback.
              The local controller adds the tab roles and roving focus together. --}}
         <nav class="content-tabs__list" data-tabs-list
@@ -28,7 +36,7 @@
             @foreach ($items as $item)
                 <a class="content-tabs__tab" data-tabs-tab data-item-id="{{ $item['id'] }}"
                     id="{{ $domId }}-tab-{{ $item['id'] }}" href="#{{ $domId }}-panel-{{ $item['id'] }}">
-                    @if ($steps)<span class="content-tabs__number" aria-hidden="true">{{ $loop->iteration }}</span>@endif
+                    @if ($steps || $split)<span class="content-tabs__number" aria-hidden="true">{{ $loop->iteration }}</span>@endif
                     @if ($item['icon'])
                         <span class="content-tabs__icon" aria-hidden="true">@include('partials.blocks._icon', ['icon' => $item['icon'], 'size' => 24])</span>
                     @endif
@@ -77,6 +85,11 @@
                 <button type="button" class="button button--outline" data-tabs-next>{{ __('Next step') }}</button>
             </div>
         @endif
+        @if ($split)</div>@endif
     @endif
+    @if ($wrapped)</div>@endif
 </section>
+@if ($sectionLayout)
+    @include('partials.blocks._section_geometry')
+@endif
 @endif

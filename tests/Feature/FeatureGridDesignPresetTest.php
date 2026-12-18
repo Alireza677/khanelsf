@@ -52,7 +52,7 @@ class FeatureGridDesignPresetTest extends TestCase
         }
     }
 
-    public function test_all_six_presets_replace_stale_design_and_preserve_seo_and_functional_settings(): void
+    public function test_all_presets_replace_stale_design_and_preserve_seo_and_functional_settings(): void
     {
         $runtime = app(FeatureGridRuntime::class);
         foreach (FeatureGridDesignPresets::all() as $id => $preset) {
@@ -85,7 +85,7 @@ class FeatureGridDesignPresetTest extends TestCase
                 $this->assertStringContainsString('<h1', $html);
                 $this->assertStringContainsString('Preserved item', $html);
                 $this->assertStringContainsString('href="/details"', $html);
-                $this->assertSame($id === 'process_cards' ? 1 : 0, substr_count($html, 'class="feature-grid-card__number"'));
+                $this->assertSame(in_array($id, ['process_cards', 'editorial_grid'], true) ? 1 : 0, substr_count($html, 'class="feature-grid-card__number"'));
                 $this->assertSame($id === 'modern_icon_list', str_contains($html, 'block-feature-grid--modern-icon-list'));
             }
             $this->assertFileExists(public_path($preset['preview']));
@@ -207,6 +207,55 @@ class FeatureGridDesignPresetTest extends TestCase
             }
         }
         Http::assertNothingSent();
+    }
+
+    public function test_connected_column_choice_is_optional_validated_and_survives_preset_switches_in_both_editors(): void
+    {
+        $normalizer = app(FeatureGridDataNormalizer::class);
+        foreach ([null, '', 0, 1, 5, [], '2px', true] as $invalid) {
+            $data = $this->data();
+            $data['settings']['connected_grid_columns'] = $invalid;
+            $this->assertArrayNotHasKey('connected_grid_columns', $normalizer->normalize($data)['settings']);
+        }
+        foreach ([2, 3, 4, '2', '3', '4'] as $columns) {
+            $data = $this->data();
+            $data['settings'] += ['design_preset' => 'connected_grid', 'connected_grid_columns' => $columns];
+            $this->assertSame((int) $columns, app(FeatureGridRuntime::class)->prepare($data)['settings']['columns_desktop']);
+        }
+        $this->actingAs(User::factory()->admin()->create());
+        $data = $this->data();
+        $data['settings'] += ['columns_desktop' => 6, 'section_layout' => ['surface' => 'dark', 'pattern' => 'blueprint', 'width' => 'wide', 'spacing' => 'compact']];
+        $blocks = [['type' => 'feature_grid', 'data' => $data]];
+        $page = Page::factory()->create(['blocks' => $blocks]);
+        $template = Template::create(['title' => 'Connected columns', 'slug' => 'connected-columns', 'type' => 'page', 'status' => 'draft', 'blocks' => $blocks]);
+        foreach ([[EditPage::class, $page], [EditTemplate::class, $template]] as [$class, $record]) {
+            $editor = Livewire::test($class, ['record' => $record->getRouteKey()]);
+            $editor->call('save')->assertHasNoFormErrors();
+            $baseline = $record->fresh()->blocks[0]['data'];
+            $key = array_key_first($editor->get('data.blocks'));
+            $path = "data.blocks.{$key}.data.settings";
+            foreach ([2, 3, 4] as $columns) {
+                $editor->set("{$path}.design_preset", 'connected_grid')->set("{$path}.connected_grid_columns", $columns)->call('save')->assertHasNoFormErrors();
+                $saved = $record->fresh()->blocks[0]['data'];
+                $this->assertSame($columns, $saved['settings']['connected_grid_columns']);
+                $this->assertSame($baseline['content'], $saved['content']);
+                $this->assertSame(6, $saved['settings']['columns_desktop']);
+                $this->assertSame($baseline['settings']['section_layout'], $saved['settings']['section_layout']);
+                $editor = Livewire::test($class, ['record' => $record->getRouteKey()]);
+                $key = array_key_first($editor->get('data.blocks'));
+                $path = "data.blocks.{$key}.data.settings";
+                $editor->assertSet("{$path}.connected_grid_columns", $columns);
+            }
+            foreach (['editorial_grid', 'classic_cards', ''] as $preset) {
+                $editor->set("{$path}.design_preset", $preset)->call('save')->assertHasNoFormErrors();
+                $saved = $record->fresh()->blocks[0]['data'];
+                $this->assertSame(4, $saved['settings']['connected_grid_columns']);
+                $this->assertSame($baseline['content'], $saved['content']);
+                $this->assertSame($baseline['settings']['section_layout'], $saved['settings']['section_layout']);
+                $this->assertSame(6, $saved['settings']['columns_desktop']);
+            }
+            $editor->set("{$path}.design_preset", 'connected_grid')->set("{$path}.connected_grid_columns", 5)->call('save')->assertHasFormErrors([substr("{$path}.connected_grid_columns", 5)]);
+        }
     }
 
     private function data(): array

@@ -121,6 +121,7 @@ final class BlockCapabilityCatalog
             'CMS/Capabilities/EditorSchemaHost.php', 'CMS/Actions/Filament/ActionPicker.php',
             'CMS/Capabilities/BlockCapabilityCatalog.php', 'CMS/Capabilities/BlockDesignMetadata.php',
             'CMS/Capabilities/SourceSchemaReader.php', 'CMS/Blocks/Support/HeadingLevel.php',
+            'CMS/Blocks/Support/SectionLayout.php',
             'CMS/Actions/Filament/ActionPickerService.php', 'CMS/Actions/Filament/ReferenceTargetPicker.php',
             'CMS/Actions/Data/ActionDestination.php', 'CMS/Actions/Enums/CoreActionType.php',
             'CMS/Actions/Enums/FormDisplay.php', 'CMS/Actions/Validation/ActionDestinationValidator.php',

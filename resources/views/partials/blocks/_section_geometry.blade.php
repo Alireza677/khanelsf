@@ -2,7 +2,7 @@
     <script>
         (() => {
             const init = () => {
-                const sections = [...document.querySelectorAll('[data-feature-grid-section]')];
+                const sections = [...document.querySelectorAll('[data-feature-grid-section], [data-section-layout]')];
                 const grids = sections.flatMap(section => [...section.querySelectorAll('.block-grid--responsive')]);
                 const root = document.documentElement;
                 const update = () => {
@@ -31,6 +31,10 @@
                     });
 
                     measurements.forEach(({ section, left, width, right }) => {
+                        section.style.setProperty('--section-viewport-width', `${viewportWidth}px`);
+                        section.style.setProperty('--section-inset-left', `${left}px`);
+                        section.style.setProperty('--section-inset-right', `${right}px`);
+                        section.style.setProperty('--section-parent-width', `${width}px`);
                         section.style.setProperty('--feature-grid-section-width', `${viewportWidth}px`);
                         section.style.setProperty('--feature-grid-inner-width', `${width}px`);
                         section.style.setProperty('--feature-grid-inset-left', `${left}px`);

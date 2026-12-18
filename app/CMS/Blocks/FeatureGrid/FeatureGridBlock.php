@@ -96,6 +96,11 @@ final class FeatureGridBlock extends AbstractBlock implements BlockNormalizer
                 ->default('default')
                 ->live()
                 ->required(),
+            Forms\Components\Select::make('settings.connected_grid_columns')->label('ستون‌های شبکه یکپارچه در دسکتاپ')
+                ->options([2 => '۲ ستون', 3 => '۳ ستون', 4 => '۴ ستون'])->placeholder('۳ ستون (پیش‌فرض)')
+                ->nullable()->in([2, 3, 4])
+                ->visible(fn (Get $get): bool => $get('settings.design_preset') === 'connected_grid')
+                ->dehydratedWhenHidden(),
             Forms\Components\Toggle::make('settings.show_numbers')->label('شماره‌گذاری کارت‌ها')->default(false)
                 ->live()
                 ->visible(fn (Get $get): bool => $get('settings.variant') === 'horizontal_cards')

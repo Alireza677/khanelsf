@@ -111,7 +111,8 @@ final class EditorBlockSchemaReader
     {
         $definition = $this->registry->has($key) ? $this->registry->find($key) : null;
         if ($definition) {
-            $components = $definition->filamentSchema($context);
+            // Read the composed editor schema, including shared Section Layout controls.
+            $components = $definition->filamentBlock($context)->getChildComponents();
         } elseif ($context === 'page') {
             $components = $this->pageBlocks()[$key]->getChildComponents();
         } else {

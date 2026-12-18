@@ -11,6 +11,8 @@ use App\CMS\Capabilities\EditorBlockSchemaReader;
 use App\CMS\Capabilities\EditorSchemaHost;
 use App\CMS\Capabilities\SourceSchemaReader;
 use App\Filament\Resources\TemplateResource;
+use App\Mcp\Security\McpAccessPolicy;
+use App\Mcp\Security\McpTokenService;
 use Filament\Forms\Form;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +35,9 @@ final class BlockSchemaCompletionTest extends TestCase
         }
         app()->useStoragePath($this->sandbox);
         config()->set('king-mcp.limiter_driver', 'array');
+        // This isolated suite owns its installation identity; never depend on a developer's .env.testing.
+        config()->set('king-mcp.installation_id', 'king-schema-isolated-test-installation');
+        config()->set('king-mcp.enabled', true);
         McpFixture::schema();
         $this->fixture = McpFixture::seed();
         DB::table('forms')->insert(['id' => 1, 'name' => 'Fixture form', 'slug' => 'schema-fixture', 'status' => 'published']);
@@ -43,6 +48,62 @@ final class BlockSchemaCompletionTest extends TestCase
         parent::tearDown();
         if (isset($this->sandbox) && str_starts_with($this->sandbox, sys_get_temp_dir().'/king-schema-test-')) {
             (new Filesystem)->deleteDirectory($this->sandbox);
+        }
+    }
+
+    public function test_missing_installation_identity_reproduces_the_setup_error_for_an_active_admin(): void
+    {
+        $admin = $this->fixture['user'];
+        $this->assertTrue($admin->isAdmin());
+        $this->assertTrue($admin->isActive());
+        config()->set('king-mcp.installation_id', null);
+        $this->assertFalse(app(McpAccessPolicy::class)->installationValid());
+        try {
+            app(McpTokenService::class)->issue($admin, 'Setup reproduction', ['site:read'], ['site.get']);
+            $this->fail('Missing installation identity must be rejected before issuing a token.');
+        } catch (ValidationException $exception) {
+            $this->assertStringContainsString('An active installation administrator is required', $exception->getMessage());
+        }
+        config()->set('king-mcp.installation_id', 'king-schema-isolated-test-installation');
+        $this->assertTrue(app(McpAccessPolicy::class)->installationValid());
+        $this->assertTrue($this->fixture['token']->exists);
+    }
+
+    public function test_editorial_presets_and_optional_markers_are_discoverable_through_the_existing_mcp_schema(): void
+    {
+        foreach (['page', 'template'] as $context) {
+            foreach (['content_tabs' => 'interactive_split_tabs', 'pricing_cards' => 'comparison_layout'] as $type => $preset) {
+                $schema = $this->tool('get_block_schema', ['type' => $type, 'context' => $context, 'target' => $context === 'page' ? 'page' : 'service_single'])
+                    ->assertJsonPath('result.isError', false)->assertJsonPath('result.structuredContent.data.completeness', 'complete')
+                    ->json('result.structuredContent.data');
+                $fields = collect($schema['fields'])->keyBy('path');
+                $this->assertContains($preset, $fields['settings.design_preset']['allowed_values']);
+                $this->assertArrayHasKey('settings.section_layout.pattern', $fields->all());
+                if ($type === 'pricing_cards') {
+                    $this->assertSame(['positive', 'negative', 'neutral', 'none'], $fields['content.cards.*.features.*.marker']['allowed_values']);
+                } else {
+                    $this->assertSame('media_id', $fields['content.items.*.media_id']['reference']);
+                }
+            }
+        }
+    }
+
+    public function test_editorial_hero_preset_preserves_existing_templates_media_actions_and_exposes_section_layout_over_mcp(): void
+    {
+        foreach (['page', 'template'] as $context) {
+            $schema = $this->tool('get_block_schema', ['type' => 'hero', 'context' => $context, 'target' => $context === 'page' ? 'page' : 'service_single'])
+                ->assertJsonPath('result.isError', false)->assertJsonPath('result.structuredContent.data.completeness', 'complete')
+                ->json('result.structuredContent.data');
+            $fields = collect($schema['fields'])->keyBy('path');
+            $this->assertSame(['default', 'hero_1', 'hero_2', 'hero_3'], array_column($schema['templates'], 'key'));
+            $this->assertContains('editorial_split_hero', $fields['settings.design_preset']['allowed_values']);
+            $this->assertSame(['compact', 'standard', 'spacious'], $fields['settings.section_layout.spacing']['allowed_values']);
+            $this->assertSame(['', 'default', 'white', 'muted', 'dark'], $fields['settings.section_layout.surface']['allowed_values']);
+            $this->assertSame(['', 'none', 'blueprint', 'fading_blueprint', 'dots'], $fields['settings.section_layout.pattern']['allowed_values']);
+            $this->assertSame(['narrow', 'standard', 'wide'], $fields['settings.section_layout.width']['allowed_values']);
+            $this->assertSame(['url_path' => 'content.media.url', 'id_path' => 'content.media.source_id'], $fields['content.media.url']['media_binding']);
+            $this->assertNotEmpty($fields['content.primary_cta.action']['children']);
+            $this->assertNotEmpty($fields['content.secondary_cta.action']['children']);
         }
     }
 
@@ -142,6 +203,9 @@ final class BlockSchemaCompletionTest extends TestCase
         $this->assertSame(['amount', 'inquiry', 'hidden'], collect($pricing['fields'])->firstWhere('path', 'content.cards.*.price_display_mode')['allowed_values']);
         $grid = $this->schema('feature_grid');
         $this->assertSame(['default', 'icon_list', 'horizontal_cards', 'bento_grid'], collect($grid['fields'])->firstWhere('path', 'settings.variant')['allowed_values']);
+        $this->assertContains('editorial_grid', collect($grid['fields'])->firstWhere('path', 'settings.design_preset')['allowed_values']);
+        $this->assertContains('connected_grid', collect($grid['fields'])->firstWhere('path', 'settings.design_preset')['allowed_values']);
+        $this->assertSame([2, 3, 4], collect($grid['fields'])->firstWhere('path', 'settings.connected_grid_columns')['allowed_values']);
         $this->assertTrue(collect($this->schema('cta', 'page')['fields'])->firstWhere('path', 'content.title')['required']);
         $this->assertFalse(collect($this->schema('cta', 'template')['fields'])->firstWhere('path', 'content.title')['required']);
         $header = $this->schema('product_header');

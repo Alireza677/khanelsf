@@ -13,7 +13,22 @@ export const initContentTabs = (scope = document) => {
         const fill = root.querySelector('[data-tabs-progress-fill]');
         const counter = root.querySelector('[data-tabs-counter]');
         const navigation = root.querySelector('[data-tabs-navigation]');
+        const responsive = root.dataset.tabsOrientation === 'responsive';
+        const desktop = responsive ? window.matchMedia('(min-width: 1024px)') : null;
         let active = Math.max(0, tabs.findIndex((tab) => tab.dataset.itemId === root.dataset.defaultItem));
+
+        const revealActiveTab = () => {
+            if (!responsive || desktop.matches) return;
+            // Scroll only the compact selector, never the document or the active panel.
+            const item = tabs[active].getBoundingClientRect();
+            const bounds = list.getBoundingClientRect();
+            const delta = item.left < bounds.left ? item.left - bounds.left : item.right > bounds.right ? item.right - bounds.right : 0;
+            if (delta) list.scrollBy({ left: delta, behavior: 'instant' });
+        };
+        const syncOrientation = () => {
+            list.setAttribute('aria-orientation', desktop?.matches ? 'vertical' : 'horizontal');
+            revealActiveTab();
+        };
 
         const activate = (index, focus = false) => {
             active = (index + tabs.length) % tabs.length;
@@ -27,10 +42,12 @@ export const initContentTabs = (scope = document) => {
             if (fill) fill.style.inlineSize = `${tabs.length === 1 ? 100 : active / (tabs.length - 1) * 100}%`;
             if (counter) counter.textContent = `${active + 1} / ${tabs.length}`;
             if (focus) tabs[active].focus();
+            revealActiveTab();
         };
 
         list.setAttribute('role', 'tablist');
-        list.setAttribute('aria-orientation', 'horizontal');
+        syncOrientation();
+        desktop?.addEventListener('change', syncOrientation);
         tabs.forEach((tab, index) => {
             tab.setAttribute('role', 'tab');
             tab.setAttribute('aria-controls', panels[index].id);
@@ -46,6 +63,8 @@ export const initContentTabs = (scope = document) => {
                 if (event.key === 'End') target = tabs.length - 1;
                 if (event.key === 'ArrowRight') target = active + (rtl ? -1 : 1);
                 if (event.key === 'ArrowLeft') target = active + (rtl ? 1 : -1);
+                if (responsive && desktop.matches && event.key === 'ArrowDown') target = active + 1;
+                if (responsive && desktop.matches && event.key === 'ArrowUp') target = active - 1;
                 if (event.key === ' ' || event.key === 'Enter') target = index;
                 if (target === undefined) return;
                 event.preventDefault();

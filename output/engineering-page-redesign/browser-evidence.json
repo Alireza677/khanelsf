@@ -1,0 +1,455 @@
+{
+    "preview": {
+        "url": "http://localhost:8000/admin/preview/templates/11",
+        "title": "خدمات حرفه‌ای برای رشد کسب‌وکار شما",
+        "hero": true,
+        "robots": "noindex, nofollow"
+    },
+    "sizes": {
+        "1440": {
+            "width": 1440,
+            "height": 6261,
+            "overflow": false,
+            "images": [
+                {
+                    "src": "http://localhost:8000/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+                    "loaded": true
+                },
+                {
+                    "src": "http://localhost:8000/storage/media/01M55A25FJ9EXP1H8Z013N4R7B/01M55A25FJ9EXP1H8Z013N4R7B.jpg",
+                    "loaded": true
+                },
+                {
+                    "src": "http://localhost:8000/storage/media/01M55C57872WTEFW80W4J64M5B/01M55C57872WTEFW80W4J64M5B.jpg",
+                    "loaded": true
+                }
+            ],
+            "headings": [
+                "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»",
+                "چرا بیشتر پروژه‌های ساختمانی دچار کسری بودجه و تاخیر می‌شوند؟",
+                "فرآیند ۴ مرحله‌ای مهندسی و مدیریت پروژه در خانه LSF",
+                "مدل‌های قیمت‌گذاری خدمات مهندسی در خانه LSF چگونه است؟",
+                "ابزار آنلاین",
+                "شما در کدام گروه قرار می‌گیرید؟",
+                "خدمات مهندسی خانه LSF برای ج",
+                "خدمات طراحی",
+                "طراحی معماری",
+                "طراحی سازه",
+                "طراحی تأسیسات",
+                "طراحی انرژی",
+                "مدیریت پروژه",
+                "کنترل پروژه",
+                "متره و برآورد"
+            ],
+            "links": [
+                {
+                    "text": "شروع ارزیابی آنلاین پروژه و برآورد هزینه",
+                    "href": "/admin/preview/pages/2"
+                },
+                {
+                    "text": "01\n                            \n                                \n                                    \n                                        مشاوره و امکان‌سنجی فنی-اقتصادی\n                                \n                                آیا سیستم LSF برای پروژه شما توجیه فنی و اقتصادی دارد؟ بررسی ضوابط شهرسازی، توپوگرافی زمین و محاسبه بازگشت سرمایه.بررسی توجیه مالی، تطابق با ضوابط شهرداری و انتخاب مناسب‌ترین متدولوژی ساخت قبل از هرگونه هزینه سنگین.",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AS"
+                },
+                {
+                    "text": "02\n                            \n                                \n                                    \n                                        خدمات جامع طراحی مهندسی\n                                \n                                مدلسازی مهندسی دقیق مطابق آخرین ویرایش آیین‌نامه‌ها، تاییدیه نظام مهندسی و بهینه‌سازی وزن سازه برای کاهش مستقیم هزینه فولاد.چگونه بدون افت ایمنی و مقاومت در برابر زلزله، هزینه مصرف متریال را به حداقل برسانیم؟",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AT"
+                },
+                {
+                    "text": "03\n                            \n                                \n                                    \n                                        تعیین ساختار، متره، برنامه زمان‌بندی و برآورد\n                                \n                                شفاف‌ترین لیست متریال (MTO)، زمان‌بندی مبتنی بر ساخت صنعتی و برآورد مالی که تا پایان پروژه بدون تغییر می‌ماند.",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AV"
+                },
+                {
+                    "text": "04\n                            \n                                \n                                    \n                                        نظارت و مدیریت یکپارچه اجرا\n                                \n                                کنترل کیفی خط تولید اتصالات LSF، نظارت بر مونتاژ و نصب در کارگاه، کنترل عایق‌بندی و پوشش‌ها بدون دوباره‌کاری.چگونه مطمئن شوم اجرای پروژه منطبق بر نقشه‌ها و استانداردهای صنعتی انجام می‌شود؟",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AW"
+                },
+                {
+                    "text": "مشاهده جزئیات مشاوره و امکان‌سنجی",
+                    "href": "#"
+                },
+                {
+                    "text": "مشاهده فرآیند طراحی و محاسبات سازه",
+                    "href": "#"
+                },
+                {
+                    "text": "مشاهده متد متره و برآورد مالی",
+                    "href": "#"
+                },
+                {
+                    "text": "مشاهده سیستم مدیریت و نظارت",
+                    "href": "#"
+                },
+                {
+                    "text": "استفاده از ماشین‌حساب تخمین آنلاین هزینه طراحی و اجرای LSF",
+                    "href": "#"
+                },
+                {
+                    "text": "1                                        \n                                                سازندگان و مالکان شخصی",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6AX"
+                },
+                {
+                    "text": "2                                        \n                                                شرکت‌های پیمانکاری",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6AY"
+                },
+                {
+                    "text": "3                                        \n                                                سرمایه‌گذاران غیرمتخصص",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6AZ"
+                },
+                {
+                    "text": "4                                        \n                                                انبوه‌سازان",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6B0"
+                },
+                {
+                    "text": "راهنمای ساخت ساختمان شخصی",
+                    "href": "#"
+                },
+                {
+                    "text": "خدمات ویژه پیمانکاران",
+                    "href": "#"
+                },
+                {
+                    "text": "خدمات مدیریت پروژه",
+                    "href": "#"
+                },
+                {
+                    "text": "راهکارهای صنعتی‌سازی ساختمان",
+                    "href": "#"
+                },
+                {
+                    "text": "طراحی معماری",
+                    "href": "/services/trahy-maamary"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-maamary"
+                },
+                {
+                    "text": "طراحی سازه",
+                    "href": "/services/trahy-sazh"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-sazh"
+                },
+                {
+                    "text": "طراحی تأسیسات",
+                    "href": "/services/trahy-tasysat"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-tasysat"
+                },
+                {
+                    "text": "طراحی انرژی",
+                    "href": "/services/trahy-anrzhy"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-anrzhy"
+                },
+                {
+                    "text": "کنترل پروژه",
+                    "href": "/services/kntrl-prozhh"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/kntrl-prozhh"
+                },
+                {
+                    "text": "متره و برآورد",
+                    "href": "/services/mtrh-o-braord"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/mtrh-o-braord"
+                }
+            ]
+        },
+        "390": {
+            "width": 390,
+            "height": 8362,
+            "overflow": false,
+            "images": [
+                {
+                    "src": "http://localhost:8000/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+                    "loaded": true
+                },
+                {
+                    "src": "http://localhost:8000/storage/media/01M55A25FJ9EXP1H8Z013N4R7B/01M55A25FJ9EXP1H8Z013N4R7B.jpg",
+                    "loaded": true
+                },
+                {
+                    "src": "http://localhost:8000/storage/media/01M55C57872WTEFW80W4J64M5B/01M55C57872WTEFW80W4J64M5B.jpg",
+                    "loaded": true
+                }
+            ],
+            "headings": [
+                "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»",
+                "چرا بیشتر پروژه‌های ساختمانی دچار کسری بودجه و تاخیر می‌شوند؟",
+                "فرآیند ۴ مرحله‌ای مهندسی و مدیریت پروژه در خانه LSF",
+                "مدل‌های قیمت‌گذاری خدمات مهندسی در خانه LSF چگونه است؟",
+                "ابزار آنلاین",
+                "شما در کدام گروه قرار می‌گیرید؟",
+                "خدمات مهندسی خانه LSF برای ج",
+                "خدمات طراحی",
+                "طراحی معماری",
+                "طراحی سازه",
+                "طراحی تأسیسات",
+                "طراحی انرژی",
+                "مدیریت پروژه",
+                "کنترل پروژه",
+                "متره و برآورد"
+            ],
+            "links": [
+                {
+                    "text": "شروع ارزیابی آنلاین پروژه و برآورد هزینه",
+                    "href": "/admin/preview/pages/2"
+                },
+                {
+                    "text": "01\n                            \n                                \n                                    \n                                        مشاوره و امکان‌سنجی فنی-اقتصادی\n                                \n                                آیا سیستم LSF برای پروژه شما توجیه فنی و اقتصادی دارد؟ بررسی ضوابط شهرسازی، توپوگرافی زمین و محاسبه بازگشت سرمایه.بررسی توجیه مالی، تطابق با ضوابط شهرداری و انتخاب مناسب‌ترین متدولوژی ساخت قبل از هرگونه هزینه سنگین.",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AS"
+                },
+                {
+                    "text": "02\n                            \n                                \n                                    \n                                        خدمات جامع طراحی مهندسی\n                                \n                                مدلسازی مهندسی دقیق مطابق آخرین ویرایش آیین‌نامه‌ها، تاییدیه نظام مهندسی و بهینه‌سازی وزن سازه برای کاهش مستقیم هزینه فولاد.چگونه بدون افت ایمنی و مقاومت در برابر زلزله، هزینه مصرف متریال را به حداقل برسانیم؟",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AT"
+                },
+                {
+                    "text": "03\n                            \n                                \n                                    \n                                        تعیین ساختار، متره، برنامه زمان‌بندی و برآورد\n                                \n                                شفاف‌ترین لیست متریال (MTO)، زمان‌بندی مبتنی بر ساخت صنعتی و برآورد مالی که تا پایان پروژه بدون تغییر می‌ماند.",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AV"
+                },
+                {
+                    "text": "04\n                            \n                                \n                                    \n                                        نظارت و مدیریت یکپارچه اجرا\n                                \n                                کنترل کیفی خط تولید اتصالات LSF، نظارت بر مونتاژ و نصب در کارگاه، کنترل عایق‌بندی و پوشش‌ها بدون دوباره‌کاری.چگونه مطمئن شوم اجرای پروژه منطبق بر نقشه‌ها و استانداردهای صنعتی انجام می‌شود؟",
+                    "href": "#interactive-steps-01ma2v7fj9gadgt295667ae8nd-panel-01MA2TX88RPYBXCXAFA09GG6AW"
+                },
+                {
+                    "text": "مشاهده جزئیات مشاوره و امکان‌سنجی",
+                    "href": "#"
+                },
+                {
+                    "text": "مشاهده فرآیند طراحی و محاسبات سازه",
+                    "href": "#"
+                },
+                {
+                    "text": "مشاهده متد متره و برآورد مالی",
+                    "href": "#"
+                },
+                {
+                    "text": "مشاهده سیستم مدیریت و نظارت",
+                    "href": "#"
+                },
+                {
+                    "text": "استفاده از ماشین‌حساب تخمین آنلاین هزینه طراحی و اجرای LSF",
+                    "href": "#"
+                },
+                {
+                    "text": "1                                        \n                                                سازندگان و مالکان شخصی",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6AX"
+                },
+                {
+                    "text": "2                                        \n                                                شرکت‌های پیمانکاری",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6AY"
+                },
+                {
+                    "text": "3                                        \n                                                سرمایه‌گذاران غیرمتخصص",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6AZ"
+                },
+                {
+                    "text": "4                                        \n                                                انبوه‌سازان",
+                    "href": "#content-tabs-01ma2v7fk3sxsf0hn6teg60nch-panel-01MA2TX88RPYBXCXAFA09GG6B0"
+                },
+                {
+                    "text": "راهنمای ساخت ساختمان شخصی",
+                    "href": "#"
+                },
+                {
+                    "text": "خدمات ویژه پیمانکاران",
+                    "href": "#"
+                },
+                {
+                    "text": "خدمات مدیریت پروژه",
+                    "href": "#"
+                },
+                {
+                    "text": "راهکارهای صنعتی‌سازی ساختمان",
+                    "href": "#"
+                },
+                {
+                    "text": "طراحی معماری",
+                    "href": "/services/trahy-maamary"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-maamary"
+                },
+                {
+                    "text": "طراحی سازه",
+                    "href": "/services/trahy-sazh"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-sazh"
+                },
+                {
+                    "text": "طراحی تأسیسات",
+                    "href": "/services/trahy-tasysat"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-tasysat"
+                },
+                {
+                    "text": "طراحی انرژی",
+                    "href": "/services/trahy-anrzhy"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/trahy-anrzhy"
+                },
+                {
+                    "text": "کنترل پروژه",
+                    "href": "/services/kntrl-prozhh"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/kntrl-prozhh"
+                },
+                {
+                    "text": "متره و برآورد",
+                    "href": "/services/mtrh-o-braord"
+                },
+                {
+                    "text": "مشاهده جزئیات",
+                    "href": "/services/mtrh-o-braord"
+                }
+            ]
+        }
+    },
+    "interaction": {
+        "1440": {
+            "steps": [
+                {
+                    "selected": 0,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 1,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 2,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 3,
+                    "panel": true,
+                    "visible": true
+                }
+            ],
+            "audience": [
+                {
+                    "selected": 0,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 1,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 2,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 3,
+                    "panel": true,
+                    "visible": true
+                }
+            ]
+        },
+        "390": {
+            "steps": [
+                {
+                    "selected": 0,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 1,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 2,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 3,
+                    "panel": true,
+                    "visible": true
+                }
+            ],
+            "audience": [
+                {
+                    "selected": 0,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 1,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 2,
+                    "panel": true,
+                    "visible": true
+                },
+                {
+                    "selected": 3,
+                    "panel": true,
+                    "visible": true
+                }
+            ]
+        }
+    },
+    "keyboard": {
+        "1440": {
+            "steps": 1,
+            "audience": 1
+        },
+        "390": {
+            "steps": 1,
+            "audience": 1
+        }
+    },
+    "consultation_form": {
+        "action": "http://localhost:8000/forms/frm-drkhoast-mshaorh/context",
+        "modal": "http://localhost:8000/forms/frm-drkhoast-mshaorh/modal",
+        "label": "درخواست جلسه مشاوره و ارزیابی فنی"
+    },
+    "consultation_modal": {
+        "open": true,
+        "fields": [
+            "website",
+            "name",
+            "phone",
+            "message"
+        ],
+        "escape_closed": true
+    },
+    "hero_primary_destination": {
+        "url": "http://localhost:8000/admin/preview/pages/2",
+        "title": "About",
+        "text": "درباره ما\n\nUse this page to introduce the company, explain what you do, and help visitors understand why they should work with you."
+    },
+    "editor": {
+        "url": "http://localhost:8000/admin/templates/11/edit",
+        "title": "ویرایش قالب - خانه LSF",
+        "builder": true
+    }
+}

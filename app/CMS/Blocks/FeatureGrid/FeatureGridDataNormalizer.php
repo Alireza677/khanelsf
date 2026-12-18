@@ -4,6 +4,7 @@ namespace App\CMS\Blocks\FeatureGrid;
 
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 
 final class FeatureGridDataNormalizer implements BlockNormalizer
 {
@@ -45,9 +46,12 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
                 'items' => $this->items($content['items'] ?? []),
             ],
             'settings' => [
+                ...SectionLayout::settings($settings),
                 // Omit absent/unknown IDs: legacy payloads retain their existing contract.
                 ...(FeatureGridDesignPresets::find($settings['design_preset'] ?? null)
                     ? ['design_preset' => $settings['design_preset']] : []),
+                ...(FeatureGridDesignPresets::connectedColumns($settings['connected_grid_columns'] ?? null) !== null
+                    ? ['connected_grid_columns' => FeatureGridDesignPresets::connectedColumns($settings['connected_grid_columns'])] : []),
                 'variant' => in_array($settings['variant'] ?? null, self::VARIANTS, true)
                     ? $settings['variant']
                     : 'default',

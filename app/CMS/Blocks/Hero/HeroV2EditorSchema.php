@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\Hero;
 use App\CMS\Actions\Filament\ActionPicker;
 use App\CMS\Blocks\Support\BlockTemplate;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 use App\Filament\Resources\Concerns\UsesIconsaxIconPicker;
 use App\Filament\Resources\Concerns\UsesMediaLibraryImages;
 use Filament\Forms;
@@ -33,11 +34,20 @@ final class HeroV2EditorSchema
     public function schema(string $context, array $templates): array
     {
         $page = $context === HeroBlock::CONTEXT_PAGE;
-        $templateIs = fn (Get $get, string $template): bool => ($get('template') ?: 'default') === $template;
+        $editorial = fn (Get $get): bool => $get('settings.design_preset') === 'editorial_split_hero';
+        // A preset changes presentation, never the saved template or content contract.
+        $templateIs = fn (Get $get, string $template): bool => ! $editorial($get) && ($get('template') ?: 'default') === $template;
 
         $schema = [
             Forms\Components\Hidden::make('block_id'),
             Forms\Components\Hidden::make('schema_version')->default(HeroDataNormalizer::SCHEMA_VERSION),
+            Forms\Components\Radio::make('settings.design_preset')->label('طرح آماده')
+                ->view('filament.forms.components.design-preset-options')
+                ->viewData(['designPresets' => HeroBlock::designPresets(), 'pickerLabel' => 'طرح آماده Hero'])
+                ->options(['' => 'حفظ ظاهر قبلی', ...array_map(fn (array $preset): string => $preset['name_fa'], HeroBlock::designPresets())])
+                ->afterStateHydrated(fn (Forms\Components\Radio $component, mixed $state) => $component->state($state ?? ''))
+                ->nullable()->in(['', 'editorial_split_hero'])->live()->columnSpanFull(),
+            SectionLayout::schema()->visible($editorial),
             Forms\Components\Select::make('template')
                 ->label($page ? 'قالب' : __('Template'))
                 ->options(function (Get $get) use ($templates, $page): array {
@@ -52,14 +62,14 @@ final class HeroV2EditorSchema
 
                     return $options;
                 })
-                ->default('default')->live(),
+                ->default('default')->live()->hidden($editorial),
 
             Forms\Components\Toggle::make('content.eyebrow.enabled')->label('نمایش برچسب بالای عنوان')->default(false)->live()->visible(fn (Get $get): bool => $page && $templateIs($get, 'hero_1')),
             Forms\Components\Grid::make(['default' => 1, 'xl' => 2])->schema([
                 Forms\Components\TextInput::make('content.eyebrow.text')->label($page ? 'برچسب بالای عنوان' : __('Eyebrow'))->maxLength(255),
                 self::iconsaxIconPicker('content.eyebrow.icon', $page ? 'آیکن برچسب' : __('Eyebrow icon')),
-            ])->visible(fn (Get $get): bool => in_array($get('template'), ['hero_1', 'hero_3'], true) && (! $page || ! $templateIs($get, 'hero_1') || (bool) $get('content.eyebrow.enabled')))->columnSpanFull(),
-            self::iconsaxIconSizeInput('settings.eyebrow_icon_size', $page ? null : __('Size'))->visible(fn (Get $get): bool => in_array($get('template'), ['hero_1', 'hero_3'], true) && (! $page || ! $templateIs($get, 'hero_1') || (bool) $get('content.eyebrow.enabled'))),
+            ])->visible(fn (Get $get): bool => $editorial($get) || (in_array($get('template'), ['hero_1', 'hero_3'], true) && (! $page || ! $templateIs($get, 'hero_1') || (bool) $get('content.eyebrow.enabled'))))->columnSpanFull(),
+            self::iconsaxIconSizeInput('settings.eyebrow_icon_size', $page ? null : __('Size'))->visible(fn (Get $get): bool => ! $editorial($get) && in_array($get('template'), ['hero_1', 'hero_3'], true) && (! $page || ! $templateIs($get, 'hero_1') || (bool) $get('content.eyebrow.enabled'))),
             Forms\Components\TextInput::make('content.title')->label($page ? 'عنوان' : __('Title'))->required()->maxLength(255),
             Forms\Components\Toggle::make('content.title_secondary_enabled')->label('نمایش خط دوم عنوان')->default(false)->live()->visible(fn (Get $get): bool => $page && $templateIs($get, 'hero_1')),
             Forms\Components\Grid::make(['default' => 1, 'xl' => 2])->schema([
@@ -68,7 +78,7 @@ final class HeroV2EditorSchema
             ])->visible(fn (Get $get): bool => $templateIs($get, 'hero_1') && (! $page || (bool) $get('content.title_secondary_enabled')))->columnSpanFull(),
             // Keep the shared field in the schema: preserveHiddenState() retains its value for variant switches and saves.
             Forms\Components\TextInput::make('content.lead')->label($page ? 'زیرعنوان' : __('Lead'))->maxLength(255)
-                ->visible(fn (Get $get): bool => ! $templateIs($get, 'hero_3')),
+                ->visible(fn (Get $get): bool => ! $editorial($get) && ! $templateIs($get, 'hero_3')),
             Forms\Components\RichEditor::make('content.description')->label($page ? 'توضیحات' : __('Description'))->columnSpanFull(),
             HeadingLevel::field('settings.heading_tag', $page ? 'تگ عنوان' : __('Heading tag')),
             Forms\Components\Select::make('settings.alignment')->label($page ? 'چیدمان' : __('Alignment'))->options(['left' => $page ? 'چپ' : __('Left'), 'right' => $page ? 'راست' : __('Right'), 'center' => $page ? 'وسط' : __('Center'), 'start' => __('Start'), 'end' => __('End')])->default('left')->visible(fn (Get $get): bool => ! $templateIs($get, 'hero_2') && ! $templateIs($get, 'hero_3')),
@@ -81,7 +91,7 @@ final class HeroV2EditorSchema
             Forms\Components\ViewField::make('settings.background_treatment_loading')->view('filament.forms.components.hero-view-loading')->viewData(['targetField' => 'background_treatment'])->dehydrated(false)->hiddenLabel()->columnSpanFull()->visible(fn (Get $get): bool => $templateIs($get, 'hero_1')),
             $this->effectSection($page, $templateIs),
             Forms\Components\Select::make('settings.title_decoration')->label($page ? 'تاکید عنوان' : __('Title decoration'))->options(['none' => $page ? 'بدون خط' : __('None'), 'underline' => $page ? 'خط زیر عنوان' : __('Underline')])->default('none')->visible(fn (Get $get): bool => ! $page && $templateIs($get, 'hero_1')),
-            Forms\Components\TextInput::make('settings.height.desktop')->label($page ? 'ارتفاع دسکتاپ' : __('Desktop height'))->numeric()->minValue(0)->suffix('px')->visible(fn (Get $get): bool => in_array($get('template'), ['hero_1', 'hero_2'], true)),
+            Forms\Components\TextInput::make('settings.height.desktop')->label($page ? 'ارتفاع دسکتاپ' : __('Desktop height'))->numeric()->minValue(0)->suffix('px')->visible(fn (Get $get): bool => ! $editorial($get) && in_array($get('template'), ['hero_1', 'hero_2'], true)),
             Forms\Components\TextInput::make('settings.height.mobile')->label($page ? 'ارتفاع موبایل' : __('Mobile height'))->numeric()->minValue(0)->suffix('px')->visible(fn (Get $get): bool => $templateIs($get, 'hero_1')),
             Forms\Components\TextInput::make('settings.overlay_opacity')->label($page ? 'شفافیت پوشش' : __('Overlay opacity'))->numeric()->minValue(0)->maxValue(90)->suffix('%')->default(45)->visible(fn (Get $get): bool => $templateIs($get, 'hero_1') && (! $page || ($get('settings.background_treatment') ?: 'image') === 'image')),
 
@@ -115,6 +125,11 @@ final class HeroV2EditorSchema
             Forms\Components\TextInput::make('content.scroll_label')->label($page ? 'متن اسکرول' : __('Scroll label'))->maxLength(120)->visible(fn (Get $get): bool => $templateIs($get, 'hero_1')),
         ];
 
+        foreach ($schema as $field) {
+            if (method_exists($field, 'getName') && in_array($field->getName(), ['settings.alignment', 'settings.color_mode'], true)) {
+                $field->hidden($editorial);
+            }
+        }
         $this->preserveHiddenState($schema);
 
         return $schema;
@@ -224,7 +239,7 @@ final class HeroV2EditorSchema
             ...$this->deviceFields('desktop', $page), ...$this->deviceFields('mobile', $page),
         ])->columns(6)->collapsible()->collapsed()->columnSpanFull()
             // Hero 3 sizes its image through its own layout; retain hidden values for legacy data and variant switches.
-            ->visible(fn (Get $get): bool => ! $templateIs($get, 'hero_3')
+            ->visible(fn (Get $get): bool => $get('settings.design_preset') !== 'editorial_split_hero' && ! $templateIs($get, 'hero_3')
                 && (! $page || ! $templateIs($get, 'hero_1') || ($get('settings.background_treatment') ?: 'image') === 'image'));
     }
 

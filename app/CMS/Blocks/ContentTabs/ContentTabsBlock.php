@@ -64,7 +64,16 @@ final class ContentTabsBlock extends AbstractBlock implements BlockNormalizer
 
     public function capabilities(): array
     {
-        return ['static_items', 'item_actions', 'media_reference', 'interactive_tabs'];
+        return ['static_items', 'item_actions', 'media_reference', 'interactive_tabs', 'section_layout'];
+    }
+
+    public static function designPresets(): array
+    {
+        return ['interactive_split_tabs' => [
+            'name_fa' => 'تب‌های تعاملی دو ستونی', 'name_en' => 'Interactive Split Tabs',
+            'description' => 'فهرست شماره‌دار در ستون آغازین و پنل محتوای فعال در سمت مقابل.',
+            'preview' => 'assets/design-presets/content-tabs/interactive_split_tabs.png',
+        ]];
     }
 
     public function normalize(array $data): array
@@ -81,8 +90,15 @@ final class ContentTabsBlock extends AbstractBlock implements BlockNormalizer
         return [
             Forms\Components\Hidden::make('block_id'),
             Forms\Components\Hidden::make('schema_version')->default($this->version()),
+            Forms\Components\Radio::make('settings.design_preset')->label('طرح آماده')
+                ->view('filament.forms.components.design-preset-options')
+                ->viewData(['designPresets' => self::designPresets(), 'pickerLabel' => 'طرح آماده Content Tabs'])
+                ->options(['' => 'حفظ ظاهر قبلی', ...array_map(fn (array $preset): string => $preset['name_fa'], self::designPresets())])
+                ->afterStateHydrated(fn (Forms\Components\Radio $component, mixed $state) => $component->state($state ?? ''))
+                ->nullable()->in(['', 'interactive_split_tabs'])->live()->columnSpanFull(),
             Forms\Components\Select::make('template')->label('قالب نمایشی')
-                ->options(['default' => 'پیش‌فرض', 'steps' => 'مراحل'])->default('default')->required(),
+                ->options(['default' => 'پیش‌فرض', 'steps' => 'مراحل'])->default('default')->required()
+                ->hidden(fn (Get $get): bool => $get('settings.design_preset') === 'interactive_split_tabs')->dehydratedWhenHidden(),
             Forms\Components\TextInput::make('content.eyebrow')->label('ابر‌تیتر')->maxLength(255),
             Forms\Components\TextInput::make('content.title')->label('عنوان بخش')->required()->maxLength(255),
             Forms\Components\RichEditor::make('content.description')->label('توضیحات بخش')->columnSpanFull(),
@@ -128,7 +144,8 @@ final class ContentTabsBlock extends AbstractBlock implements BlockNormalizer
                     return $options;
                 })->placeholder('اولین تب')->helperText('پس از حذف تب انتخاب‌شده، اولین تب فعال می‌شود.'),
             Forms\Components\Select::make('settings.image_position')->label('موقعیت تصویر')
-                ->options(['start' => 'ابتدای محتوا', 'end' => 'انتهای محتوا'])->default('end'),
+                ->options(['start' => 'ابتدای محتوا', 'end' => 'انتهای محتوا'])->default('end')
+                ->hidden(fn (Get $get): bool => $get('settings.design_preset') === 'interactive_split_tabs')->dehydratedWhenHidden(),
             Forms\Components\Select::make('settings.section_background')->label('پس‌زمینه بخش')
                 ->options(['default' => 'پیش‌فرض', 'muted' => 'ملایم', 'dark' => 'تیره'])->default('default'),
         ];

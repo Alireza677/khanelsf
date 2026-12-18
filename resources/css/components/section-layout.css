@@ -1,0 +1,106 @@
+/* Opt-in only. Reuse each block's native section and inner container. */
+:root {
+    --section-space-compact: 2.5rem;
+    --section-space-standard: 5rem;
+    --section-space-spacious: 7rem;
+    --section-width-narrow: 760px;
+    --section-width-wide: 1440px;
+}
+.content-block[data-section-layout] {
+    --section-pattern-color: color-mix(in srgb, var(--theme-text, #1f2937) 11%, transparent);
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    max-width: none;
+    width: var(--section-viewport-width, auto);
+    margin-left: calc(-1 * var(--section-inset-left, 0px));
+    margin-right: calc(-1 * var(--section-inset-right, 0px));
+    border-radius: 0;
+    border-inline: 0;
+    padding-inline: 0;
+}
+.content-block[data-section-layout]:dir(ltr) { direction: ltr; text-align: start; }
+.content-block[data-section-layout]:dir(rtl) { direction: rtl; text-align: start; }
+.content-block[data-section-layout] :is(.block-faq__question, .block-faq__answer) { direction: inherit; text-align: start; }
+.content-block[data-section-layout]:dir(ltr) .block-text-image__content { direction: ltr; text-align: start; }
+.content-block[data-section-spacing] { margin-block: 0; }
+.content-block[data-section-spacing="compact"] { padding-block: var(--section-space-compact); }
+.content-block[data-section-spacing="standard"] { padding-block: var(--section-space-standard); }
+.content-block[data-section-spacing="spacious"] { padding-block: var(--section-space-spacious); }
+.content-block[data-section-layout] > :is(.block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner) {
+    box-sizing: border-box;
+    width: min(calc(100% - 2rem), var(--section-parent-width, 100%));
+    margin-inline: auto;
+    padding-inline: 0;
+}
+.content-block[data-section-width="narrow"] { --section-content-width: var(--section-width-narrow); }
+.content-block[data-section-width="standard"] { --section-content-width: var(--theme-container-width, 1200px); }
+.content-block[data-section-width="wide"] { --section-content-width: var(--section-width-wide); }
+.content-block[data-section-width] > :is(.block-feature-grid__inner, .block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner) {
+    box-sizing: border-box;
+    width: min(calc(100% - 2rem), var(--section-content-width));
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+}
+.content-block[data-section-surface] {
+    border: 0;
+    color: var(--theme-text, #1f2937);
+}
+.content-block[data-section-surface]::before { content: none; }
+.content-block[data-section-surface="default"] { background: transparent; }
+.content-block[data-section-surface="white"] { background: var(--color-surface, #fff); }
+.content-block[data-section-surface="muted"] { background: var(--color-surface-muted, var(--theme-background, #f8fafc)); }
+.content-block[data-section-layout].content-block--dark {
+    background: var(--theme-secondary, #111827);
+    --section-pattern-color: color-mix(in srgb, var(--color-surface, #fff) 15%, transparent);
+}
+/* Text over the section uses inverse tokens; painted cards keep their own palette. */
+.content-block[data-section-surface="dark"] :is(.block-heading, .block-text-image__content) {
+    --theme-text: var(--color-surface, #fff);
+    --theme-heading: var(--color-surface, #fff);
+    color: var(--color-surface, #fff);
+}
+.content-block[data-section-surface="dark"] :is(.block-heading, .block-text-image__content) :is(h1,h2,h3,h4,p,li,a,.block-eyebrow) {
+    color: inherit;
+}
+.content-block[data-section-surface="dark"] .block-card:not(.feature-grid-card) {
+    background: var(--feature-grid-card-background-color, var(--color-surface, #fff));
+    color: var(--theme-text, #1f2937);
+}
+.content-block[data-section-surface="dark"] .block-card:not(.feature-grid-card) :is(h3,p,li) { color: inherit; }
+.content-block[data-section-surface="dark"].block-feature-grid--icon-list .block-grid > .block-card {
+    background: transparent;
+    color: var(--color-surface, #fff);
+    border-color: color-mix(in srgb, var(--color-surface, #fff) 20%, transparent);
+}
+.content-block[data-section-surface="dark"].block-feature-grid--icon-list .block-card :is(h3,p,li,.block-card__description,.block-card__button,.feature-grid-card__link,.block-card__icon) { color: inherit; }
+.content-block[data-section-surface="dark"].block-feature-grid--icon-list .block-card__icon {
+    background: color-mix(in srgb, var(--color-surface, #fff) 12%, transparent);
+}
+.content-block[data-section-surface="dark"] .feature-grid-card h3 { color: inherit; }
+.content-block[data-section-pattern]:not([data-section-pattern="none"])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-size: 32px 32px;
+    background-image: linear-gradient(to right, var(--section-pattern-color) 1px, transparent 1px), linear-gradient(to bottom, var(--section-pattern-color) 1px, transparent 1px);
+}
+.content-block[data-section-pattern="fading_blueprint"]::after {
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 78%);
+}
+.content-block[data-section-pattern="dots"]::after {
+    background-image: radial-gradient(circle, var(--section-pattern-color) 1px, transparent 1.5px);
+    background-size: 20px 20px;
+}
+@media (max-width: 767px) {
+    .content-block[data-section-spacing="compact"] { padding-block: 1.5rem; }
+    .content-block[data-section-spacing="standard"] { padding-block: 3rem; }
+    .content-block[data-section-spacing="spacious"] { padding-block: 4rem; }
+    .content-block[data-section-width] > :is(.block-feature-grid__inner, .block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner) {
+        max-width: min(calc(100% - 2rem), var(--theme-container-width-mobile, 343px));
+    }
+}

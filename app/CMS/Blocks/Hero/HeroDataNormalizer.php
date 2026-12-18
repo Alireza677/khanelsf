@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\Hero;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\CTA\CTALegacyActionAdapter;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 use Illuminate\Support\Arr;
 
 final class HeroDataNormalizer implements BlockNormalizer
@@ -121,6 +122,15 @@ final class HeroDataNormalizer implements BlockNormalizer
         $normalized['content']['selector'] = $this->canonicalSelector($normalized['content']['selector']);
         $normalized['content']['social_links'] = $this->canonicalActionItems($normalized['content']['social_links']);
         $this->inferHeroOneFeatures($normalized, $data);
+        // Optional outer/layout choices never convert a legacy Hero or replace its manual settings.
+        if (($normalized['settings']['design_preset'] ?? null) !== 'editorial_split_hero') {
+            unset($normalized['settings']['design_preset']);
+        }
+        $layout = SectionLayout::normalize($normalized['settings']['section_layout'] ?? null);
+        unset($normalized['settings']['section_layout']);
+        if ($layout !== []) {
+            $normalized['settings']['section_layout'] = $layout;
+        }
 
         return $normalized;
     }

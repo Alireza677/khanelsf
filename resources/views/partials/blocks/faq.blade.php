@@ -5,9 +5,13 @@
         ? filled(preg_replace('/[\s\x{00a0}]+/u', '', html_entity_decode(strip_tags((string) \App\Support\RichText::render($data['section_description'] ?? '')))))
         : filled($data['section_description']);
     $hasIntro = filled($data['eyebrow']) || filled($data['section_title']) || $descriptionPresent || ($split && $faq['image']);
-    $background = in_array($data['section_background'] ?? 'default', ['muted', 'dark'], true) ? $data['section_background'] : 'default';
+    $background = \App\CMS\Blocks\Support\SectionLayout::background($faq['settings']);
     $alignment = ($data['alignment'] ?? 'center') === 'left' ? 'left' : 'center';
 @endphp
+
+@if (! empty($faq['settings']['section_layout']))
+    @include('partials.blocks._section_geometry')
+@endif
 
 <section @class([
     'content-block',
@@ -17,7 +21,7 @@
     'block-faq-section--with-intro' => $split && $hasIntro,
     "content-block--{$background}" => $background !== 'default',
     "content-block--align-{$alignment}",
-])>
+]) @include('partials.blocks._section_layout_attributes', ['sectionSettings' => $faq['settings']])>
     <div class="block-faq-section__inner">
         @if ($hasIntro)
             <div class="block-heading block-faq-section__heading">

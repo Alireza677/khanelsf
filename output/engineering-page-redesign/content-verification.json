@@ -1,0 +1,55 @@
+{
+    "validation": {
+        "hero:01M2HQ3H3DNJ7XKG4M1DCNFG1Z": "passed",
+        "feature_grid:01M2HHVYEFQAVA97PXGD1X9CAV": "passed",
+        "interactive_steps:01MA2GKJSMBQ5JP9F9P7207NZ0": "passed",
+        "feature_grid:01MA2GKJSMBQ5JP9F9P7207NYX": "passed",
+        "cta:01MA2GKJSMBQ5JP9F9P7207NYY": "passed",
+        "content_tabs:01MA2GKJSMBQ5JP9F9P7207NYZ": "passed",
+        "pricing_cards:01M8KCYWM1V727MSBFCVG3G29G": "passed",
+        "template_content_grid:01M13K6Y6EKZC8XQTJXXN6REMW": "passed"
+    },
+    "challenge_content_exact": true,
+    "pricing_content_exact": true,
+    "calculator_content_exact": true,
+    "extra_services_block_exact": true,
+    "item_preservation": {
+        "7": [
+            true,
+            true,
+            true,
+            true
+        ],
+        "4": [
+            true,
+            true,
+            true,
+            true
+        ]
+    },
+    "hero_text_actions_preserved": true,
+    "comparison_markers": [
+        [
+            "positive",
+            "positive",
+            "positive"
+        ],
+        [
+            "negative",
+            "negative",
+            "negative"
+        ]
+    ],
+    "comparison_six_items_preserved": true,
+    "comparison_original_title_preserved": true,
+    "comparison_intro_preserved": true,
+    "status": "draft",
+    "default": false,
+    "active_services_template": 6,
+    "local_source_unchanged": true,
+    "theme_unchanged": true,
+    "global_template_unchanged": {
+        "1": true,
+        "10": true
+    }
+}

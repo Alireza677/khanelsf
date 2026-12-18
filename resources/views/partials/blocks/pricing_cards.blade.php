@@ -3,10 +3,15 @@
     $settings = $pricing['settings'];
     $cards = $pricing['cards'];
     $models = $pricing['template'] === 'pricing_models';
+    $sectionLayout = ! empty($settings['section_layout']);
+    $background = \App\CMS\Blocks\Support\SectionLayout::background($settings);
 @endphp
 
-@if ($cards !== [])
-    <section @class(['content-block', 'block-pricing-cards', 'block-pricing-cards--models' => $models])>
+@if (($settings['design_preset'] ?? null) === 'comparison_layout')
+    @include('partials.blocks.pricing-comparison')
+@elseif ($cards !== [])
+    <section @class(['content-block', 'block-pricing-cards', 'block-pricing-cards--models' => $models, "content-block--{$background}" => $background !== 'default'])@if ($sectionLayout) @include('partials.blocks._section_layout_attributes', ['sectionSettings' => $settings]) @endif>
+        @if ($sectionLayout)<div class="block-pricing-cards__inner">@endif
         @if ($content['eyebrow'] || $content['title'] || $content['description'])
             <div class="block-pricing-cards__heading">
                 @if ($content['eyebrow'])
@@ -77,5 +82,9 @@
                 </article>
             @endforeach
         </div>
+        @if ($sectionLayout)</div>@endif
     </section>
+    @if ($sectionLayout)
+        @include('partials.blocks._section_geometry')
+    @endif
 @endif

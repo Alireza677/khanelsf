@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "template": "default",
+  "content": {
+    "eyebrow": {
+      "text": "مهندسی آینده | خانه LSF"
+    },
+    "title": "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»",
+    "description": "<p>اتمام پروژه‌ها بدون پرت مصالح، بدون تأخیر زمانی و با شفافیت ۱۰۰٪ مالی با تکیه بر مهندسی آینده. ما به جای فروش خدمات، به شما کمک می‌کنیم هوشمندترین تصمیم مهندسی را برای پروژه ساختمانی خود بگیرید.</p>",
+    "primary_cta": {
+      "label": "شروع ارزیابی آنلاین پروژه و برآورد هزینه",
+      "action": {
+        "type": "custom_url",
+        "value": "/example-estimate"
+      }
+    },
+    "secondary_cta": {
+      "label": "درخواست جلسه مشاوره و ارزیابی فنی",
+      "action": {
+        "type": "custom_url",
+        "value": "/example-consultation"
+      }
+    }
+  },
+  "settings": {
+    "heading_tag": "h1",
+    "design_preset": "editorial_split_hero",
+    "section_layout": {
+      "spacing": "spacious",
+      "surface": "white",
+      "pattern": "fading_blueprint",
+      "width": "standard"
+    }
+  }
+}

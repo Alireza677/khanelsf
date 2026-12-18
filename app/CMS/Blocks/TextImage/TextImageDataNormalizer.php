@@ -4,6 +4,7 @@ namespace App\CMS\Blocks\TextImage;
 
 use App\CMS\Actions\Data\ActionDestination;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
+use App\CMS\Blocks\Support\SectionLayout;
 
 final class TextImageDataNormalizer implements BlockNormalizer
 {
@@ -30,6 +31,7 @@ final class TextImageDataNormalizer implements BlockNormalizer
                 ],
             ],
             'settings' => [
+                ...SectionLayout::settings($settings),
                 'heading_tag' => $this->choice($settings, 'heading_tag', ['h2', 'h3', 'h4'], 'h2'),
                 'image_position' => $this->choice($settings, 'image_position', ['left', 'right'], 'left'),
                 'column_ratio' => $this->choice($settings, 'column_ratio', ['equal', 'text_wide', 'image_wide'], 'equal'),

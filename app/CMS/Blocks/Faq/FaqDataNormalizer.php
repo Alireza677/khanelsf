@@ -4,6 +4,7 @@ namespace App\CMS\Blocks\Faq;
 
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 
 final class FaqDataNormalizer implements BlockNormalizer
 {
@@ -39,6 +40,7 @@ final class FaqDataNormalizer implements BlockNormalizer
                 'items' => $normalized,
             ],
             'settings' => [
+                ...SectionLayout::settings($settings),
                 'heading_tag' => HeadingLevel::normalize($read($settings, 'heading_tag')),
                 'section_background' => in_array($read($settings, 'section_background'), ['muted', 'dark'], true) ? $read($settings, 'section_background') : 'default',
                 'alignment' => $read($settings, 'alignment') === 'left' ? 'left' : 'center',

@@ -32,6 +32,7 @@ final class HeroActionPresenter
             // Hero 2's primary CTA is only a trigger for the selected option.
             // Keep persisted legacy state intact, but never resolve or present it.
             $hero['content'][$name]['presentation'] = $name === 'primary_cta' && ($hero['template'] ?? null) === 'hero_2'
+                && ($hero['settings']['design_preset'] ?? null) !== 'editorial_split_hero'
                 ? null
                 : $present($hero['content'][$name]['action'] ?? null);
         }

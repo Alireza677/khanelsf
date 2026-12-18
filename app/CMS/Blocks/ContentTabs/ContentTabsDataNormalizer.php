@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\ContentTabs;
 use App\CMS\Actions\Data\ActionDestination;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 use Illuminate\Support\Str;
 
 final class ContentTabsDataNormalizer implements BlockNormalizer
@@ -29,6 +30,8 @@ final class ContentTabsDataNormalizer implements BlockNormalizer
                 'items' => $items,
             ],
             'settings' => [
+                ...SectionLayout::settings($settings),
+                ...(($settings['design_preset'] ?? null) === 'interactive_split_tabs' ? ['design_preset' => 'interactive_split_tabs'] : []),
                 'heading_tag' => HeadingLevel::normalize($settings['heading_tag'] ?? null),
                 'default_item_id' => in_array($active, array_column($items, 'id'), true) ? $active : ($items[0]['id'] ?? null),
                 'image_position' => $this->choice($settings, 'image_position', ['start', 'end'], 'end'),

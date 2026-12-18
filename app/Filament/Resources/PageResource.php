@@ -103,6 +103,7 @@ class PageResource extends Resource
                                     app(BlockRegistry::class)->find('cta')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('text_image')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('content_tabs')->filamentBlock(HeroBlock::CONTEXT_PAGE),
+                                    app(BlockRegistry::class)->find('interactive_steps')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('form')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('feature_grid')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('pricing_cards')->filamentBlock(HeroBlock::CONTEXT_PAGE),

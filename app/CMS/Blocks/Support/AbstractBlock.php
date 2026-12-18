@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\Support;
 use App\CMS\Blocks\Contracts\BlockDefinition;
 use App\CMS\Blocks\Contracts\HasTemplateTargets;
 use Filament\Forms\Components\Builder\Block;
+use Filament\Forms\Components\Hidden;
 use LogicException;
 
 abstract class AbstractBlock implements BlockDefinition, HasTemplateTargets
@@ -31,9 +32,22 @@ abstract class AbstractBlock implements BlockDefinition, HasTemplateTargets
 
     public function filamentBlock(string $context): Block
     {
+        $schema = $this->filamentSchema($context);
+        if (in_array($this->key(), SectionLayout::BLOCKS, true)) {
+            foreach ($schema as $index => $field) {
+                if (method_exists($field, 'getName') && $field->getName() === 'settings.section_background') {
+                    // Keep legacy paint for restoring the previous appearance, without a second surface control.
+                    $schema[$index] = Hidden::make('settings.section_background')
+                        ->default('default')->dehydratedWhenHidden();
+                }
+            }
+            // One schema serves both inspectors. Keep it outside preset visibility rules.
+            array_unshift($schema, SectionLayout::schema());
+        }
+
         $block = Block::make($this->key())
             ->label($this->label())
-            ->schema($this->filamentSchema($context));
+            ->schema($schema);
 
         if ($icon = $this->icon()) {
             $block->icon($icon);

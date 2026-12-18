@@ -67,6 +67,15 @@ final class HeroBlock extends AbstractBlock
         return ['media', 'primary_cta', 'secondary_cta', 'stats'];
     }
 
+    public static function designPresets(): array
+    {
+        return ['editorial_split_hero' => [
+            'name_fa' => 'هیرو ادیتوریال دو ستونی', 'name_en' => 'Editorial Split Hero',
+            'description' => 'متن و دو اقدام در ستون آغازین و تصویر مستقل در سمت مقابل؛ چیدمان نامتقارن ۷/۵.',
+            'preview' => 'assets/design-presets/hero/editorial_split_hero.png',
+        ]];
+    }
+
     public function filamentSchema(string $context): array
     {
         $this->guardContext($context);
