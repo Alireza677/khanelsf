@@ -107,6 +107,24 @@ final class BlockSchemaCompletionTest extends TestCase
         }
     }
 
+    public function test_root_services_grid_and_conditional_shared_layout_are_discoverable_over_mcp(): void
+    {
+        foreach (['service_index', 'blog_index'] as $target) {
+            $schema = $this->tool('get_block_schema', ['type' => 'template_content_grid', 'context' => 'template', 'target' => $target])
+                ->assertJsonPath('result.isError', false)->assertJsonPath('result.structuredContent.data.completeness', 'complete')
+                ->json('result.structuredContent.data');
+            $fields = collect($schema['fields'])->keyBy('path');
+            if ($target === 'service_index') {
+                $this->assertSame(['grouped', 'root_grid'], $fields['service_layout']['allowed_values']);
+                $this->assertSame(['compact', 'standard', 'spacious'], $fields['settings.section_layout.spacing']['allowed_values']);
+                $this->assertTrue($fields['settings.section_layout.surface']['conditional']);
+            } else {
+                $this->assertArrayNotHasKey('service_layout', $fields->all());
+                $this->assertArrayNotHasKey('settings.section_layout.surface', $fields->all());
+            }
+        }
+    }
+
     private function schema(string $key, ?string $context = null, ?string $target = null): array
     {
         $catalog = app(BlockCapabilityCatalog::class);

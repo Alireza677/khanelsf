@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "request_id": "1e7c1426-aef3-4d34-86b9-3b2e119e52e2",
+  "data": {
+    "installation_public_id": "7e597afbc4709998d93582fc3232b089e8fc8802933c409c9a552887c4308147",
+    "site_name": "خانه LSF",
+    "locale": "fa",
+    "direction": "rtl",
+    "base_url": "https://khanelsf.ir",
+    "homepage_page_id": null,
+    "modules": {
+      "projects": true,
+      "shop": true,
+      "galleries": true,
+      "services": true,
+      "business_network": true
+    },
+    "theme": {
+      "--theme-primary": "#2563eb",
+      "--theme-primary-hover": "#1d4ed8",
+      "--theme-secondary": "#111827",
+      "--theme-accent": "#0f766e",
+      "--theme-text": "#1f2937",
+      "--theme-link": "#2563eb",
+      "--theme-heading": "#111827",
+      "--theme-background": "#f8fafc",
+      "--theme-button-radius": "10px",
+      "--theme-container-width": "1200px",
+      "--theme-font-family": "\"CMS Default Persian\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "--theme-base-font-size": "16px",
+      "--theme-h1-font-size": "24px",
+      "--theme-h2-font-size": "22px",
+      "--theme-h3-font-size": "17px",
+      "--theme-h4-font-size": "16px",
+      "--theme-button-font-size": "16px",
+      "--theme-base-font-size-mobile": "15px",
+      "--theme-h1-font-size-mobile": "22px",
+      "--theme-h2-font-size-mobile": "20px",
+      "--theme-h3-font-size-mobile": "18px",
+      "--theme-h4-font-size-mobile": "16px",
+      "--theme-button-font-size-mobile": "15px",
+      "--theme-button-radius-mobile": "10px",
+      "--theme-container-width-mobile": "343px"
+    },
+    "catalog_version": "fda529edf0e818c75d6c39e46f5a034f4109474a26ee6e93035c18f419d20a30",
+    "available_tools": [
+      "get_site_context",
+      "list_pages",
+      "get_page",
+      "list_block_types",
+      "get_block_schema",
+      "get_block_capabilities",
+      "list_block_templates",
+      "list_templates",
+      "list_recipes",
+      "search_media",
+      "get_media",
+      "list_action_targets",
+      "list_internal_link_targets"
+    ]
+  },
+  "warnings": []
+}

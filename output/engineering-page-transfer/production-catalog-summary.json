@@ -1,0 +1,286 @@
+[
+  {
+    "type": "hero",
+    "completeness": "complete",
+    "eligible": true,
+    "version": 2,
+    "fields": [
+      {
+        "path": "settings.design_preset",
+        "allowed_values": [
+          "",
+          "editorial_split_hero"
+        ]
+      },
+      {
+        "path": "settings.section_layout.spacing",
+        "allowed_values": [
+          "compact",
+          "standard",
+          "spacious"
+        ]
+      },
+      {
+        "path": "settings.section_layout.surface",
+        "allowed_values": [
+          "",
+          "default",
+          "white",
+          "muted",
+          "dark"
+        ]
+      },
+      {
+        "path": "settings.section_layout.pattern",
+        "allowed_values": [
+          "",
+          "none",
+          "blueprint",
+          "fading_blueprint",
+          "dots"
+        ]
+      },
+      {
+        "path": "settings.section_layout.width",
+        "allowed_values": [
+          "narrow",
+          "standard",
+          "wide"
+        ]
+      }
+    ],
+    "source_hash": "592733ccfffe14b3a3ed520fd4aec6438550f868dbb3ee5677cfe22ba99d4b9c"
+  },
+  {
+    "type": "feature_grid",
+    "completeness": "complete",
+    "eligible": true,
+    "version": 1,
+    "fields": [
+      {
+        "path": "settings.section_layout.spacing",
+        "allowed_values": [
+          "compact",
+          "standard",
+          "spacious"
+        ]
+      },
+      {
+        "path": "settings.section_layout.surface",
+        "allowed_values": [
+          "",
+          "default",
+          "white",
+          "muted",
+          "dark"
+        ]
+      },
+      {
+        "path": "settings.section_layout.pattern",
+        "allowed_values": [
+          "",
+          "none",
+          "blueprint",
+          "fading_blueprint",
+          "dots"
+        ]
+      },
+      {
+        "path": "settings.section_layout.width",
+        "allowed_values": [
+          "narrow",
+          "standard",
+          "wide"
+        ]
+      },
+      {
+        "path": "settings.design_preset",
+        "allowed_values": [
+          "",
+          "classic_cards",
+          "modern_icon_list",
+          "horizontal_cards",
+          "bento_grid",
+          "feature_cards",
+          "process_cards",
+          "editorial_grid",
+          "connected_grid"
+        ]
+      },
+      {
+        "path": "settings.connected_grid_columns",
+        "allowed_values": [
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "source_hash": "98157c3ae7dea47136bedbbad3850e6e5a89390dd243fc1d6bb997ff0ab59963"
+  },
+  {
+    "type": "interactive_steps",
+    "completeness": "complete",
+    "eligible": true,
+    "version": 1,
+    "fields": [
+      {
+        "path": "settings.section_layout.spacing",
+        "allowed_values": [
+          "compact",
+          "standard",
+          "spacious"
+        ]
+      },
+      {
+        "path": "settings.section_layout.surface",
+        "allowed_values": [
+          "",
+          "default",
+          "white",
+          "muted",
+          "dark"
+        ]
+      },
+      {
+        "path": "settings.section_layout.pattern",
+        "allowed_values": [
+          "",
+          "none",
+          "blueprint",
+          "fading_blueprint",
+          "dots"
+        ]
+      },
+      {
+        "path": "settings.section_layout.width",
+        "allowed_values": [
+          "narrow",
+          "standard",
+          "wide"
+        ]
+      }
+    ],
+    "source_hash": "281b2db873b872cf6ff076225197c788d42a72ed5c5a48873437652da008ecfb"
+  },
+  {
+    "type": "content_tabs",
+    "completeness": "complete",
+    "eligible": true,
+    "version": 1,
+    "fields": [
+      {
+        "path": "settings.section_layout.spacing",
+        "allowed_values": [
+          "compact",
+          "standard",
+          "spacious"
+        ]
+      },
+      {
+        "path": "settings.section_layout.surface",
+        "allowed_values": [
+          "",
+          "default",
+          "white",
+          "muted",
+          "dark"
+        ]
+      },
+      {
+        "path": "settings.section_layout.pattern",
+        "allowed_values": [
+          "",
+          "none",
+          "blueprint",
+          "fading_blueprint",
+          "dots"
+        ]
+      },
+      {
+        "path": "settings.section_layout.width",
+        "allowed_values": [
+          "narrow",
+          "standard",
+          "wide"
+        ]
+      },
+      {
+        "path": "settings.design_preset",
+        "allowed_values": [
+          "",
+          "interactive_split_tabs"
+        ]
+      }
+    ],
+    "source_hash": "75d5fcc8e6f393304c824cde7f5c40431e002f1d1ec3f4fbd42178c0ed7b5627"
+  },
+  {
+    "type": "pricing_cards",
+    "completeness": "complete",
+    "eligible": true,
+    "version": 2,
+    "fields": [
+      {
+        "path": "settings.section_layout.spacing",
+        "allowed_values": [
+          "compact",
+          "standard",
+          "spacious"
+        ]
+      },
+      {
+        "path": "settings.section_layout.surface",
+        "allowed_values": [
+          "",
+          "default",
+          "white",
+          "muted",
+          "dark"
+        ]
+      },
+      {
+        "path": "settings.section_layout.pattern",
+        "allowed_values": [
+          "",
+          "none",
+          "blueprint",
+          "fading_blueprint",
+          "dots"
+        ]
+      },
+      {
+        "path": "settings.section_layout.width",
+        "allowed_values": [
+          "narrow",
+          "standard",
+          "wide"
+        ]
+      },
+      {
+        "path": "settings.design_preset",
+        "allowed_values": [
+          "",
+          "comparison_layout"
+        ]
+      }
+    ],
+    "source_hash": "428860c79905e8014c2a2be3ff19212e5060fe247db163b1eec225edb7ce2ae4"
+  },
+  {
+    "type": "cta",
+    "completeness": "complete",
+    "eligible": true,
+    "version": 2,
+    "fields": [],
+    "source_hash": "d470ffa63c0885e175023965c7546d39d38ef6da725e7cc12fc581ad9f22b524"
+  },
+  {
+    "type": "template_content_grid",
+    "completeness": "complete",
+    "eligible": true,
+    "version": null,
+    "fields": [],
+    "source_hash": "d2bae4787042803a2ff1ebec446c491df9a3814222488911a6eb14fdca99a1fa"
+  }
+]

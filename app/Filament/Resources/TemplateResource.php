@@ -7,6 +7,7 @@ use App\CMS\Blocks\BlockRegistry;
 use App\CMS\Blocks\Hero\HeroBlock;
 use App\CMS\Blocks\Hero\HeroMediaResolver;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Blocks\Support\SectionLayout;
 use App\CMS\Blocks\Support\TemplateTargets;
 use App\Filament\Forms\Components\BlockBuilder;
 use App\Filament\Forms\Components\TemplateBlock;
@@ -507,6 +508,10 @@ class TemplateResource extends Resource
 
     private static function blockDefinitions(?string $target = null, array $existingBlocks = []): array
     {
+        $serviceSectionLayout = SectionLayout::schema()->dehydratedWhenHidden();
+        foreach ($serviceSectionLayout->getChildComponents() as $field) {
+            $field->dehydratedWhenHidden();
+        }
         $registry = app(BlockRegistry::class);
         $existingKeys = array_values(array_unique(array_filter(array_column($existingBlocks, 'type'), 'is_string')));
         $availableKeys = $registry->templateKeys($target);
@@ -703,6 +708,16 @@ class TemplateResource extends Resource
                 ->label(__('Dynamic: Content Grid'))
                 ->icon('heroicon-o-squares-2x2')
                 ->schema([
+                    ...($target === 'service_index' ? [
+                        Forms\Components\Select::make('service_layout')
+                            ->label('نمایش خدمات آرشیو')
+                            ->placeholder('گروه‌بندی‌شده / Grouped')
+                            ->options(['grouped' => 'گروه‌بندی‌شده / Grouped', 'root_grid' => 'شبکه خدمات اصلی / Root Services Grid'])
+                            ->nullable()->in(['grouped', 'root_grid'])->live()
+                            ->helperText('شبکه خدمات اصلی فقط والدها را با ترتیب و صفحه‌بندی فعلی نمایش می‌دهد.'),
+                        $serviceSectionLayout
+                            ->visible(fn (Get $get): bool => $get('service_layout') === 'root_grid'),
+                    ] : []),
                     Forms\Components\TextInput::make('title')
                         ->label(__('Optional section title'))
                         ->maxLength(255),

@@ -38,12 +38,14 @@
             </div>
         @if ($item->action) </a> @else </div> @endif
     @else
-    @if (($collectionShowImage ?? true) && $item->image || ($collectionShowIcon ?? true) && filled($item->icon))
+    @if (($collectionShowImage ?? true) && $item->image || ($collectionShowIcon ?? true) && filled($item->icon) || ($collectionMediaFallback ?? false) && ($collectionShowImage ?? true))
         @if ($item->action) <a class="shared-collection-card__media" href="{{ $item->action->href }}" aria-label="{{ $item->title }}"> @else <div class="shared-collection-card__media"> @endif
             @if (($collectionShowImage ?? true) && $item->image)
                 <img src="{{ $item->image->url }}" alt="{{ $item->image->alt }}" loading="lazy">
-            @elseif (filled($item->icon))
+            @elseif (($collectionShowIcon ?? true) && filled($item->icon))
                 <span class="shared-collection-card__icon" aria-hidden="true">@include('partials.blocks._icon', ['icon' => $item->icon])</span>
+            @else
+                <span class="shared-collection-card__image-fallback" aria-hidden="true"></span>
             @endif
         @if ($item->action) </a> @else </div> @endif
     @endif

@@ -27,7 +27,7 @@
 .content-block[data-section-spacing="compact"] { padding-block: var(--section-space-compact); }
 .content-block[data-section-spacing="standard"] { padding-block: var(--section-space-standard); }
 .content-block[data-section-spacing="spacious"] { padding-block: var(--section-space-spacious); }
-.content-block[data-section-layout] > :is(.block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner) {
+.content-block[data-section-layout] > :is(.block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner, .template-content-grid__inner) {
     box-sizing: border-box;
     width: min(calc(100% - 2rem), var(--section-parent-width, 100%));
     margin-inline: auto;
@@ -36,7 +36,7 @@
 .content-block[data-section-width="narrow"] { --section-content-width: var(--section-width-narrow); }
 .content-block[data-section-width="standard"] { --section-content-width: var(--theme-container-width, 1200px); }
 .content-block[data-section-width="wide"] { --section-content-width: var(--section-width-wide); }
-.content-block[data-section-width] > :is(.block-feature-grid__inner, .block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner) {
+.content-block[data-section-width] > :is(.block-feature-grid__inner, .block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner, .template-content-grid__inner) {
     box-sizing: border-box;
     width: min(calc(100% - 2rem), var(--section-content-width));
     max-width: none;
@@ -100,7 +100,7 @@
     .content-block[data-section-spacing="compact"] { padding-block: 1.5rem; }
     .content-block[data-section-spacing="standard"] { padding-block: 3rem; }
     .content-block[data-section-spacing="spacious"] { padding-block: 4rem; }
-    .content-block[data-section-width] > :is(.block-feature-grid__inner, .block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner) {
+    .content-block[data-section-width] > :is(.block-feature-grid__inner, .block-text-image__inner, .block-faq-section__inner, .interactive-steps__inner, .content-tabs__inner, .block-pricing-cards__inner, .hero-editorial__inner, .template-content-grid__inner) {
         max-width: min(calc(100% - 2rem), var(--theme-container-width-mobile, 343px));
     }
 }

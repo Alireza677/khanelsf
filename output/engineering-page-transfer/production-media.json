@@ -1,0 +1,44 @@
+[
+  {
+    "id": 42,
+    "asset_key": "01M55A25FJ9EXP1H8Z013N4R7B",
+    "title": "Structural Engineering Blueprint Workspace",
+    "url": "https://khanelsf.ir/storage/media/01M55A25FJ9EXP1H8Z013N4R7B/01M55A25FJ9EXP1H8Z013N4R7B.jpg",
+    "mime_type": "image/jpeg",
+    "size": 162787,
+    "alt": "",
+    "dimensions": {
+      "width": 1200,
+      "height": 800
+    },
+    "public_reusable": true
+  },
+  {
+    "id": 45,
+    "asset_key": "01M55C57872WTEFW80W4J64M5B",
+    "title": "Engineer at a Modern Construction Site",
+    "url": "https://khanelsf.ir/storage/media/01M55C57872WTEFW80W4J64M5B/01M55C57872WTEFW80W4J64M5B.jpg",
+    "mime_type": "image/jpeg",
+    "size": 174865,
+    "alt": "",
+    "dimensions": {
+      "width": 1200,
+      "height": 600
+    },
+    "public_reusable": true
+  },
+  {
+    "id": 65,
+    "asset_key": "01M6JGSER2HYSD8NNMAF2ZAXWV",
+    "title": "shahid-mahdavi-lsf-frame-4x",
+    "url": "https://khanelsf.ir/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+    "mime_type": "image/webp",
+    "size": 225150,
+    "alt": "",
+    "dimensions": {
+      "width": 1548,
+      "height": 1032
+    },
+    "public_reusable": true
+  }
+]

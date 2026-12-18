@@ -1,0 +1,49 @@
+{
+    "local_draft_id": 12,
+    "status": "draft",
+    "is_default": false,
+    "preview_url": "http://localhost:8000/admin/preview/templates/12",
+    "edit_url": "http://localhost:8000/admin/templates/12/edit",
+    "source_template_id": 11,
+    "source_unchanged": true,
+    "active_template_unchanged": true,
+    "local_roots": [
+        {
+            "id": 1,
+            "name": "خدمات طراحی",
+            "slug": "design"
+        },
+        {
+            "id": 3,
+            "name": "مدیریت پروژه",
+            "slug": "mdyryt-prozhh"
+        }
+    ],
+    "data": {
+        "empty_message": "هنوز خدمتی منتشر نشده است.",
+        "columns_desktop": 2,
+        "columns_tablet": 2,
+        "image_ratio": "16:9",
+        "card_density": "comfortable",
+        "show_image": true,
+        "show_icon": true,
+        "show_excerpt": true,
+        "show_badges": true,
+        "show_meta": true,
+        "show_action": true,
+        "action_label": "مشاهده جزئیات",
+        "block_id": "01MA4V4DC10D7VPZKZ6ZS983PJ",
+        "title": "خدمات مهندسی و مدیریت خانه LSF",
+        "heading_tag": "h2",
+        "presentation_variant": "clean_grid",
+        "service_layout": "root_grid",
+        "settings": {
+            "section_layout": {
+                "spacing": "spacious",
+                "surface": "muted",
+                "pattern": "none",
+                "width": "standard"
+            }
+        }
+    }
+}

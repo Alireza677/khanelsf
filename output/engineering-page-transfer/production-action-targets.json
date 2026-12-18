@@ -1,0 +1,217 @@
+{
+  "forms": {
+    "schema_version": 1,
+    "request_id": "1044d6e2-9294-4698-8158-bdc5d99de8ea",
+    "data": {
+      "types": [
+        {
+          "key": "form",
+          "reference_based": true,
+          "allowed_displays": [
+            "page",
+            "modal"
+          ]
+        }
+      ],
+      "targets": {
+        "items": [
+          {
+            "target_key": "form",
+            "reference_id": 1,
+            "title": "فرم پایین صفحه",
+            "url": "https://khanelsf.ir/forms/frm-payyn-sfhh/context",
+            "subtitle": "frm-payyn-sfhh"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 2,
+            "title": "درخواست خدمات و پشتیبانی",
+            "url": "https://khanelsf.ir/forms/drkhoast-khdmat-o-pshtybany/context",
+            "subtitle": "drkhoast-khdmat-o-pshtybany"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 3,
+            "title": "درخواست همکاری با خانهLSF",
+            "url": "https://khanelsf.ir/forms/drkhoast-hmkary-ba-khanhlsf/context",
+            "subtitle": "drkhoast-hmkary-ba-khanhlsf"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 4,
+            "title": "انتخاب سیستم ساختمانی مناسب پروژه",
+            "url": "https://khanelsf.ir/forms/antkhab-systm-sakhtmany-mnasb-prozhh/context",
+            "subtitle": "antkhab-systm-sakhtmany-mnasb-prozhh"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 5,
+            "title": "فرم تست",
+            "url": "https://khanelsf.ir/forms/frm-tst/context",
+            "subtitle": "frm-tst"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 6,
+            "title": "کدام روش اجرای LSF برای پروژه شما مناسب‌تر است؟",
+            "url": "https://khanelsf.ir/forms/kdam-rosh-agray-lsf-bray-prozhh-shma-mnasbtr-ast/context",
+            "subtitle": "kdam-rosh-agray-lsf-bray-prozhh-shma-mnasbtr-ast"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 7,
+            "title": "فرم درخواست مشاوره",
+            "url": "https://khanelsf.ir/forms/frm-drkhoast-mshaorh/context",
+            "subtitle": "frm-drkhoast-mshaorh"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 8,
+            "title": "درخواست بررسی نقشه برای اجرای سیستم پانلی",
+            "url": "https://khanelsf.ir/forms/drkhoast-brrsy-nkshh-bray-agray-systm-panly/context",
+            "subtitle": "drkhoast-brrsy-nkshh-bray-agray-systm-panly"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 9,
+            "title": "درخواست بررسی اجرای LSF در محل پروژه",
+            "url": "https://khanelsf.ir/forms/drkhoast-brrsy-agray-lsf-dr-mhl-prozhh/context",
+            "subtitle": "drkhoast-brrsy-agray-lsf-dr-mhl-prozhh"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 10,
+            "title": "درخواست مشاوره ساختمان پیش‌ساخته",
+            "url": "https://khanelsf.ir/forms/drkhoast-mshaorh-sakhtman-pyshsakhth/context",
+            "subtitle": "drkhoast-mshaorh-sakhtman-pyshsakhth"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 11,
+            "title": "درخواست مشاوره نظارت و مدیریت پروژه",
+            "url": "https://khanelsf.ir/forms/drkhoast-mshaorh-nthart-o-mdyryt-prozhh/context",
+            "subtitle": "drkhoast-mshaorh-nthart-o-mdyryt-prozhh"
+          },
+          {
+            "target_key": "form",
+            "reference_id": 12,
+            "title": "درخواست بررسی مشارکت در ساخت",
+            "url": "https://khanelsf.ir/forms/drkhoast-brrsy-msharkt-dr-sakht/context",
+            "subtitle": "drkhoast-brrsy-msharkt-dr-sakht"
+          }
+        ],
+        "page": 1,
+        "per_page": 50,
+        "has_more": false,
+        "diagnostics": []
+      }
+    },
+    "warnings": []
+  },
+  "pages": {
+    "schema_version": 1,
+    "request_id": "baff1d99-1868-4d9b-bd9b-1f9f73960727",
+    "data": {
+      "types": [
+        {
+          "key": "page",
+          "reference_based": true,
+          "allowed_displays": []
+        }
+      ],
+      "targets": {
+        "items": [
+          {
+            "target_key": "page",
+            "reference_id": 1,
+            "title": "صفحه اصلی",
+            "url": "https://khanelsf.ir",
+            "subtitle": "https://khanelsf.ir"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 2,
+            "title": "درباره ما",
+            "url": "https://khanelsf.ir/about",
+            "subtitle": "/about"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 3,
+            "title": "ارتباط با ما",
+            "url": "https://khanelsf.ir/contact",
+            "subtitle": "/contact"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 4,
+            "title": "خدمات و پشتیبانی",
+            "url": "https://khanelsf.ir/Services%20and%20Support",
+            "subtitle": "/Services%20and%20Support"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 5,
+            "title": "همکاری با ما",
+            "url": "https://khanelsf.ir/Collaborate%20with%20us",
+            "subtitle": "/Collaborate%20with%20us"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 6,
+            "title": "همکاران",
+            "url": "https://khanelsf.ir/Colleagues",
+            "subtitle": "/Colleagues"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 7,
+            "title": "راهکارهای اجرایی",
+            "url": "https://khanelsf.ir/Implementation%20Strategies",
+            "subtitle": "/Implementation%20Strategies"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 8,
+            "title": "ساخت در محل پروژه",
+            "url": "https://khanelsf.ir/On-site%20fabrication",
+            "subtitle": "/On-site%20fabrication"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 9,
+            "title": "ساختمان نیمه‌پیش‌ساخته پانلی",
+            "url": "https://khanelsf.ir/Semi-prefabricated%20building",
+            "subtitle": "/Semi-prefabricated%20building"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 10,
+            "title": "ساختمان پیش‌ساخته ماژولار",
+            "url": "https://khanelsf.ir/Modular%20prefabricated%20building",
+            "subtitle": "/Modular%20prefabricated%20building"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 11,
+            "title": "نظارت و مدیریت",
+            "url": "https://khanelsf.ir/Supervision%20and%20Management",
+            "subtitle": "/Supervision%20and%20Management"
+          },
+          {
+            "target_key": "page",
+            "reference_id": 15,
+            "title": "مشارکت در ساخت",
+            "url": "https://khanelsf.ir/partnership-construction",
+            "subtitle": "/partnership-construction"
+          }
+        ],
+        "page": 1,
+        "per_page": 50,
+        "has_more": false,
+        "diagnostics": []
+      }
+    },
+    "warnings": []
+  }
+}

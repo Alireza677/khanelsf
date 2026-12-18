@@ -42,6 +42,8 @@ final class ServiceArchiveContextBuilder
         return new ServiceArchivePresentation(
             groups: $groups,
             emptyCollection: $this->collections->adaptServices(collect(), $heading, $description),
+            // Use the original root paginator, never flatten groups containing children.
+            rootCollection: $this->collections->adapt($roots, $heading, $description),
         );
     }
 }

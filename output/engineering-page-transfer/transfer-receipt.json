@@ -1,0 +1,150 @@
+{
+  "status": "transferred_draft_visual_review_pending",
+  "production_base_url": "https://khanelsf.ir",
+  "target_route": "/services",
+  "target": "service_index",
+  "local_source_template_id": 11,
+  "local_source_fingerprint": "a8de4269a77a09d55ac1a5b74d498439cf923edc0f6e83dab3076dc786713d37",
+  "production_source_template_id": 6,
+  "production_source_fingerprint": "ce459c9e5dd9dee7fe1802bdce7011c4a84633a12284f35473b36f52cbe53e04",
+  "draft_template_id": 13,
+  "draft_status": "draft",
+  "draft_is_default": false,
+  "draft_priority": 0,
+  "draft_fingerprint": "a54bffa8346b3c63e8fc535bc3f987f2b25b5f8af41cb7940aeb76fa8641b597",
+  "draft_revision_id": 309,
+  "draft_revision_number": 1,
+  "preview_url": "https://khanelsf.ir/admin/preview/templates/13",
+  "edit_url": "https://khanelsf.ir/admin/templates/13/edit",
+  "block_order": [
+    "hero",
+    "feature_grid",
+    "interactive_steps",
+    "feature_grid",
+    "cta",
+    "content_tabs",
+    "pricing_cards",
+    "template_content_grid"
+  ],
+  "block_ids": [
+    {
+      "type": "hero",
+      "local_id": "01M2HQ3H3DNJ7XKG4M1DCNFG1Z",
+      "production_id": "01M2HQ3H3DNJ7XKG4M1DCNFG1Z"
+    },
+    {
+      "type": "feature_grid",
+      "local_id": "01M2HHVYEFQAVA97PXGD1X9CAV",
+      "production_id": "01M2HHVYEFQAVA97PXGD1X9CAV"
+    },
+    {
+      "type": "interactive_steps",
+      "local_id": "01MA2GKJSMBQ5JP9F9P7207NZ0",
+      "production_id": "01MA48M1FHQ1BDC75R9M8Y4BCF"
+    },
+    {
+      "type": "feature_grid",
+      "local_id": "01MA2GKJSMBQ5JP9F9P7207NYX",
+      "production_id": "01MA2GKJSMBQ5JP9F9P7207NYX"
+    },
+    {
+      "type": "cta",
+      "local_id": "01MA2GKJSMBQ5JP9F9P7207NYY",
+      "production_id": "01MA2GKJSMBQ5JP9F9P7207NYY"
+    },
+    {
+      "type": "content_tabs",
+      "local_id": "01MA2GKJSMBQ5JP9F9P7207NYZ",
+      "production_id": "01MA48M1NR2RZGT2V3EZ9FPDXX"
+    },
+    {
+      "type": "pricing_cards",
+      "local_id": "01M8KCYWM1V727MSBFCVG3G29G",
+      "production_id": "01MA48M1KDNG9P2YNSWVX6XNPJ"
+    },
+    {
+      "type": "template_content_grid",
+      "local_id": "01M13K6Y6EKZC8XQTJXXN6REMW",
+      "production_id": "01M13K6Y6EKZC8XQTJXXN6REMW"
+    }
+  ],
+  "reference_mapping": [
+    {
+      "path": "0.data.content.media.source_id",
+      "from": 43,
+      "to": 65,
+      "asset_key": "01M6JGSER2HYSD8NNMAF2ZAXWV"
+    },
+    {
+      "path": "0.data.content.primary_cta.action.reference_id",
+      "from": 2,
+      "to": 2,
+      "slug": "about",
+      "url": "https://khanelsf.ir/about"
+    },
+    {
+      "path": "0.data.content.secondary_cta.action.reference_id",
+      "from": 7,
+      "to": 7,
+      "slug": "frm-drkhoast-mshaorh",
+      "url": "https://khanelsf.ir/forms/frm-drkhoast-mshaorh/context"
+    },
+    {
+      "path": "2.data.content.items.1.media_id",
+      "from": 41,
+      "to": 42,
+      "asset_key": "01M55A25FJ9EXP1H8Z013N4R7B"
+    },
+    {
+      "path": "2.data.content.items.3.media_id",
+      "from": 42,
+      "to": 45,
+      "asset_key": "01M55C57872WTEFW80W4J64M5B"
+    }
+  ],
+  "media_uploads": 0,
+  "form_configuration_copied": false,
+  "placeholder_action_paths": [
+    "2.data.content.items.0.button.action",
+    "2.data.content.items.1.button.action",
+    "2.data.content.items.2.button.action",
+    "2.data.content.items.3.button.action",
+    "4.data.content.primary_cta.action",
+    "5.data.content.items.0.button.action",
+    "5.data.content.items.1.button.action",
+    "5.data.content.items.2.button.action",
+    "5.data.content.items.3.button.action"
+  ],
+  "fallback_stage_numbers": [
+    1,
+    3
+  ],
+  "source_active_unchanged": true,
+  "readback_differences_except_server_generated_block_ids": [],
+  "theme_tokens_unchanged": true,
+  "remote_candidate_validation": {
+    "valid": true,
+    "request_id": "47e8bdb6-30ff-4002-a2ec-69f7fc560393"
+  },
+  "remote_write_dry_run": {
+    "valid": true,
+    "request_id": "e9c5dbf4-ad83-48b7-8e03-a75c512530ff"
+  },
+  "remote_write": {
+    "request_id": "0fb5ab6c-862d-422d-bf7d-437f3d4c8114",
+    "idempotency_key": "services-concept02-transfer-20261218-v1"
+  },
+  "remote_saved_draft_validation": {
+    "valid": true,
+    "request_id": "27f1fb6f-9833-4294-84b5-8378de6bbc8e"
+  },
+  "markup_changes": "13 HTML fields: <br> to <br /> and &nbsp; to literal NBSP. Decoded text checked unchanged.",
+  "browser_review": {
+    "completed": false,
+    "reason": "Browser access host unavailable; no connected browsers. Authenticated preview rendering, desktop/mobile, interactions, modal opening and overflow remain unverified."
+  },
+  "published": false,
+  "activated": false,
+  "cms_source_modified": false,
+  "security_policy_modified": false
+}

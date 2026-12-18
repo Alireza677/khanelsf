@@ -1,0 +1,71 @@
+/* Opt-in presentation on the existing archive collection renderer only. */
+.template-content-grid.template-content-grid--root-services:not([data-section-width]) > .template-content-grid__inner {
+    width: min(calc(100% - 2rem), var(--theme-container-width, 1200px));
+    margin-inline: auto;
+}
+.template-content-grid.template-content-grid--root-services .shared-collection {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    direction: inherit;
+    text-align: start;
+}
+.template-content-grid--root-services .shared-collection .shared-collection__grid {
+    grid-auto-rows: auto;
+    gap: 1.5rem;
+}
+.template-content-grid--root-services .shared-collection .shared-collection__grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card {
+    background: var(--color-surface, #fff);
+    border: 1px solid color-mix(in srgb, var(--theme-text, #1f2937) 14%, transparent);
+    border-radius: .375rem;
+    box-shadow: none;
+    max-width: none;
+    padding: 0;
+    transform: none;
+    color: var(--theme-text, #1f2937);
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card:hover,
+.template-content-grid--root-services .shared-collection .shared-collection-card:focus-within {
+    border-color: var(--theme-primary, #2563eb);
+    box-shadow: none;
+    transform: none;
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card__media {
+    border-radius: 0;
+    background: var(--color-surface-muted, var(--theme-background, #f8fafc));
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card__media img { transform: none; }
+.template-content-grid--root-services .shared-collection .shared-collection-card__image-fallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent, color-mix(in srgb, var(--theme-primary, #2563eb) 7%, transparent));
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card__icon {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--theme-primary, #2563eb);
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card__body {
+    gap: .75rem;
+    padding: 1.5rem;
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card__body h2,
+.template-content-grid--root-services .shared-collection .shared-collection-card__excerpt {
+    display: block;
+    min-height: 0;
+    overflow: visible;
+    margin: 0;
+}
+.template-content-grid--root-services .shared-collection .shared-collection-card__body h2 { color: var(--theme-heading, #111827); }
+.template-content-grid--root-services .shared-collection .shared-collection-card__excerpt { color: var(--theme-text, #1f2937); line-height: 1.8; }
+.template-content-grid--root-services .shared-collection .shared-collection-card__action { margin-top: auto; color: var(--theme-primary, #2563eb); }
+.template-content-grid--root-services .shared-collection .shared-collection-card__action::after { content: '\2190'; }
+.template-content-grid--root-services:dir(ltr) .shared-collection-card__action::after { content: '\2192'; }
+@media (max-width: 767px) {
+    .template-content-grid--root-services .shared-collection .shared-collection__grid--2 { grid-template-columns: minmax(0, 1fr); }
+    .template-content-grid--root-services .shared-collection .shared-collection-card__body { padding: 1.125rem; }
+}

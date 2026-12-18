@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "request_id": "5fdcd9bc-1eb6-4652-8859-29e8692fff89",
+  "data": {
+    "items": [
+      {
+        "id": 13,
+        "title": "قالب استاندارد آرشیو خدمات",
+        "slug": "service-archive-standard-fa-v1-ai-01ma48m1w32rebssevh8h8h1st",
+        "target": "service_index",
+        "status": "draft",
+        "priority": 0,
+        "is_default": false,
+        "conditions": {
+          "type": "all"
+        },
+        "version": "dd4be06d21ccf0db051250b068994295f1222a9a956a6d452bdd06536167091e"
+      },
+      {
+        "id": 6,
+        "title": "قالب استاندارد آرشیو خدمات",
+        "slug": "service-archive-standard-fa-v1",
+        "target": "service_index",
+        "status": "published",
+        "priority": 0,
+        "is_default": true,
+        "conditions": {
+          "type": "all"
+        },
+        "version": "9d3b05f906c405b440aa1ee8841a2937fe3112f5623bf4b0185d5247019effbb"
+      }
+    ],
+    "page": 1,
+    "per_page": 50,
+    "has_more": false
+  },
+  "warnings": []
+}

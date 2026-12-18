@@ -3,13 +3,19 @@
     $type = $context['type'] ?? null;
     $emptyMessage = $data['empty_message'] ?? $context['emptyMessage'] ?? 'No items found.';
     $collection = $context['collection'] ?? null;
-    $columnsDesktop = (int) ($data['columns_desktop'] ?? 3);
+    $rootServicesGrid = ($data['service_layout'] ?? null) === 'root_grid'
+        && ($context['serviceArchive'] ?? null) instanceof \App\CMS\Collections\Service\ServiceArchivePresentation
+        && $context['serviceArchive']->rootCollection !== null;
+    if ($rootServicesGrid) $collection = $context['serviceArchive']->rootCollection;
+    $sectionSettings = $rootServicesGrid ? ($data['settings'] ?? []) : [];
+    $sectionSurface = \App\CMS\Blocks\Support\SectionLayout::background($sectionSettings);
+    $columnsDesktop = (int) ($data['columns_desktop'] ?? ($rootServicesGrid ? 2 : 3));
     $columnsDesktop = in_array($columnsDesktop, [2, 3, 4], true) ? $columnsDesktop : 3;
     $columnsTablet = (int) ($data['columns_tablet'] ?? 2);
     $columnsTablet = in_array($columnsTablet, [1, 2], true) ? $columnsTablet : 2;
     $imageRatio = in_array($data['image_ratio'] ?? null, ['16:10', '16:9', '4:3', '1:1'], true)
         ? $data['image_ratio']
-        : '16:10';
+        : ($rootServicesGrid ? '16:9' : '16:10');
     $cardDensity = in_array($data['card_density'] ?? null, ['compact', 'comfortable'], true)
         ? $data['card_density']
         : 'comfortable';
@@ -21,14 +27,18 @@
         : $default;
 @endphp
 
-<section class="content-block template-content-grid">
+@if ($rootServicesGrid && !empty($sectionSettings['section_layout']))
+    @include('partials.blocks._section_geometry')
+@endif
+<section @class(['content-block', 'template-content-grid', 'template-content-grid--root-services' => $rootServicesGrid, 'content-block--dark' => $rootServicesGrid && $sectionSurface === 'dark']) @if($rootServicesGrid) @include('partials.blocks._section_layout_attributes', ['sectionSettings' => $sectionSettings]) @endif>
+    @if ($rootServicesGrid)<div class="template-content-grid__inner">@endif
     @if (! empty($data['title']))
         <div class="section-heading">
             @include('partials.blocks._heading', ['title' => $data['title'], 'tag' => $data['heading_tag'] ?? 'h2'])
         </div>
     @endif
 
-    @if (($context['serviceArchive'] ?? null) instanceof \App\CMS\Collections\Service\ServiceArchivePresentation)
+    @if (!$rootServicesGrid && ($context['serviceArchive'] ?? null) instanceof \App\CMS\Collections\Service\ServiceArchivePresentation)
         @include('services.partials.archive-groups', [
             'serviceArchive' => $context['serviceArchive'],
             'columnsDesktop' => $columnsDesktop,
@@ -53,7 +63,7 @@
             'shared-collection--tablet-'.$columnsTablet,
             'shared-collection--ratio-'.str_replace(':', '-', $imageRatio),
             'shared-collection--density-'.$cardDensity,
-        ]) dir="{{ $collection->direction === 'ltr' ? 'ltr' : 'rtl' }}" @isset($projectGalleryFilters) data-project-gallery-results tabindex="-1" @endisset>
+        ]) @unless($rootServicesGrid) dir="{{ $collection->direction === 'ltr' ? 'ltr' : 'rtl' }}" @endunless @isset($projectGalleryFilters) data-project-gallery-results tabindex="-1" @endisset>
             @if ($collection->items !== [])
                 @include('partials.presentations.collection.grid', [
                     'collection' => $collection,
@@ -66,6 +76,7 @@
                     'collectionShowMeta' => $enabled('show_meta'),
                     'collectionShowAction' => $enabled('show_action'),
                     'collectionActionLabel' => filled($data['action_label'] ?? null) ? $data['action_label'] : null,
+                    'collectionMediaFallback' => $rootServicesGrid,
                 ])
             @else
                 @include('partials.presentations.collection.empty', ['collection' => $collection])
@@ -124,4 +135,5 @@
             </div>
         @endif
     @endif
+    @if ($rootServicesGrid)</div>@endif
 </section>

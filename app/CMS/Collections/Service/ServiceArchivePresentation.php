@@ -10,5 +10,6 @@ final readonly class ServiceArchivePresentation
     public function __construct(
         public array $groups,
         public CollectionPresentation $emptyCollection,
+        public ?CollectionPresentation $rootCollection = null,
     ) {}
 }

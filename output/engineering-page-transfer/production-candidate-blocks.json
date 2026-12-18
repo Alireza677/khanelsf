@@ -1,0 +1,770 @@
+[
+  {
+    "type": "hero",
+    "data": {
+      "block_id": "01M2HQ3H3DNJ7XKG4M1DCNFG1Z",
+      "schema_version": 2,
+      "template": "hero_3",
+      "content": {
+        "eyebrow": {
+          "text": "مهندسی آینده | خانه LSF",
+          "icon": null,
+          "enabled": false
+        },
+        "title": "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»",
+        "title_secondary": null,
+        "lead": null,
+        "description": "<p dir=\"rtl\">اتمام پروژه‌ها بدون پرت مصالح، بدون تاخیر زمانی و با شفافیت ۱۰۰٪ مالی با تکیه بر مهندسی آینده.<br>ما به جای فروش خدمات، به شما کمک می‌کنیم هوشمندانه‌ترین تصمیم مهندسی را برای پروژه ساختمانی خود بگیرید.</p>",
+        "media": {
+          "kind": "image",
+          "source_id": 65,
+          "url": "https://khanelsf.ir/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+          "alt": "اجرای اسکلت سبک فولادی LSF در پروژه شهید مهدوی",
+          "video_url": null,
+          "poster_source_id": null,
+          "poster_url": null
+        },
+        "primary_cta": {
+          "enabled": false,
+          "label": "شروع ارزیابی آنلاین پروژه و برآورد هزینه",
+          "action": {
+            "schema_version": 1,
+            "type": "page",
+            "reference_id": 2,
+            "open_in_new_tab": false
+          }
+        },
+        "secondary_cta": {
+          "enabled": false,
+          "label": "درخواست جلسه مشاوره و ارزیابی فنی",
+          "action": {
+            "schema_version": 1,
+            "type": "form",
+            "reference_id": 7,
+            "display": "modal",
+            "open_in_new_tab": false
+          }
+        },
+        "selector": null,
+        "stats": [],
+        "social_links": [],
+        "scroll_label": null,
+        "title_secondary_enabled": false,
+        "title_secondary_underline": false,
+        "ctas_enabled": false
+      },
+      "settings": {
+        "heading_tag": "h1",
+        "alignment": "right",
+        "height": {
+          "desktop": null,
+          "mobile": null
+        },
+        "color_mode": "muted",
+        "background_treatment": "image",
+        "overlay_opacity": 45,
+        "media": {
+          "desktop": {
+            "width": {
+              "value": null,
+              "unit": null
+            },
+            "height": {
+              "value": null,
+              "unit": null
+            },
+            "fit": "normal"
+          },
+          "mobile": {
+            "width": {
+              "value": null,
+              "unit": null
+            },
+            "height": {
+              "value": null,
+              "unit": null
+            },
+            "fit": "normal"
+          }
+        },
+        "background_effect": {
+          "type": null,
+          "enabled": true,
+          "interactive": true,
+          "speed": "slow",
+          "density": "medium",
+          "opacity": null,
+          "background_color_override": null,
+          "foreground_color_override": null,
+          "settings": []
+        },
+        "title_decoration": "none",
+        "eyebrow_icon_size": null,
+        "design_preset": "editorial_split_hero",
+        "section_layout": {
+          "spacing": "spacious",
+          "surface": "white",
+          "pattern": "fading_blueprint",
+          "width": "standard"
+        }
+      }
+    }
+  },
+  {
+    "type": "feature_grid",
+    "data": {
+      "block_id": "01M2HHVYEFQAVA97PXGD1X9CAV",
+      "schema_version": 1,
+      "template": "default",
+      "content": {
+        "section_title": "چرا بیشتر پروژه‌های ساختمانی دچار کسری بودجه و تاخیر می‌شوند؟",
+        "section_description": "<p dir=\"rtl\">در سیستم سنتی ساخت و ساز و مهندسی، کارفرمایان معمولاً با ۴ دردسر تکراری روبرو هستند:&nbsp;</p>",
+        "items_mode": "static",
+        "dynamic_source": "posts",
+        "video_category_id": null,
+        "video_sort": "newest",
+        "dynamic_button_label": "مشاهده بیشتر",
+        "dynamic_button_overrides": [],
+        "items": [
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "برآوردهای مالی غیرواقعی",
+            "description": "<p dir=\"rtl\">بودجه پیش‌بینی‌شده در میانه راه تمام می‌شود چون دفتر مهندسی، آنالیز دقیق متریال و پرت مصالح را محاسبه نکرده است.</p><p><br></p>",
+            "icon": "icon-bitcoin-convert",
+            "icon_size": 40,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          },
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "دوباره‌کاری‌های هزینه‌بر",
+            "description": "<p dir=\"rtl\">عدم تطابق نقشه‌های سازه و معماری با خط تولید و شرایط واقعی اجرا.</p>",
+            "icon": "icon-back-square",
+            "icon_size": null,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          },
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "تأخیر در تحویل نقشه‌ها و مجوزها",
+            "description": "<p dir=\"rtl\">کندی در فرآیند تصویب نظام مهندسی و سردرگمی در مدیریت فازها.</p>",
+            "icon": "icon-clock",
+            "icon_size": null,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          },
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "پرت سنگین مصالح",
+            "description": "<p dir=\"rtl\">عدم استفاده از سیستم‌های مدولار و صنعتی‌سازی مانند LSF که سالانه میلیاردها تومان سرمایه را می‌سوزاند.</p>",
+            "icon": "icon-trash",
+            "icon_size": null,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          }
+        ]
+      },
+      "settings": {
+        "section_layout": {
+          "spacing": "spacious",
+          "surface": "white",
+          "pattern": "none",
+          "width": "standard"
+        },
+        "design_preset": "editorial_grid",
+        "variant": "icon_list",
+        "show_numbers": false,
+        "icon_number_layout": "stacked",
+        "icon_size": null,
+        "card_background_color": null,
+        "number_size": null,
+        "number_color": null,
+        "number_background_color": null,
+        "cta_style": null,
+        "cta_separator": false,
+        "cta_position": null,
+        "heading_alignment": null,
+        "eyebrow": null,
+        "heading_tag": "h2",
+        "section_background": "default",
+        "alignment": "center",
+        "columns_desktop": 4,
+        "columns_tablet": 4,
+        "columns_mobile": 1,
+        "card_height": null,
+        "incomplete_row_alignment": null,
+        "gap": null,
+        "card_padding": null,
+        "dynamic_rows": 1,
+        "video_limit": 6,
+        "dynamic_columns": 3,
+        "dynamic_grid_width": 1180,
+        "dynamic_item_width": 280
+      }
+    }
+  },
+  {
+    "type": "interactive_steps",
+    "data": {
+      "block_id": "01MA2GKJSMBQ5JP9F9P7207NZ0",
+      "schema_version": 1,
+      "template": "default",
+      "content": {
+        "eyebrow": "از تصمیم‌گیری تا اجرا",
+        "title": "فرآیند ۴ مرحله‌ای مهندسی و مدیریت پروژه در خانه LSF",
+        "description": "<p dir=\"rtl\">پروژه شما در کدام مرحله قرار دارد؟ روی خدمت مدنظر کلیک کنید تا تمام جزئیات، زمان، هزینه‌ها و فرآیند را ببینید:</p>",
+        "items": [
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AS",
+            "title": "مشاوره و امکان‌سنجی فنی-اقتصادی",
+            "description": "<p dir=\"rtl\">آیا سیستم LSF برای پروژه شما توجیه فنی و اقتصادی دارد؟ بررسی ضوابط شهرسازی، توپوگرافی زمین و محاسبه بازگشت سرمایه.<br>بررسی توجیه مالی، تطابق با ضوابط شهرداری و انتخاب مناسب‌ترین متدولوژی ساخت قبل از هرگونه هزینه سنگین.</p>",
+            "icon": "icon-clipboard-tick",
+            "media_id": null,
+            "panel_title": null,
+            "panel_description": null,
+            "button": {
+              "label": "مشاهده جزئیات مشاوره و امکان‌سنجی",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            }
+          },
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AT",
+            "title": "خدمات جامع طراحی مهندسی",
+            "description": "<p dir=\"rtl\">مدلسازی مهندسی دقیق مطابق آخرین ویرایش آیین‌نامه‌ها، تاییدیه نظام مهندسی و بهینه‌سازی وزن سازه برای کاهش مستقیم هزینه فولاد.<br>چگونه بدون افت ایمنی و مقاومت در برابر زلزله، هزینه مصرف متریال را به حداقل برسانیم؟</p>",
+            "icon": "icon-clipboard-tick",
+            "media_id": 42,
+            "panel_title": null,
+            "panel_description": null,
+            "button": {
+              "label": "مشاهده فرآیند طراحی و محاسبات سازه",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            }
+          },
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AV",
+            "title": "تعیین ساختار، متره، برنامه زمان‌بندی و برآورد",
+            "description": "<p dir=\"rtl\">شفاف‌ترین لیست متریال (MTO)، زمان‌بندی مبتنی بر ساخت صنعتی و برآورد مالی که تا پایان پروژه بدون تغییر می‌ماند.</p>",
+            "icon": "icon-clipboard-tick",
+            "media_id": null,
+            "panel_title": null,
+            "panel_description": null,
+            "button": {
+              "label": "مشاهده متد متره و برآورد مالی",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            }
+          },
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AW",
+            "title": "نظارت و مدیریت یکپارچه اجرا",
+            "description": "<p dir=\"rtl\">کنترل کیفی خط تولید اتصالات LSF، نظارت بر مونتاژ و نصب در کارگاه، کنترل عایق‌بندی و پوشش‌ها بدون دوباره‌کاری.<br>چگونه مطمئن شوم اجرای پروژه منطبق بر نقشه‌ها و استانداردهای صنعتی انجام می‌شود؟</p>",
+            "icon": "icon-clipboard-tick",
+            "media_id": 45,
+            "panel_title": null,
+            "panel_description": null,
+            "button": {
+              "label": "مشاهده سیستم مدیریت و نظارت",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            }
+          }
+        ]
+      },
+      "settings": {
+        "heading_tag": "h2",
+        "section_layout": {
+          "spacing": "spacious",
+          "surface": "dark",
+          "pattern": "fading_blueprint",
+          "width": "standard"
+        }
+      }
+    }
+  },
+  {
+    "type": "feature_grid",
+    "data": {
+      "block_id": "01MA2GKJSMBQ5JP9F9P7207NYX",
+      "schema_version": 1,
+      "template": "default",
+      "content": {
+        "section_title": "مدل‌های قیمت‌گذاری خدمات مهندسی در خانه LSF چگونه است؟",
+        "section_description": "<p dir=\"rtl\">ما به ساختار هزینه‌ای شفاف و قابل پیش‌بینی معتقدیم. هزینه‌های خدمات مهندسی ما بر اساس ۳ مدل منعطف تعیین می‌شود تا متناسب با ماهیت پروژه شما باشد:&nbsp;</p>",
+        "items_mode": "static",
+        "dynamic_source": "posts",
+        "video_category_id": null,
+        "video_sort": "newest",
+        "dynamic_button_label": "مشاهده بیشتر",
+        "dynamic_button_overrides": [],
+        "items": [
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "تعرفه متری (مبتنی بر زیربنا برای طراحی، مدلسازی سازه و برآورد):",
+            "description": "<p dir=\"rtl\">مناسب سازندگان تک‌پروژه‌ای که نقشه‌های دقیق و دفترچه محاسبات تاییدشده می‌خواهند</p><p><br></p>",
+            "icon": "icon-clipboard-tick",
+            "icon_size": null,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          },
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "پکیج‌های اختصاصی (بر اساس پیچیدگی معماری/طراحی):",
+            "description": "<p dir=\"rtl\">ویژه پروژه‌های خاص، اضافه‌اشکوب‌های حساس یا سازه‌های ترکیبی (Hybrid).</p><p><br></p>",
+            "icon": "icon-clipboard-tick",
+            "icon_size": null,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          },
+          {
+            "media_type": "image",
+            "video_id": null,
+            "video_text_mode": "dynamic",
+            "title": "درصدی از هزینه ساخت (مدیریت پیمان/نظارت):",
+            "description": "<p dir=\"rtl\">مناسب سرمایه‌گذاران و شرکت‌های پیمانکاری که خواهان مدیریت صفر تا صد پروژه با گزارش‌دهی ریالی شفاف هستند.</p><p><br></p>",
+            "icon": "icon-clipboard-tick",
+            "icon_size": null,
+            "image": null,
+            "card_background": "default",
+            "image_width_value": null,
+            "image_width_unit": "%",
+            "image_height_value": null,
+            "image_height_unit": "px",
+            "image_fit": "normal",
+            "image_mobile_width_value": null,
+            "image_mobile_width_unit": "%",
+            "image_mobile_height_value": null,
+            "image_mobile_height_unit": "px",
+            "image_mobile_fit": "normal",
+            "button_label": null,
+            "action": null
+          }
+        ]
+      },
+      "settings": {
+        "section_layout": {
+          "spacing": "spacious",
+          "surface": "muted",
+          "pattern": "blueprint",
+          "width": "standard"
+        },
+        "design_preset": "connected_grid",
+        "connected_grid_columns": 3,
+        "variant": "default",
+        "show_numbers": false,
+        "icon_number_layout": "stacked",
+        "icon_size": null,
+        "card_background_color": null,
+        "number_size": null,
+        "number_color": null,
+        "number_background_color": null,
+        "cta_style": null,
+        "cta_separator": false,
+        "cta_position": null,
+        "heading_alignment": null,
+        "eyebrow": null,
+        "heading_tag": "h2",
+        "section_background": "default",
+        "alignment": "center",
+        "columns_desktop": null,
+        "columns_tablet": null,
+        "columns_mobile": null,
+        "card_height": null,
+        "incomplete_row_alignment": null,
+        "gap": null,
+        "card_padding": null,
+        "dynamic_rows": 1,
+        "video_limit": 6,
+        "dynamic_columns": 3,
+        "dynamic_grid_width": 1180,
+        "dynamic_item_width": 280
+      }
+    }
+  },
+  {
+    "type": "cta",
+    "data": {
+      "block_id": "01MA2GKJSMBQ5JP9F9P7207NYY",
+      "schema_version": 2,
+      "template": "classic",
+      "content": {
+        "eyebrow": null,
+        "title": "ابزار آنلاین",
+        "description": null,
+        "primary_cta": {
+          "label": "استفاده از ماشین‌حساب تخمین آنلاین هزینه طراحی و اجرای LSF",
+          "action": {
+            "schema_version": 1,
+            "type": "custom_url",
+            "value": "#",
+            "open_in_new_tab": false
+          }
+        },
+        "secondary_cta": {
+          "label": null,
+          "action": null
+        },
+        "media": {
+          "url": null
+        }
+      },
+      "settings": {
+        "heading_tag": "h2",
+        "alignment": "center",
+        "background": "muted",
+        "content_width": 580,
+        "media": {
+          "desktop": {
+            "width": {
+              "value": null,
+              "unit": "%"
+            },
+            "height": {
+              "value": null,
+              "unit": "px"
+            },
+            "fit": "normal"
+          },
+          "mobile": {
+            "width": {
+              "value": null,
+              "unit": "%"
+            },
+            "height": {
+              "value": null,
+              "unit": "px"
+            },
+            "fit": "normal"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "content_tabs",
+    "data": {
+      "block_id": "01MA2GKJSMBQ5JP9F9P7207NYZ",
+      "schema_version": 1,
+      "template": "default",
+      "content": {
+        "eyebrow": null,
+        "title": "شما در کدام گروه قرار می‌گیرید؟",
+        "description": "<p dir=\"rtl\">متناسب با نوع پروژه و اهداف خود، مسیر مناسب همکاری با خانه LSF را انتخاب کنید.</p>",
+        "items": [
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AX",
+            "title": "سازندگان و مالکان شخصی",
+            "badge": null,
+            "icon": null,
+            "panel_title": null,
+            "description": "<p dir=\"rtl\">به دنبال سرعت ساخت، عایق‌بندی بی‌نقص و رهایی از سردرگمی مهندسی هستید؟</p>",
+            "highlight": null,
+            "media_id": null,
+            "button": {
+              "label": "راهنمای ساخت ساختمان شخصی",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            },
+            "secondary_button": {
+              "label": null,
+              "action": null
+            }
+          },
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AY",
+            "title": "شرکت‌های پیمانکاری",
+            "badge": null,
+            "icon": null,
+            "panel_title": null,
+            "description": "<p dir=\"rtl\">&nbsp;نیاز به تیم تخصصی طراحی سازه LSF برای برون‌سپاری محاسبات و نقشه‌های اجرایی Shop Drawing دارید؟&nbsp;</p>",
+            "highlight": null,
+            "media_id": null,
+            "button": {
+              "label": "خدمات ویژه پیمانکاران",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            },
+            "secondary_button": {
+              "label": null,
+              "action": null
+            }
+          },
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6AZ",
+            "title": "سرمایه‌گذاران غیرمتخصص",
+            "badge": null,
+            "icon": null,
+            "panel_title": null,
+            "description": "<p dir=\"rtl\">&nbsp;نیاز به مدیریت صفر تا صد فنی برای کاهش ریسک مالی، دوباره‌کاری و خطاهای کارگاهی دارید؟&nbsp;</p>",
+            "highlight": null,
+            "media_id": null,
+            "button": {
+              "label": "خدمات مدیریت پروژه",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            },
+            "secondary_button": {
+              "label": null,
+              "action": null
+            }
+          },
+          {
+            "id": "01MA2TX88RPYBXCXAFA09GG6B0",
+            "title": "انبوه‌سازان",
+            "badge": null,
+            "icon": null,
+            "panel_title": null,
+            "description": "<p dir=\"rtl\">&nbsp;سبک‌سازی، کاهش بار مرده سازه و بازگشت سریع سرمایه از طریق صنعتی‌سازی اولویت شماست؟&nbsp;</p>",
+            "highlight": null,
+            "media_id": null,
+            "button": {
+              "label": "راهکارهای صنعتی‌سازی ساختمان",
+              "action": {
+                "schema_version": 1,
+                "type": "custom_url",
+                "value": "#",
+                "open_in_new_tab": false
+              }
+            },
+            "secondary_button": {
+              "label": null,
+              "action": null
+            }
+          }
+        ]
+      },
+      "settings": {
+        "section_layout": {
+          "spacing": "spacious",
+          "surface": "white",
+          "pattern": "none",
+          "width": "standard"
+        },
+        "design_preset": "interactive_split_tabs",
+        "heading_tag": "h2",
+        "default_item_id": "01MA2TX88RPYBXCXAFA09GG6AX",
+        "image_position": "end",
+        "section_background": "default"
+      }
+    }
+  },
+  {
+    "type": "pricing_cards",
+    "data": {
+      "block_id": "01M8KCYWM1V727MSBFCVG3G29G",
+      "schema_version": 2,
+      "template": "default",
+      "content": {
+        "eyebrow": null,
+        "title": "خدمات مهندسی خانه LSF برای ج",
+        "description": "<ul dir=\"rtl\"><li><strong>اگر سازنده تک‌پروژه‌ای یا مالک ویلا/ساختمان شخصی هستید:</strong> به دنبال سرعت ساخت، عایق‌بندی بی‌نقص و رهایی از سردرگمی مهندسی هستید؟ راهنمای ویژه ما را بخوانید.</li><li><strong>اگر شرکت پیمانکاری هستید:</strong> نیاز به تیم تخصصی طراحی سازه LSF برای برون‌سپاری محاسبات و نقشه‌های اجرایی Shop Drawing دارید؟</li><li><strong>اگر سرمایه‌گذار غیرمتخصص هستید:</strong> نیاز به مدیریت صفر تا صد فنی دارید تا ریسک مالی، دوباره‌کاری و خطاهای کارگاهی را به صفر برسانید؟</li><li><strong>اگر انبوه‌ساز هستید:</strong> سبک‌سازی، کاهش بار مرده سازه و بازگشت سریع سرمایه از طریق صنعتی‌سازی اولویت شماست؟</li></ul>",
+        "cards": [
+          {
+            "title": "خانه LSF مناسب شماست اگر:",
+            "subtitle": null,
+            "icon": null,
+            "description": null,
+            "amount": null,
+            "currency": "تومان",
+            "period": "monthly",
+            "period_label": null,
+            "price_display_mode": "hidden",
+            "outputs": null,
+            "features": [
+              {
+                "text": "به دنبال سرعت ساخت ۳ برابری و کاهش وزن سازه هستید.",
+                "marker": "positive"
+              },
+              {
+                "text": "می‌خواهید پیش از خرید متریال، قیمت نهایی و زمان تحویل دقیق را بدانید.",
+                "marker": "positive"
+              },
+              {
+                "text": "بهره‌وری انرژی، عایق‌بندی صوتی/حرارتی و کیفیت مهندسی اولویت شماست.",
+                "marker": "positive"
+              }
+            ],
+            "badge": null,
+            "featured": false,
+            "button_label": null,
+            "action": null
+          },
+          {
+            "title": "ما مناسب شما نیستیم اگر:",
+            "subtitle": null,
+            "icon": null,
+            "description": null,
+            "amount": null,
+            "currency": "تومان",
+            "period": "monthly",
+            "period_label": null,
+            "price_display_mode": "hidden",
+            "outputs": null,
+            "features": [
+              {
+                "text": " مایل به استفاده از روش‌های سنتی غیراستاندارد و ارزان‌سازی ناایمن هستید.",
+                "marker": "negative"
+              },
+              {
+                "text": "تمایلی به عقد قرارداد شفاف و زمان‌بندی مهندسی‌شده ندارید.",
+                "marker": "negative"
+              },
+              {
+                "text": "به دنبال ساخت خارج از آیین‌نامه‌های مصوب نظام مهندسی هستید.",
+                "marker": "negative"
+              }
+            ],
+            "badge": null,
+            "featured": false,
+            "button_label": null,
+            "action": null
+          }
+        ]
+      },
+      "settings": {
+        "section_layout": {
+          "spacing": "spacious",
+          "surface": "muted",
+          "pattern": "none",
+          "width": "standard"
+        },
+        "design_preset": "comparison_layout",
+        "heading_tag": "h2"
+      }
+    }
+  },
+  {
+    "type": "template_content_grid",
+    "data": {
+      "empty_message": "هنوز خدمتی منتشر نشده است.",
+      "columns_desktop": 3,
+      "columns_tablet": 2,
+      "image_ratio": "16:10",
+      "card_density": "comfortable",
+      "show_image": true,
+      "show_icon": true,
+      "show_excerpt": true,
+      "show_badges": true,
+      "show_meta": true,
+      "show_action": true,
+      "action_label": "مشاهده جزئیات",
+      "block_id": "01M13K6Y6EKZC8XQTJXXN6REMW",
+      "title": null,
+      "heading_tag": null,
+      "presentation_variant": "clean_grid"
+    }
+  }
+]

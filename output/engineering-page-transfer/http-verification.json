@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "url": "https://khanelsf.ir/services",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 83586,
+      "sha256": "392eba158f949bcf69b5c07736fe84ca1dedc834e3407ffe531ba3ad526bdf9f"
+    },
+    {
+      "url": "https://khanelsf.ir/admin/preview/templates/13",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6586,
+      "sha256": "9ab203220eceaba031c9aa41b4b2d9aa6709c751b43bee4c084f7b41200364cf"
+    },
+    {
+      "url": "https://khanelsf.ir/about",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 54701,
+      "sha256": "d1d76702b920e239217601edc42256b1b32229073c9008bb691b31d8202b3f26"
+    },
+    {
+      "url": "https://khanelsf.ir/forms/frm-drkhoast-mshaorh",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 50157,
+      "sha256": "94fa3a965e02770071d583506f8076dc2ab3d74b99bed77c052c6ea4c8733499"
+    },
+    {
+      "url": "https://khanelsf.ir/storage/media/01M55A25FJ9EXP1H8Z013N4R7B/01M55A25FJ9EXP1H8Z013N4R7B.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 162787,
+      "sha256": "2e0f41eb3e8ef053e561ab6a6f12532ba6de379b7c35847931e627ea24404918"
+    },
+    {
+      "url": "https://khanelsf.ir/storage/media/01M55C57872WTEFW80W4J64M5B/01M55C57872WTEFW80W4J64M5B.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 174865,
+      "sha256": "2cefd142757eb3e067921a85655a2281ccb49a56d394ed9153c2cfa69e63d275"
+    },
+    {
+      "url": "https://khanelsf.ir/storage/media/01M6JGSER2HYSD8NNMAF2ZAXWV/01M6JGSER2HYSD8NNMAF2ZAXWV.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 225150,
+      "sha256": "ee132f8c46c734cc923c9a5af67a115e93219ea82049181171ad31c3d43f03fa"
+    }
+  ],
+  "stylesheets": [
+    {
+      "url": "https://khanelsf.ir/assets/iconsax/outline/style.css",
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 44670,
+      "sha256": "327b67e6d96d7699a963849911d8c037a2b37adab96ded2f5f6d17238af32858"
+    },
+    {
+      "url": "https://khanelsf.ir/build/assets/app-Dwru7eM1.css",
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 361943,
+      "sha256": "57c363b304394396de5fbdadfe9ea02aa7638387416d15421b8944638e0133fa",
+      "local_build_file": "assets/app-Dwru7eM1.css",
+      "matches_current_local_css_bytes": true,
+      "contains_connected_grid_preset": true,
+      "contains_editorial_split_hero_preset": true
+    }
+  ],
+  "browser_verification_completed": false,
+  "browser_blocker": "CUA browser access host unavailable; no browser/session exposed",
+  "form_submitted": false,
+  "form_check_scope": "GET public form page only. POST context/modal routes were not invoked. No modal-open or submission claim."
+}

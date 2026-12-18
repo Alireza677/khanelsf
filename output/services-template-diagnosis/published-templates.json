@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "request_id": "31c2778a-51b1-47af-9fa1-85206dd584c2",
+  "data": {
+    "items": [
+      {
+        "id": 6,
+        "title": "قالب استاندارد آرشیو خدمات",
+        "slug": "service-archive-standard-fa-v1",
+        "target": "service_index",
+        "status": "published",
+        "priority": 0,
+        "is_default": true,
+        "conditions": {
+          "type": "all"
+        },
+        "version": "9d3b05f906c405b440aa1ee8841a2937fe3112f5623bf4b0185d5247019effbb"
+      }
+    ],
+    "page": 1,
+    "per_page": 20,
+    "has_more": false
+  },
+  "warnings": []
+}

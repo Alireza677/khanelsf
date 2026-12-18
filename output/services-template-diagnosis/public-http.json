@@ -1,0 +1,117 @@
+[
+  {
+    "case": "normal",
+    "requested_url": "https://khanelsf.ir/services",
+    "final_url": "https://khanelsf.ir/services",
+    "status": 200,
+    "headers": {
+      "Server": "nginx/1.24.0 (Ubuntu)",
+      "Content-Type": "text/html; charset=utf-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Cache-Control": "no-cache, private",
+      "Date": "Fri, 18 Dec 2026 10:03:44 GMT"
+    },
+    "bytes": 83586,
+    "sha256": "0c2ec071678b1f37475bbadb7242e6c714935af33893d6b304ce9cfe0ef474fa",
+    "presets": [
+      "feature_cards",
+      "bento_grid",
+      "modern_icon_list",
+      "process_cards"
+    ],
+    "old_hero_markup": true,
+    "csrf_meta": [],
+    "has_interactive_steps": false,
+    "has_split_tabs": false,
+    "template_markers": [],
+    "h1": [
+      "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»"
+    ]
+  },
+  {
+    "case": "fresh",
+    "requested_url": "https://khanelsf.ir/services?king_diagnostic=1797588223",
+    "final_url": "https://khanelsf.ir/services?king_diagnostic=1797588223",
+    "status": 200,
+    "headers": {
+      "Server": "nginx/1.24.0 (Ubuntu)",
+      "Content-Type": "text/html; charset=utf-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Cache-Control": "no-cache, private",
+      "Date": "Fri, 18 Dec 2026 10:03:44 GMT"
+    },
+    "bytes": 83613,
+    "sha256": "da8e33e181b2e31798d005c20974bf9aacd0d5fded68fcbfc2dc8356a36ab7e3",
+    "presets": [
+      "feature_cards",
+      "bento_grid",
+      "modern_icon_list",
+      "process_cards"
+    ],
+    "old_hero_markup": true,
+    "csrf_meta": [],
+    "has_interactive_steps": false,
+    "has_split_tabs": false,
+    "template_markers": [],
+    "h1": [
+      "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»"
+    ]
+  },
+  {
+    "case": "www",
+    "requested_url": "https://www.khanelsf.ir/services?king_diagnostic=1797588223",
+    "final_url": "https://www.khanelsf.ir/services?king_diagnostic=1797588223",
+    "status": 200,
+    "headers": {
+      "Server": "nginx/1.24.0 (Ubuntu)",
+      "Content-Type": "text/html; charset=utf-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Cache-Control": "no-cache, private",
+      "Date": "Fri, 18 Dec 2026 10:03:44 GMT"
+    },
+    "bytes": 83705,
+    "sha256": "30af03ae3b5d4e825e42c44f0a5f599c693c81e2c065dddb2436e50ad7e2b5de",
+    "presets": [
+      "feature_cards",
+      "bento_grid",
+      "modern_icon_list",
+      "process_cards"
+    ],
+    "old_hero_markup": true,
+    "csrf_meta": [],
+    "has_interactive_steps": false,
+    "has_split_tabs": false,
+    "template_markers": [],
+    "h1": [
+      "مدیریت مهندسی، محاسبات دقیق و ساخت مدرن؛ از ایده تا کلید تحویل با «خانه LSF»"
+    ]
+  },
+  {
+    "case": "preview",
+    "requested_url": "https://khanelsf.ir/admin/preview/templates/13",
+    "final_url": "https://khanelsf.ir/admin/preview/templates/13",
+    "status": 404,
+    "headers": {
+      "Server": "nginx/1.24.0 (Ubuntu)",
+      "Content-Type": "text/html; charset=utf-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Cache-Control": "no-cache, private",
+      "date": "Fri, 18 Dec 2026 10:03:43 GMT"
+    },
+    "bytes": 6586,
+    "sha256": "9ab203220eceaba031c9aa41b4b2d9aa6709c751b43bee4c084f7b41200364cf",
+    "presets": [],
+    "old_hero_markup": false,
+    "csrf_meta": [],
+    "has_interactive_steps": false,
+    "has_split_tabs": false,
+    "template_markers": [],
+    "h1": [
+      "\n                        404                    "
+    ]
+  }
+]
