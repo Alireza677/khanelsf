@@ -138,12 +138,9 @@
     text-decoration: none;
     cursor: pointer;
 }
-.block-feature-grid--modern-icon-list .block-card__button::after { content: '\2190'; }
-.block-feature-grid--modern-icon-list .block-card__button:dir(ltr)::after { content: '\2192'; }
 .block-feature-grid--modern-icon-list :is(.block-card__button, .feature-grid-card__link):hover {
     color: var(--theme-primary-hover, var(--theme-primary));
-    text-decoration: underline;
-    text-underline-offset: .3em;
+    text-decoration: none;
 }
 .block-feature-grid--modern-icon-list :is(a, button):focus-visible {
     outline: 2px solid var(--theme-primary);
