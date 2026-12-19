@@ -1,0 +1,87 @@
+{
+    "1440": {
+        "light": {
+            "visible": true,
+            "previewWidth": 1104,
+            "previewHeight": 3576.84375,
+            "svgSizes": [
+                {
+                    "width": 1104,
+                    "height": 1104
+                },
+                {
+                    "width": 1104,
+                    "height": 1104
+                },
+                {
+                    "width": 573.421875,
+                    "height": 573.421875
+                },
+                {
+                    "width": 573.421875,
+                    "height": 573.421875
+                }
+            ],
+            "tableRows": 2,
+            "headers": [
+                "شرح قلم کالا",
+                "مقدار مصرفی",
+                "مقدار قابل خرید",
+                "مبلغ کل (تومان)"
+            ],
+            "frontendStylesLoaded": false,
+            "pageOverflow": false,
+            "theme": {
+                "rootClass": "",
+                "rootDark": false,
+                "bodyBg": "rgb(240, 240, 240)",
+                "text": "rgb(9, 9, 11)",
+                "scrollY": 92,
+                "previewTop": 0
+            }
+        }
+    },
+    "390": {
+        "light": {
+            "visible": true,
+            "previewWidth": 294,
+            "previewHeight": 1327.09375,
+            "svgSizes": [
+                {
+                    "width": 294,
+                    "height": 294
+                },
+                {
+                    "width": 294,
+                    "height": 294
+                },
+                {
+                    "width": 150.546875,
+                    "height": 150.546875
+                },
+                {
+                    "width": 150.546875,
+                    "height": 150.546875
+                }
+            ],
+            "tableRows": 2,
+            "headers": [
+                "شرح قلم کالا",
+                "مقدار مصرفی",
+                "مقدار قابل خرید",
+                "مبلغ کل (تومان)"
+            ],
+            "frontendStylesLoaded": false,
+            "pageOverflow": true,
+            "theme": {
+                "rootClass": "",
+                "rootDark": false,
+                "bodyBg": "rgb(240, 240, 240)",
+                "text": "rgb(9, 9, 11)",
+                "scrollY": 92,
+                "previewTop": 0
+            }
+        }
+    },
+    "catalog_unchanged": true
+}

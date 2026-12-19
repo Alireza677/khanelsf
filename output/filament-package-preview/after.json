@@ -1,0 +1,107 @@
+{
+    "1440": {
+        "light": {
+            "visible": true,
+            "previewWidth": 1104,
+            "previewHeight": 241,
+            "svgSizes": [],
+            "tableRows": 2,
+            "headers": [
+                "نام محصول",
+                "واحد فروش",
+                "مقدار مصرفی",
+                "مقدار قابل خرید",
+                "قیمت واحد (تومان)",
+                "مبلغ کل (تومان)"
+            ],
+            "frontendStylesLoaded": false,
+            "pageOverflow": false,
+            "theme": {
+                "rootClass": "",
+                "rootDark": false,
+                "bodyBg": "rgb(240, 240, 240)",
+                "text": "rgb(9, 9, 11)",
+                "scrollY": 0,
+                "previewTop": 92
+            }
+        },
+        "dark": {
+            "visible": true,
+            "previewWidth": 1104,
+            "previewHeight": 241,
+            "svgSizes": [],
+            "tableRows": 2,
+            "headers": [
+                "نام محصول",
+                "واحد فروش",
+                "مقدار مصرفی",
+                "مقدار قابل خرید",
+                "قیمت واحد (تومان)",
+                "مبلغ کل (تومان)"
+            ],
+            "frontendStylesLoaded": false,
+            "pageOverflow": false,
+            "theme": {
+                "rootClass": "dark",
+                "rootDark": true,
+                "bodyBg": "rgb(9, 9, 11)",
+                "text": "rgb(255, 255, 255)",
+                "scrollY": 0,
+                "previewTop": 92
+            }
+        }
+    },
+    "390": {
+        "light": {
+            "visible": true,
+            "previewWidth": 294,
+            "previewHeight": 281,
+            "svgSizes": [],
+            "tableRows": 2,
+            "headers": [
+                "نام محصول",
+                "واحد فروش",
+                "مقدار مصرفی",
+                "مقدار قابل خرید",
+                "قیمت واحد (تومان)",
+                "مبلغ کل (تومان)"
+            ],
+            "frontendStylesLoaded": false,
+            "pageOverflow": false,
+            "theme": {
+                "rootClass": "",
+                "rootDark": false,
+                "bodyBg": "rgb(240, 240, 240)",
+                "text": "rgb(9, 9, 11)",
+                "scrollY": 0,
+                "previewTop": 92
+            }
+        },
+        "dark": {
+            "visible": true,
+            "previewWidth": 294,
+            "previewHeight": 281,
+            "svgSizes": [],
+            "tableRows": 2,
+            "headers": [
+                "نام محصول",
+                "واحد فروش",
+                "مقدار مصرفی",
+                "مقدار قابل خرید",
+                "قیمت واحد (تومان)",
+                "مبلغ کل (تومان)"
+            ],
+            "frontendStylesLoaded": false,
+            "pageOverflow": false,
+            "theme": {
+                "rootClass": "dark",
+                "rootDark": true,
+                "bodyBg": "rgb(9, 9, 11)",
+                "text": "rgb(255, 255, 255)",
+                "scrollY": 0,
+                "previewTop": 92
+            }
+        }
+    },
+    "catalog_unchanged": true
+}

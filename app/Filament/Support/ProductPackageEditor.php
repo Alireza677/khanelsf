@@ -34,12 +34,13 @@ final class ProductPackageEditor
                 Forms\Components\TextInput::make('package_preview_quantity')->label('مقدار آزمایشی پیش‌نمایش')
                     ->default('1')->live(onBlur: true)->dehydrated(false),
                 Forms\Components\Placeholder::make('package_preview')->label('پیش‌نمایش محاسبه')
+                    ->columnSpanFull()
                     ->content(function (Forms\Get $get, ?Product $record) {
                         $product = $record ? clone $record : new Product;
                         $product->fill(['product_type' => 'package', 'title' => $get('title') ?: 'پکیج',
                             'sales_unit' => $get('sales_unit'), 'quantity_step' => $get('quantity_step') ?? '1']);
 
-                        return view('shop.partials.package-quote', ['quote' => app(PackagePricingService::class)->quote(
+                        return view('filament.forms.components.product-package-preview', ['quote' => app(PackagePricingService::class)->quote(
                             $product, $get('package_preview_quantity') ?? '1', array_values($get('package_items') ?? []),
                         )]);
                     }),
