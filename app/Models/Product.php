@@ -5,6 +5,7 @@ namespace App\Models;
 use App\CMS\Navigation\Contracts\ResolvesNavigationUrl;
 use App\Models\Concerns\HasFeaturedImage;
 use App\Models\Concerns\TracksProductPrice;
+use App\Services\PackageDecimal;
 use App\Services\ProductPriceFreshness;
 use App\Services\ProductPricingService;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,13 +14,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Validation\ValidationException;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Product extends Model implements HasMedia, ResolvesNavigationUrl
 {
-    protected $attributes = ['price' => '0.00'];
+    protected $attributes = ['price' => '0.00', 'product_type' => 'simple', 'quantity_step' => '1.000000'];
 
     use HasFactory;
     use HasFeaturedImage;
@@ -30,6 +32,9 @@ class Product extends Model implements HasMedia, ResolvesNavigationUrl
     use TracksProductPrice;
 
     protected $fillable = [
+        'product_type',
+        'sales_unit',
+        'quantity_step',
         'product_category_id',
         'product_brand_id',
         'title',
@@ -57,6 +62,7 @@ class Product extends Model implements HasMedia, ResolvesNavigationUrl
     protected function casts(): array
     {
         return [
+            'quantity_step' => 'decimal:6',
             'price' => 'decimal:2',
             'sale_price' => 'decimal:2',
             'price_changed_at' => 'datetime',
@@ -75,6 +81,34 @@ class Product extends Model implements HasMedia, ResolvesNavigationUrl
         return filled($this->slug)
             ? route('shop.show', $this->slug, absolute: false)
             : null;
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $product): void {
+            validator($product->getAttributes(), [
+                'product_type' => ['required', 'in:simple,package'],
+                'sales_unit' => ['nullable', 'string', 'max:64'],
+            ])->validate();
+            try {
+                $product->quantity_step = PackageDecimal::positive($product->getAttributes()['quantity_step'] ?? null);
+            } catch (\InvalidArgumentException $exception) {
+                throw ValidationException::withMessages(['quantity_step' => $exception->getMessage()]);
+            }
+            if ($product->exists && $product->isDirty('product_type') && ! $product->isPackage() && $product->packageItems()->exists()) {
+                throw ValidationException::withMessages(['product_type' => 'ابتدا اجزای پکیج را حذف و ذخیره کنید؛ سپس نوع محصول را تغییر دهید.']);
+            }
+        });
+    }
+
+    public function isPackage(): bool
+    {
+        return $this->product_type === 'package';
+    }
+
+    public function packageItems(): HasMany
+    {
+        return $this->hasMany(ProductPackageItem::class, 'package_product_id')->orderBy('sort_order')->orderBy('id');
     }
 
     public function scopePublished(Builder $query): Builder
@@ -194,7 +228,7 @@ class Product extends Model implements HasMedia, ResolvesNavigationUrl
 
     public function isPurchasable(): bool
     {
-        return $this->has_stock && $this->stock_status === 'in_stock'
+        return ! $this->isPackage() && $this->has_stock && $this->stock_status === 'in_stock'
             && $this->status === 'published'
             && (! $this->published_at || $this->published_at->lte(now()))
             && app(ProductPriceFreshness::class)->allowsPurchase($this);

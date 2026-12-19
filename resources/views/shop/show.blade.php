@@ -48,7 +48,9 @@
 
         @include('shop.partials.price-notice', ['product' => $product])
 
-        @if ($product->isPurchasable() && empty($isPreview))
+        @if ($product->isPackage())
+            @include('shop.partials.package-calculator')
+        @elseif ($product->isPurchasable() && empty($isPreview))
             <form class="cart-inline-form" method="post" action="{{ route('cart.add', $product) }}">
                 @csrf
                 <label for="quantity">تعداد</label>

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\ProductResource\Pages;
 use App\Filament\Resources\Concerns\LogsFilamentCreateDebug;
 use App\Filament\Resources\ProductResource;
 use App\Filament\Support\ProductCatalogEditor;
+use App\Filament\Support\ProductPackageEditor;
 use App\Models\Product;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -23,6 +24,7 @@ class CreateProduct extends CreateRecord
         $product->priceChangeSource = 'manual';
         $product->save();
         ProductCatalogEditor::sync($product, $this->form->getRawState());
+        ProductPackageEditor::sync($product, $this->form->getRawState());
 
         return $product;
     }

@@ -1,0 +1,20 @@
+[
+  {
+    "content_length": "62822",
+    "status_code": 200,
+    "duration_ms": 2839.29,
+    "peak_memory_usage": 150994944
+  },
+  {
+    "content_length": "49639",
+    "status_code": 200,
+    "duration_ms": 1325.99,
+    "peak_memory_usage": 130023424
+  },
+  {
+    "content_length": "62848",
+    "status_code": 200,
+    "duration_ms": 1759.61,
+    "peak_memory_usage": 150994944
+  }
+]

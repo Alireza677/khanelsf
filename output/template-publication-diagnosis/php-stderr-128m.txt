@@ -1,0 +1,8 @@
+Captured from the isolated local PHP development server, 2026-12-18 21:33:47.
+No Production PHP-FPM log was accessed.
+
+PHP Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 28672 bytes) in vendor/filament/forms/src/Components/Concerns/Cloneable.php on line 23
+PHP Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 32768 bytes) in vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php on line 1
+
+The Livewire HTTP response was 500 text/html with an empty body.
+The Laravel log recorded request started, but no matching completion or exception for this failed request.

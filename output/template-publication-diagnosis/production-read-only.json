@@ -1,0 +1,120 @@
+{
+  "before": {
+    "schema_version": 1,
+    "request_id": "f200f930-f641-4d29-bfaf-b0eac866ff89",
+    "data": {
+      "items": [
+        {
+          "id": 13,
+          "title": "قالب استاندارد آرشیو خدمات",
+          "slug": "service-archive-standard-fa-v1-ai-01ma48m1w32rebssevh8h8h1st",
+          "target": "service_index",
+          "status": "draft",
+          "priority": 0,
+          "is_default": false,
+          "conditions": {
+            "type": "all"
+          },
+          "version": "04f3dd7f00fd4a918aa928bee3a3852c7e2959380d2409f4544edc78ea92894a"
+        },
+        {
+          "id": 14,
+          "title": "قالب استاندارد آرشیو خدمات",
+          "slug": "service-archive-standard-fa-v1-ai-01ma48m1w32rebssevh8h8h1st-ai-01ma50cbpvkh1vzf1dmv3c5kd5",
+          "target": "service_index",
+          "status": "draft",
+          "priority": 0,
+          "is_default": false,
+          "conditions": {
+            "type": "all"
+          },
+          "version": "6971e2dbe4164a0742c5f86e999d97a87f5b6f354ca8c3cd996722b704e8f16d"
+        },
+        {
+          "id": 6,
+          "title": "قالب استاندارد آرشیو خدمات",
+          "slug": "service-archive-standard-fa-v1",
+          "target": "service_index",
+          "status": "draft",
+          "priority": 0,
+          "is_default": false,
+          "conditions": {
+            "type": "all"
+          },
+          "version": "c6fdaca4a6afd30a0366a0618a96ea5cb60ebe516a3b48b442816287791e1c05"
+        }
+      ],
+      "page": 1,
+      "per_page": 50,
+      "has_more": false
+    },
+    "warnings": []
+  },
+  "after": {
+    "schema_version": 1,
+    "request_id": "a2aba5e7-cb01-439d-a4df-31e42ab35265",
+    "data": {
+      "items": [
+        {
+          "id": 13,
+          "title": "قالب استاندارد آرشیو خدمات",
+          "slug": "service-archive-standard-fa-v1-ai-01ma48m1w32rebssevh8h8h1st",
+          "target": "service_index",
+          "status": "draft",
+          "priority": 0,
+          "is_default": false,
+          "conditions": {
+            "type": "all"
+          },
+          "version": "04f3dd7f00fd4a918aa928bee3a3852c7e2959380d2409f4544edc78ea92894a"
+        },
+        {
+          "id": 14,
+          "title": "قالب استاندارد آرشیو خدمات",
+          "slug": "service-archive-standard-fa-v1-ai-01ma48m1w32rebssevh8h8h1st-ai-01ma50cbpvkh1vzf1dmv3c5kd5",
+          "target": "service_index",
+          "status": "draft",
+          "priority": 0,
+          "is_default": false,
+          "conditions": {
+            "type": "all"
+          },
+          "version": "6971e2dbe4164a0742c5f86e999d97a87f5b6f354ca8c3cd996722b704e8f16d"
+        },
+        {
+          "id": 6,
+          "title": "قالب استاندارد آرشیو خدمات",
+          "slug": "service-archive-standard-fa-v1",
+          "target": "service_index",
+          "status": "draft",
+          "priority": 0,
+          "is_default": false,
+          "conditions": {
+            "type": "all"
+          },
+          "version": "c6fdaca4a6afd30a0366a0618a96ea5cb60ebe516a3b48b442816287791e1c05"
+        }
+      ],
+      "page": 1,
+      "per_page": 50,
+      "has_more": false
+    },
+    "warnings": []
+  },
+  "unchanged": true,
+  "detail_reads": {
+    "template_13": {
+      "code": "forbidden",
+      "message": "forbidden",
+      "retryable": false,
+      "fields": []
+    },
+    "template_14": {
+      "code": "forbidden",
+      "message": "forbidden",
+      "retryable": false,
+      "fields": []
+    }
+  },
+  "operator_confirmation": "Previous templates 13 and 6 were manually changed to Draft before the failed publication attempt."
+}

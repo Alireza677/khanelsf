@@ -1,0 +1,53 @@
+{
+    "source": "Saved MCP readback of draft 14, revision 320; not the inaccessible current Production revision.",
+    "blocks": 11,
+    "source_document_bytes": 27697,
+    "memory_limit": "512M",
+    "max_execution_time": "0",
+    "post_max_size": "512M",
+    "pre_validation": [],
+    "mount_seconds": 0.6340279579162598,
+    "snapshot_bytes": 35975,
+    "update_state_seconds": 1.4360709190368652,
+    "save_seconds": 1.1168169975280762,
+    "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "bytes": 555457,
+        "valid_json": true
+    },
+    "form_errors": [],
+    "peak_memory_bytes": 163577856,
+    "success": {
+        "candidate_published": true,
+        "previous_unchanged": true,
+        "selected": 2,
+        "revisions": [
+            {
+                "revision_number": 1,
+                "event": "baseline"
+            },
+            {
+                "revision_number": 2,
+                "event": "save"
+            }
+        ]
+    },
+    "forced_revision_failure": {
+        "candidate_rolled_back": true,
+        "revision_count_unchanged": true,
+        "previous_unchanged": true,
+        "previous_still_selected": true
+    },
+    "validation_failure": {
+        "status": 200,
+        "valid_json": true,
+        "errors": {
+            "data.title": [
+                "وارد کردن عنوان الزامی است."
+            ]
+        },
+        "previous_still_selected": true
+    },
+    "stage": "completed"
+}

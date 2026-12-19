@@ -1,3 +1,6 @@
+@if ($product->isPackage())
+    <span>قیمت بر اساس مقدار و ترکیب پکیج محاسبه می‌شود</span>
+@else
 @php
     $freshness = app(\App\Services\ProductPriceFreshness::class);
     $pricing = app(\App\Services\ProductPricingService::class);
@@ -17,4 +20,5 @@
     @if ($product->hasSalePrice() && ! in_array($priceState, ['expired', 'unverified'], true))
         <del class="product-price__regular">{{ $displayPrice($pricing->amount($product->price)) }} تومان</del>
     @endif
+@endif
 @endif

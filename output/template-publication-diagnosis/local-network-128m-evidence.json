@@ -1,0 +1,18 @@
+{
+    "editor": {
+        "seconds": 2.1129000000357627,
+        "status": "published",
+        "is_default": true,
+        "error_modal": true,
+        "blocks": 11
+    },
+    "requests": [
+        {
+            "request_bytes": 62848,
+            "status": 500,
+            "mime": "text\/html",
+            "response_bytes": 0,
+            "valid_json": false
+        }
+    ]
+}

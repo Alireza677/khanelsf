@@ -18,6 +18,9 @@ final class ProductPricingService
 
     public function salePrice(Product $product): ?float
     {
+        if ($product->isPackage()) {
+            return null;
+        }
         $sale = $this->exactSalePrice($product);
 
         return $sale === null ? null : (float) $sale;
@@ -31,6 +34,10 @@ final class ProductPricingService
 
     public function exactPrice(Product $product): string
     {
+        if ($product->isPackage()) {
+            throw new InvalidArgumentException('قیمت پکیج باید از ترکیب و مقدار ورودی محاسبه شود.');
+        }
+
         return $this->exactSalePrice($product) ?? $this->amount($product->getAttributes()['price'] ?? null);
     }
 

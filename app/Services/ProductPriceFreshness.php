@@ -45,6 +45,9 @@ final class ProductPriceFreshness
 
     public function status(Product $product): string
     {
+        if ($product->isPackage()) {
+            return 'missing';
+        }
         if (bccomp($this->pricing->exactPrice($product), '0', 2) <= 0) {
             return 'missing';
         }
@@ -64,7 +67,7 @@ final class ProductPriceFreshness
 
     public function allowsPurchase(Product $product): bool
     {
-        return ! $this->enabled() || in_array($this->status($product), ['valid', 'expiring_soon'], true);
+        return ! $product->isPackage() && (! $this->enabled() || in_array($this->status($product), ['valid', 'expiring_soon'], true));
     }
 
     public function assertPurchasablePrice(Product $product, string $field = 'cart'): void
@@ -78,6 +81,9 @@ final class ProductPriceFreshness
     {
         return $product->getConnection()->transaction(function () use ($product, $actor, $expectedAmounts): Product {
             $current = Product::query()->lockForUpdate()->findOrFail($product->getKey());
+            if ($current->isPackage()) {
+                throw ValidationException::withMessages(['price' => 'پکیج قیمت مستقل ندارد؛ قیمت اجزای خرد را بررسی کنید.']);
+            }
             $expectedPrice = $expectedAmounts['expected_price'] ?? $product->price;
             $expectedSale = $expectedAmounts === null ? $product->sale_price : ($expectedAmounts['expected_sale_price'] ?? null);
             // A confirmation made against a stale form must never approve a newer amount.
@@ -111,6 +117,9 @@ final class ProductPriceFreshness
     /** Prepare database-backed display data before the query-free template render. */
     public function presentation(Product $product, bool $withInquiry = true): array
     {
+        if ($product->isPackage()) {
+            return ['enabled' => false, 'status' => null, 'blocked' => false, 'show_verified_at' => false, 'inquiry_url' => null];
+        }
         $enabled = $this->enabled();
         $status = $enabled ? $this->status($product) : null;
         $blocked = $enabled && ! in_array($status, ['valid', 'expiring_soon'], true);
@@ -138,6 +147,7 @@ final class ProductPriceFreshness
 
     public function filter(Builder $query, string $status): Builder
     {
+        $query->where('products.product_type', 'simple');
         // Mirrors ProductPricingService: only a sale lower than regular is effective.
         $price = 'CASE WHEN products.sale_price IS NOT NULL AND products.sale_price < products.price THEN products.sale_price ELSE products.price END';
         if ($status === 'missing') {

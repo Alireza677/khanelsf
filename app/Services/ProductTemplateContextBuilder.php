@@ -75,7 +75,7 @@ final class ProductTemplateContextBuilder
         return [
             'product' => $product,
             'category' => $product->category,
-            'effectivePrice' => $this->pricing->effectivePrice($product),
+            'effectivePrice' => $product->isPackage() ? null : $this->pricing->effectivePrice($product),
             'currency' => $this->pricing->currency(),
             'availability' => $availability,
             'specifications' => $product->specifications,

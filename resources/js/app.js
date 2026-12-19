@@ -987,3 +987,4 @@ if (document.readyState === 'loading') {
 } else {
     initPublicInteractions();
 }
+import './package-calculator';

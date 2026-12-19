@@ -24,6 +24,10 @@ final class ProductTemplateRuntime
             $product,
             $this->contextBuilder->relatedLimit($template),
         );
+        if ($product->isPackage()) {
+            $context['packageQuantityInput'] = request()->query('package_quantity', '1');
+            $context['packageQuote'] = app(PackagePricingService::class)->quote($product, $context['packageQuantityInput']);
+        }
         $templateContext = [
             'kind' => 'single',
             'type' => 'product',

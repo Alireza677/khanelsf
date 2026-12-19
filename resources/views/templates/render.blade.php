@@ -31,6 +31,9 @@
                 'blocks' => $template->blocks,
                 'context' => $templateContext ?? [],
             ])
+            @if ($template->type === 'product_single' && isset($packageQuote))
+                @include('shop.partials.package-calculator')
+            @endif
         </div>
         @if ($template->type === 'blog_index')
             </div>

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\ProductResource\Pages;
 use App\Filament\Resources\Concerns\LogsFilamentEditDebug;
 use App\Filament\Resources\ProductResource;
 use App\Filament\Support\ProductCatalogEditor;
+use App\Filament\Support\ProductPackageEditor;
 use App\Services\ProductPriceFreshness;
 use App\Services\ProductPricingService;
 use Filament\Actions;
@@ -28,6 +29,7 @@ class EditProduct extends EditRecord
 
         $record = parent::handleRecordUpdate($record, $data);
         ProductCatalogEditor::sync($record, $this->form->getRawState());
+        ProductPackageEditor::sync($record, $this->form->getRawState());
 
         return $record;
     }
@@ -73,6 +75,7 @@ class EditProduct extends EditRecord
     {
         return [
             Actions\Action::make('verifyPrice')->label('بررسی شد؛ قیمت تغییری نکرد')->icon('heroicon-o-check-badge')
+                ->visible(fn () => ! $this->record->isPackage())
                 ->requiresConfirmation()->modalHeading('تأیید قیمت ذخیره‌شده')
                 ->form([
                     Hidden::make('expected_price')->required(),

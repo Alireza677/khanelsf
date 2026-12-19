@@ -1,0 +1,19 @@
+{
+    "templates": [
+        {
+            "id": 13,
+            "status": "published",
+            "is_default": true,
+            "priority": 20,
+            "revision_count": 2
+        },
+        {
+            "id": 14,
+            "status": "published",
+            "is_default": true,
+            "priority": 20,
+            "revision_count": 4
+        }
+    ],
+    "selected": 14
+}

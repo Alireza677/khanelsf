@@ -6,6 +6,7 @@ use App\Filament\Resources\Concerns\UsesMediaLibraryImages;
 use App\Filament\Resources\Concerns\UsesPersianResourceLabels;
 use App\Filament\Resources\ProductResource\Pages;
 use App\Filament\Support\ProductCatalogEditor;
+use App\Filament\Support\ProductPackageEditor;
 use App\Filament\Support\SeoIndexComponents;
 use App\Models\Product;
 use App\Models\ProductCategory;
@@ -81,7 +82,15 @@ class ProductResource extends Resource
                         ->columns(2),
                     Forms\Components\Tabs\Tab::make('قیمت و موجودی')
                         ->schema([
+                            Forms\Components\Select::make('product_type')->label('نوع محصول')
+                                ->options(['simple' => 'محصول ساده', 'package' => 'پکیج ترکیبی'])->default('simple')->required()->in(['simple', 'package'])->live(),
+                            Forms\Components\TextInput::make('sales_unit')->label('واحد فروش / مبنای پکیج')->maxLength(64)->live(onBlur: true)
+                                ->helperText('واحدی که قیمت محصول برای آن ثبت شده است؛ مانند عدد یا مترمربع. خالی بودن آن مانع محاسبه پکیج است.'),
+                            Forms\Components\TextInput::make('quantity_step')->label('گام مقدار قابل فروش')->numeric()->minValue(0.000001)
+                                ->step('0.000001')->default('1')->required()->live(onBlur: true)
+                                ->helperText('مثلاً ۱ برای عدد، ۰٫۰۱ برای متراژ؛ در پکیج، مقدار اجزای خرد پس از تجمیع رو به بالا گرد می‌شود.'),
                             Forms\Components\TextInput::make('price')
+                                ->visible(fn (Get $get) => $get('product_type') !== 'package')
                                 ->required()
                                 ->numeric()
                                 ->minValue(0)
@@ -89,6 +98,7 @@ class ProductResource extends Resource
                                 ->suffix('تومان')
                                 ->default(0),
                             Forms\Components\TextInput::make('sale_price')
+                                ->visible(fn (Get $get) => $get('product_type') !== 'package')
                                 ->numeric()
                                 ->minValue(0)
                                 ->lt('price')
@@ -100,6 +110,7 @@ class ProductResource extends Resource
                                 ->unique(ignoreRecord: true)
                                 ->maxLength(255),
                             Forms\Components\Section::make('اعتبار قیمت')
+                                ->visible(fn (Get $get) => $get('product_type') !== 'package')
                                 ->description('ذخیره مبلغ جدید، تأیید قبلی را پاک می‌کند. پس از ذخیره، با عملیات «بررسی شد؛ قیمت تغییری نکرد» مبلغ ثبت‌شده را آگاهانه تأیید کنید.')
                                 ->schema([
                                     Forms\Components\Select::make('price_validity_mode')->label('روش تعیین اعتبار')
@@ -124,6 +135,7 @@ class ProductResource extends Resource
                                 ->default('in_stock'),
                         ])
                         ->columns(2),
+                    ProductPackageEditor::tab(),
                     Forms\Components\Tabs\Tab::make('مشخصات')
                         ->schema([
                             Forms\Components\Repeater::make('specifications')
@@ -345,12 +357,12 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('category.name')->label('دسته‌بندی')->sortable()->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('price')
                     ->label('قیمت عادی')
-                    ->formatStateUsing(fn (mixed $state): string => number_format((float) $state).' تومان')
+                    ->formatStateUsing(fn (mixed $state, Product $record): string => $record->isPackage() ? 'محاسباتی' : number_format((float) $state).' تومان')
                     ->sortable()
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('sale_price')
                     ->label('قیمت با تخفیف')
-                    ->formatStateUsing(fn (mixed $state): string => filled($state)
+                    ->formatStateUsing(fn (mixed $state, Product $record): string => ! $record->isPackage() && filled($state)
                         ? number_format((float) $state).' تومان'
                         : '—')
                     ->sortable()
@@ -359,7 +371,7 @@ class ProductResource extends Resource
                 SeoIndexComponents::column(),
                 Tables\Columns\TextColumn::make('price_state')->label('وضعیت قیمت')
                     ->state(fn (Product $record) => app(ProductPriceFreshness::class)->status($record))
-                    ->formatStateUsing(fn (string $state) => ProductPriceFreshness::LABELS[$state])->badge()
+                    ->formatStateUsing(fn (string $state, Product $record) => $record->isPackage() ? 'از اجزای پکیج' : ProductPriceFreshness::LABELS[$state])->badge()
                     ->color(fn (string $state) => match ($state) {
                         'valid' => 'success', 'expiring_soon' => 'warning', 'expired' => 'danger', default => 'gray'
                     })
@@ -380,6 +392,7 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('updated_at')->jalaliDateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('product_type')->label('نوع محصول')->options(['simple' => 'محصول ساده', 'package' => 'پکیج ترکیبی']),
                 Tables\Filters\SelectFilter::make('price_freshness')->label('وضعیت قیمت')->options(ProductPriceFreshness::LABELS)
                     ->query(fn ($query, array $data) => filled($data['value'] ?? null) ? app(ProductPriceFreshness::class)->filter($query, $data['value']) : $query),
                 SeoIndexComponents::filter(),
@@ -393,7 +406,7 @@ class ProductResource extends Resource
             ->actions([
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\Action::make('verifyPrice')->label('بررسی شد؛ قیمت تغییری نکرد')->icon('heroicon-o-check-badge')
-                        ->visible(fn (Product $record) => static::canEdit($record))
+                        ->visible(fn (Product $record) => ! $record->isPackage() && static::canEdit($record))
                         ->requiresConfirmation()->modalHeading('تأیید قیمت ثبت‌شده')
                         ->form([
                             Forms\Components\Hidden::make('expected_price')->required(),
