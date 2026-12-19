@@ -323,3 +323,41 @@ npm run build
 | سبد ترکیبی | [نمای کامل](../storage/framework/testing/package-storefront-ui/cart-1440-full.png) | [viewport و نوار ثابت](../storage/framework/testing/package-storefront-ui/cart-390.png)؛ [کل صفحه](../storage/framework/testing/package-storefront-ui/cart-390-full.png) |
 
 شواهد: [۳۹ کنترل مرورگر](../storage/framework/testing/package-storefront-ui/browser-evidence.json) و [تأیید برابری backend و داده‌ها](../storage/framework/testing/package-storefront-ui/backend-verification.json). در تصاویر تمام‌صفحه موبایل، نوار ثابت در محل viewport اولیه ثبت شده است؛ تصاویر viewport رفتار ثابت نوار را دقیق‌تر نشان می‌دهند.
+
+## اصلاح محدود ستون تصویر، Breadcrumb و تصاویر اجزا
+
+این مرحله فقط در Local انجام شد و شامل سه اصلاح درخواست‌شده است:
+
+- در دسکتاپ، ستون معرفی، محاسبه‌گر و مصالح در راست و ستون تصویر و مشخصات مختصر در چپ قرار گرفت. ستون تصویر داخل همان Grid محصول `sticky` است. فاصله بالای آن از لبه پایین هدر ثابت/Sticky واقعی، با ۱۶ پیکسل فاصله، اندازه‌گیری می‌شود و با تغییر ارتفاع هدر، اسکرول و تغییر اندازه پنجره به‌روز می‌شود. در ارتفاع کم، خود ستون محدود به فضای قابل مشاهده و قابل پیمایش است. رفتار Sticky به محدوده محصول محدود می‌ماند. ترتیب موبایل حفظ و Sticky غیرفعال است.
+- Breadcrumb فقط در موبایل فونت ۱۱ پیکسل، فاصله کمتر و یک سطر دارد. عنوان‌های بلند با Ellipsis کوتاه می‌شوند؛ متن کامل در DOM، لینک‌ها، `nav`، `ol`، `li` و `aria-current` حفظ شده‌اند. CSS Breadcrumb دسکتاپ تغییر نکرد.
+- تصویر شاخص اجزا در ریز مصالح صفحه، پاسخ محاسبه AJAX و جزئیات پکیج سبد از Media Library فعلی خوانده می‌شود. از مسیر موجود `featuredImageUrl('thumb')` با پشتیبانی تصویر مشترک King و تصویر مستقیم محصول استفاده شده است. اندازه ۴۸×۴۸، گوشه‌ها از توکن فعلی و `object-fit: contain` است. نبود تصویر همان آیکن مکعب فعلی را نمایش می‌دهد. تصاویر کنار عنوان، تزئینی و دارای `alt=""` هستند؛ عنوان محصول متن قابل دسترس باقی می‌ماند.
+
+بارگذاری تصاویر در `ProductMediaService::featuredThumbnails()` گروهی است: محصول، تصاویر مستقیم، روابط استفاده مشترک و Media مشترک eager load می‌شوند. در سبد، شناسه اجزای تمام پکیج‌ها پیش از حلقه رندر جمع و تکراری‌ها حذف می‌شوند. داده تصویر به quote، snapshot، سبد ذخیره‌شده یا سفارش اضافه نشد. موتور قیمت‌گذاری، ضرایب، گردکردن، مسیرهای سبد و Checkout تغییر نکردند. هیچ migration یا وابستگی اضافه نشد.
+
+### فایل‌های این اصلاح
+
+- `app/Services/ProductMediaService.php`؛ فقط خواندن گروهی تصاویر برای نمایش.
+- `resources/css/components/package-calculator.css`؛ محل ستون‌ها، Sticky، Breadcrumb موبایل و ظاهر تصویر اجزا.
+- `resources/js/package-calculator.js`؛ فقط اندازه‌گیری هدر برای فاصله Sticky.
+- `resources/views/shop/cart.blade.php`؛ آماده‌سازی یک‌باره تصاویر اجزای تمام پکیج‌ها.
+- `resources/views/shop/partials/package-quote.blade.php` و `cart-package-items.blade.php`؛ نمایش تصاویر کنار عنوان.
+- فایل جدید `resources/views/shop/partials/package-component-thumbnail.blade.php`؛ تصویر یا آیکن مشترک دو نمایش.
+- فایل جدید `tests/Feature/PackageComponentThumbnailsTest.php` و همین گزارش.
+- Build نهایی: `public/build/manifest.json` و فایل‌های `app-CX2h8Jf7.css` و `app-DI_2wdON.js`؛ جایگزین خروجی‌های `app-CR7U4XDT.css` و `app-Cvbtfpiw.js`.
+
+### بررسی ضروری و تصاویر
+
+**۲ تست، ۱۹ assertion** موفق روی SQLite حافظه‌ای: تصویر مستقیم، تصویر مشترک Media Library، نبود تصویر، نمایش اولیه، پاسخ AJAX و سبد. تعداد Queryهای دریافت تصویر برای ۳ و ۱۵ محصول یکسان و حداکثر **۴** بود؛ فهرست خالی Query ندارد. تصویرهای این آزمون‌ها فقط در فضای تست ساخته شدند.
+
+**۲۷ کنترل مرورگر Headless Chrome** روی HTTP واقعی Local: جهت ستون‌ها و Sticky در ۱۴۴۰ و ۱۰۲۴، فاصله از هدر پس از اسکرول، توقف در انتهای محصول، ارتفاع ۶۰۰، ترتیب و نبود Sticky در موبایل، Breadcrumb تک‌سطر و Ellipsis با متن بلند در ۳۹۰ و ۳۲۰، اندازه ۴۸ پیکسل و نبود سرریز در صفحه و سبد. قیمت پکیج ۱۵ با مقدار ۱۰ همچنان ۲٬۴۳۰٬۰۰۰ تومان است. هیچ سفارش جدیدی ثبت نشد.
+
+پکیج ۱۵ و اجزای ۱۶ و ۱۷ در دیتابیس Local هنوز تصویر شاخص ندارند؛ بنابراین تصاویر زیر حالت خالی و آیکن جایگزین را نشان می‌دهند. عملکرد دریافت تصویر واقعی از دو مسیر Media Library در آزمون متمرکز بالا بررسی شد؛ تصویری به داده‌های Local نسبت داده یا متصل نشد.
+
+| صفحه | دسکتاپ | موبایل |
+| --- | --- | --- |
+| پکیج | [ابتدای صفحه](../storage/framework/testing/package-ui-refinements/product-desktop.png)؛ [پس از اسکرول و Sticky](../storage/framework/testing/package-ui-refinements/product-desktop-sticky.png) | [Breadcrumb و ترتیب صفحه](../storage/framework/testing/package-ui-refinements/product-mobile.png)؛ [ریز مصالح](../storage/framework/testing/package-ui-refinements/materials-mobile.png) |
+| سبد پکیج | [دسکتاپ](../storage/framework/testing/package-ui-refinements/cart-1440.png) | [موبایل](../storage/framework/testing/package-ui-refinements/cart-390.png) |
+
+شواهد: [کنترل‌های مرورگر](../storage/framework/testing/package-ui-refinements/browser-evidence.json)، [حفظ داده‌ها و منطق خرید](../storage/framework/testing/package-ui-refinements/verification.json). مقایسه رکوردهای محصولات ۱۵ تا ۱۷، ترکیب و سفارش‌ها با ابتدای همین مرحله برابر است. از فایل‌های `app` فقط سرویس نمایش Media تغییر کرد؛ فایل‌های قیمت‌گذاری، سبد، Checkout و `database` برابر مانده‌اند.
+
+Build، Pint دو فایل PHP مرتبط، بررسی نحو JavaScript و `git diff --check` فایل‌های تغییرکرده موفق بودند. هشدارهای قبلی Browserslist و حجم chunk باقی‌اند. تست گسترده و استقرار Production انجام نشد. log سرور از قبل فعال به‌صورت خودکار افزایش یافته و بازگردانی نشد.

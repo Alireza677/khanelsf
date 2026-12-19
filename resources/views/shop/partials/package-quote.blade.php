@@ -1,5 +1,8 @@
 @php
     $pricing = app(\App\Services\ProductPricingService::class);
+    $componentThumbnails = $quote['priceable']
+        ? app(\App\Services\ProductMediaService::class)->featuredThumbnails(collect($quote['items'])->pluck('product_id'))
+        : [];
     $quantityLabel = fn ($value) => \App\Support\PersianDate::digits(str_contains((string) $value, '.') ? rtrim(rtrim((string) $value, '0'), '.') : (string) $value);
 @endphp
 <div class="package-quote" data-package-priceable="{{ $quote['priceable'] ? 'true' : 'false' }}" data-package-quoted-quantity="{{ $quote['quantity'] }}">
@@ -20,7 +23,7 @@
                 <thead><tr><th scope="col">شرح قلم کالا</th><th scope="col">مقدار مصرفی</th><th scope="col">مقدار قابل خرید</th><th scope="col">مبلغ کل (تومان)</th></tr></thead>
                 <tbody>@foreach ($quote['items'] as $item)
                     <tr>
-                        <th scope="row"><div class="package-quote__product"><span class="commerce-item-icon"><x-heroicon-o-cube aria-hidden="true" /></span><div><strong>{{ $item['title'] }}</strong>@if ($item['sku'])<small><bdi>{{ $item['sku'] }}</bdi></small>@endif<small>قیمت واحد: {{ \App\Support\PersianDate::digits($pricing->formatAmount($item['unit_price'])) }} تومان / {{ $item['unit'] }}</small></div></div></th>
+                        <th scope="row"><div class="package-quote__product">@include('shop.partials.package-component-thumbnail', ['thumbnailUrl' => $componentThumbnails[$item['product_id']] ?? null])<div><strong>{{ $item['title'] }}</strong>@if ($item['sku'])<small><bdi>{{ $item['sku'] }}</bdi></small>@endif<small>قیمت واحد: {{ \App\Support\PersianDate::digits($pricing->formatAmount($item['unit_price'])) }} تومان / {{ $item['unit'] }}</small></div></div></th>
                         <td data-label="مقدار مصرفی"><span class="package-quote__consumed"><bdi>{{ $quantityLabel($item['consumed_quantity']) }}</bdi> {{ $item['unit'] }}</span></td>
                         <td data-label="مقدار قابل خرید"><div class="package-quote__buy-quantity"><strong><bdi>{{ $quantityLabel($item['purchasable_quantity']) }}</bdi> {{ $item['unit'] }}</strong><small>گام فروش: {{ $quantityLabel($item['quantity_step']) }} {{ $item['unit'] }}</small></div></td>
                         <td class="package-quote__line-total" data-label="مبلغ"><bdi>{{ \App\Support\PersianDate::digits($pricing->formatAmount($item['total'])) }}</bdi><small>تومان</small></td>

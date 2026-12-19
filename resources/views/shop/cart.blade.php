@@ -6,6 +6,9 @@
         $cartQuantityLabel = fn ($value) => \App\Support\PersianDate::digits(str_contains((string) $value, '.') ? rtrim(rtrim((string) $value, '0'), '.') : (string) $value);
         $packageCount = $cartItems->filter(fn ($item) => isset($item['package_snapshot']))->count();
         $simpleCount = $cartItems->count() - $packageCount;
+        $componentThumbnails = app(\App\Services\ProductMediaService::class)->featuredThumbnails(
+            $cartItems->flatMap(fn ($item) => collect($item['package_snapshot']['items'] ?? [])->pluck('product_id'))
+        );
     @endphp
     <section class="king-cart" dir="rtl" aria-labelledby="cart-page-title" data-commerce-cart>
         <header class="king-cart__heading"><div><h1 id="cart-page-title">سبد خرید شما</h1><p class="commerce-muted">{{ \App\Support\PersianDate::digits($packageCount) }} پکیج و {{ \App\Support\PersianDate::digits($simpleCount) }} قلم کالای تکی</p></div><a href="{{ route('shop.index') }}"><x-heroicon-o-plus aria-hidden="true" />افزودن محصول</a></header>

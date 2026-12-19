@@ -3,7 +3,7 @@
     <div class="king-cart__component-list">
         @foreach ($snapshot['items'] as $component)
             <div class="king-cart__component">
-                <strong>{{ $component['title'] }}</strong>
+                <div class="king-cart__component-heading">@include('shop.partials.package-component-thumbnail', ['thumbnailUrl' => $componentThumbnails[$component['product_id']] ?? null])<strong>{{ $component['title'] }}</strong></div>
                 <div><span>قابل خرید: <b>{{ $cartQuantityLabel($component['purchasable_quantity']) }} {{ $component['unit'] }}</b></span><strong>{{ \App\Support\PersianDate::digits($pricing->formatAmount($component['total'])) }} <small>تومان</small></strong></div>
                 <p>مصرف: {{ $cartQuantityLabel($component['consumed_quantity']) }} {{ $component['unit'] }} · گام فروش: {{ $cartQuantityLabel($component['quantity_step']) }} {{ $component['unit'] }}</p>
                 <p>قیمت واحد: {{ \App\Support\PersianDate::digits($pricing->formatAmount($component['unit_price'])) }} تومان / {{ $component['unit'] }}@if ($component['sku']) · <bdi>{{ $component['sku'] }}</bdi>@endif</p>

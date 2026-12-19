@@ -1,4 +1,31 @@
 const initPackageCalculators = () => {
+    const packageProducts = document.querySelectorAll('.package-product');
+    if (packageProducts.length) {
+        const headers = document.querySelectorAll('.site-header, [data-site-header]');
+        let frame;
+        const measureHeader = () => {
+            frame = undefined;
+            if (! window.matchMedia('(min-width: 761px)').matches) return;
+            const bottom = Math.max(0, ...Array.from(headers, (header) => {
+                const style = getComputedStyle(header);
+                const rect = header.getBoundingClientRect();
+                return ['fixed', 'sticky'].includes(style.position) && rect.top <= Math.max(0, parseFloat(style.top) || 0) + 1
+                    ? rect.bottom : 0;
+            }));
+            packageProducts.forEach((product) => product.style.setProperty('--package-sticky-offset', `${Math.ceil(bottom) + 16}px`));
+        };
+        const scheduleMeasure = () => {
+            if (frame === undefined) frame = requestAnimationFrame(measureHeader);
+        };
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(scheduleMeasure);
+            headers.forEach((header) => observer.observe(header));
+        }
+        window.addEventListener('scroll', scheduleMeasure, { passive: true });
+        window.addEventListener('resize', scheduleMeasure, { passive: true });
+        window.addEventListener('pageshow', scheduleMeasure);
+        measureHeader();
+    }
     document.querySelectorAll('[data-package-calculator], [data-commerce-cart]').forEach((surface) => {
         surface.dataset.enhanced = 'true';
         surface.querySelectorAll('[data-quantity-stepper]').forEach((stepper) => {

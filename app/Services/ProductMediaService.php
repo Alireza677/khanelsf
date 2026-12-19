@@ -10,6 +10,20 @@ use Throwable;
 
 final class ProductMediaService
 {
+    /** Presentation-only thumbnails, loaded once for all package components. */
+    public function featuredThumbnails(iterable $productIds): array
+    {
+        $ids = collect($productIds)->filter()->unique()->values();
+        if ($ids->isEmpty()) {
+            return [];
+        }
+
+        return Product::query()->whereKey($ids->all())
+            ->with(['media', 'mediaUsages.media'])->get()
+            ->mapWithKeys(fn (Product $product): array => [$product->id => $product->featuredImageUrl('thumb')])
+            ->all();
+    }
+
     public function context(Product $product): array
     {
         $product->loadMissing([
