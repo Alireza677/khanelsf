@@ -54,13 +54,28 @@ class CompositeProductCalculatorBrowserTest extends TestCase
                     $page->evaluate('document.fonts.ready')->getReturnValue();
                     $page->evaluate('document.documentElement.dir='.json_encode($direction))->getReturnValue();
                     $this->assertSame('110.00', $page->evaluate('document.querySelector("[data-package-total]").dataset.packageTotal')->getReturnValue());
+                    $this->assertFalse($page->evaluate('document.querySelector("[data-package-add]").disabled')->getReturnValue());
                     $page->evaluate('(()=>{const i=document.querySelector("[data-package-quantity]");i.value="2.5";i.dispatchEvent(new Event("input",{bubbles:true}));})()')->getReturnValue();
+                    $this->assertTrue($page->evaluate('document.querySelector("[data-package-add]").disabled')->getReturnValue());
                     $this->assertTrue($page->evaluate('new Promise(resolve=>{let attempts=0;const t=setInterval(()=>{if(document.querySelector("[data-package-total]")?.dataset.packageTotal==="274.40"){clearInterval(t);resolve(true)}else if(++attempts>60){clearInterval(t);resolve(false)}},25)})')->getReturnValue());
                     $this->assertFalse($page->evaluate('document.documentElement.scrollWidth>innerWidth+1')->getReturnValue());
+                    $this->assertFalse($page->evaluate('document.querySelector("[data-package-add]").disabled')->getReturnValue());
+                    $this->assertSame('2.500000', $page->evaluate('document.querySelector("[data-package-purchase-quantity]").value')->getReturnValue());
+                    $this->assertStringContainsString('۲۷۴.۴', $page->evaluate('document.querySelector("[data-package-display-total]").innerText')->getReturnValue());
                     $this->assertGreaterThanOrEqual(44, $page->evaluate('document.querySelector("[data-package-quantity]").getBoundingClientRect().height')->getReturnValue());
+                    if ($width === 390) {
+                        $this->assertTrue($page->evaluate('(()=>{const row=document.querySelector(".package-calculator tbody tr"), title=row.querySelector("th");return title.getBoundingClientRect().width>row.getBoundingClientRect().width*.8})()')->getReturnValue());
+                        $this->assertSame('fixed', $page->evaluate('getComputedStyle(document.querySelector("[data-commerce-dock]")).position')->getReturnValue());
+                        $this->assertGreaterThanOrEqual(
+                            $page->evaluate('document.querySelector("[data-commerce-dock]").getBoundingClientRect().height')->getReturnValue(),
+                            $page->evaluate('parseFloat(getComputedStyle(document.body).paddingBottom)')->getReturnValue(),
+                        );
+                    }
                     $page->screenshot()->saveToFile($directory.'/calculator-'.$direction.'-'.$width.'.png');
                     $page->evaluate('(()=>{const i=document.querySelector("[data-package-quantity]");i.value="-1";i.dispatchEvent(new Event("input",{bubbles:true}));})()')->getReturnValue();
                     $this->assertFalse($page->evaluate('Boolean(document.querySelector("[data-package-total]"))')->getReturnValue());
+                    $this->assertTrue($page->evaluate('document.querySelector("[data-package-add]").disabled')->getReturnValue());
+                    $this->assertStringNotContainsString('۲۷۴.۴', $page->evaluate('document.querySelector("[data-package-display-total]").innerText')->getReturnValue());
                     $page->close();
                 }
             }

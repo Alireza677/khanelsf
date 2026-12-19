@@ -37,12 +37,12 @@ class CartController extends Controller
         $this->abortIfShopDisabled($modules);
 
         abort_unless(
-            ! $product->isPackage() && Product::query()->published()->whereKey($product->getKey())->exists() && $product->has_stock && $product->stock_status === 'in_stock',
+            Product::query()->published()->whereKey($product->getKey())->exists() && $product->has_stock && $product->stock_status === 'in_stock',
             404,
         );
 
         $validated = $request->validate([
-            'quantity' => ['nullable', 'integer', 'min:1', 'max:'.CartService::MAX_QUANTITY],
+            'quantity' => $product->isPackage() ? ['required', 'string', 'max:32'] : ['nullable', 'integer', 'min:1', 'max:'.CartService::MAX_QUANTITY],
         ], [
             'quantity.integer' => 'تعداد باید عدد صحیح بین ۱ تا ۹۹ باشد.',
             'quantity.min' => 'تعداد باید عدد صحیح بین ۱ تا ۹۹ باشد.',
@@ -60,7 +60,7 @@ class CartController extends Controller
 
         $validated = $request->validate([
             'quantities' => ['array'],
-            'quantities.*' => ['integer', 'min:1', 'max:'.CartService::MAX_QUANTITY],
+            'quantities.*' => ['required'],
         ], [
             'quantities.array' => 'ساختار تعدادهای سبد خرید معتبر نیست.',
             'quantities.*.integer' => 'تعداد باید عدد صحیح بین ۱ تا ۹۹ باشد.',

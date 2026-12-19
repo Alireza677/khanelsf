@@ -15,11 +15,13 @@ class OrderItem extends Model
         'unit_price',
         'quantity',
         'total',
+        'package_snapshot',
     ];
 
     protected function casts(): array
     {
         return [
+            'package_snapshot' => 'array',
             'unit_price' => 'decimal:2',
             'total' => 'decimal:2',
         ];

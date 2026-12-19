@@ -61,9 +61,9 @@
                 <div class="order-panel__heading"><h2 id="order-items-heading">اقلام سفارش</h2><span>{{ $order->items->count() }} قلم</span></div>
                 <ul class="order-receipt__items">
                     @foreach ($order->items as $item)
-                        <li>
+                        <li @class(['order-receipt__package' => $item->package_snapshot !== null])>
                             <span class="order-receipt__item-icon">@svg('heroicon-o-shopping-bag', 'order-icon', ['aria-hidden' => 'true'])</span>
-                            <div class="order-receipt__item-name"><h3>{{ $item->product_title }}</h3><p>{{ $pricing->formatAmount($item->unit_price) }} تومان <span>× {{ $item->quantity }} عدد</span></p>@if ($item->product_sku)<small>کد کالا: <bdi>{{ $item->product_sku }}</bdi></small>@endif</div>
+                            <div class="order-receipt__item-name"><h3>{{ $item->product_title }}</h3>@if ($item->package_snapshot) @include('shop.partials.package-purchase-details', ['snapshot' => $item->package_snapshot]) @else<p>{{ $pricing->formatAmount($item->unit_price) }} تومان <span>× {{ $item->quantity }} عدد</span></p>@endif @if ($item->product_sku)<small>کد کالا: <bdi>{{ $item->product_sku }}</bdi></small>@endif</div>
                             <strong>{{ $pricing->formatAmount($item->total) }} <small>تومان</small></strong>
                         </li>
                     @endforeach

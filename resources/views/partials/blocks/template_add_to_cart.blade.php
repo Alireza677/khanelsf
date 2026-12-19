@@ -5,7 +5,9 @@
 @if ($product)
     <section class="content-block">
         @include('shop.partials.price-notice', ['product' => $product])
-        @if ($product->isPurchasable() && empty($isPreview))
+        @if ($product->isPackage())
+            <a class="button" href="#package-calculator-{{ $product->id }}-title">انتخاب متراژ و خرید پکیج</a>
+        @elseif ($product->isPurchasable() && empty($isPreview))
             <form class="cart-inline-form" method="post" action="{{ route('cart.add', $product) }}">
                 @csrf
                 <label for="template-quantity-{{ $product->id }}">تعداد</label>

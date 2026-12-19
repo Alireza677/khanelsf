@@ -169,7 +169,7 @@
                 <tbody>
                     @foreach ($order->items as $item)
                         <tr>
-                            <td>{{ $item->product_title }}</td>
+                            <td>{{ $item->product_title }}@if ($item->package_snapshot) @include('shop.partials.package-purchase-details', ['snapshot' => $item->package_snapshot]) @endif</td>
                             <td>{{ $item->product_sku ?: '-' }}</td>
                             <td class="right">{{ number_format((float) $item->unit_price) }} تومان</td>
                             <td class="right">{{ $item->quantity }}</td>

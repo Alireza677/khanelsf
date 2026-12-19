@@ -2,7 +2,8 @@
 
 @section('content')
     @php
-        $productStandard = $template->type === 'product_single' && collect($template->blocks)->contains('type', 'product_summary');
+        $packagePresentation = $template->type === 'product_single' && isset($packageQuote);
+        $productStandard = ! $packagePresentation && $template->type === 'product_single' && collect($template->blocks)->contains('type', 'product_summary');
         if ($productStandard) $templateContext['isProductStandard'] = true;
     @endphp
     @if (in_array($template->type, ['site_header', 'site_footer'], true))
@@ -27,12 +28,23 @@
             'product-standard' => $productStandard,
             'services-archive' => in_array($template->type, ['service_index', 'blog_index'], true),
         ])>
-            @include('partials.page-blocks', [
-                'blocks' => $template->blocks,
-                'context' => $templateContext ?? [],
-            ])
-            @if ($template->type === 'product_single' && isset($packageQuote))
-                @include('shop.partials.package-calculator')
+            @if ($packagePresentation)
+                @php($packagePresented = false)
+                @foreach ($template->blocks as $block)
+                    @if (in_array($block['type'] ?? '', ['product_summary', 'product_header'], true))
+                        @unless ($packagePresented)
+                            @include('shop.partials.package-product')
+                            @php($packagePresented = true)
+                        @endunless
+                    @elseif (! in_array($block['type'] ?? '', ['product_gallery', 'product_specifications', 'template_add_to_cart'], true))
+                        @include('partials.page-blocks', ['blocks' => [$block], 'context' => $templateContext ?? []])
+                    @endif
+                @endforeach
+                @unless ($packagePresented)
+                    @include('shop.partials.package-product')
+                @endunless
+            @else
+                @include('partials.page-blocks', ['blocks' => $template->blocks, 'context' => $templateContext ?? []])
             @endif
         </div>
         @if ($template->type === 'blog_index')

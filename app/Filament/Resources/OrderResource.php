@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\Concerns\UsesPersianResourceLabels;
 use App\Filament\Resources\OrderResource\Pages;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\PaymentAttempt;
 use App\Services\ModuleService;
 use App\Services\OrderPaymentService;
@@ -295,6 +296,8 @@ class OrderResource extends Resource
                     Info\TextEntry::make('quantity')->label('تعداد')->suffix(' عدد'),
                     Info\TextEntry::make('unit_price')->label('قیمت واحد')->formatStateUsing(fn (mixed $state): string => app(ProductPricingService::class)->formatAmount((string) $state))->suffix(' تومان'),
                     Info\TextEntry::make('total')->label('جمع')->formatStateUsing(fn (mixed $state): string => app(ProductPricingService::class)->formatAmount((string) $state))->suffix(' تومان'),
+                    Info\ViewEntry::make('package_snapshot')->hiddenLabel()->view('filament.orders.package-snapshot')->columnSpanFull()
+                        ->visible(fn (OrderItem $record): bool => $record->package_snapshot !== null),
                 ])->columns(5),
             ]),
             Info\Section::make('تاریخچه پرداخت')->icon('heroicon-o-credit-card')->schema([

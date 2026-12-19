@@ -5,6 +5,12 @@
         @include('partials.page-blocks', ['blocks' => $template->blocks])
     @endif
 
+    @if ($product->isPackage())
+        @include('shop.partials.package-product')
+        @if ($product->content)
+            <section class="project-section package-product-description">{!! $product->content !!}</section>
+        @endif
+    @else
     <article class="project-detail product-detail">
         <header>
             <h1>{{ $product->title }}</h1>
@@ -83,6 +89,7 @@
             @endif
         </section>
     </article>
+    @endif
 
     @if (($relatedProducts ?? collect())->isNotEmpty())
         <section>

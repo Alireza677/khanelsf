@@ -40,7 +40,11 @@
                                 @else
                                     <strong>{{ $item['title'] }}</strong>
                                 @endif
-                                <span>{{ $item['quantity'] }} × {{ app(\App\Services\ProductPricingService::class)->formatAmount($item['unit_price']) }} تومان</span>
+                                @if (isset($item['package_snapshot']))
+                                    <span>{{ rtrim(rtrim($item['quantity'], '0'), '.') }} {{ $item['package_snapshot']['unit'] }}</span>
+                                @else
+                                    <span>{{ $item['quantity'] }} × {{ app(\App\Services\ProductPricingService::class)->formatAmount($item['unit_price']) }} تومان</span>
+                                @endif
                                 <small>{{ app(\App\Services\ProductPricingService::class)->formatAmount($item['total']) }} تومان</small>
                             </div>
                             @if ($cart['remove_url'])

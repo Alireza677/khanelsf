@@ -109,8 +109,10 @@ class CheckoutController extends Controller
                         'product_title' => $item['title'],
                         'product_sku' => $item['sku'],
                         'unit_price' => $item['unit_price'],
-                        'quantity' => $item['quantity'],
+                        // A package is one charged configuration; its exact area is in the snapshot.
+                        'quantity' => isset($item['package_snapshot']) ? 1 : $item['quantity'],
                         'total' => $item['total'],
+                        'package_snapshot' => $item['package_snapshot'] ?? null,
                     ]);
                 }
 

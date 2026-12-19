@@ -13,9 +13,12 @@
             @foreach ($cartItems as $item)
                 <div class="cart-row">
                     <strong>{{ $item['title'] }}</strong>
-                    <span>{{ $item['quantity'] }} × {{ $pricing->formatAmount($item['unit_price']) }} تومان</span>
+                    @unless (isset($item['package_snapshot']))<span>{{ $item['quantity'] }} × {{ $pricing->formatAmount($item['unit_price']) }} تومان</span>@endunless
                     <span>{{ $pricing->formatAmount($item['total']) }} تومان</span>
                 </div>
+                @if (isset($item['package_snapshot']))
+                    @include('shop.partials.package-purchase-details', ['snapshot' => $item['package_snapshot']])
+                @endif
             @endforeach
         </div>
 

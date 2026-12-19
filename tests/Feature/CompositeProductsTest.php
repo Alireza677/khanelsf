@@ -60,7 +60,7 @@ class CompositeProductsTest extends TestCase
         $this->assertSame('274.40', $larger['total']); // 2.63 × 80 + 32 × 2
         $panel->update(['sale_price' => '60']);
         $this->assertSame('221.80', $this->quote($package, '۲٫۵')['total']);
-        $this->assertFalse($package->isPurchasable());
+        $this->assertTrue($package->isPurchasable());
     }
 
     public function test_shared_leaves_are_aggregated_across_nested_paths_before_step_rounding(): void
@@ -145,12 +145,12 @@ class CompositeProductsTest extends TestCase
         $this->assertNull($this->quote($package, '3')['total']);
     }
 
-    public function test_package_cannot_enter_the_simple_cart_or_forged_checkout_and_has_no_static_offer(): void
+    public function test_package_uses_computed_cart_price_and_has_no_static_offer(): void
     {
         $leaf = $this->leaf();
         $package = $this->package([$this->row($leaf, '1')], ['price' => '987654321']);
-        $this->post(route('cart.add', $package), ['quantity' => 1])->assertNotFound();
-        $this->assertSame([], session(CartService::SESSION_KEY, []));
+        $this->post(route('cart.add', $package), ['quantity' => '1'])->assertSessionHasNoErrors();
+        $this->assertSame('100.00', app(CartService::class)->items()->sole()['total']);
         $this->withSession([CartService::SESSION_KEY => [['product_id' => $package->id, 'quantity' => 1, 'unit_price' => '1']]])
             ->actingAs(User::factory()->client()->create(), 'client')
             ->post(route('checkout.store'), ['customer_name' => 'Package buyer', 'customer_phone' => '09121234567'])
@@ -170,7 +170,7 @@ class CompositeProductsTest extends TestCase
             'blocks' => [['type' => 'product_summary', 'data' => []]]]);
         $response = $this->get(route('shop.show', ['slug' => $package->slug, 'package_quantity' => '2.5']))->assertOk();
         $this->assertSame('50.00', $response->viewData('packageQuote')['total'] ?? json_encode($response->viewData('packageQuote')));
-        $html = $response->assertSee('data-package-total="50.00"', false)->assertDontSee('action="'.route('cart.add', $package).'"', false)->getContent();
+        $html = $response->assertSee('data-package-total="50.00"', false)->assertSee('action="'.route('cart.add', $package).'"', false)->getContent();
         $this->assertSame(1, substr_count($html, 'data-package-calculator'));
         $endpoint = route('shop.package-quote', $package->slug);
         $this->get($endpoint.'?package_quantity=3')->assertOk()->assertSee('data-package-total="60.00"', false)->assertHeader('Cache-Control', 'no-store, private');
@@ -179,6 +179,30 @@ class CompositeProductsTest extends TestCase
         $this->get($endpoint.'?package_quantity=-1')->assertSee('data-package-priceable="false"', false)->assertDontSee('data-package-total', false);
         $package->update(['status' => 'draft']);
         $this->get($endpoint.'?package_quantity=1')->assertNotFound();
+    }
+
+    public function test_package_presentation_keeps_custom_template_content_without_duplicate_product_blocks(): void
+    {
+        $leaf = $this->leaf();
+        $package = $this->package([$this->row($leaf, '1')], ['content' => '<p>Actual package description</p>']);
+        $package->specifications()->create(['label' => 'Verified specification', 'value' => 'Actual stored value']);
+        $template = Template::create(['title' => 'Package UI', 'slug' => 'package-ui', 'type' => 'product_single', 'status' => 'published', 'is_default' => true]);
+        foreach (['product_summary', 'product_header', null] as $identity) {
+            $blocks = $identity ? [['type' => $identity, 'data' => []]] : [];
+            $template->update(['blocks' => [...$blocks,
+                ['type' => 'product_gallery', 'data' => []],
+                ['type' => 'product_specifications', 'data' => []],
+                ['type' => 'template_add_to_cart', 'data' => []],
+                ['type' => 'product_overview', 'data' => ['content' => ['title' => 'Custom template heading']]],
+            ]]);
+            $html = $this->get(route('shop.show', $package->slug))->assertOk()
+                ->assertSee('Custom template heading')->assertSee('Actual package description')
+                ->assertSee('Verified specification')->assertSee('Actual stored value')
+                ->assertDontSee('DIN 18180')->getContent();
+            $this->assertSame(1, substr_count($html, 'data-package-calculator'));
+            $this->assertSame(1, substr_count($html, 'id="package-product-title"'));
+            $this->assertSame(1, substr_count($html, ' data-package-purchase '));
+        }
     }
 
     public function test_packages_are_visible_normally_but_excluded_from_fixed_price_filters(): void

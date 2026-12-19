@@ -32,6 +32,16 @@ class CartService
             : collect();
 
         return collect($rawItems)->filter(fn ($item): bool => is_array($item))->map(function (array $item) use ($products): array {
+            if (is_array($item['package_snapshot'] ?? null)) {
+                try {
+                    $quantity = PackageDecimal::positive($item['quantity'] ?? null);
+                    $total = $this->pricing->amount($item['package_snapshot']['total'] ?? null);
+
+                    return [...$item, 'quantity' => $quantity, 'unit_price' => $total, 'total' => $total, 'error' => null, 'inquiry_url' => null];
+                } catch (InvalidArgumentException) {
+                    return [...$item, 'quantity' => '0', 'unit_price' => '0.00', 'total' => '0.00', 'error' => 'اطلاعات پکیج معتبر نیست؛ آن را حذف و دوباره اضافه کنید.', 'inquiry_url' => null];
+                }
+            }
             $error = null;
             $quantity = 0;
             $price = $total = '0.00';
@@ -76,12 +86,16 @@ class CartService
         foreach ($this->rawItems() as $item) {
             $id = is_array($item) ? ($item['product_id'] ?? null) : null;
             if ((! is_int($id) && ! is_string($id)) || ! filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]])
-                || isset($requested[(int) $id])) {
+                || array_key_exists((int) $id, $requested)) {
                 throw ValidationException::withMessages(['cart' => 'ساختار سبد خرید معتبر نیست.']);
             }
-            $requested[(int) $id] = $this->quantity($item['quantity'] ?? null, 'cart');
+            $requested[(int) $id] = $item['quantity'] ?? null;
         }
 
+        // Use the graph writers' ordered locks before taking individual cart locks.
+        if ($lock && Product::query()->whereIn('id', array_keys($requested))->where('product_type', 'package')->exists()) {
+            app(PackageCompositionService::class)->lockGraph();
+        }
         $query = Product::query()->with('category')->published()->whereIn('id', array_keys($requested))->orderBy('id');
         if ($lock) {
             $query->lockForUpdate();
@@ -91,6 +105,12 @@ class CartService
         try {
             foreach ($requested as $id => $quantity) {
                 $product = $products->get($id);
+                if ($product?->isPackage()) {
+                    $items->push($this->packageItem($product, $quantity, $lock));
+
+                    continue;
+                }
+                $quantity = $this->quantity($quantity, 'cart');
                 if ($product) {
                     app(ProductPriceFreshness::class)->assertPurchasablePrice($product);
                 }
@@ -160,7 +180,7 @@ class CartService
     private function fingerprint(Collection $items): string
     {
         return hash('sha256', json_encode($items->sortBy('product_id')->map(fn (array $item): array => [
-            $item['product_id'], $item['quantity'], $item['unit_price'],
+            $item['product_id'], $item['quantity'], $item['unit_price'], $item['package_snapshot'] ?? null,
         ])->values()->all(), JSON_THROW_ON_ERROR).ProductPricingService::CURRENCY);
     }
 
@@ -169,6 +189,20 @@ class CartService
         $product = Product::query()->with('category')->published()->find($product->getKey());
         if (! $product) {
             throw ValidationException::withMessages(['cart' => 'این محصول منتشر نشده است.']);
+        }
+        if ($product->isPackage()) {
+            $quantity = $this->packageQuantity($quantity);
+            $items = $this->rawItems();
+            foreach ($items as $index => $item) {
+                if (is_array($item) && (int) ($item['product_id'] ?? 0) === $product->id) {
+                    $quantity = $this->packageQuantity(PackageDecimal::add($this->packageQuantity($item['quantity'] ?? null), $quantity));
+                    unset($items[$index]);
+                }
+            }
+            $items[] = [...$this->packageItem($product, $quantity), 'image' => $product->featuredImageUrl('thumb')];
+            session([self::SESSION_KEY => array_values($items)]);
+
+            return;
         }
         app(ProductPriceFreshness::class)->assertPurchasablePrice($product);
         if (! app(ProductAvailabilityService::class)->isPurchasable($product)) {
@@ -200,17 +234,25 @@ class CartService
         $products = Product::query()->with('category')->whereIn('id', array_keys($quantities))->get()->keyBy('id');
         foreach ($quantities as $id => $quantity) {
             $product = $products->get($id);
-            if ($product) {
+            if ($product && ! $product->isPackage()) {
                 app(ProductPriceFreshness::class)->assertPurchasablePrice($product, 'quantities.'.$id);
             }
         }
         foreach ($quantities as $id => $quantity) {
-            $this->quantity($quantity, 'quantities.'.$id);
+            $products->get($id)?->isPackage()
+                ? $this->packageQuantity($quantity, 'quantities.'.$id)
+                : $this->quantity($quantity, 'quantities.'.$id);
         }
         $items = $this->rawItems();
         foreach ($items as &$item) {
             if (is_array($item) && array_key_exists($item['product_id'] ?? '', $quantities)) {
                 $field = 'quantities.'.$item['product_id'];
+                $product = $products->get($item['product_id']);
+                if ($product?->isPackage()) {
+                    $item = [...$this->packageItem($product, $this->packageQuantity($quantities[$item['product_id']], $field)), 'image' => $item['image'] ?? null];
+
+                    continue;
+                }
                 $item['quantity'] = $this->quantity($quantities[$item['product_id']], $field);
                 try {
                     $this->pricing->lineTotal($this->pricing->amount($item['unit_price'] ?? null), $item['quantity']);
@@ -246,7 +288,34 @@ class CartService
 
     public function count(): int
     {
-        return (int) $this->items()->sum('quantity');
+        return (int) $this->items()->sum(fn (array $item) => isset($item['package_snapshot']) ? 1 : $item['quantity']);
+    }
+
+    private function packageQuantity(mixed $value, string $field = 'quantity'): string
+    {
+        try {
+            return PackageDecimal::positive($value);
+        } catch (InvalidArgumentException $exception) {
+            throw ValidationException::withMessages([$field => $exception->getMessage()]);
+        }
+    }
+
+    private function packageItem(Product $product, mixed $quantity, bool $lock = false): array
+    {
+        if ($product->status !== 'published' || ($product->published_at && $product->published_at->isFuture())
+            || ! $product->has_stock || $product->stock_status !== 'in_stock') {
+            throw ValidationException::withMessages(['cart' => 'این پکیج منتشرشده و قابل خرید نیست.']);
+        }
+        $quote = app(PackagePricingService::class)->quote($product, $this->packageQuantity($quantity, 'cart'), lock: $lock);
+        if (! $quote['priceable']) {
+            throw ValidationException::withMessages(['cart' => implode(' ', $quote['errors'])]);
+        }
+
+        return [
+            'product_id' => $product->id, 'title' => $product->title, 'slug' => $product->slug, 'sku' => $product->sku,
+            'quantity' => $quote['quantity'], 'unit_price' => $quote['total'], 'total' => $quote['total'],
+            'package_snapshot' => ['version' => 1, 'product_id' => $product->id, 'title' => $product->title, 'sku' => $product->sku, ...$quote],
+        ];
     }
 
     public function isEmpty(): bool

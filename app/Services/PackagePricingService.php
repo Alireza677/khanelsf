@@ -10,10 +10,10 @@ final class PackagePricingService
     public function __construct(private readonly ProductPricingService $pricing) {}
 
     /** An optional root composition is used only for the unsaved admin preview. */
-    public function quote(Product $package, mixed $quantity, ?array $composition = null): array
+    public function quote(Product $package, mixed $quantity, ?array $composition = null, bool $lock = false): array
     {
         $result = ['priceable' => false, 'quantity' => null, 'unit' => $package->sales_unit,
-            'currency' => $this->pricing->currency(), 'items' => [], 'total' => null, 'errors' => []];
+            'currency' => $this->pricing->currency(), 'items' => [], 'composition' => [], 'total' => null, 'errors' => []];
         $leaves = [];
         $visits = 0;
         try {
@@ -21,7 +21,7 @@ final class PackagePricingService
                 throw new InvalidArgumentException('محصول انتخاب‌شده پکیج نیست.');
             }
             $result['quantity'] = $quantity = PackageDecimal::positive($quantity);
-            $walk = function (Product $product, string $amount, array $path, bool $root = false) use (&$walk, &$leaves, &$visits, $composition): void {
+            $walk = function (Product $product, string $amount, array $path, bool $root = false) use (&$walk, &$leaves, &$visits, &$result, $composition, $lock): void {
                 if (++$visits > 2000 || count($path) >= 32 || strlen($amount) > 256) {
                     throw new InvalidArgumentException('ترکیب پکیج از ظرفیت مجاز محاسبه بیشتر است.');
                 }
@@ -43,7 +43,7 @@ final class PackagePricingService
                     return;
                 }
                 $path[$id] = true;
-                $rows = $root && $composition !== null ? $composition : $product->packageItems()->get()->map->getAttributes()->all();
+                $rows = $root && $composition !== null ? $composition : $product->packageItems()->when($lock, fn ($query) => $query->lockForUpdate())->get()->map->getAttributes()->all();
                 if ($rows === []) {
                     throw new InvalidArgumentException('ترکیب «'.$product->title.'» خالی است.');
                 }
@@ -60,10 +60,15 @@ final class PackagePricingService
                     }
                     $selected[$row['component_product_id']] = true;
                     $factor = PackageDecimal::positive($row['consumption'] ?? null);
-                    $component = Product::query()->with('category')->find($row['component_product_id'] ?? 0);
+                    $component = Product::query()->with('category')->when($lock, fn ($query) => $query->lockForUpdate())->find($row['component_product_id'] ?? 0);
                     if (! $component) {
                         throw new InvalidArgumentException('یک جزء پکیج مشخص نشده یا دیگر وجود ندارد.');
                     }
+                    $result['composition'][$id.':'.$component->id] = [
+                        'package_product_id' => $id, 'package_title' => $product->title,
+                        'component_product_id' => $component->id, 'component_title' => $component->title,
+                        'unit' => $component->sales_unit, 'consumption' => $factor,
+                    ];
                     $walk($component, PackageDecimal::multiply($amount, $factor), $path);
                 }
             };
@@ -86,9 +91,11 @@ final class PackagePricingService
                     'quantity_step' => $product->quantity_step, 'unit_price' => $price, 'total' => $line];
             }
             $result['total'] = $total;
+            $result['composition'] = array_values($result['composition']);
             $result['priceable'] = true;
         } catch (InvalidArgumentException $exception) {
             $result['items'] = [];
+            $result['composition'] = [];
             $result['errors'][] = $exception->getMessage();
         }
 
