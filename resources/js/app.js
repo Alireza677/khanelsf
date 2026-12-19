@@ -988,3 +988,4 @@ if (document.readyState === 'loading') {
     initPublicInteractions();
 }
 import './package-calculator';
+import './composite-commerce';

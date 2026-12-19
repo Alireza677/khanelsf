@@ -1,3 +1,6 @@
+@if (($data['shop_layout'] ?? 'classic') === 'composite_commerce' && ($context['type'] ?? null) === 'products')
+    @include('shop.composite-commerce')
+@else
 @php
     $items = $context['items'] ?? collect();
     $categories = $context['categories'] ?? collect();
@@ -255,4 +258,5 @@
     </section>
 @elseif (app()->hasDebugModeEnabled())
     <p class="empty-state">قالب کامل فروشگاه فقط برای آرشیو محصولات فروشگاه کار می‌کند.</p>
+@endif
 @endif

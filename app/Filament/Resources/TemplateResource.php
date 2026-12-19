@@ -632,6 +632,11 @@ class TemplateResource extends Resource
                 ->label(__('Dynamic: Complete Shop Page'))
                 ->icon('heroicon-o-shopping-bag')
                 ->schema([
+                    Forms\Components\Select::make('shop_layout')
+                        ->label('Layout فروشگاه')
+                        ->options(['classic' => 'Classic — قالب فعلی', 'composite_commerce' => 'Composite Commerce — خرید پکیجی و تکی'])
+                        ->default('classic')
+                        ->helperText('انتخاب Layout فقط همین قالب را تغییر می‌دهد؛ پیش‌نمایش و انتشار از عملیات معمول قالب انجام می‌شود.'),
                     Forms\Components\TextInput::make('eyebrow')
                         ->label(__('Optional eyebrow'))
                         ->maxLength(255),

@@ -1,0 +1,160 @@
+{
+    "all": {
+        "1440": {
+            "overflow": false,
+            "shopWidth": 1168,
+            "simpleColumns": "197px 197px 197px 197px",
+            "packageColumns": "410px 410px",
+            "imageCount": 1,
+            "brokenImages": 0,
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        },
+        "390": {
+            "overflow": false,
+            "shopWidth": 358,
+            "simpleColumns": "160px 160px",
+            "packageColumns": "330px",
+            "imageCount": 1,
+            "brokenImages": 0,
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "drawer": {
+                "open": "true",
+                "modal": "true",
+                "focused": "cc-filters"
+            },
+            "focusReturned": true,
+            "tabInsideDrawer": true,
+            "escapeClosesDrawer": true,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        }
+    },
+    "simple": {
+        "1440": {
+            "overflow": false,
+            "shopWidth": 1168,
+            "simpleColumns": "197px 197px 197px 197px",
+            "packageColumns": "none",
+            "imageCount": 1,
+            "brokenImages": 0,
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        },
+        "390": {
+            "overflow": false,
+            "shopWidth": 358,
+            "simpleColumns": "160px 160px",
+            "packageColumns": "none",
+            "imageCount": 1,
+            "brokenImages": 0,
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "drawer": {
+                "open": "true",
+                "modal": "true",
+                "focused": "cc-filters"
+            },
+            "focusReturned": true,
+            "tabInsideDrawer": true,
+            "escapeClosesDrawer": true,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        }
+    },
+    "package": {
+        "1440": {
+            "overflow": false,
+            "shopWidth": 1168,
+            "simpleColumns": "none",
+            "packageColumns": "410px 410px",
+            "imageCount": 0,
+            "brokenImages": 0,
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        },
+        "390": {
+            "overflow": false,
+            "shopWidth": 358,
+            "simpleColumns": "none",
+            "packageColumns": "330px",
+            "imageCount": 0,
+            "brokenImages": 0,
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "drawer": {
+                "open": "true",
+                "modal": "true",
+                "focused": "cc-filters"
+            },
+            "focusReturned": true,
+            "tabInsideDrawer": true,
+            "escapeClosesDrawer": true,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        }
+    },
+    "package-estimate": {
+        "1440": {
+            "overflow": false,
+            "shopWidth": 1168,
+            "simpleColumns": "none",
+            "packageColumns": "410px 410px",
+            "imageCount": 0,
+            "brokenImages": 0,
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "invalidatedEstimate": true,
+            "quickAreaSubmits": true,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        },
+        "390": {
+            "overflow": false,
+            "shopWidth": 358,
+            "simpleColumns": "none",
+            "packageColumns": "330px",
+            "imageCount": 0,
+            "brokenImages": 0,
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "drawer": {
+                "open": "true",
+                "modal": "true",
+                "focused": "cc-filters"
+            },
+            "focusReturned": true,
+            "tabInsideDrawer": true,
+            "escapeClosesDrawer": true,
+            "invalidatedEstimate": true,
+            "quickAreaSubmits": true,
+            "ltrOverflow": false,
+            "ltrDirection": "ltr"
+        }
+    },
+    "legacy": {
+        "1440": {
+            "overflow": false,
+            "simpleColumns": "none",
+            "packageColumns": "none",
+            "imageCount": 0,
+            "brokenImages": 0,
+            "bodyPadding": 0
+        },
+        "390": {
+            "overflow": false,
+            "simpleColumns": "none",
+            "packageColumns": "none",
+            "imageCount": 0,
+            "brokenImages": 0,
+            "bodyPadding": 0
+        }
+    }
+}

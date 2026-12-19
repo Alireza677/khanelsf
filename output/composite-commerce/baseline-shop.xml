@@ -1,0 +1,1194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\ShopTest" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" tests="19" assertions="83" errors="0" failures="4" skipped="0" time="4.243018">
+    <testcase name="test_shop_index_loads_and_published_product_loads" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="21" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="5" time="1.913485"/>
+    <testcase name="test_draft_product_returns_404" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="38" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="1" time="0.109163"/>
+    <testcase name="test_products_can_be_added_to_and_filtered_by_favorites" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="48" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="6" time="0.122348"/>
+    <testcase name="test_product_category_archive_loads" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="68" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="3" time="0.125701"/>
+    <testcase name="test_cart_add_update_and_remove" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="86" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="5" time="0.250909">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\ShopTest::test_cart_add_update_and_remove&#13;
+Failed asserting that '&lt;!doctype html&gt;\n
+&lt;html lang="fa" dir="rtl"&gt;\n
+&lt;head&gt;\n
+    \n
+    &lt;meta charset="utf-8"&gt;\n
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;\n
+        &lt;title&gt;Khan El SF Test Suite&lt;/title&gt;\n
+        &lt;meta name="robots" content="index, follow"&gt;\n
+            &lt;link rel="canonical" href="http://localhost/cart"&gt;\n
+    \n
+    &lt;meta property="og:title" content="Khan El SF Test Suite"&gt;\n
+                &lt;meta property="og:url" content="http://localhost/cart"&gt;\n
+        &lt;meta property="og:type" content="website"&gt;\n
+    &lt;meta property="og:site_name" content="Khan El SF Test Suite"&gt;\n
+    \n
+    &lt;meta name="twitter:card" content="summary"&gt;\n
+    &lt;meta name="twitter:title" content="Khan El SF Test Suite"&gt;\n
+        \n
+        \n
+    &lt;link rel="stylesheet" href="http://localhost/assets/iconsax/outline/style.css"&gt;\n
+\n
+            &lt;link rel="preload" as="style" href="http://localhost/build/assets/app-CX82jVI-.css" /&gt;&lt;link rel="modulepreload" href="http://localhost/build/assets/app-Da3UwX0B.js" /&gt;&lt;link rel="stylesheet" href="http://localhost/build/assets/app-CX82jVI-.css" data-navigate-track="reload" /&gt;&lt;script type="module" src="http://localhost/build/assets/app-Da3UwX0B.js" data-navigate-track="reload"&gt;&lt;/script&gt;        &lt;style data-site-font&gt;\n
+    @font-face{font-family:"CMS Default Persian";src:url("/fonts/cms-default-persian.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:100 900;}:root{--site-font-family:"CMS Default Persian", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--theme-font-family:var(--site-font-family);}\n
+&lt;/style&gt;\n
+\n
+&lt;style&gt;\n
+    :root {\n
+                                --theme-primary: #2563eb;\n
+                                            --theme-primary-hover: #1d4ed8;\n
+                                            --theme-secondary: #111827;\n
+                                            --theme-accent: #0f766e;\n
+                                            --theme-text: #1f2937;\n
+                                            --theme-link: #2563eb;\n
+                                            --theme-heading: #111827;\n
+                                            --theme-background: #f8fafc;\n
+                                            --theme-button-radius: 10px;\n
+                                            --theme-container-width: 1200px;\n
+                                                                --theme-base-font-size: 16px;\n
+                                            --theme-h1-font-size: 24px;\n
+                                            --theme-h2-font-size: 22px;\n
+                                            --theme-h3-font-size: 20px;\n
+                                            --theme-h4-font-size: 18px;\n
+                                            --theme-button-font-size: 16px;\n
+                                            --theme-base-font-size-mobile: 15px;\n
+                                            --theme-h1-font-size-mobile: 22px;\n
+                                            --theme-h2-font-size-mobile: 20px;\n
+                                            --theme-h3-font-size-mobile: 18px;\n
+                                            --theme-h4-font-size-mobile: 16px;\n
+                                            --theme-button-font-size-mobile: 15px;\n
+                                            --theme-button-radius-mobile: 10px;\n
+                                            --theme-container-width-mobile: 343px;\n
+                        }\n
+&lt;/style&gt;\n
+&lt;/head&gt;\n
+&lt;body&gt;\n
+    \n
+            &lt;header class="site-header" data-site-header&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="header-main"&gt;\n
+            &lt;a class="site-brand" href="http://localhost" aria-label="Khan El SF Test Suite"&gt;\n
+                                    &lt;span class="brand-title"&gt;Khan El SF Test Suite&lt;/span&gt;\n
+                            &lt;/a&gt;\n
+\n
+            &lt;button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="sr-only"&gt;باز کردن منو&lt;/span&gt;\n
+            &lt;/button&gt;\n
+\n
+            &lt;nav class="site-nav" id="site-navigation" aria-label="ناوبری اصلی" data-site-nav&gt;\n
+            &lt;/nav&gt;\n
+\n
+            &lt;div class="header-actions"&gt;\n
+                                    &lt;a class="header-cta" href="/contact"&gt;تماس با ما&lt;/a&gt;\n
+                                &lt;div class="public-account-controls" data-public-account-controls&gt;\n
+            &lt;div class="public-account-controls__guest"&gt;\n
+                            &lt;a class="public-account-controls__login" href="http://localhost/login"&gt;ورود&lt;/a&gt;\n
+                &lt;a class="public-account-controls__register" href="http://localhost/register"&gt;ثبت‌نام&lt;/a&gt;\n
+                    &lt;/div&gt;\n
+    &lt;/div&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/header&gt;\n
+    \n
+    &lt;main&gt;\n
+                &lt;div class="container"&gt;\n
+                    &lt;section class="king-cart" dir="rtl" aria-labelledby="cart-page-title" data-commerce-cart&gt;\n
+        &lt;header class="king-cart__heading"&gt;&lt;div&gt;&lt;h1 id="cart-page-title"&gt;سبد خرید شما&lt;/h1&gt;&lt;p class="commerce-muted"&gt;۰ پکیج و ۱ قلم کالای تکی&lt;/p&gt;&lt;/div&gt;&lt;a href="http://localhost/shop"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/&gt;\n
+&lt;/svg&gt;افزودن محصول&lt;/a&gt;&lt;/header&gt;\n
+        &lt;p class="form-status" role="status"&gt;محصول به سبد خرید اضافه شد.&lt;/p&gt;                                    &lt;form method="post" action="http://localhost/cart/update" class="king-cart__layout" data-cart-update&gt;\n
+                &lt;input type="hidden" name="_token" value="QkenDDlhPrJLvv8caLBvkRBdlz462kgtba33ppR0" autocomplete="off"&gt;                &lt;input type="hidden" name="_method" value="PATCH"&gt;                &lt;div class="king-cart__items"&gt;\n
+                                                                    &lt;article class="king-cart__card" aria-labelledby="cart-title-1" data-cart-item&gt;\n
+                            &lt;header class="king-cart__card-heading"&gt;\n
+                                &lt;a class="commerce-item-icon" href="http://localhost/shop/culpa-aut-voluptatibus-236" tabindex="-1" aria-hidden="true"&gt;\n
+                                    &lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/&gt;\n
+&lt;/svg&gt;                                &lt;/a&gt;\n
+                                &lt;div&gt;&lt;span class="commerce-badge"&gt;کالای تکی&lt;/span&gt;&lt;h2 id="cart-title-1"&gt;&lt;a href="http://localhost/shop/culpa-aut-voluptatibus-236"&gt;Culpa Aut Voluptatibus&lt;/a&gt;&lt;/h2&gt;&lt;small class="commerce-muted"&gt;&lt;bdi&gt;SKU-556&lt;/bdi&gt;&lt;/small&gt;&lt;/div&gt;\n
+                                &lt;button class="king-cart__remove" type="submit" form="remove-1" aria-label="حذف Culpa Aut Voluptatibus"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/&gt;\n
+&lt;/svg&gt;&lt;/button&gt;\n
+                            &lt;/header&gt;\n
+                            &lt;div class="king-cart__card-purchase"&gt;\n
+                                &lt;div&gt;&lt;label class="commerce-sr-only" for="quantity-1"&gt;تعداد Culpa Aut Voluptatibus&lt;/label&gt;\n
+                                    &lt;div class="commerce-stepper" data-quantity-stepper&gt;\n
+                                        &lt;button type="button" data-quantity-change="-1" aria-label="کاهش مقدار Culpa Aut Voluptatibus"&gt;−&lt;/button&gt;\n
+                                        &lt;input id="quantity-1" name="quantities[1]" type="number"  min="1" max="99"  value="2" inputmode="numeric" required&gt;\n
+                                        &lt;span&gt;عدد&lt;/span&gt;\n
+                                        &lt;button type="button" data-quantity-change="1" aria-label="افزایش مقدار Culpa Aut Voluptatibus"&gt;+&lt;/button&gt;\n
+                                    &lt;/div&gt;\n
+                                    &lt;small class="commerce-muted"&gt;هر عدد ۸۰ تومان&lt;/small&gt;                                &lt;/div&gt;\n
+                                &lt;div class="king-cart__item-total"&gt;&lt;span class="commerce-muted"&gt;جمع کالا&lt;/span&gt;&lt;strong data-cart-line-total&gt;۱۶۰ &lt;small&gt;تومان&lt;/small&gt;&lt;/strong&gt;&lt;/div&gt;\n
+                            &lt;/div&gt;\n
+                                                                                                            &lt;/article&gt;\n
+                                        &lt;div class="king-cart__update"&gt;&lt;p class="commerce-muted" data-cart-update-status role="status"&gt;برای اعمال تغییر مقدار، سبد خرید را به‌روزرسانی کنید.&lt;/p&gt;&lt;button class="commerce-recalculate" type="submit"&gt;به‌روزرسانی سبد &lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/&gt;\n
+&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;\n
+                &lt;/div&gt;\n
+                &lt;aside class="king-cart__summary" aria-labelledby="cart-summary-title"&gt;\n
+                    &lt;h2 id="cart-summary-title"&gt;خلاصه سبد خرید&lt;/h2&gt;\n
+                    &lt;dl&gt;&lt;div&gt;&lt;dt&gt;پکیج‌ها&lt;/dt&gt;&lt;dd&gt;۰&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;اقلام تکی&lt;/dt&gt;&lt;dd&gt;۱&lt;/dd&gt;&lt;/div&gt;&lt;div class="king-cart__subtotal"&gt;&lt;dt&gt;جمع سبد خرید&lt;/dt&gt;&lt;dd data-cart-summary-total&gt;۱۶۰ تومان&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;\n
+                    &lt;p class="commerce-muted"&gt;قیمت و موجودی کالاها هنگام ثبت سفارش دوباره بررسی می‌شوند.&lt;/p&gt;\n
+                    &lt;div class="king-cart__checkout" data-commerce-dock&gt;\n
+                        &lt;div&gt;&lt;span class="commerce-muted"&gt;مبلغ نهایی سبد خرید&lt;/span&gt;&lt;strong data-cart-grand-total&gt;۱۶۰ &lt;small&gt;تومان&lt;/small&gt;&lt;/strong&gt;&lt;/div&gt;\n
+                        &lt;a class="commerce-primary" href="http://localhost/checkout" data-cart-checkout&gt;ادامه و تکمیل خرید &lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/&gt;\n
+&lt;/svg&gt;&lt;/a&gt;                        &lt;button class="commerce-primary" type="submit" data-cart-update-checkout hidden&gt;به‌روزرسانی سبد &lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/&gt;\n
+&lt;/svg&gt;&lt;/button&gt;\n
+                    &lt;/div&gt;\n
+                &lt;/aside&gt;\n
+            &lt;/form&gt;\n
+                            &lt;form id="remove-1" method="post" action="http://localhost/cart/remove"&gt;&lt;input type="hidden" name="_token" value="QkenDDlhPrJLvv8caLBvkRBdlz462kgtba33ppR0" autocomplete="off"&gt; &lt;input type="hidden" name="_method" value="DELETE"&gt;&lt;input type="hidden" name="product_id" value="1"&gt;&lt;/form&gt;\n
+                        &lt;/section&gt;\n
+        &lt;/div&gt;\n
+            &lt;/main&gt;\n
+\n
+            &lt;footer class="site-footer"&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="footer-grid"&gt;\n
+            &lt;section&gt;\n
+                &lt;h2&gt;Khan El SF Test Suite&lt;/h2&gt;\n
+\n
+                \n
+                            &lt;/section&gt;\n
+\n
+            \n
+                    &lt;/div&gt;\n
+\n
+        &lt;div class="footer-bottom"&gt;\n
+            &amp;copy; 2026 Khan El SF Test Suite\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/footer&gt;\n
+    \n
+    &lt;section class="header-overlay checkout-auth" id="checkout-auth" role="dialog" aria-modal="true" aria-labelledby="checkout-auth-title" aria-describedby="checkout-auth-description" data-header-overlay data-checkout-auth data-checkout-url="http://localhost/checkout" hidden dir="rtl"&gt;\n
+        &lt;button class="header-overlay__backdrop" type="button" aria-label="بستن ورود به حساب" data-header-overlay-close tabindex="-1"&gt;&lt;/button&gt;\n
+        &lt;div class="checkout-auth__panel" data-header-overlay-panel tabindex="-1"&gt;\n
+            &lt;header class="header-overlay__header"&gt;\n
+                &lt;div&gt;&lt;p class="checkout-auth__eyebrow"&gt;ادامه خرید&lt;/p&gt;&lt;h2 id="checkout-auth-title"&gt;وارد حساب خود شوید&lt;/h2&gt;&lt;/div&gt;\n
+                &lt;button class="header-overlay__close" type="button" aria-label="بستن ورود به حساب" data-header-overlay-close&gt;×&lt;/button&gt;\n
+            &lt;/header&gt;\n
+            &lt;div class="checkout-auth__body"&gt;\n
+                &lt;p id="checkout-auth-description"&gt;برای ثبت و پیگیری سفارش وارد شوید یا حساب بسازید. سبد خرید شما حفظ می‌شود.&lt;/p&gt;\n
+                &lt;nav class="checkout-auth__modes" aria-label="ورود یا ثبت‌نام"&gt;\n
+                    &lt;a href="http://localhost/login?continue=checkout" data-auth-mode="login" aria-current="page"&gt;ورود&lt;/a&gt;\n
+                    &lt;a href="http://localhost/register?continue=checkout" data-auth-mode="register"&gt;ثبت‌نام&lt;/a&gt;\n
+                &lt;/nav&gt;\n
+                &lt;div class="checkout-auth__errors" data-auth-errors role="alert" tabindex="-1" hidden&gt;&lt;/div&gt;\n
+                                    &lt;form method="post" action="http://localhost/login" class="portal-stack" data-public-auth-form="login"  aria-label="ورود به حساب"&gt;\n
+                        &lt;input type="hidden" name="_token" value="QkenDDlhPrJLvv8caLBvkRBdlz462kgtba33ppR0" autocomplete="off"&gt;                        &lt;input type="hidden" name="continue" value="checkout"&gt;\n
+                        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-login-mobile"&gt;شماره موبایل&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-login-mobile"\n
+            name="mobile"\n
+            type="tel"\n
+             value="" maxlength="32"                                      inputmode="tel"              dir="ltr"             autocomplete="username"\n
+            aria-describedby="checkout-login-mobile-error"\n
+                         required                          data-header-overlay-autofocus         &gt;\n
+        &lt;span class="portal-error" id="checkout-login-mobile-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-login-password"&gt;رمز عبور&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-login-password"\n
+            name="password"\n
+            type="password"\n
+                                                             dir="ltr"             autocomplete="current-password"\n
+            aria-describedby="checkout-login-password-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-login-password-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+                        &lt;button class="button checkout-auth__submit" type="submit" data-auth-submit&gt;ورود و ادامه خرید&lt;/button&gt;\n
+                    &lt;/form&gt;\n
+                                    &lt;form method="post" action="http://localhost/register" class="portal-stack" data-public-auth-form="register"  hidden  aria-label="ایجاد حساب"&gt;\n
+                        &lt;input type="hidden" name="_token" value="QkenDDlhPrJLvv8caLBvkRBdlz462kgtba33ppR0" autocomplete="off"&gt;                        &lt;input type="hidden" name="continue" value="checkout"&gt;\n
+                        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-name"&gt;نام و نام خانوادگی&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-name"\n
+            name="name"\n
+            type="text"\n
+             value="" maxlength="255"                                                             autocomplete="name"\n
+            aria-describedby="checkout-register-name-error"\n
+                         required                          data-header-overlay-autofocus         &gt;\n
+        &lt;span class="portal-error" id="checkout-register-name-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-mobile"&gt;شماره موبایل&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-mobile"\n
+            name="mobile"\n
+            type="tel"\n
+             value="" maxlength="32"                                      inputmode="tel"              dir="ltr"             autocomplete="tel"\n
+            aria-describedby="checkout-register-mobile-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-register-mobile-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-email"&gt;ایمیل (اختیاری)&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-email"\n
+            name="email"\n
+            type="email"\n
+             value="" maxlength="255"                                                  dir="ltr"             autocomplete="email"\n
+            aria-describedby="checkout-register-email-error"\n
+                                                        &gt;\n
+        &lt;span class="portal-error" id="checkout-register-email-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-password"&gt;رمز عبور&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-password"\n
+            name="password"\n
+            type="password"\n
+                         maxlength="255"              minlength="8"                          dir="ltr"             autocomplete="new-password"\n
+            aria-describedby="checkout-register-password-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-register-password-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-password_confirmation"&gt;تکرار رمز عبور&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-password_confirmation"\n
+            name="password_confirmation"\n
+            type="password"\n
+                         maxlength="255"              minlength="8"                          dir="ltr"             autocomplete="new-password"\n
+            aria-describedby="checkout-register-password_confirmation-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-register-password_confirmation-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+                        &lt;button class="button checkout-auth__submit" type="submit" data-auth-submit&gt;ایجاد حساب و ادامه خرید&lt;/button&gt;\n
+                    &lt;/form&gt;\n
+                                &lt;p class="checkout-auth__status" data-auth-status role="status" aria-live="polite"&gt;&lt;/p&gt;\n
+                &lt;p class="checkout-auth__fallback"&gt;&lt;a href="http://localhost/login?continue=checkout" data-auth-fallback&gt;باز کردن صفحه ورود&lt;/a&gt;&lt;/p&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/section&gt;\n
+    &lt;script&gt;\n
+    (() =&gt; {\n
+        if (window.__formActionModalInitialized) {\n
+            return\n
+        }\n
+\n
+        window.__formActionModalInitialized = true\n
+\n
+        let overlay = null\n
+        let controller = null\n
+        let returnFocus = null\n
+\n
+        const close = () =&gt; {\n
+            controller?.abort()\n
+            controller = null\n
+            overlay?.remove()\n
+            overlay = null\n
+            document.body.classList.remove('form-action-modal-open')\n
+            returnFocus?.focus()\n
+            returnFocus = null\n
+        }\n
+\n
+        const open = async (form) =&gt; {\n
+            close()\n
+            returnFocus = form.querySelector('button[type="submit"]')\n
+            controller = new AbortController()\n
+            overlay = document.createElement('div')\n
+            overlay.className = 'form-action-modal'\n
+            overlay.setAttribute('role', 'dialog')\n
+            overlay.setAttribute('aria-modal', 'true')\n
+            overlay.setAttribute('aria-labelledby', 'form-action-modal-title')\n
+            overlay.innerHTML = '&lt;div class="form-action-modal__panel" aria-busy="true"&gt;&lt;p class="form-action-modal__loading"&gt;در حال بارگذاری فرم…&lt;/p&gt;&lt;/div&gt;'\n
+            document.body.appendChild(overlay)\n
+            document.body.classList.add('form-action-modal-open')\n
+\n
+            try {\n
+                const response = await fetch(form.dataset.formActionModalUrl, {\n
+                    method: 'POST',\n
+                    body: new FormData(form),\n
+                    headers: { 'Accept': 'text/html' },\n
+                    signal: controller.signal,\n
+                })\n
+\n
+                if (! response.ok) {\n
+                    throw new Error('Unable to load form')\n
+                }\n
+\n
+                const panel = overlay?.querySelector('.form-action-modal__panel')\n
+\n
+                if (! panel) {\n
+                    return\n
+                }\n
+\n
+                panel.innerHTML = await response.text()\n
+                panel.setAttribute('aria-busy', 'false')\n
+                document.dispatchEvent(new CustomEvent('forms:rendered'))\n
+                panel.querySelector('input:not([type="hidden"]), textarea, button')?.focus()\n
+            } catch (error) {\n
+                if (error.name !== 'AbortError') {\n
+                    form.submit()\n
+                }\n
+            }\n
+        }\n
+\n
+        document.addEventListener('submit', (event) =&gt; {\n
+            const form = event.target.closest('form[data-form-action-modal-url]')\n
+\n
+            if (form) {\n
+                event.preventDefault()\n
+                open(form)\n
+            }\n
+        })\n
+\n
+        document.addEventListener('click', (event) =&gt; {\n
+            if (overlay &amp;&amp; (event.target === overlay || event.target.closest('[data-form-action-modal-close]'))) {\n
+                close()\n
+            }\n
+        })\n
+\n
+        document.addEventListener('keydown', (event) =&gt; {\n
+            if (event.key === 'Escape' &amp;&amp; overlay) {\n
+                close()\n
+            }\n
+        })\n
+    })()\n
+&lt;/script&gt;\n
+&lt;/body&gt;\n
+&lt;/html&gt;\n
+' [UTF-8](length: 23080) contains "160 تومان" [UTF-8](length: 14).
+&#13;
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:620
+D:\khanelsf\khanelsf\tests\Feature\ShopTest.php:99
+D:\khanelsf\khanelsf\vendor\phpunit\phpunit\phpunit:104</failure>
+    </testcase>
+    <testcase name="test_drawer_remove_contract_returns_to_origin_and_recalculates_remaining_cart" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="116" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="11" time="0.120192"/>
+    <testcase name="test_removing_unknown_product_id_is_safe" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="142" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="3" time="0.092646"/>
+    <testcase name="test_ajax_remove_returns_authoritative_remaining_cart_state" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="154" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="3" time="0.105852"/>
+    <testcase name="test_ajax_remove_last_item_returns_empty_state" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="179" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="3" time="0.099029"/>
+    <testcase name="test_checkout_page_requires_cart_and_loads_when_cart_has_items" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="199" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="6" time="0.133709"/>
+    <testcase name="test_checkout_creates_order_and_clears_cart" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="219" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="5" time="0.182995">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\ShopTest::test_checkout_creates_order_and_clears_cart&#13;
+Failed asserting that '&lt;!doctype html&gt;\n
+&lt;html lang="fa" dir="rtl"&gt;\n
+&lt;head&gt;\n
+    \n
+    &lt;meta charset="utf-8"&gt;\n
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;\n
+        &lt;title&gt;Khan El SF Test Suite&lt;/title&gt;\n
+        &lt;meta name="robots" content="index, follow"&gt;\n
+            &lt;link rel="canonical" href="http://localhost/cart"&gt;\n
+    \n
+    &lt;meta property="og:title" content="Khan El SF Test Suite"&gt;\n
+                &lt;meta property="og:url" content="http://localhost/cart"&gt;\n
+        &lt;meta property="og:type" content="website"&gt;\n
+    &lt;meta property="og:site_name" content="Khan El SF Test Suite"&gt;\n
+    \n
+    &lt;meta name="twitter:card" content="summary"&gt;\n
+    &lt;meta name="twitter:title" content="Khan El SF Test Suite"&gt;\n
+        \n
+        \n
+    &lt;link rel="stylesheet" href="http://localhost/assets/iconsax/outline/style.css"&gt;\n
+\n
+            &lt;link rel="preload" as="style" href="http://localhost/build/assets/app-CX82jVI-.css" /&gt;&lt;link rel="modulepreload" href="http://localhost/build/assets/app-Da3UwX0B.js" /&gt;&lt;link rel="stylesheet" href="http://localhost/build/assets/app-CX82jVI-.css" data-navigate-track="reload" /&gt;&lt;script type="module" src="http://localhost/build/assets/app-Da3UwX0B.js" data-navigate-track="reload"&gt;&lt;/script&gt;        &lt;style data-site-font&gt;\n
+    @font-face{font-family:"CMS Default Persian";src:url("/fonts/cms-default-persian.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:100 900;}:root{--site-font-family:"CMS Default Persian", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--theme-font-family:var(--site-font-family);}\n
+&lt;/style&gt;\n
+\n
+&lt;style&gt;\n
+    :root {\n
+                                --theme-primary: #2563eb;\n
+                                            --theme-primary-hover: #1d4ed8;\n
+                                            --theme-secondary: #111827;\n
+                                            --theme-accent: #0f766e;\n
+                                            --theme-text: #1f2937;\n
+                                            --theme-link: #2563eb;\n
+                                            --theme-heading: #111827;\n
+                                            --theme-background: #f8fafc;\n
+                                            --theme-button-radius: 10px;\n
+                                            --theme-container-width: 1200px;\n
+                                                                --theme-base-font-size: 16px;\n
+                                            --theme-h1-font-size: 24px;\n
+                                            --theme-h2-font-size: 22px;\n
+                                            --theme-h3-font-size: 20px;\n
+                                            --theme-h4-font-size: 18px;\n
+                                            --theme-button-font-size: 16px;\n
+                                            --theme-base-font-size-mobile: 15px;\n
+                                            --theme-h1-font-size-mobile: 22px;\n
+                                            --theme-h2-font-size-mobile: 20px;\n
+                                            --theme-h3-font-size-mobile: 18px;\n
+                                            --theme-h4-font-size-mobile: 16px;\n
+                                            --theme-button-font-size-mobile: 15px;\n
+                                            --theme-button-radius-mobile: 10px;\n
+                                            --theme-container-width-mobile: 343px;\n
+                        }\n
+&lt;/style&gt;\n
+&lt;/head&gt;\n
+&lt;body&gt;\n
+    \n
+            &lt;header class="site-header" data-site-header&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="header-main"&gt;\n
+            &lt;a class="site-brand" href="http://localhost" aria-label="Khan El SF Test Suite"&gt;\n
+                                    &lt;span class="brand-title"&gt;Khan El SF Test Suite&lt;/span&gt;\n
+                            &lt;/a&gt;\n
+\n
+            &lt;button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="sr-only"&gt;باز کردن منو&lt;/span&gt;\n
+            &lt;/button&gt;\n
+\n
+            &lt;nav class="site-nav" id="site-navigation" aria-label="ناوبری اصلی" data-site-nav&gt;\n
+            &lt;/nav&gt;\n
+\n
+            &lt;div class="header-actions"&gt;\n
+                                    &lt;a class="header-cta" href="/contact"&gt;تماس با ما&lt;/a&gt;\n
+                                &lt;div class="public-account-controls" data-public-account-controls&gt;\n
+            &lt;details class="public-account-menu"&gt;\n
+            &lt;summary class="public-account-menu__trigger"&gt;\n
+                &lt;span class="public-account-menu__icon" aria-hidden="true"&gt;\n
+                    &lt;svg viewBox="0 0 24 24"&gt;\n
+                        &lt;path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8a7 7 0 0 0-14 0" /&gt;\n
+                    &lt;/svg&gt;\n
+                &lt;/span&gt;\n
+                &lt;span&gt;عدلان نامور&lt;/span&gt;\n
+            &lt;/summary&gt;\n
+            &lt;div class="public-account-menu__dropdown"&gt;\n
+                &lt;a href="http://localhost/account"&gt;حساب کاربری&lt;/a&gt;\n
+                &lt;a href="http://localhost/account/profile"&gt;پروفایل من&lt;/a&gt;\n
+                &lt;a href="http://localhost/account/orders"&gt;سفارش‌های من&lt;/a&gt;\n
+                                &lt;form method="POST" action="http://localhost/logout"&gt;\n
+                    &lt;input type="hidden" name="_token" value="QaxK4ox5KxgEDaNKImBY6BeSNFHZiGmYL2oP9NIu" autocomplete="off"&gt;                    &lt;button type="submit"&gt;خروج&lt;/button&gt;\n
+                &lt;/form&gt;\n
+            &lt;/div&gt;\n
+        &lt;/details&gt;\n
+    &lt;/div&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/header&gt;\n
+    \n
+    &lt;main&gt;\n
+                &lt;div class="container"&gt;\n
+                    &lt;section class="king-cart" dir="rtl" aria-labelledby="cart-page-title" data-commerce-cart&gt;\n
+        &lt;header class="king-cart__heading"&gt;&lt;div&gt;&lt;h1 id="cart-page-title"&gt;سبد خرید شما&lt;/h1&gt;&lt;p class="commerce-muted"&gt;۰ پکیج و ۰ قلم کالای تکی&lt;/p&gt;&lt;/div&gt;&lt;a href="http://localhost/shop"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/&gt;\n
+&lt;/svg&gt;افزودن محصول&lt;/a&gt;&lt;/header&gt;\n
+        &lt;p class="form-status" role="status"&gt;سفارش شما دریافت شد.&lt;/p&gt;                                    &lt;div class="king-cart__empty"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/&gt;\n
+&lt;/svg&gt;&lt;h2&gt;سبد خرید شما خالی است&lt;/h2&gt;&lt;a class="button" href="http://localhost/shop"&gt;مشاهده محصولات&lt;/a&gt;&lt;/div&gt;\n
+            &lt;/section&gt;\n
+        &lt;/div&gt;\n
+            &lt;/main&gt;\n
+\n
+            &lt;footer class="site-footer"&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="footer-grid"&gt;\n
+            &lt;section&gt;\n
+                &lt;h2&gt;Khan El SF Test Suite&lt;/h2&gt;\n
+\n
+                \n
+                            &lt;/section&gt;\n
+\n
+            \n
+                    &lt;/div&gt;\n
+\n
+        &lt;div class="footer-bottom"&gt;\n
+            &amp;copy; 2026 Khan El SF Test Suite\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/footer&gt;\n
+    \n
+        &lt;script&gt;\n
+    (() =&gt; {\n
+        if (window.__formActionModalInitialized) {\n
+            return\n
+        }\n
+\n
+        window.__formActionModalInitialized = true\n
+\n
+        let overlay = null\n
+        let controller = null\n
+        let returnFocus = null\n
+\n
+        const close = () =&gt; {\n
+            controller?.abort()\n
+            controller = null\n
+            overlay?.remove()\n
+            overlay = null\n
+            document.body.classList.remove('form-action-modal-open')\n
+            returnFocus?.focus()\n
+            returnFocus = null\n
+        }\n
+\n
+        const open = async (form) =&gt; {\n
+            close()\n
+            returnFocus = form.querySelector('button[type="submit"]')\n
+            controller = new AbortController()\n
+            overlay = document.createElement('div')\n
+            overlay.className = 'form-action-modal'\n
+            overlay.setAttribute('role', 'dialog')\n
+            overlay.setAttribute('aria-modal', 'true')\n
+            overlay.setAttribute('aria-labelledby', 'form-action-modal-title')\n
+            overlay.innerHTML = '&lt;div class="form-action-modal__panel" aria-busy="true"&gt;&lt;p class="form-action-modal__loading"&gt;در حال بارگذاری فرم…&lt;/p&gt;&lt;/div&gt;'\n
+            document.body.appendChild(overlay)\n
+            document.body.classList.add('form-action-modal-open')\n
+\n
+            try {\n
+                const response = await fetch(form.dataset.formActionModalUrl, {\n
+                    method: 'POST',\n
+                    body: new FormData(form),\n
+                    headers: { 'Accept': 'text/html' },\n
+                    signal: controller.signal,\n
+                })\n
+\n
+                if (! response.ok) {\n
+                    throw new Error('Unable to load form')\n
+                }\n
+\n
+                const panel = overlay?.querySelector('.form-action-modal__panel')\n
+\n
+                if (! panel) {\n
+                    return\n
+                }\n
+\n
+                panel.innerHTML = await response.text()\n
+                panel.setAttribute('aria-busy', 'false')\n
+                document.dispatchEvent(new CustomEvent('forms:rendered'))\n
+                panel.querySelector('input:not([type="hidden"]), textarea, button')?.focus()\n
+            } catch (error) {\n
+                if (error.name !== 'AbortError') {\n
+                    form.submit()\n
+                }\n
+            }\n
+        }\n
+\n
+        document.addEventListener('submit', (event) =&gt; {\n
+            const form = event.target.closest('form[data-form-action-modal-url]')\n
+\n
+            if (form) {\n
+                event.preventDefault()\n
+                open(form)\n
+            }\n
+        })\n
+\n
+        document.addEventListener('click', (event) =&gt; {\n
+            if (overlay &amp;&amp; (event.target === overlay || event.target.closest('[data-form-action-modal-close]'))) {\n
+                close()\n
+            }\n
+        })\n
+\n
+        document.addEventListener('keydown', (event) =&gt; {\n
+            if (event.key === 'Escape' &amp;&amp; overlay) {\n
+                close()\n
+            }\n
+        })\n
+    })()\n
+&lt;/script&gt;\n
+&lt;/body&gt;\n
+&lt;/html&gt;\n
+' [UTF-8](length: 10587) contains "سبد خرید شما خالی است." [UTF-8](length: 39).
+&#13;
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:620
+D:\khanelsf\khanelsf\tests\Feature\ShopTest.php:258
+D:\khanelsf\khanelsf\vendor\phpunit\phpunit\phpunit:104</failure>
+    </testcase>
+    <testcase name="test_out_of_stock_product_cannot_be_added_to_cart" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="261" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="2" time="0.122256">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\ShopTest::test_out_of_stock_product_cannot_be_added_to_cart&#13;
+Failed asserting that '&lt;!doctype html&gt;\n
+&lt;html lang="fa" dir="rtl"&gt;\n
+&lt;head&gt;\n
+    \n
+    &lt;meta charset="utf-8"&gt;\n
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;\n
+        &lt;title&gt;Khan El SF Test Suite&lt;/title&gt;\n
+        &lt;meta name="robots" content="index, follow"&gt;\n
+            &lt;link rel="canonical" href="http://localhost/cart"&gt;\n
+    \n
+    &lt;meta property="og:title" content="Khan El SF Test Suite"&gt;\n
+                &lt;meta property="og:url" content="http://localhost/cart"&gt;\n
+        &lt;meta property="og:type" content="website"&gt;\n
+    &lt;meta property="og:site_name" content="Khan El SF Test Suite"&gt;\n
+    \n
+    &lt;meta name="twitter:card" content="summary"&gt;\n
+    &lt;meta name="twitter:title" content="Khan El SF Test Suite"&gt;\n
+        \n
+        \n
+    &lt;link rel="stylesheet" href="http://localhost/assets/iconsax/outline/style.css"&gt;\n
+\n
+            &lt;link rel="preload" as="style" href="http://localhost/build/assets/app-CX82jVI-.css" /&gt;&lt;link rel="modulepreload" href="http://localhost/build/assets/app-Da3UwX0B.js" /&gt;&lt;link rel="stylesheet" href="http://localhost/build/assets/app-CX82jVI-.css" data-navigate-track="reload" /&gt;&lt;script type="module" src="http://localhost/build/assets/app-Da3UwX0B.js" data-navigate-track="reload"&gt;&lt;/script&gt;        &lt;style data-site-font&gt;\n
+    @font-face{font-family:"CMS Default Persian";src:url("/fonts/cms-default-persian.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:100 900;}:root{--site-font-family:"CMS Default Persian", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--theme-font-family:var(--site-font-family);}\n
+&lt;/style&gt;\n
+\n
+&lt;style&gt;\n
+    :root {\n
+                                --theme-primary: #2563eb;\n
+                                            --theme-primary-hover: #1d4ed8;\n
+                                            --theme-secondary: #111827;\n
+                                            --theme-accent: #0f766e;\n
+                                            --theme-text: #1f2937;\n
+                                            --theme-link: #2563eb;\n
+                                            --theme-heading: #111827;\n
+                                            --theme-background: #f8fafc;\n
+                                            --theme-button-radius: 10px;\n
+                                            --theme-container-width: 1200px;\n
+                                                                --theme-base-font-size: 16px;\n
+                                            --theme-h1-font-size: 24px;\n
+                                            --theme-h2-font-size: 22px;\n
+                                            --theme-h3-font-size: 20px;\n
+                                            --theme-h4-font-size: 18px;\n
+                                            --theme-button-font-size: 16px;\n
+                                            --theme-base-font-size-mobile: 15px;\n
+                                            --theme-h1-font-size-mobile: 22px;\n
+                                            --theme-h2-font-size-mobile: 20px;\n
+                                            --theme-h3-font-size-mobile: 18px;\n
+                                            --theme-h4-font-size-mobile: 16px;\n
+                                            --theme-button-font-size-mobile: 15px;\n
+                                            --theme-button-radius-mobile: 10px;\n
+                                            --theme-container-width-mobile: 343px;\n
+                        }\n
+&lt;/style&gt;\n
+&lt;/head&gt;\n
+&lt;body&gt;\n
+    \n
+            &lt;header class="site-header" data-site-header&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="header-main"&gt;\n
+            &lt;a class="site-brand" href="http://localhost" aria-label="Khan El SF Test Suite"&gt;\n
+                                    &lt;span class="brand-title"&gt;Khan El SF Test Suite&lt;/span&gt;\n
+                            &lt;/a&gt;\n
+\n
+            &lt;button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="sr-only"&gt;باز کردن منو&lt;/span&gt;\n
+            &lt;/button&gt;\n
+\n
+            &lt;nav class="site-nav" id="site-navigation" aria-label="ناوبری اصلی" data-site-nav&gt;\n
+            &lt;/nav&gt;\n
+\n
+            &lt;div class="header-actions"&gt;\n
+                                    &lt;a class="header-cta" href="/contact"&gt;تماس با ما&lt;/a&gt;\n
+                                &lt;div class="public-account-controls" data-public-account-controls&gt;\n
+            &lt;div class="public-account-controls__guest"&gt;\n
+                            &lt;a class="public-account-controls__login" href="http://localhost/login"&gt;ورود&lt;/a&gt;\n
+                &lt;a class="public-account-controls__register" href="http://localhost/register"&gt;ثبت‌نام&lt;/a&gt;\n
+                    &lt;/div&gt;\n
+    &lt;/div&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/header&gt;\n
+    \n
+    &lt;main&gt;\n
+                &lt;div class="container"&gt;\n
+                    &lt;section class="king-cart" dir="rtl" aria-labelledby="cart-page-title" data-commerce-cart&gt;\n
+        &lt;header class="king-cart__heading"&gt;&lt;div&gt;&lt;h1 id="cart-page-title"&gt;سبد خرید شما&lt;/h1&gt;&lt;p class="commerce-muted"&gt;۰ پکیج و ۰ قلم کالای تکی&lt;/p&gt;&lt;/div&gt;&lt;a href="http://localhost/shop"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/&gt;\n
+&lt;/svg&gt;افزودن محصول&lt;/a&gt;&lt;/header&gt;\n
+                                            &lt;div class="king-cart__empty"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/&gt;\n
+&lt;/svg&gt;&lt;h2&gt;سبد خرید شما خالی است&lt;/h2&gt;&lt;a class="button" href="http://localhost/shop"&gt;مشاهده محصولات&lt;/a&gt;&lt;/div&gt;\n
+            &lt;/section&gt;\n
+        &lt;/div&gt;\n
+            &lt;/main&gt;\n
+\n
+            &lt;footer class="site-footer"&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="footer-grid"&gt;\n
+            &lt;section&gt;\n
+                &lt;h2&gt;Khan El SF Test Suite&lt;/h2&gt;\n
+\n
+                \n
+                            &lt;/section&gt;\n
+\n
+            \n
+                    &lt;/div&gt;\n
+\n
+        &lt;div class="footer-bottom"&gt;\n
+            &amp;copy; 2026 Khan El SF Test Suite\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/footer&gt;\n
+    \n
+    &lt;section class="header-overlay checkout-auth" id="checkout-auth" role="dialog" aria-modal="true" aria-labelledby="checkout-auth-title" aria-describedby="checkout-auth-description" data-header-overlay data-checkout-auth data-checkout-url="http://localhost/checkout" hidden dir="rtl"&gt;\n
+        &lt;button class="header-overlay__backdrop" type="button" aria-label="بستن ورود به حساب" data-header-overlay-close tabindex="-1"&gt;&lt;/button&gt;\n
+        &lt;div class="checkout-auth__panel" data-header-overlay-panel tabindex="-1"&gt;\n
+            &lt;header class="header-overlay__header"&gt;\n
+                &lt;div&gt;&lt;p class="checkout-auth__eyebrow"&gt;ادامه خرید&lt;/p&gt;&lt;h2 id="checkout-auth-title"&gt;وارد حساب خود شوید&lt;/h2&gt;&lt;/div&gt;\n
+                &lt;button class="header-overlay__close" type="button" aria-label="بستن ورود به حساب" data-header-overlay-close&gt;×&lt;/button&gt;\n
+            &lt;/header&gt;\n
+            &lt;div class="checkout-auth__body"&gt;\n
+                &lt;p id="checkout-auth-description"&gt;برای ثبت و پیگیری سفارش وارد شوید یا حساب بسازید. سبد خرید شما حفظ می‌شود.&lt;/p&gt;\n
+                &lt;nav class="checkout-auth__modes" aria-label="ورود یا ثبت‌نام"&gt;\n
+                    &lt;a href="http://localhost/login?continue=checkout" data-auth-mode="login" aria-current="page"&gt;ورود&lt;/a&gt;\n
+                    &lt;a href="http://localhost/register?continue=checkout" data-auth-mode="register"&gt;ثبت‌نام&lt;/a&gt;\n
+                &lt;/nav&gt;\n
+                &lt;div class="checkout-auth__errors" data-auth-errors role="alert" tabindex="-1" hidden&gt;&lt;/div&gt;\n
+                                    &lt;form method="post" action="http://localhost/login" class="portal-stack" data-public-auth-form="login"  aria-label="ورود به حساب"&gt;\n
+                        &lt;input type="hidden" name="_token" value="5aMjsomw67FJUl1tJcBFfiIDY1VxKfeGPxN03oP6" autocomplete="off"&gt;                        &lt;input type="hidden" name="continue" value="checkout"&gt;\n
+                        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-login-mobile"&gt;شماره موبایل&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-login-mobile"\n
+            name="mobile"\n
+            type="tel"\n
+             value="" maxlength="32"                                      inputmode="tel"              dir="ltr"             autocomplete="username"\n
+            aria-describedby="checkout-login-mobile-error"\n
+                         required                          data-header-overlay-autofocus         &gt;\n
+        &lt;span class="portal-error" id="checkout-login-mobile-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-login-password"&gt;رمز عبور&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-login-password"\n
+            name="password"\n
+            type="password"\n
+                                                             dir="ltr"             autocomplete="current-password"\n
+            aria-describedby="checkout-login-password-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-login-password-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+                        &lt;button class="button checkout-auth__submit" type="submit" data-auth-submit&gt;ورود و ادامه خرید&lt;/button&gt;\n
+                    &lt;/form&gt;\n
+                                    &lt;form method="post" action="http://localhost/register" class="portal-stack" data-public-auth-form="register"  hidden  aria-label="ایجاد حساب"&gt;\n
+                        &lt;input type="hidden" name="_token" value="5aMjsomw67FJUl1tJcBFfiIDY1VxKfeGPxN03oP6" autocomplete="off"&gt;                        &lt;input type="hidden" name="continue" value="checkout"&gt;\n
+                        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-name"&gt;نام و نام خانوادگی&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-name"\n
+            name="name"\n
+            type="text"\n
+             value="" maxlength="255"                                                             autocomplete="name"\n
+            aria-describedby="checkout-register-name-error"\n
+                         required                          data-header-overlay-autofocus         &gt;\n
+        &lt;span class="portal-error" id="checkout-register-name-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-mobile"&gt;شماره موبایل&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-mobile"\n
+            name="mobile"\n
+            type="tel"\n
+             value="" maxlength="32"                                      inputmode="tel"              dir="ltr"             autocomplete="tel"\n
+            aria-describedby="checkout-register-mobile-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-register-mobile-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-email"&gt;ایمیل (اختیاری)&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-email"\n
+            name="email"\n
+            type="email"\n
+             value="" maxlength="255"                                                  dir="ltr"             autocomplete="email"\n
+            aria-describedby="checkout-register-email-error"\n
+                                                        &gt;\n
+        &lt;span class="portal-error" id="checkout-register-email-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-password"&gt;رمز عبور&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-password"\n
+            name="password"\n
+            type="password"\n
+                         maxlength="255"              minlength="8"                          dir="ltr"             autocomplete="new-password"\n
+            aria-describedby="checkout-register-password-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-register-password-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+        &lt;div class="portal-field"&gt;\n
+        &lt;label for="checkout-register-password_confirmation"&gt;تکرار رمز عبور&lt;/label&gt;\n
+        &lt;input\n
+            id="checkout-register-password_confirmation"\n
+            name="password_confirmation"\n
+            type="password"\n
+                         maxlength="255"              minlength="8"                          dir="ltr"             autocomplete="new-password"\n
+            aria-describedby="checkout-register-password_confirmation-error"\n
+                         required                                 &gt;\n
+        &lt;span class="portal-error" id="checkout-register-password_confirmation-error" data-auth-field-error  hidden &gt;&lt;/span&gt;\n
+    &lt;/div&gt;\n
+                        &lt;button class="button checkout-auth__submit" type="submit" data-auth-submit&gt;ایجاد حساب و ادامه خرید&lt;/button&gt;\n
+                    &lt;/form&gt;\n
+                                &lt;p class="checkout-auth__status" data-auth-status role="status" aria-live="polite"&gt;&lt;/p&gt;\n
+                &lt;p class="checkout-auth__fallback"&gt;&lt;a href="http://localhost/login?continue=checkout" data-auth-fallback&gt;باز کردن صفحه ورود&lt;/a&gt;&lt;/p&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/section&gt;\n
+    &lt;script&gt;\n
+    (() =&gt; {\n
+        if (window.__formActionModalInitialized) {\n
+            return\n
+        }\n
+\n
+        window.__formActionModalInitialized = true\n
+\n
+        let overlay = null\n
+        let controller = null\n
+        let returnFocus = null\n
+\n
+        const close = () =&gt; {\n
+            controller?.abort()\n
+            controller = null\n
+            overlay?.remove()\n
+            overlay = null\n
+            document.body.classList.remove('form-action-modal-open')\n
+            returnFocus?.focus()\n
+            returnFocus = null\n
+        }\n
+\n
+        const open = async (form) =&gt; {\n
+            close()\n
+            returnFocus = form.querySelector('button[type="submit"]')\n
+            controller = new AbortController()\n
+            overlay = document.createElement('div')\n
+            overlay.className = 'form-action-modal'\n
+            overlay.setAttribute('role', 'dialog')\n
+            overlay.setAttribute('aria-modal', 'true')\n
+            overlay.setAttribute('aria-labelledby', 'form-action-modal-title')\n
+            overlay.innerHTML = '&lt;div class="form-action-modal__panel" aria-busy="true"&gt;&lt;p class="form-action-modal__loading"&gt;در حال بارگذاری فرم…&lt;/p&gt;&lt;/div&gt;'\n
+            document.body.appendChild(overlay)\n
+            document.body.classList.add('form-action-modal-open')\n
+\n
+            try {\n
+                const response = await fetch(form.dataset.formActionModalUrl, {\n
+                    method: 'POST',\n
+                    body: new FormData(form),\n
+                    headers: { 'Accept': 'text/html' },\n
+                    signal: controller.signal,\n
+                })\n
+\n
+                if (! response.ok) {\n
+                    throw new Error('Unable to load form')\n
+                }\n
+\n
+                const panel = overlay?.querySelector('.form-action-modal__panel')\n
+\n
+                if (! panel) {\n
+                    return\n
+                }\n
+\n
+                panel.innerHTML = await response.text()\n
+                panel.setAttribute('aria-busy', 'false')\n
+                document.dispatchEvent(new CustomEvent('forms:rendered'))\n
+                panel.querySelector('input:not([type="hidden"]), textarea, button')?.focus()\n
+            } catch (error) {\n
+                if (error.name !== 'AbortError') {\n
+                    form.submit()\n
+                }\n
+            }\n
+        }\n
+\n
+        document.addEventListener('submit', (event) =&gt; {\n
+            const form = event.target.closest('form[data-form-action-modal-url]')\n
+\n
+            if (form) {\n
+                event.preventDefault()\n
+                open(form)\n
+            }\n
+        })\n
+\n
+        document.addEventListener('click', (event) =&gt; {\n
+            if (overlay &amp;&amp; (event.target === overlay || event.target.closest('[data-form-action-modal-close]'))) {\n
+                close()\n
+            }\n
+        })\n
+\n
+        document.addEventListener('keydown', (event) =&gt; {\n
+            if (event.key === 'Escape' &amp;&amp; overlay) {\n
+                close()\n
+            }\n
+        })\n
+    })()\n
+&lt;/script&gt;\n
+&lt;/body&gt;\n
+&lt;/html&gt;\n
+' [UTF-8](length: 17196) contains "سبد خرید شما خالی است." [UTF-8](length: 39).
+&#13;
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:620
+D:\khanelsf\khanelsf\tests\Feature\ShopTest.php:272
+D:\khanelsf\khanelsf\vendor\phpunit\phpunit\phpunit:104</failure>
+    </testcase>
+    <testcase name="test_checkout_validation_failure_keeps_cart" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="275" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="6" time="0.146625">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\ShopTest::test_checkout_validation_failure_keeps_cart&#13;
+Failed asserting that '&lt;!doctype html&gt;\n
+&lt;html lang="fa" dir="rtl"&gt;\n
+&lt;head&gt;\n
+    \n
+    &lt;meta charset="utf-8"&gt;\n
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;\n
+        &lt;title&gt;Khan El SF Test Suite&lt;/title&gt;\n
+        &lt;meta name="robots" content="index, follow"&gt;\n
+            &lt;link rel="canonical" href="http://localhost/cart"&gt;\n
+    \n
+    &lt;meta property="og:title" content="Khan El SF Test Suite"&gt;\n
+                &lt;meta property="og:url" content="http://localhost/cart"&gt;\n
+        &lt;meta property="og:type" content="website"&gt;\n
+    &lt;meta property="og:site_name" content="Khan El SF Test Suite"&gt;\n
+    \n
+    &lt;meta name="twitter:card" content="summary"&gt;\n
+    &lt;meta name="twitter:title" content="Khan El SF Test Suite"&gt;\n
+        \n
+        \n
+    &lt;link rel="stylesheet" href="http://localhost/assets/iconsax/outline/style.css"&gt;\n
+\n
+            &lt;link rel="preload" as="style" href="http://localhost/build/assets/app-CX82jVI-.css" /&gt;&lt;link rel="modulepreload" href="http://localhost/build/assets/app-Da3UwX0B.js" /&gt;&lt;link rel="stylesheet" href="http://localhost/build/assets/app-CX82jVI-.css" data-navigate-track="reload" /&gt;&lt;script type="module" src="http://localhost/build/assets/app-Da3UwX0B.js" data-navigate-track="reload"&gt;&lt;/script&gt;        &lt;style data-site-font&gt;\n
+    @font-face{font-family:"CMS Default Persian";src:url("/fonts/cms-default-persian.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:100 900;}:root{--site-font-family:"CMS Default Persian", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--theme-font-family:var(--site-font-family);}\n
+&lt;/style&gt;\n
+\n
+&lt;style&gt;\n
+    :root {\n
+                                --theme-primary: #2563eb;\n
+                                            --theme-primary-hover: #1d4ed8;\n
+                                            --theme-secondary: #111827;\n
+                                            --theme-accent: #0f766e;\n
+                                            --theme-text: #1f2937;\n
+                                            --theme-link: #2563eb;\n
+                                            --theme-heading: #111827;\n
+                                            --theme-background: #f8fafc;\n
+                                            --theme-button-radius: 10px;\n
+                                            --theme-container-width: 1200px;\n
+                                                                --theme-base-font-size: 16px;\n
+                                            --theme-h1-font-size: 24px;\n
+                                            --theme-h2-font-size: 22px;\n
+                                            --theme-h3-font-size: 20px;\n
+                                            --theme-h4-font-size: 18px;\n
+                                            --theme-button-font-size: 16px;\n
+                                            --theme-base-font-size-mobile: 15px;\n
+                                            --theme-h1-font-size-mobile: 22px;\n
+                                            --theme-h2-font-size-mobile: 20px;\n
+                                            --theme-h3-font-size-mobile: 18px;\n
+                                            --theme-h4-font-size-mobile: 16px;\n
+                                            --theme-button-font-size-mobile: 15px;\n
+                                            --theme-button-radius-mobile: 10px;\n
+                                            --theme-container-width-mobile: 343px;\n
+                        }\n
+&lt;/style&gt;\n
+&lt;/head&gt;\n
+&lt;body&gt;\n
+    \n
+            &lt;header class="site-header" data-site-header&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="header-main"&gt;\n
+            &lt;a class="site-brand" href="http://localhost" aria-label="Khan El SF Test Suite"&gt;\n
+                                    &lt;span class="brand-title"&gt;Khan El SF Test Suite&lt;/span&gt;\n
+                            &lt;/a&gt;\n
+\n
+            &lt;button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="menu-toggle__bar"&gt;&lt;/span&gt;\n
+                &lt;span class="sr-only"&gt;باز کردن منو&lt;/span&gt;\n
+            &lt;/button&gt;\n
+\n
+            &lt;nav class="site-nav" id="site-navigation" aria-label="ناوبری اصلی" data-site-nav&gt;\n
+            &lt;/nav&gt;\n
+\n
+            &lt;div class="header-actions"&gt;\n
+                                    &lt;a class="header-cta" href="/contact"&gt;تماس با ما&lt;/a&gt;\n
+                                &lt;div class="public-account-controls" data-public-account-controls&gt;\n
+            &lt;details class="public-account-menu"&gt;\n
+            &lt;summary class="public-account-menu__trigger"&gt;\n
+                &lt;span class="public-account-menu__icon" aria-hidden="true"&gt;\n
+                    &lt;svg viewBox="0 0 24 24"&gt;\n
+                        &lt;path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8a7 7 0 0 0-14 0" /&gt;\n
+                    &lt;/svg&gt;\n
+                &lt;/span&gt;\n
+                &lt;span&gt;مهندس مهرا میدری&lt;/span&gt;\n
+            &lt;/summary&gt;\n
+            &lt;div class="public-account-menu__dropdown"&gt;\n
+                &lt;a href="http://localhost/account"&gt;حساب کاربری&lt;/a&gt;\n
+                &lt;a href="http://localhost/account/profile"&gt;پروفایل من&lt;/a&gt;\n
+                &lt;a href="http://localhost/account/orders"&gt;سفارش‌های من&lt;/a&gt;\n
+                                &lt;form method="POST" action="http://localhost/logout"&gt;\n
+                    &lt;input type="hidden" name="_token" value="M5HqL1EfXo8JWDI47u9h1cSXM7BhCL3NNos7C33w" autocomplete="off"&gt;                    &lt;button type="submit"&gt;خروج&lt;/button&gt;\n
+                &lt;/form&gt;\n
+            &lt;/div&gt;\n
+        &lt;/details&gt;\n
+    &lt;/div&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/header&gt;\n
+    \n
+    &lt;main&gt;\n
+                &lt;div class="container"&gt;\n
+                    &lt;section class="king-cart" dir="rtl" aria-labelledby="cart-page-title" data-commerce-cart&gt;\n
+        &lt;header class="king-cart__heading"&gt;&lt;div&gt;&lt;h1 id="cart-page-title"&gt;سبد خرید شما&lt;/h1&gt;&lt;p class="commerce-muted"&gt;۰ پکیج و ۱ قلم کالای تکی&lt;/p&gt;&lt;/div&gt;&lt;a href="http://localhost/shop"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/&gt;\n
+&lt;/svg&gt;افزودن محصول&lt;/a&gt;&lt;/header&gt;\n
+                                            &lt;form method="post" action="http://localhost/cart/update" class="king-cart__layout" data-cart-update&gt;\n
+                &lt;input type="hidden" name="_token" value="M5HqL1EfXo8JWDI47u9h1cSXM7BhCL3NNos7C33w" autocomplete="off"&gt;                &lt;input type="hidden" name="_method" value="PATCH"&gt;                &lt;div class="king-cart__items"&gt;\n
+                                                                    &lt;article class="king-cart__card" aria-labelledby="cart-title-1" data-cart-item&gt;\n
+                            &lt;header class="king-cart__card-heading"&gt;\n
+                                &lt;a class="commerce-item-icon" href="http://localhost/shop/omnis-perferendis-a-961" tabindex="-1" aria-hidden="true"&gt;\n
+                                    &lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/&gt;\n
+&lt;/svg&gt;                                &lt;/a&gt;\n
+                                &lt;div&gt;&lt;span class="commerce-badge"&gt;کالای تکی&lt;/span&gt;&lt;h2 id="cart-title-1"&gt;&lt;a href="http://localhost/shop/omnis-perferendis-a-961"&gt;Validation Product&lt;/a&gt;&lt;/h2&gt;&lt;small class="commerce-muted"&gt;&lt;bdi&gt;SKU-798&lt;/bdi&gt;&lt;/small&gt;&lt;/div&gt;\n
+                                &lt;button class="king-cart__remove" type="submit" form="remove-1" aria-label="حذف Validation Product"&gt;&lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/&gt;\n
+&lt;/svg&gt;&lt;/button&gt;\n
+                            &lt;/header&gt;\n
+                            &lt;div class="king-cart__card-purchase"&gt;\n
+                                &lt;div&gt;&lt;label class="commerce-sr-only" for="quantity-1"&gt;تعداد Validation Product&lt;/label&gt;\n
+                                    &lt;div class="commerce-stepper" data-quantity-stepper&gt;\n
+                                        &lt;button type="button" data-quantity-change="-1" aria-label="کاهش مقدار Validation Product"&gt;−&lt;/button&gt;\n
+                                        &lt;input id="quantity-1" name="quantities[1]" type="number"  min="1" max="99"  value="1" inputmode="numeric" required&gt;\n
+                                        &lt;span&gt;عدد&lt;/span&gt;\n
+                                        &lt;button type="button" data-quantity-change="1" aria-label="افزایش مقدار Validation Product"&gt;+&lt;/button&gt;\n
+                                    &lt;/div&gt;\n
+                                    &lt;small class="commerce-muted"&gt;هر عدد ۴۰ تومان&lt;/small&gt;                                &lt;/div&gt;\n
+                                &lt;div class="king-cart__item-total"&gt;&lt;span class="commerce-muted"&gt;جمع کالا&lt;/span&gt;&lt;strong data-cart-line-total&gt;۴۰ &lt;small&gt;تومان&lt;/small&gt;&lt;/strong&gt;&lt;/div&gt;\n
+                            &lt;/div&gt;\n
+                                                                                                            &lt;/article&gt;\n
+                                        &lt;div class="king-cart__update"&gt;&lt;p class="commerce-muted" data-cart-update-status role="status"&gt;برای اعمال تغییر مقدار، سبد خرید را به‌روزرسانی کنید.&lt;/p&gt;&lt;button class="commerce-recalculate" type="submit"&gt;به‌روزرسانی سبد &lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/&gt;\n
+&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;\n
+                &lt;/div&gt;\n
+                &lt;aside class="king-cart__summary" aria-labelledby="cart-summary-title"&gt;\n
+                    &lt;h2 id="cart-summary-title"&gt;خلاصه سبد خرید&lt;/h2&gt;\n
+                    &lt;dl&gt;&lt;div&gt;&lt;dt&gt;پکیج‌ها&lt;/dt&gt;&lt;dd&gt;۰&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;اقلام تکی&lt;/dt&gt;&lt;dd&gt;۱&lt;/dd&gt;&lt;/div&gt;&lt;div class="king-cart__subtotal"&gt;&lt;dt&gt;جمع سبد خرید&lt;/dt&gt;&lt;dd data-cart-summary-total&gt;۴۰ تومان&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;\n
+                    &lt;p class="commerce-muted"&gt;قیمت و موجودی کالاها هنگام ثبت سفارش دوباره بررسی می‌شوند.&lt;/p&gt;\n
+                    &lt;div class="king-cart__checkout" data-commerce-dock&gt;\n
+                        &lt;div&gt;&lt;span class="commerce-muted"&gt;مبلغ نهایی سبد خرید&lt;/span&gt;&lt;strong data-cart-grand-total&gt;۴۰ &lt;small&gt;تومان&lt;/small&gt;&lt;/strong&gt;&lt;/div&gt;\n
+                        &lt;a class="commerce-primary" href="http://localhost/checkout" data-cart-checkout&gt;ادامه و تکمیل خرید &lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/&gt;\n
+&lt;/svg&gt;&lt;/a&gt;                        &lt;button class="commerce-primary" type="submit" data-cart-update-checkout hidden&gt;به‌روزرسانی سبد &lt;svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"&gt;\n
+  &lt;path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/&gt;\n
+&lt;/svg&gt;&lt;/button&gt;\n
+                    &lt;/div&gt;\n
+                &lt;/aside&gt;\n
+            &lt;/form&gt;\n
+                            &lt;form id="remove-1" method="post" action="http://localhost/cart/remove"&gt;&lt;input type="hidden" name="_token" value="M5HqL1EfXo8JWDI47u9h1cSXM7BhCL3NNos7C33w" autocomplete="off"&gt; &lt;input type="hidden" name="_method" value="DELETE"&gt;&lt;input type="hidden" name="product_id" value="1"&gt;&lt;/form&gt;\n
+                        &lt;/section&gt;\n
+        &lt;/div&gt;\n
+            &lt;/main&gt;\n
+\n
+            &lt;footer class="site-footer"&gt;\n
+    &lt;div class="container"&gt;\n
+        &lt;div class="footer-grid"&gt;\n
+            &lt;section&gt;\n
+                &lt;h2&gt;Khan El SF Test Suite&lt;/h2&gt;\n
+\n
+                \n
+                            &lt;/section&gt;\n
+\n
+            \n
+                    &lt;/div&gt;\n
+\n
+        &lt;div class="footer-bottom"&gt;\n
+            &amp;copy; 2026 Khan El SF Test Suite\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/footer&gt;\n
+    \n
+        &lt;script&gt;\n
+    (() =&gt; {\n
+        if (window.__formActionModalInitialized) {\n
+            return\n
+        }\n
+\n
+        window.__formActionModalInitialized = true\n
+\n
+        let overlay = null\n
+        let controller = null\n
+        let returnFocus = null\n
+\n
+        const close = () =&gt; {\n
+            controller?.abort()\n
+            controller = null\n
+            overlay?.remove()\n
+            overlay = null\n
+            document.body.classList.remove('form-action-modal-open')\n
+            returnFocus?.focus()\n
+            returnFocus = null\n
+        }\n
+\n
+        const open = async (form) =&gt; {\n
+            close()\n
+            returnFocus = form.querySelector('button[type="submit"]')\n
+            controller = new AbortController()\n
+            overlay = document.createElement('div')\n
+            overlay.className = 'form-action-modal'\n
+            overlay.setAttribute('role', 'dialog')\n
+            overlay.setAttribute('aria-modal', 'true')\n
+            overlay.setAttribute('aria-labelledby', 'form-action-modal-title')\n
+            overlay.innerHTML = '&lt;div class="form-action-modal__panel" aria-busy="true"&gt;&lt;p class="form-action-modal__loading"&gt;در حال بارگذاری فرم…&lt;/p&gt;&lt;/div&gt;'\n
+            document.body.appendChild(overlay)\n
+            document.body.classList.add('form-action-modal-open')\n
+\n
+            try {\n
+                const response = await fetch(form.dataset.formActionModalUrl, {\n
+                    method: 'POST',\n
+                    body: new FormData(form),\n
+                    headers: { 'Accept': 'text/html' },\n
+                    signal: controller.signal,\n
+                })\n
+\n
+                if (! response.ok) {\n
+                    throw new Error('Unable to load form')\n
+                }\n
+\n
+                const panel = overlay?.querySelector('.form-action-modal__panel')\n
+\n
+                if (! panel) {\n
+                    return\n
+                }\n
+\n
+                panel.innerHTML = await response.text()\n
+                panel.setAttribute('aria-busy', 'false')\n
+                document.dispatchEvent(new CustomEvent('forms:rendered'))\n
+                panel.querySelector('input:not([type="hidden"]), textarea, button')?.focus()\n
+            } catch (error) {\n
+                if (error.name !== 'AbortError') {\n
+                    form.submit()\n
+                }\n
+            }\n
+        }\n
+\n
+        document.addEventListener('submit', (event) =&gt; {\n
+            const form = event.target.closest('form[data-form-action-modal-url]')\n
+\n
+            if (form) {\n
+                event.preventDefault()\n
+                open(form)\n
+            }\n
+        })\n
+\n
+        document.addEventListener('click', (event) =&gt; {\n
+            if (overlay &amp;&amp; (event.target === overlay || event.target.closest('[data-form-action-modal-close]'))) {\n
+                close()\n
+            }\n
+        })\n
+\n
+        document.addEventListener('keydown', (event) =&gt; {\n
+            if (event.key === 'Escape' &amp;&amp; overlay) {\n
+                close()\n
+            }\n
+        })\n
+    })()\n
+&lt;/script&gt;\n
+&lt;/body&gt;\n
+&lt;/html&gt;\n
+' [UTF-8](length: 16282) contains "40 تومان" [UTF-8](length: 13).
+&#13;
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+D:\khanelsf\khanelsf\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:620
+D:\khanelsf\khanelsf\tests\Feature\ShopTest.php:293
+D:\khanelsf\khanelsf\vendor\phpunit\phpunit\phpunit:104</failure>
+    </testcase>
+    <testcase name="test_order_status_helpers_work" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="296" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="8" time="0.101211"/>
+    <testcase name="test_payment_gateway_placeholder_is_bound" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="328" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="3" time="0.096683"/>
+    <testcase name="test_thank_you_page_loads_with_order_details" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="337" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="6" time="0.166130"/>
+    <testcase name="test_order_emails_do_not_break_checkout" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="371" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="2" time="0.125477"/>
+    <testcase name="test_product_preview_is_auth_protected_and_noindexed" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="401" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="4" time="0.126465"/>
+    <testcase name="test_shop_can_be_disabled" file="D:\khanelsf\khanelsf\tests\Feature\ShopTest.php" line="417" class="Tests\Feature\ShopTest" classname="Tests.Feature.ShopTest" assertions="1" time="0.102144"/>
+  </testsuite>
+</testsuites>

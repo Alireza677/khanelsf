@@ -26,7 +26,11 @@ final class ShopFilterParser
             'on_sale' => $this->boolean($query['on_sale'] ?? false),
             'include_children' => $this->boolean($query['include_children'] ?? true),
             'sort' => $this->text($query['sort'] ?? 'default', 20),
+            'product_type' => $this->text($query['product_type'] ?? '', 16),
+            'area' => $this->text($query['area'] ?? '', 32),
+            'area_unit' => $this->text($query['area_unit'] ?? '', 64),
         ];
+        abort_unless(in_array($data['product_type'], ['', 'simple', 'package'], true), 404);
         abort_unless(in_array($data['stock'], ['', 'in_stock', 'out_of_stock'], true) && isset(ShopFilters::SORTS[$data['sort']]), 404);
         $attributes = $query['attributes'] ?? [];
         abort_unless(is_array($attributes) && count($attributes) <= 20, 404);

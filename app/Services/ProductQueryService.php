@@ -19,6 +19,9 @@ final class ProductQueryService
             ->where(fn (Builder $q) => $q->where('products.product_type', 'package')
                 ->orWhereRaw($pricing->validPriceConditionSql()));
         // A stored package price has no meaning in fixed-price filters or sorting.
+        if (($data['product_type'] ?? '') !== '') {
+            $query->where('products.product_type', $data['product_type']);
+        }
         if ($data['min_price'] !== null || $data['max_price'] !== null || $data['on_sale']
             || in_array($data['sort'], ['price_asc', 'price_desc'], true)) {
             $query->where('products.product_type', 'simple');
