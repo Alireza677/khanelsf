@@ -5,6 +5,21 @@ const initCompositeCommerce = () => {
         const panel = shop.querySelector('.cc-filters');
         const opener = shop.querySelector('[data-cc-open]');
         const mobile = matchMedia('(max-width: 767px)');
+        const headers = [...document.querySelectorAll('body > header, [data-site-header], .site-header')].filter((header) => !shop.contains(header));
+        const measureHeader = () => {
+            const offset = mobile.matches ? 0 : Math.max(0, ...headers.map((header) => {
+                const style = getComputedStyle(header);
+                return ['sticky', 'fixed'].includes(style.position)
+                    ? header.getBoundingClientRect().height + Math.max(0, parseFloat(style.top) || 0)
+                    : 0;
+            }));
+            shop.style.setProperty('--cc-header-offset', `${Math.ceil(offset)}px`);
+        };
+        const headerObserver = new ResizeObserver(measureHeader);
+        headers.forEach((header) => headerObserver.observe(header));
+        window.addEventListener('resize', measureHeader, { passive: true });
+        mobile.addEventListener('change', measureHeader);
+        measureHeader();
         const close = () => {
             const wasOpen = panel.classList.contains('is-open');
             panel.classList.remove('is-open');

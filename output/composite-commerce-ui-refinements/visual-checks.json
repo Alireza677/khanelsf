@@ -1,0 +1,257 @@
+{
+    "all": {
+        "1440": {
+            "overflow": false,
+            "containerWidth": 1440,
+            "shopWidth": 1408,
+            "pathHeights": [
+                84.296875,
+                84.296875
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 60,
+            "categoryFit": "contain",
+            "estimatorHeight": 183.75,
+            "unitWidth": 343.65625,
+            "unitWrap": "nowrap",
+            "filterPosition": "sticky",
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "categoryImagesContained": true,
+            "sticky": {
+                "top": 105,
+                "expectedTop": 105,
+                "bottom": 984,
+                "viewport": 1000,
+                "canScroll": true,
+                "scrolled": true
+            },
+            "stickyHeaderClearance": 16,
+            "wide1920": {
+                "width": 1440,
+                "overflow": false
+            }
+        },
+        "390": {
+            "overflow": false,
+            "containerWidth": 390,
+            "shopWidth": 358,
+            "pathHeights": [
+                83.59375,
+                83.59375
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 52,
+            "categoryFit": "contain",
+            "estimatorHeight": 212.984375,
+            "unitWidth": 209.65625,
+            "unitWrap": "nowrap",
+            "filterPosition": "fixed",
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "categoryImagesContained": true
+        }
+    },
+    "simple": {
+        "1440": {
+            "overflow": false,
+            "containerWidth": 1440,
+            "shopWidth": 1408,
+            "pathHeights": [
+                84.296875,
+                84.296875
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 60,
+            "categoryFit": "contain",
+            "unitWrap": null,
+            "filterPosition": "sticky",
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "categoryImagesContained": true,
+            "sticky": {
+                "top": 105,
+                "expectedTop": 105,
+                "bottom": 984,
+                "viewport": 1000,
+                "canScroll": true,
+                "scrolled": true
+            }
+        },
+        "390": {
+            "overflow": false,
+            "containerWidth": 390,
+            "shopWidth": 358,
+            "pathHeights": [
+                83.59375,
+                83.59375
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 52,
+            "categoryFit": "contain",
+            "unitWrap": null,
+            "filterPosition": "fixed",
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "categoryImagesContained": true
+        }
+    },
+    "package": {
+        "1440": {
+            "overflow": false,
+            "containerWidth": 1440,
+            "shopWidth": 1408,
+            "pathHeights": [
+                84.296875,
+                84.296875
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 60,
+            "categoryFit": null,
+            "estimatorHeight": 183.75,
+            "unitWidth": 343.65625,
+            "unitWrap": "nowrap",
+            "filterPosition": "sticky",
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "categoryImagesContained": true,
+            "sticky": {
+                "top": 105,
+                "expectedTop": 105,
+                "bottom": 688.6875,
+                "viewport": 1000,
+                "canScroll": false,
+                "scrolled": false
+            }
+        },
+        "390": {
+            "overflow": false,
+            "containerWidth": 390,
+            "shopWidth": 358,
+            "pathHeights": [
+                83.59375,
+                83.59375
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 52,
+            "categoryFit": null,
+            "estimatorHeight": 212.984375,
+            "unitWidth": 209.65625,
+            "unitWrap": "nowrap",
+            "filterPosition": "fixed",
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "categoryImagesContained": true
+        }
+    },
+    "estimate": {
+        "1440": {
+            "overflow": false,
+            "containerWidth": 1440,
+            "shopWidth": 1408,
+            "pathHeights": [
+                84.296875,
+                84.296875
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 60,
+            "categoryFit": null,
+            "estimatorHeight": 183.75,
+            "unitWidth": 343.65625,
+            "unitWrap": "nowrap",
+            "filterPosition": "sticky",
+            "bottomHeight": 0,
+            "bodyPadding": 0,
+            "categoryImagesContained": true,
+            "sticky": {
+                "top": 105,
+                "expectedTop": 105,
+                "bottom": 688.6875,
+                "viewport": 1000,
+                "canScroll": false,
+                "scrolled": false
+            }
+        },
+        "390": {
+            "overflow": false,
+            "containerWidth": 390,
+            "shopWidth": 358,
+            "pathHeights": [
+                83.59375,
+                83.59375
+            ],
+            "pathBadges": 0,
+            "pathTitles": [
+                "خرید پکیجی مصالح",
+                "خرید تکی مصالح"
+            ],
+            "categoryImageHeight": 52,
+            "categoryFit": null,
+            "estimatorHeight": 212.984375,
+            "unitWidth": 209.65625,
+            "unitWrap": "nowrap",
+            "filterPosition": "fixed",
+            "bottomHeight": 67.375,
+            "bodyPadding": 84,
+            "categoryImagesContained": true,
+            "narrow320": {
+                "overflow": false,
+                "unitWidth": 160.09375,
+                "textWidth": 102.45588684082031
+            }
+        }
+    },
+    "classic": {
+        "1440": {
+            "overflow": false,
+            "containerWidth": 1200,
+            "pathHeights": [],
+            "pathBadges": 0,
+            "pathTitles": [],
+            "categoryFit": null,
+            "unitWrap": null,
+            "filterPosition": null,
+            "bodyPadding": 0
+        },
+        "390": {
+            "overflow": false,
+            "containerWidth": 390,
+            "pathHeights": [],
+            "pathBadges": 0,
+            "pathTitles": [],
+            "categoryFit": null,
+            "unitWrap": null,
+            "filterPosition": null,
+            "bodyPadding": 0
+        }
+    },
+    "catalog_and_templates_unchanged": true
+}

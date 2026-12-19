@@ -15,9 +15,9 @@
             <button type="submit">جستجو</button>
         </form>
         <div class="cc-paths">
-            @foreach (['package' => ['خرید پکیجی', 'ورود مقدار پروژه، محاسبه اقلام و برآورد هزینه', 'heroicon-o-shopping-bag'], 'simple' => ['خرید تکی', 'انتخاب مستقیم محصول بر اساس واحد فروش', 'heroicon-o-cube']] as $type => [$title, $copy, $icon])
+            @foreach (['package' => ['خرید پکیجی مصالح', 'محاسبه و خرید مصالح بر اساس متراژ پروژه', 'heroicon-o-shopping-bag'], 'simple' => ['خرید تکی مصالح', 'انتخاب و خرید جداگانه مصالح مورد نیاز', 'heroicon-o-cube']] as $type => [$title, $copy, $icon])
                 <a href="{{ $url(['product_type' => $type, 'category' => '', 'min_price' => null, 'max_price' => null, 'sort' => 'default', 'on_sale' => false]) }}" @class(['cc-path', 'is-selected' => $mode === $type]) @if ($mode === $type) aria-current="true" @endif>
-                    <x-dynamic-component :component="$icon" aria-hidden="true" /><small>{{ $type === 'package' ? 'برآورد پروژه' : 'خرید مستقیم' }}</small><strong>{{ $title }}</strong><span>{{ $copy }}</span>
+                    <x-dynamic-component :component="$icon" aria-hidden="true" /><strong>{{ $title }}</strong><span>{{ $copy }}</span>
                 </a>
             @endforeach
         </div>
@@ -28,11 +28,11 @@
             <button class="cc-filter-toggle" type="button" data-cc-open aria-expanded="false" aria-controls="cc-filters"><x-heroicon-o-adjustments-horizontal aria-hidden="true" /> فیلتر</button>
         </div>
         <nav class="cc-categories" aria-label="دسته‌بندی محصولات">
-            <a href="{{ $url(['category' => '']) }}" @if ($state->data['category'] === '') aria-current="page" @endif>همه دسته‌ها</a>
+            <a href="{{ $url(['category' => '']) }}" @if ($state->data['category'] === '') aria-current="page" @endif><span class="cc-category-image"><x-heroicon-o-squares-2x2 aria-hidden="true" /></span><span>همه دسته‌ها</span></a>
             @foreach ($categories as $category)
                 <a href="{{ $url(['category' => $category->slug]) }}" @if ($state->data['category'] === $category->slug) aria-current="page" @endif>
-                    @if ($category->seo_image)<img src="{{ $category->seo_image }}" alt="" loading="lazy">@endif
-                    {{ $category->name }}
+                    <span class="cc-category-image">@if ($category->seo_image)<img src="{{ $category->seo_image }}" alt="" loading="lazy">@else<x-heroicon-o-cube aria-hidden="true" />@endif</span>
+                    <span>{{ $category->name }}</span>
                 </a>
             @endforeach
         </nav>
@@ -56,7 +56,7 @@
         <div class="cc-results">
             @if ($mode !== 'simple')
                 <section class="cc-estimator" aria-labelledby="cc-estimator-title">
-                    <div><span class="cc-kicker">برآورد سریع</span><h2 id="cc-estimator-title">هزینه پکیج بر اساس مقدار پروژه</h2><p>مقدار و واحد مبنا را وارد کنید؛ برآورد پکیج‌های سازگار نمایش داده می‌شود.</p></div>
+                    <div><h2 id="cc-estimator-title">برآورد سریع هزینه مصالح</h2><p>متراژ و واحد پروژه را وارد کنید؛ هزینه پکیج‌های هم‌واحد را ببینید.</p></div>
                     <form action="{{ $action }}" method="get">
                         @foreach ($hidden(['area', 'area_unit']) as $input)<input type="hidden" name="{{ $input['name'] }}" value="{{ $input['value'] }}">@endforeach
                         <label for="cc-area">متراژ / مقدار پروژه</label>
