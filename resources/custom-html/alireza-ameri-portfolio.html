@@ -1,0 +1,3559 @@
+<!-- 
+  Alireza Ameri (علیرضا عامری) - Personal Portfolio & Digital Solutions Architecture
+  Target Environment: King CMS Custom HTML/Code Block
+  Architecture: Self-contained HTML5 + Scoped CSS3 + Vanilla JS (Zero external dependencies)
+  Root Container: #aa-portfolio-root
+-->
+<div id="aa-portfolio-root" dir="rtl" lang="fa">
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SCOPED RESET (Strictly confined to #aa-portfolio-root)
+       ========================================================================== */
+    #aa-portfolio-root {
+      --aa-bg-canvas: #F7F8FA;
+      --aa-bg-surface: #FFFFFF;
+      --aa-bg-subtle: #F1F4F8;
+      --aa-bg-dark: #0B1324;
+      --aa-bg-dark-elevated: #131E36;
+      --aa-ink-primary: #0F172A;
+      --aa-ink-secondary: #475569;
+      --aa-ink-muted: #64748B;
+      --aa-ink-inverse: #F8FAFC;
+      --aa-ink-inverse-muted: #94A3B8;
+      --aa-border-hairline: #E2E8F0;
+      --aa-border-strong: #CBD5E1;
+      --aa-border-dark: #1E293B;
+      --aa-accent-navy: #164072;
+      --aa-accent-navy-hover: #0F2E54;
+      --aa-accent-navy-soft: rgba(22, 64, 114, 0.08);
+      --aa-accent-amber: #D97706;
+      --aa-accent-amber-bright: #F59E0B;
+      --aa-accent-amber-soft: rgba(217, 119, 6, 0.1);
+      --aa-accent-emerald: #059669;
+      --aa-accent-emerald-soft: rgba(5, 150, 105, 0.1);
+      --aa-font-sans: var(--site-font-family, 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif);
+      --aa-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --aa-radius-sm: 6px;
+      --aa-radius-md: 12px;
+      --aa-radius-lg: 18px;
+      --aa-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --aa-shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --aa-shadow-lg: 0 20px 45px -15px rgba(11, 19, 36, 0.18);
+      --aa-container-max: 1240px;
+      --aa-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      position: relative;
+      display: block;
+      width: 100%;
+      background-color: var(--aa-bg-canvas);
+      color: var(--aa-ink-primary);
+      font-family: var(--aa-font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      text-align: right;
+      direction: rtl;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #aa-portfolio-root *,
+    #aa-portfolio-root *::before,
+    #aa-portfolio-root *::after {
+      box-sizing: border-box;
+    }
+
+    #aa-portfolio-root h1,
+    #aa-portfolio-root h2,
+    #aa-portfolio-root h3,
+    #aa-portfolio-root h4,
+    #aa-portfolio-root p,
+    #aa-portfolio-root ul,
+    #aa-portfolio-root ol,
+    #aa-portfolio-root figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    #aa-portfolio-root ul,
+    #aa-portfolio-root ol {
+      list-style: none;
+    }
+
+    #aa-portfolio-root a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #aa-portfolio-root p,
+    #aa-portfolio-root li,
+    #aa-portfolio-root label {
+      font-size: inherit;
+    }
+
+    #aa-portfolio-root button,
+    #aa-portfolio-root input,
+    #aa-portfolio-root select,
+    #aa-portfolio-root textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      display: revert;
+      margin: 0;
+      line-height: normal;
+      direction: inherit;
+      text-align: start;
+    }
+
+    #aa-portfolio-root button {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    #aa-portfolio-root :focus-visible {
+      outline: 2px solid var(--aa-accent-amber);
+      outline-offset: 2px;
+    }
+
+    #aa-portfolio-root .aa-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--aa-font-mono);
+    }
+
+    #aa-portfolio-root .aa-mono {
+      font-family: var(--aa-font-mono);
+    }
+
+    #aa-portfolio-root .aa-container {
+      width: 100%;
+      max-width: var(--aa-container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 36px);
+    }
+
+    /* Architectural Blueprint Grid Background Pattern */
+    #aa-portfolio-root .aa-blueprint-bg {
+      background-image:
+        linear-gradient(to left, rgba(22, 64, 114, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 64, 114, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* ==========================================================================
+       2. EDITORIAL TYPOGRAPHY & SECTION HEADERS
+       ========================================================================== */
+    #aa-portfolio-root .aa-section {
+      padding-block: clamp(56px, 8vw, 104px);
+      border-bottom: 1px solid var(--aa-border-hairline);
+      position: relative;
+    }
+
+    #aa-portfolio-root .aa-section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--aa-accent-navy);
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: var(--aa-shadow-sm);
+    }
+
+    #aa-portfolio-root .aa-section-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--aa-accent-amber);
+      flex-shrink: 0;
+    }
+
+    #aa-portfolio-root .aa-section-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: clamp(32px, 5vw, 52px);
+    }
+
+    @media (min-width: 900px) {
+      #aa-portfolio-root .aa-section-header-split {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: end;
+        gap: 40px;
+      }
+    }
+
+    #aa-portfolio-root .aa-section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem) !important;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-section-lead {
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+      color: var(--aa-ink-secondary);
+      line-height: 1.85;
+    }
+
+    /* Buttons */
+    #aa-portfolio-root .aa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: var(--aa-radius-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border: 1px solid transparent;
+      transition: all var(--aa-transition);
+      min-height: 46px;
+    }
+
+    #aa-portfolio-root .aa-btn-primary {
+      background-color: var(--aa-accent-navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(22, 64, 114, 0.24);
+    }
+
+    #aa-portfolio-root .aa-btn-primary:hover {
+      background-color: var(--aa-accent-navy-hover);
+      transform: translateY(-1px);
+    }
+
+    #aa-portfolio-root .aa-btn-secondary {
+      background-color: var(--aa-bg-surface);
+      color: var(--aa-ink-primary);
+      border-color: var(--aa-border-strong);
+    }
+
+    #aa-portfolio-root .aa-btn-secondary:hover {
+      border-color: var(--aa-accent-navy);
+      color: var(--aa-accent-navy);
+      background-color: var(--aa-bg-subtle);
+    }
+
+    #aa-portfolio-root .aa-btn-amber {
+      background-color: var(--aa-accent-amber);
+      color: #FFFFFF;
+    }
+
+    #aa-portfolio-root .aa-btn-amber:hover {
+      background-color: #B45309;
+    }
+
+    /* ==========================================================================
+       3. INTERNAL STICKY SUB-NAVIGATION (CMS-Safe)
+       ========================================================================== */
+    #aa-portfolio-root .aa-subnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--aa-border-hairline);
+    }
+
+    #aa-portfolio-root .aa-subnav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    #aa-portfolio-root .aa-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    #aa-portfolio-root .aa-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--aa-radius-sm);
+      background: var(--aa-bg-dark);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--aa-font-mono);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+    }
+
+    #aa-portfolio-root .aa-brand-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--aa-accent-amber-bright);
+    }
+
+    #aa-portfolio-root .aa-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    #aa-portfolio-root .aa-brand-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-brand-role {
+      font-size: 0.72rem;
+      color: var(--aa-ink-muted);
+      font-family: var(--aa-font-mono);
+    }
+
+    #aa-portfolio-root .aa-nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 1024px) {
+      #aa-portfolio-root .aa-nav-links {
+        display: flex;
+      }
+    }
+
+    #aa-portfolio-root .aa-nav-link {
+      padding: 8px 12px;
+      border-radius: var(--aa-radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--aa-ink-secondary);
+      transition: all var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-nav-link:hover,
+    #aa-portfolio-root .aa-nav-link.is-active {
+      color: var(--aa-accent-navy);
+      background: var(--aa-accent-navy-soft);
+    }
+
+    #aa-portfolio-root .aa-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--aa-radius-sm);
+      border: 1px solid var(--aa-border-strong);
+      background: var(--aa-bg-surface);
+      color: var(--aa-ink-primary);
+    }
+
+    @media (min-width: 1024px) {
+      #aa-portfolio-root .aa-mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    #aa-portfolio-root .aa-mobile-drawer {
+      display: none;
+      padding: 16px;
+      background: var(--aa-bg-surface);
+      border-top: 1px solid var(--aa-border-hairline);
+    }
+
+    #aa-portfolio-root .aa-mobile-drawer.is-open {
+      display: block;
+    }
+
+    #aa-portfolio-root .aa-mobile-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-mobile-drawer-grid a {
+      padding: 10px 12px;
+      border-radius: var(--aa-radius-sm);
+      background: var(--aa-bg-subtle);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--aa-ink-primary);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & INTERACTIVE SYSTEM ARCHITECTURE CENTERPIECE
+       ========================================================================== */
+    #aa-portfolio-root .aa-hero {
+      padding-block: clamp(44px, 6vw, 84px);
+      border-bottom: 1px solid var(--aa-border-hairline);
+    }
+
+    #aa-portfolio-root .aa-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 1040px) {
+      #aa-portfolio-root .aa-hero-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 48px;
+      }
+    }
+
+    #aa-portfolio-root .aa-hero-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--aa-ink-secondary);
+      margin-bottom: 22px;
+      box-shadow: var(--aa-shadow-sm);
+    }
+
+    #aa-portfolio-root .aa-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--aa-accent-emerald);
+      box-shadow: 0 0 0 3px var(--aa-accent-emerald-soft);
+    }
+
+    #aa-portfolio-root .aa-hero-title {
+      font-size: clamp(1.9rem, 3.8vw, 3.05rem) !important;
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--aa-ink-primary);
+      margin-bottom: 20px;
+    }
+
+    #aa-portfolio-root .aa-hero-title-highlight {
+      color: var(--aa-accent-navy);
+      position: relative;
+      display: inline-block;
+    }
+
+    #aa-portfolio-root .aa-hero-title-highlight::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      left: 0;
+      bottom: 4px;
+      height: 8px;
+      background: rgba(217, 119, 6, 0.22);
+      z-index: -1;
+      border-radius: 2px;
+    }
+
+    #aa-portfolio-root .aa-hero-subtitle {
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      color: var(--aa-ink-secondary);
+      line-height: 1.85;
+      margin-bottom: 28px;
+      max-width: 62ch;
+    }
+
+    #aa-portfolio-root .aa-hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    #aa-portfolio-root .aa-hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--aa-border-strong);
+    }
+
+    #aa-portfolio-root .aa-pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #aa-portfolio-root .aa-pillar-code {
+      font-family: var(--aa-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--aa-accent-amber);
+    }
+
+    #aa-portfolio-root .aa-pillar-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--aa-ink-primary);
+    }
+
+    /* Interactive System Blueprint Explorer Card */
+    #aa-portfolio-root .aa-blueprint-console {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-strong);
+      border-radius: var(--aa-radius-lg);
+      box-shadow: var(--aa-shadow-md);
+      overflow: hidden;
+    }
+
+    #aa-portfolio-root .aa-console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--aa-bg-dark);
+      color: var(--aa-ink-inverse);
+      font-size: 0.8rem;
+    }
+
+    #aa-portfolio-root .aa-console-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #aa-portfolio-root .aa-console-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    #aa-portfolio-root .aa-console-dots span:first-child { background: #EF4444; }
+    #aa-portfolio-root .aa-console-dots span:nth-child(2) { background: #F59E0B; }
+    #aa-portfolio-root .aa-console-dots span:nth-child(3) { background: #10B981; }
+
+    #aa-portfolio-root .aa-console-body {
+      padding: clamp(16px, 3vw, 24px);
+    }
+
+    #aa-portfolio-root .aa-scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 560px) {
+      #aa-portfolio-root .aa-scenario-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-scenario-tab {
+      padding: 10px 10px;
+      border-radius: var(--aa-radius-sm);
+      border: 1px solid var(--aa-border-hairline);
+      background: var(--aa-bg-subtle);
+      color: var(--aa-ink-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.45;
+      transition: all var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-scenario-tab:hover {
+      border-color: var(--aa-accent-navy);
+      color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-scenario-tab[aria-selected="true"] {
+      background: var(--aa-accent-navy);
+      color: #FFFFFF;
+      border-color: var(--aa-accent-navy);
+      box-shadow: 0 4px 12px rgba(22, 64, 114, 0.2);
+    }
+
+    /* Visual Architecture Diagram inside Hero Console */
+    #aa-portfolio-root .aa-arch-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      background: var(--aa-bg-canvas);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-md);
+      padding: 16px;
+      position: relative;
+    }
+
+    #aa-portfolio-root .aa-arch-node {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-right: 4px solid var(--aa-accent-navy);
+      border-radius: var(--aa-radius-sm);
+      padding: 12px 14px;
+      transition: transform var(--aa-transition), border-color var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-arch-node.is-core {
+      border-right-color: var(--aa-accent-amber);
+      background: linear-gradient(to left, rgba(217, 119, 6, 0.04), #FFFFFF 45%);
+    }
+
+    #aa-portfolio-root .aa-arch-node.is-outcome {
+      border-right-color: var(--aa-accent-emerald);
+    }
+
+    #aa-portfolio-root .aa-arch-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    #aa-portfolio-root .aa-arch-node-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--aa-ink-muted);
+    }
+
+    #aa-portfolio-root .aa-arch-node-code {
+      font-family: var(--aa-font-mono);
+      font-size: 0.7rem;
+      color: var(--aa-accent-navy);
+      background: var(--aa-accent-navy-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    #aa-portfolio-root .aa-arch-node-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--aa-ink-primary);
+      margin-bottom: 4px;
+    }
+
+    #aa-portfolio-root .aa-arch-node-desc {
+      font-size: 0.82rem;
+      color: var(--aa-ink-secondary);
+      line-height: 1.6;
+    }
+
+    #aa-portfolio-root .aa-arch-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--aa-font-mono);
+      font-size: 0.7rem;
+      color: var(--aa-ink-muted);
+      padding-block: 2px;
+    }
+
+    #aa-portfolio-root .aa-arch-connector::before,
+    #aa-portfolio-root .aa-arch-connector::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--aa-border-strong);
+    }
+
+    /* ==========================================================================
+       5. PHILOSOPHY & POSITIONING (Asymmetric Editorial Manifesto)
+       ========================================================================== */
+    #aa-portfolio-root .aa-manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 920px) {
+      #aa-portfolio-root .aa-manifesto-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 56px;
+        align-items: start;
+      }
+    }
+
+    #aa-portfolio-root .aa-pullquote-box {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-right: 4px solid var(--aa-accent-navy);
+      border-radius: var(--aa-radius-md);
+      padding: clamp(22px, 3vw, 32px);
+      box-shadow: var(--aa-shadow-sm);
+    }
+
+    #aa-portfolio-root .aa-pullquote-text {
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--aa-ink-primary);
+      margin: 1em 40px 18px;
+    }
+
+    #aa-portfolio-root .aa-pullquote-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--aa-border-hairline);
+      font-size: 0.82rem;
+      color: var(--aa-ink-muted);
+    }
+
+    #aa-portfolio-root .aa-narrative-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: var(--aa-ink-secondary);
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    #aa-portfolio-root .aa-principles-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      #aa-portfolio-root .aa-principles-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-principle-card {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-sm);
+      padding: 16px;
+    }
+
+    #aa-portfolio-root .aa-principle-num {
+      font-family: var(--aa-font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--aa-accent-amber);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    #aa-portfolio-root .aa-principle-title {
+      font-weight: 800;
+      font-size: 0.92rem !important;
+      color: var(--aa-ink-primary);
+      margin-bottom: 4px;
+    }
+
+    #aa-portfolio-root .aa-principle-desc {
+      font-size: 0.82rem;
+      color: var(--aa-ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       6. BUSINESS PROBLEMS & DIGITAL SOLUTIONS (Interactive Diagnostic Ledger)
+       ========================================================================== */
+    #aa-portfolio-root .aa-ledger-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-strong);
+      border-radius: var(--aa-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--aa-shadow-md);
+    }
+
+    @media (min-width: 960px) {
+      #aa-portfolio-root .aa-ledger-wrapper {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    #aa-portfolio-root .aa-ledger-list {
+      border-bottom: 1px solid var(--aa-border-hairline);
+      max-height: 560px;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 960px) {
+      #aa-portfolio-root .aa-ledger-list {
+        border-bottom: none;
+        border-left: 1px solid var(--aa-border-hairline);
+      }
+    }
+
+    #aa-portfolio-root .aa-ledger-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      text-align: right;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--aa-border-hairline);
+      transition: background var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-ledger-item:last-child {
+      border-bottom: none;
+    }
+
+    #aa-portfolio-root .aa-ledger-item:hover {
+      background: var(--aa-bg-subtle);
+    }
+
+    #aa-portfolio-root .aa-ledger-item[aria-selected="true"] {
+      background: var(--aa-accent-navy-soft);
+      box-shadow: inset -4px 0 0 var(--aa-accent-navy);
+    }
+
+    #aa-portfolio-root .aa-ledger-item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #aa-portfolio-root .aa-ledger-index {
+      font-family: var(--aa-font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--aa-ink-muted);
+      min-width: 24px;
+    }
+
+    #aa-portfolio-root .aa-ledger-item[aria-selected="true"] .aa-ledger-index {
+      color: var(--aa-accent-navy);
+    }
+
+    #aa-portfolio-root .aa-ledger-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-ledger-en {
+      font-family: var(--aa-font-mono);
+      font-size: 0.72rem;
+      color: var(--aa-ink-muted);
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      #aa-portfolio-root .aa-ledger-en {
+        display: inline-block;
+      }
+    }
+
+    #aa-portfolio-root .aa-ledger-detail {
+      padding: clamp(22px, 4vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--aa-bg-surface);
+    }
+
+    #aa-portfolio-root .aa-diagnostic-block {
+      padding: 16px 18px;
+      border-radius: var(--aa-radius-md);
+      border: 1px solid var(--aa-border-hairline);
+    }
+
+    #aa-portfolio-root .aa-diagnostic-block.is-problem {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    #aa-portfolio-root .aa-diagnostic-block.is-solution {
+      background: var(--aa-bg-subtle);
+      border-color: var(--aa-border-strong);
+    }
+
+    #aa-portfolio-root .aa-diagnostic-block.is-outcome {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+    }
+
+    #aa-portfolio-root .aa-diagnostic-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #aa-portfolio-root .aa-diagnostic-block.is-problem .aa-diagnostic-label { color: #B45309; }
+    #aa-portfolio-root .aa-diagnostic-block.is-solution .aa-diagnostic-label { color: var(--aa-accent-navy); }
+    #aa-portfolio-root .aa-diagnostic-block.is-outcome .aa-diagnostic-label { color: #047857; }
+
+    #aa-portfolio-root .aa-diagnostic-text {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-tech-pill {
+      font-family: var(--aa-font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--aa-bg-canvas);
+      border: 1px solid var(--aa-border-strong);
+      color: var(--aa-ink-secondary);
+    }
+
+    /* ==========================================================================
+       7. FEATURED PRODUCT: KING CMS (Architectural Dark Flagship Showcase)
+       ========================================================================== */
+    #aa-portfolio-root .aa-king-section {
+      background-color: var(--aa-bg-dark);
+      color: var(--aa-ink-inverse);
+      padding-block: clamp(64px, 9vw, 112px);
+      border-bottom: 1px solid var(--aa-border-dark);
+    }
+
+    #aa-portfolio-root .aa-king-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    #aa-portfolio-root .aa-king-title {
+      font-size: clamp(1.75rem, 3.4vw, 2.65rem) !important;
+      font-weight: 900;
+      line-height: 1.28;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    #aa-portfolio-root .aa-king-lead {
+      color: var(--aa-ink-inverse-muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      max-width: 72ch;
+      margin-bottom: 36px;
+    }
+
+    #aa-portfolio-root .aa-king-capabilities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    #aa-portfolio-root .aa-king-cap {
+      background: var(--aa-bg-dark-elevated);
+      border: 1px solid var(--aa-border-dark);
+      border-radius: var(--aa-radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    #aa-portfolio-root .aa-king-cap-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--aa-accent-amber-bright);
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+
+    #aa-portfolio-root .aa-king-cap-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      line-height: 1.5;
+    }
+
+    /* King CMS Interactive Builder Simulator */
+    #aa-portfolio-root .aa-king-studio {
+      background: var(--aa-bg-dark-elevated);
+      border: 1px solid #263554;
+      border-radius: var(--aa-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--aa-shadow-lg);
+    }
+
+    #aa-portfolio-root .aa-king-studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #080E1C;
+      border-bottom: 1px solid #263554;
+    }
+
+    #aa-portfolio-root .aa-demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    #aa-portfolio-root .aa-king-studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 960px) {
+      #aa-portfolio-root .aa-king-studio-grid {
+        grid-template-columns: 330px 1fr;
+      }
+    }
+
+    #aa-portfolio-root .aa-king-controls {
+      padding: 20px;
+      border-bottom: 1px solid #263554;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      #aa-portfolio-root .aa-king-controls {
+        border-bottom: none;
+        border-left: 1px solid #263554;
+      }
+    }
+
+    #aa-portfolio-root .aa-control-group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #94A3B8;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    #aa-portfolio-root .aa-preset-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    #aa-portfolio-root .aa-preset-btn {
+      padding: 8px 6px;
+      border-radius: var(--aa-radius-sm);
+      border: 1px solid #2D3F63;
+      background: #0F172A;
+      color: #CBD5E1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-preset-btn[aria-pressed="true"] {
+      background: var(--aa-accent-amber);
+      color: #FFFFFF;
+      border-color: var(--aa-accent-amber);
+    }
+
+    #aa-portfolio-root .aa-block-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-block-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--aa-radius-sm);
+      background: #0F172A;
+      border: 1px solid #263554;
+      color: #E2E8F0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    #aa-portfolio-root .aa-block-toggle[aria-pressed="true"] {
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    #aa-portfolio-root .aa-switch-pill {
+      font-family: var(--aa-font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #1E293B;
+      color: #94A3B8;
+    }
+
+    #aa-portfolio-root .aa-block-toggle[aria-pressed="true"] .aa-switch-pill {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+
+    #aa-portfolio-root .aa-mcp-box {
+      background: #080E1C;
+      border: 1px solid #263554;
+      border-radius: var(--aa-radius-sm);
+      padding: 12px;
+    }
+
+    #aa-portfolio-root .aa-mcp-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    #aa-portfolio-root .aa-mcp-cmd-btn {
+      text-align: right;
+      padding: 8px 10px;
+      border-radius: 4px;
+      background: #131E36;
+      border: 1px solid #2D3F63;
+      color: #93C5FD;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-mcp-cmd-btn:hover {
+      background: #1E2F52;
+      color: #FFFFFF;
+    }
+
+    /* Live Preview Canvas inside King CMS Studio */
+    #aa-portfolio-root .aa-king-canvas-wrap {
+      padding: 20px;
+      background: #0A101F;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #aa-portfolio-root .aa-king-preview-frame {
+      border-radius: var(--aa-radius-md);
+      overflow: hidden;
+      border: 1px solid #334155;
+      transition: all var(--aa-transition);
+    }
+
+    /* Theme Presets for the King Preview Frame */
+    #aa-portfolio-root .aa-king-preview-frame[data-preset="industrial"] {
+      background: #F8FAFC;
+      color: #0F172A;
+      --kp-accent: #164072;
+      --kp-surface: #FFFFFF;
+      --kp-border: #CBD5E1;
+    }
+
+    #aa-portfolio-root .aa-king-preview-frame[data-preset="precision"] {
+      background: #111827;
+      color: #F9FAFB;
+      --kp-accent: #F59E0B;
+      --kp-surface: #1F2937;
+      --kp-border: #374151;
+    }
+
+    #aa-portfolio-root .aa-king-preview-frame[data-preset="editorial"] {
+      background: #FAF8F5;
+      color: #1C1917;
+      --kp-accent: #0F766E;
+      --kp-surface: #FFFFFF;
+      --kp-border: #E7E5E4;
+    }
+
+    #aa-portfolio-root .aa-kp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--kp-surface);
+      border-bottom: 1px solid var(--kp-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    #aa-portfolio-root .aa-kp-blocks {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #aa-portfolio-root .aa-kp-block {
+      background: var(--kp-surface);
+      border: 1px solid var(--kp-border);
+      border-radius: var(--aa-radius-sm);
+      padding: 14px 16px;
+    }
+
+    #aa-portfolio-root .aa-kp-block[hidden] {
+      display: none;
+    }
+
+    #aa-portfolio-root .aa-kp-hero-banner {
+      border-right: 4px solid var(--kp-accent);
+    }
+
+    #aa-portfolio-root .aa-kp-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #aa-portfolio-root .aa-kp-spec-cell {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid var(--kp-border);
+      font-size: 0.75rem;
+    }
+
+    #aa-portfolio-root .aa-kp-package-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px dashed var(--kp-border);
+      font-size: 0.8rem;
+    }
+
+    #aa-portfolio-root .aa-mcp-log {
+      font-family: var(--aa-font-mono);
+      font-size: 0.74rem;
+      color: #6EE7B7;
+      background: #060B16;
+      border: 1px solid #1E293B;
+      border-radius: var(--aa-radius-sm);
+      padding: 10px 14px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       8. REAL-WORLD PROJECTS & INTERACTIVE CASE STUDIES
+       ========================================================================== */
+    #aa-portfolio-root .aa-projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    #aa-portfolio-root .aa-project-card {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-strong);
+      border-radius: var(--aa-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--aa-shadow-md);
+    }
+
+    #aa-portfolio-root .aa-project-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 980px) {
+      #aa-portfolio-root .aa-project-layout {
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+    }
+
+    #aa-portfolio-root .aa-project-info {
+      padding: clamp(24px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--aa-border-hairline);
+    }
+
+    @media (min-width: 980px) {
+      #aa-portfolio-root .aa-project-info {
+        border-bottom: none;
+        border-left: 1px solid var(--aa-border-hairline);
+      }
+    }
+
+    #aa-portfolio-root .aa-project-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    #aa-portfolio-root .aa-project-category {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--aa-accent-navy);
+      background: var(--aa-accent-navy-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    #aa-portfolio-root .aa-project-link {
+      font-family: var(--aa-font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--aa-accent-navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid currentColor;
+    }
+
+    #aa-portfolio-root .aa-project-title {
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
+      font-weight: 800;
+      color: var(--aa-ink-primary);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    #aa-portfolio-root .aa-project-desc {
+      color: var(--aa-ink-secondary);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    #aa-portfolio-root .aa-feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px 14px;
+    }
+
+    #aa-portfolio-root .aa-feature-list li {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--aa-ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-feature-list li::before {
+      content: "✓";
+      color: var(--aa-accent-emerald);
+      font-weight: 900;
+    }
+
+    #aa-portfolio-root .aa-project-workbench {
+      padding: clamp(20px, 3.5vw, 34px);
+      background: var(--aa-bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    #aa-portfolio-root .aa-workbench-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-workbench-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--aa-ink-primary);
+    }
+
+    /* Demo #2: AkhgarTabesh Mini CRM Pipeline */
+    #aa-portfolio-root .aa-crm-stages {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      #aa-portfolio-root .aa-crm-stages {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-crm-col {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-sm);
+      padding: 10px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #aa-portfolio-root .aa-crm-col-head {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--aa-ink-secondary);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--aa-border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #aa-portfolio-root .aa-crm-lead-card {
+      background: var(--aa-bg-subtle);
+      border: 1px solid var(--aa-border-strong);
+      border-right: 3px solid var(--aa-accent-navy);
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 0.76rem;
+    }
+
+    #aa-portfolio-root .aa-crm-lead-title {
+      font-weight: 800;
+      color: var(--aa-ink-primary);
+      margin-bottom: 3px;
+    }
+
+    #aa-portfolio-root .aa-crm-lead-meta {
+      color: var(--aa-ink-muted);
+      font-size: 0.7rem;
+      margin-bottom: 6px;
+    }
+
+    #aa-portfolio-root .aa-crm-move-btn {
+      width: 100%;
+      padding: 4px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 4px;
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-accent-navy);
+      color: var(--aa-accent-navy);
+    }
+
+    #aa-portfolio-root .aa-crm-move-btn:hover {
+      background: var(--aa-accent-navy);
+      color: #FFFFFF;
+    }
+
+    #aa-portfolio-root .aa-crm-automation-bar {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-sm);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--aa-ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Demo #3: Khane LSF Material & Package Calculator */
+    #aa-portfolio-root .aa-lsf-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-md);
+      padding: 16px;
+    }
+
+    @media (min-width: 560px) {
+      #aa-portfolio-root .aa-lsf-form {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #aa-portfolio-root .aa-field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--aa-ink-secondary);
+    }
+
+    #aa-portfolio-root .aa-input,
+    #aa-portfolio-root .aa-select,
+    #aa-portfolio-root .aa-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--aa-radius-sm);
+      border: 1px solid var(--aa-border-strong);
+      background: var(--aa-bg-surface);
+      color: var(--aa-ink-primary);
+      font-size: 0.88rem;
+    }
+
+    #aa-portfolio-root .aa-lsf-outputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      #aa-portfolio-root .aa-lsf-outputs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-lsf-metric {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-sm);
+      padding: 12px;
+    }
+
+    #aa-portfolio-root .aa-lsf-metric-label {
+      font-size: 0.74rem;
+      color: var(--aa-ink-muted);
+      margin-bottom: 4px;
+    }
+
+    #aa-portfolio-root .aa-lsf-metric-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--aa-accent-navy);
+    }
+
+    /* Project #3: AkhgarTabesh Growth Funnel Matrix */
+    #aa-portfolio-root .aa-growth-funnel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    #aa-portfolio-root .aa-funnel-step {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-sm);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    #aa-portfolio-root .aa-funnel-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--aa-accent-navy);
+      color: #FFFFFF;
+      font-family: var(--aa-font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ==========================================================================
+       9. TECHNICAL EXPERTISE (4-Layer Architectural Stack)
+       ========================================================================== */
+    #aa-portfolio-root .aa-stack-layers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      #aa-portfolio-root .aa-stack-layers {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-layer-card {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--aa-shadow-sm);
+    }
+
+    #aa-portfolio-root .aa-layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--aa-border-hairline);
+    }
+
+    #aa-portfolio-root .aa-layer-title {
+      font-size: 1.08rem !important;
+      font-weight: 800;
+      color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-layer-code {
+      font-family: var(--aa-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--aa-accent-amber);
+      background: var(--aa-accent-amber-soft);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    #aa-portfolio-root .aa-layer-rationale {
+      font-size: 0.9rem;
+      color: var(--aa-ink-secondary);
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       10. METHODOLOGY & EXECUTION APPROACH (5-Phase Interactive Blueprint)
+       ========================================================================== */
+    #aa-portfolio-root .aa-phases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      #aa-portfolio-root .aa-phases-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    #aa-portfolio-root .aa-phase-card {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-md);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: border-color var(--aa-transition), transform var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-phase-card:hover {
+      border-color: var(--aa-accent-navy);
+      transform: translateY(-2px);
+    }
+
+    #aa-portfolio-root .aa-phase-step {
+      font-family: var(--aa-font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--aa-accent-navy);
+      background: var(--aa-accent-navy-soft);
+      padding: 4px 10px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    #aa-portfolio-root .aa-phase-title {
+      font-size: 1rem !important;
+      font-weight: 800;
+      color: var(--aa-ink-primary);
+      line-height: 1.4;
+    }
+
+    #aa-portfolio-root .aa-phase-desc {
+      font-size: 0.85rem;
+      color: var(--aa-ink-secondary);
+      line-height: 1.7;
+    }
+
+    #aa-portfolio-root .aa-phase-deliverable {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--aa-border-hairline);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--aa-ink-muted);
+    }
+
+    /* ==========================================================================
+       11. ARTIFICIAL INTELLIGENCE & MCP FUTURE DIRECTION
+       ========================================================================== */
+    #aa-portfolio-root .aa-ai-panel {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-strong);
+      border-radius: var(--aa-radius-lg);
+      padding: clamp(24px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      box-shadow: var(--aa-shadow-md);
+    }
+
+    @media (min-width: 940px) {
+      #aa-portfolio-root .aa-ai-panel {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+    }
+
+    #aa-portfolio-root .aa-ai-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #aa-portfolio-root .aa-ai-pillar {
+      padding: 16px 18px;
+      border-radius: var(--aa-radius-md);
+      background: var(--aa-bg-canvas);
+      border: 1px solid var(--aa-border-hairline);
+    }
+
+    #aa-portfolio-root .aa-ai-pillar-title {
+      font-weight: 800;
+      font-size: 0.95rem !important;
+      color: var(--aa-ink-primary);
+      margin-bottom: 4px;
+    }
+
+    #aa-portfolio-root .aa-ai-pillar-desc {
+      font-size: 0.85rem;
+      color: var(--aa-ink-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       12. CONTACT & INTERACTIVE PROJECT BRIEF BUILDER
+       ========================================================================== */
+    #aa-portfolio-root .aa-contact-section {
+      padding-block: clamp(60px, 8vw, 100px);
+    }
+
+    #aa-portfolio-root .aa-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 940px) {
+      #aa-portfolio-root .aa-contact-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 48px;
+      }
+    }
+
+    #aa-portfolio-root .aa-contact-card {
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-strong);
+      border-radius: var(--aa-radius-lg);
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: var(--aa-shadow-md);
+    }
+
+    #aa-portfolio-root .aa-scope-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    #aa-portfolio-root .aa-scope-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--aa-border-strong);
+      background: var(--aa-bg-subtle);
+      color: var(--aa-ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all var(--aa-transition);
+    }
+
+    #aa-portfolio-root .aa-scope-chip[aria-pressed="true"] {
+      background: var(--aa-accent-navy);
+      color: #FFFFFF;
+      border-color: var(--aa-accent-navy);
+    }
+
+    #aa-portfolio-root .aa-brief-output {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--aa-radius-md);
+      background: var(--aa-bg-canvas);
+      border: 1px dashed var(--aa-border-strong);
+      font-size: 0.86rem;
+      color: var(--aa-ink-primary);
+      line-height: 1.75;
+    }
+
+    #aa-portfolio-root .aa-brief-output[hidden] {
+      display: none;
+    }
+
+    #aa-portfolio-root .aa-toast-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--aa-radius-sm);
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    #aa-portfolio-root .aa-toast-msg[hidden] {
+      display: none;
+    }
+
+    #aa-portfolio-root .aa-direct-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    #aa-portfolio-root .aa-channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--aa-bg-surface);
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-md);
+    }
+
+    #aa-portfolio-root .aa-portfolio-colophon {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--aa-border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--aa-ink-muted);
+    }
+
+    /* King CMS compatibility, scoped to this module. */
+    #aa-portfolio-root article { margin: 0; }
+    #aa-portfolio-root [hidden] { display: none !important; }
+    #aa-portfolio-root [id] { scroll-margin-top: var(--aa-scroll-offset, 88px); }
+    #aa-portfolio-root .aa-container,
+    #aa-portfolio-root .aa-container > *,
+    #aa-portfolio-root .aa-contact-card { min-width: 0; }
+    #aa-portfolio-root .aa-brief-output { overflow-wrap: anywhere; }
+    #aa-portfolio-root .aa-honeypot {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    #aa-portfolio-root .aa-confirmation-label { display: flex; align-items: start; gap: 8px; }
+    #aa-portfolio-root .aa-confirmation-input { width: auto; flex: none; margin-top: 5px; }
+    #aa-portfolio-root .aa-field-error { color: #B91C1C; font-size: 0.8rem; }
+    #aa-portfolio-root [aria-invalid="true"] { border-color: #B91C1C; }
+    #aa-portfolio-root .aa-toast-msg[data-state="error"] { color: #991B1B; background: #FEF2F2; border-color: #FECACA; }
+    #aa-portfolio-root .aa-btn:disabled { cursor: wait; opacity: 0.65; }
+    @media (max-width: 359px) {
+      #aa-portfolio-root .aa-brand { flex-shrink: 1; min-width: 0; }
+      #aa-portfolio-root .aa-brand-text { min-width: 0; }
+      #aa-portfolio-root .aa-brand-mark,
+      #aa-portfolio-root .aa-nav-actions { flex-shrink: 0; }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      #aa-portfolio-root *,
+      #aa-portfolio-root *::before,
+      #aa-portfolio-root *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- ========================================================================
+       STICKY INTERNAL SECTION NAVIGATION
+       ======================================================================== -->
+  <nav class="aa-subnav" aria-label="ناوبری بخش‌های رزومه علیرضا عامری">
+    <div class="aa-container aa-subnav-inner">
+      <a href="#aa-top" class="aa-brand">
+        <span class="aa-brand-mark" aria-hidden="true">AA</span>
+        <span class="aa-brand-text">
+          <span class="aa-brand-name">علیرضا عامری</span>
+          <span class="aa-brand-role aa-ltr">Digital Solutions Architect</span>
+        </span>
+      </a>
+
+      <div class="aa-nav-links" role="navigation">
+        <a href="#aa-philosophy" class="aa-nav-link">فلسفه کاری</a>
+        <a href="#aa-solutions" class="aa-nav-link">راهکارها</a>
+        <a href="#aa-king-cms" class="aa-nav-link aa-ltr">King CMS</a>
+        <a href="#aa-projects" class="aa-nav-link">پروژه‌ها</a>
+        <a href="#aa-stack" class="aa-nav-link">پشته فنی</a>
+        <a href="#aa-methodology" class="aa-nav-link">رویکرد اجرا</a>
+        <a href="#aa-ai" class="aa-nav-link">هوش مصنوعی</a>
+      </div>
+
+      <div class="aa-nav-actions">
+        <a href="#aa-contact" class="aa-btn aa-btn-primary" style="padding: 8px 16px; min-height: 40px; font-size: 0.85rem;">شروع گفتگو</a>
+        <button type="button" class="aa-mobile-menu-btn" id="aa-menu-toggle" aria-expanded="false" aria-controls="aa-mobile-drawer" aria-label="باز کردن منوی بخش‌ها">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="aa-mobile-drawer" id="aa-mobile-drawer">
+      <div class="aa-mobile-drawer-grid">
+        <a href="#aa-philosophy">فلسفه کاری</a>
+        <a href="#aa-solutions">راهکارهای کسب‌وکار</a>
+        <a href="#aa-king-cms">محصول King CMS</a>
+        <a href="#aa-projects">پروژه‌های منتخب</a>
+        <a href="#aa-stack">پشته فناوری</a>
+        <a href="#aa-methodology">رویکرد اجرا</a>
+        <a href="#aa-ai">هوش مصنوعی و MCP</a>
+        <a href="#aa-contact">تماس و همکاری</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       1. HERO & INTERACTIVE BUSINESS-TO-SYSTEM BLUEPRINT EXPLORER
+       ======================================================================== -->
+  <header id="aa-top" class="aa-hero aa-blueprint-bg">
+    <div class="aa-container aa-hero-grid">
+      <div>
+        <div class="aa-hero-meta">
+          <span class="aa-status-dot" aria-hidden="true"></span>
+          <span>کرمان، ایران • معمار راهکارهای دیجیتال و توسعه‌دهنده فول‌استک</span>
+        </div>
+
+        <h1 class="aa-hero-title">
+          طراحی و مهندسی <span class="aa-hero-title-highlight">سیستم‌های نرم‌افزاری</span> برای حل مسئله‌های واقعی کسب‌وکار
+        </h1>
+
+        <p class="aa-hero-subtitle">
+          من علیرضا عامری هستم. کار من فراتر از طراحی قالب یا پیاده‌سازی کدهای سفارشی است؛ با ترکیب مهندسی نرم‌افزار، تحلیل فرآیندهای کسب‌وکار، معماری سیستم، سئو فنی و هوش مصنوعی، زیرساخت‌های دیجیتالی می‌سازم که اصطکاک عملیاتی را حذف می‌کنند و مسیر رشد پایدار را هموار می‌سازند.
+        </p>
+
+        <div class="aa-hero-cta-group">
+          <a href="#aa-contact" class="aa-btn aa-btn-primary">
+            <span>بررسی چالش کسب‌وکار شما</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
+          <a href="#aa-king-cms" class="aa-btn aa-btn-secondary">
+            <span>مشاهده زیرساخت King CMS</span>
+          </a>
+        </div>
+
+        <div class="aa-hero-pillars">
+          <div class="aa-pillar-item">
+            <span class="aa-pillar-code aa-ltr">01 / ARCHITECTURE</span>
+            <span class="aa-pillar-label">معماری سیستم‌های اختصاصی</span>
+          </div>
+          <div class="aa-pillar-item">
+            <span class="aa-pillar-code aa-ltr">02 / AUTOMATION</span>
+            <span class="aa-pillar-label">اتوماسیون فروش و عملیات</span>
+          </div>
+          <div class="aa-pillar-item">
+            <span class="aa-pillar-code aa-ltr">03 / AI &amp; GROWTH</span>
+            <span class="aa-pillar-label">سئو فنی و جریان‌های MCP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Centerpiece: Business-to-System Blueprint Explorer -->
+      <aside class="aa-blueprint-console" aria-label="شبیه‌ساز تعاملی تبدیل چالش کسب‌وکار به معماری سیستم">
+        <div class="aa-console-bar">
+          <div class="aa-console-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="aa-mono" style="font-size: 0.74rem; color: #CBD5E1;">SYSTEM_BLUEPRINT_EXPLORER // v2.4</span>
+          <span class="aa-demo-badge">تعاملی</span>
+        </div>
+
+        <div class="aa-console-body">
+          <p style="font-size: 0.82rem; font-weight: 700; color: var(--aa-ink-secondary); margin-bottom: 10px;">
+            یک چالش عملیاتی را انتخاب کنید تا معماری پیشنهادی سیستم را ببینید:
+          </p>
+
+          <div class="aa-scenario-tabs" role="tablist" aria-label="سناریوهای چالش کسب‌وکار">
+            <button type="button" class="aa-scenario-tab" role="tab" aria-selected="true" data-scenario="sales">
+              فروش پراکنده و پیگیری دستی
+            </button>
+            <button type="button" class="aa-scenario-tab" role="tab" aria-selected="false" data-scenario="pricing">
+              محاسبات پیچیده و پیش‌فاکتور
+            </button>
+            <button type="button" class="aa-scenario-tab" role="tab" aria-selected="false" data-scenario="cms">
+              توسعه کند و محدودیت CMS
+            </button>
+            <button type="button" class="aa-scenario-tab" role="tab" aria-selected="false" data-scenario="seo">
+              رشد ارگانیک و تولید محتوا
+            </button>
+          </div>
+
+          <div class="aa-arch-flow" id="aa-hero-blueprint-output" aria-live="polite">
+            <div class="aa-arch-node">
+              <div class="aa-arch-node-head">
+                <span class="aa-arch-node-tag">ورودی و گلوگاه کسب‌وکار</span>
+                <span class="aa-arch-node-code aa-ltr">INPUT // BOTTLENECK</span>
+              </div>
+              <div class="aa-arch-node-title" id="aa-bp-problem-title">ثبت سرنخ‌ها در اکسل و فراموشی پیگیری‌های فروش صنعتی</div>
+              <div class="aa-arch-node-desc" id="aa-bp-problem-desc">اطلاعات مشتریان، مذاکرات تلفنی و وضعیت پیش‌فاکتورها بین افراد مختلف پراکنده است و دید مدیریتی دقیقی وجود ندارد.</div>
+            </div>
+
+            <div class="aa-arch-connector">
+              <span>PIPELINE &amp; LOGIC LAYER</span>
+            </div>
+
+            <div class="aa-arch-node is-core">
+              <div class="aa-arch-node-head">
+                <span class="aa-arch-node-tag">هسته معماری نرم‌افزار</span>
+                <span class="aa-arch-node-code aa-ltr" id="aa-bp-stack-tag">Laravel • Filament • REST API</span>
+              </div>
+              <div class="aa-arch-node-title" id="aa-bp-arch-title">سیستم CRM اختصاصی با پایپ‌لاین مرحله‌ای و اتوماسیون یادآور</div>
+              <div class="aa-arch-node-desc" id="aa-bp-arch-desc">طراحی پایگاه‌داده رابطه‌ای برای مشتریان، سطح دسترسی مبتنی بر نقش، صدور خودکار پیش‌فاکتور و اتصال مستقیم به ایمیل و فرم‌های وب‌سایت.</div>
+            </div>
+
+            <div class="aa-arch-connector">
+              <span>OPERATIONAL OUTCOME</span>
+            </div>
+
+            <div class="aa-arch-node is-outcome">
+              <div class="aa-arch-node-head">
+                <span class="aa-arch-node-tag">نتیجه تجاری و عملیاتی</span>
+                <span class="aa-arch-node-code aa-ltr">OUTCOME // IMPACT</span>
+              </div>
+              <div class="aa-arch-node-title" id="aa-bp-outcome-title">شفافیت کامل قیف فروش و کاهش خطاهای انسانی</div>
+              <div class="aa-arch-node-desc" id="aa-bp-outcome-desc">هر فرصت فروش دارای تاریخچه مستند، مسئول مشخص و گزارش عملکرد لحظه‌ای برای تصمیم‌گیری مدیران خواهد بود.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. PERSONAL INTRODUCTION & ENGINEERING PHILOSOPHY
+       ======================================================================== -->
+  <section id="aa-philosophy" class="aa-section">
+    <div class="aa-container">
+      <div class="aa-section-header">
+        <span class="aa-section-eyebrow">نگاه مهندسی و فلسفه کاری</span>
+        <h2 class="aa-section-title">نرم‌افزار زمانی ارزشمند است که بار عملیاتی کسب‌وکار را کم کند</h2>
+      </div>
+
+      <div class="aa-manifesto-grid">
+        <div class="aa-pullquote-box">
+          <blockquote class="aa-pullquote-text">
+            «بسیاری از کسب‌وکارها به جای یک وب‌سایت زیبا یا چند جدول کد، به یک سیستم منسجم نیاز دارند که فروش، محتوا، محاسبات فنی و بازاریابی را به هم متصل کند.»
+          </blockquote>
+          <div class="aa-pullquote-meta">
+            <span>علیرضا عامری — کرمان</span>
+            <span class="aa-ltr">alireza-ameri.ir</span>
+          </div>
+        </div>
+
+        <div class="aa-narrative-stack">
+          <p>
+            در تجربه همکاری با کسب‌وکارهای صنعتی، ساختمانی و خدماتی متوجه شدم که بزرگ‌ترین چالش، کمبود ابزار نیست؛ بلکه جزیره‌ای بودن سیستم‌ها و نبود نگاهی است که هم منطق کسب‌وکار را بفهمد و هم توان پیاده‌سازی فنی آن را داشته باشد.
+          </p>
+          <p>
+            وقتی پروژه‌ای را آغاز می‌کنم، پیش از انتخاب فریم‌ورک یا طراحی رابط کاربری، به این پرسش‌ها پاسخ می‌دهم: این سیستم قرار است کدام فرآیند تکراری را خودکار کند؟ چگونه تجربه خرید یا تصمیم‌گیری مشتری را ساده‌تر می‌کند؟ و ساختار داده آن چطور باید طراحی شود تا دو سال آینده هم بدون بازنویسی کامل توسعه پیدا کند؟
+          </p>
+
+          <div class="aa-principles-strip">
+            <div class="aa-principle-card">
+              <span class="aa-principle-num aa-ltr">PRINCIPLE 01</span>
+              <h3 class="aa-principle-title">مسئله‌محور، نه ابزارمحور</h3>
+              <p class="aa-principle-desc">فناوری وسیله‌ای برای حل گلوگاه عملیاتی است، نه هدف نهایی پروژه.</p>
+            </div>
+            <div class="aa-principle-card">
+              <span class="aa-principle-num aa-ltr">PRINCIPLE 02</span>
+              <h3 class="aa-principle-title">زیرساخت قابل استفاده مجدد</h3>
+              <p class="aa-principle-desc">ساخت هسته‌های ماژولار مثل King CMS برای سرعت و پایداری بلندمدت.</p>
+            </div>
+            <div class="aa-principle-card">
+              <span class="aa-principle-num aa-ltr">PRINCIPLE 03</span>
+              <h3 class="aa-principle-title">هم‌راستایی فنی و رشد</h3>
+              <p class="aa-principle-desc">پیوند معماری نرم‌افزار با سئو فنی، تجربه کاربری و جریان‌های هوش مصنوعی.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. BUSINESS PROBLEMS & DIGITAL SOLUTIONS (Diagnostic Ledger)
+       ======================================================================== -->
+  <section id="aa-solutions" class="aa-section aa-blueprint-bg">
+    <div class="aa-container">
+      <div class="aa-section-header aa-section-header-split">
+        <div>
+          <span class="aa-section-eyebrow">حوزه‌های تخصصی و خروجی‌های تجاری</span>
+          <h2 class="aa-section-title">راهکارهای دیجیتال بر پایه نیازهای واقعی سازمان</h2>
+        </div>
+        <p class="aa-section-lead">
+          به جای فهرست کردن خدمات کلیشه‌ای، هر حوزه تخصصی را بر اساس مسئله کسب‌وکار، راهکار مهندسی و نتیجه عملیاتی آن انتخاب و بررسی کنید.
+        </p>
+      </div>
+
+      <div class="aa-ledger-wrapper">
+        <div class="aa-ledger-list" role="tablist" aria-label="فهرست راهکارهای دیجیتال">
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="true" data-solution-idx="0">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">01</span>
+              <span class="aa-ledger-title">توسعه اپلیکیشن‌های وب اختصاصی</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">Custom Web Apps</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="1">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">02</span>
+              <span class="aa-ledger-title">سیستم‌های مدیریت کسب‌وکار</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">Business Systems</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="2">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">03</span>
+              <span class="aa-ledger-title">راهکارهای CRM و مدیریت فروش</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">CRM &amp; Sales</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="3">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">04</span>
+              <span class="aa-ledger-title">اتوماسیون فرآیندهای کسب‌وکار</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">Process Automation</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="4">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">05</span>
+              <span class="aa-ledger-title">طراحی و توسعه وب‌سایت حرفه‌ای</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">Web Engineering</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="5">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">06</span>
+              <span class="aa-ledger-title">سیستم‌های مدیریت محتوا</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">CMS Architecture</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="6">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">07</span>
+              <span class="aa-ledger-title">تجارت الکترونیک و قیمت‌گذاری پویا</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">Dynamic E-Commerce</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="7">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">08</span>
+              <span class="aa-ledger-title">سئو فنی و رشد ارگانیک</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">Technical SEO</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="8">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">09</span>
+              <span class="aa-ledger-title">جریان‌های هوش مصنوعی و MCP</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">AI &amp; MCP Workflows</span>
+          </button>
+          <button type="button" class="aa-ledger-item" role="tab" aria-selected="false" data-solution-idx="9">
+            <span class="aa-ledger-item-main">
+              <span class="aa-ledger-index">10</span>
+              <span class="aa-ledger-title">زیرساخت سرور، استقرار و نگهداری</span>
+            </span>
+            <span class="aa-ledger-en aa-ltr">DevOps &amp; Server</span>
+          </button>
+        </div>
+
+        <div class="aa-ledger-detail" id="aa-solution-detail" aria-live="polite">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+              <h3 id="aa-sol-heading" style="font-size: 1.3rem !important; font-weight: 800; color: var(--aa-ink-primary);">
+                توسعه اپلیکیشن‌های وب اختصاصی
+              </h3>
+              <span id="aa-sol-code" class="aa-arch-node-code aa-ltr">DOMAIN // 01</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="aa-diagnostic-block is-problem">
+                <div class="aa-diagnostic-label">● مسئله کسب‌وکار</div>
+                <p class="aa-diagnostic-text" id="aa-sol-problem">
+                  نرم‌افزارهای آماده بازار با فرآیندهای منحصربه‌فرد سازمان هم‌خوانی ندارند و تیم‌ها مجبور می‌شوند بین چند ابزار پراکنده جابه‌جا شوند.
+                </p>
+              </div>
+
+              <div class="aa-diagnostic-block is-solution">
+                <div class="aa-diagnostic-label">◆ راهکار معماری و پیاده‌سازی</div>
+                <p class="aa-diagnostic-text" id="aa-sol-solution">
+                  طراحی و مهندسی سامانه تحت وب اختصاصی متناسب با منطق دقیق کسب‌وکار، ساختار داده ماژولار، رابط کاربری سریع و APIهای استاندارد برای توسعه آینده.
+                </p>
+              </div>
+
+              <div class="aa-diagnostic-block is-outcome">
+                <div class="aa-diagnostic-label">✓ خروجی و ارزش تجاری</div>
+                <p class="aa-diagnostic-text" id="aa-sol-outcome">
+                  مالکیت کامل بر منطق نرم‌افزار، حذف محدودیت‌های ابزارهای عمومی و آمادگی سیستم برای مقیاس‌پذیری هم‌گام با رشد سازمان.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--aa-ink-muted); margin-bottom: 8px;">
+              فناوری‌ها و استانداردهای کلیدی در این حوزه:
+            </span>
+            <div class="aa-tech-pills" id="aa-sol-tags">
+              <span class="aa-tech-pill">Laravel</span>
+              <span class="aa-tech-pill">React</span>
+              <span class="aa-tech-pill">Next.js</span>
+              <span class="aa-tech-pill">PostgreSQL</span>
+              <span class="aa-tech-pill">REST API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. FEATURED PRODUCT: KING CMS (Proprietary Infrastructure + Live Demo)
+       ======================================================================== -->
+  <section id="aa-king-cms" class="aa-king-section">
+    <div class="aa-container">
+      <div class="aa-king-eyebrow">
+        <span>محصول شاخص و زیرساخت اختصاصی</span>
+        <span class="aa-ltr">• Laravel-Based Core</span>
+      </div>
+
+      <h2 class="aa-king-title">
+        <span class="aa-ltr" style="color: #FCD34D;">King CMS</span> — هسته مرکزی توسعه وب‌سایت، تجارت الکترونیک و مدیریت محتوای هوشمند
+      </h2>
+
+      <p class="aa-king-lead">
+        به جای اینکه هر وب‌سایت سازمانی یا فروشگاهی را از صفر کدنویسی کنم، زیرساخت اختصاصی <strong style="color: #FFFFFF;">King CMS</strong> را بر پایه لاراول توسعه داده‌ام. این پلتفرم ترکیبی از صفحه‌ساز بصری، معماری سئو محور، سیستم قیمت‌گذاری محصولات ترکیبی و اتصال مستقیم به عامل‌های هوش مصنوعی از طریق پروتکل <span class="aa-ltr">MCP</span> است.
+      </p>
+
+      <div class="aa-king-capabilities">
+        <div class="aa-king-cap">
+          <span class="aa-king-cap-bullet" aria-hidden="true"></span>
+          <span class="aa-king-cap-text">صفحه‌ساز بصری و بلوک‌های محتوایی قابل استفاده مجدد</span>
+        </div>
+        <div class="aa-king-cap">
+          <span class="aa-king-cap-bullet" aria-hidden="true"></span>
+          <span class="aa-king-cap-text">پریست‌های طراحی پویا و قالب‌های منعطف صفحه و محصول</span>
+        </div>
+        <div class="aa-king-cap">
+          <span class="aa-king-cap-bullet" aria-hidden="true"></span>
+          <span class="aa-king-cap-text">زیرساخت تجارت الکترونیک و قیمت‌گذاری پکیج‌های ترکیبی</span>
+        </div>
+        <div class="aa-king-cap">
+          <span class="aa-king-cap-bullet" aria-hidden="true"></span>
+          <span class="aa-king-cap-text">مدیریت یکپارچه سئو فنی، اسکیما و ساختار استاندارد RTL</span>
+        </div>
+        <div class="aa-king-cap">
+          <span class="aa-king-cap-bullet" aria-hidden="true"></span>
+          <span class="aa-king-cap-text">یکپارچه‌سازی MCP برای مدیریت و تولید محتوا با هوش مصنوعی</span>
+        </div>
+      </div>
+
+      <!-- Interactive Demo #1: King CMS Visual Block & MCP Studio -->
+      <div class="aa-king-studio" aria-label="پیش‌نمایش تعاملی صفحه‌ساز King CMS و کنسول MCP">
+        <div class="aa-king-studio-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <strong style="font-size: 0.92rem; color: #FFFFFF;">آزمایشگاه تعاملی صفحه‌ساز King CMS و پروتکل MCP</strong>
+            <span class="aa-demo-badge">داده نمایشی / Demo</span>
+          </div>
+          <span class="aa-mono" style="font-size: 0.75rem; color: #94A3B8;">KING_ENGINE // LIVE_PREVIEW</span>
+        </div>
+
+        <div class="aa-king-studio-grid">
+          <!-- Left Controls -->
+          <div class="aa-king-controls">
+            <div>
+              <span class="aa-control-group-title">۱. تغییر پریست بصری (Dynamic Design Preset)</span>
+              <div class="aa-preset-btns" role="group" aria-label="انتخاب پریست طراحی">
+                <button type="button" class="aa-preset-btn" aria-pressed="true" data-king-preset="industrial">صنعتی روشن</button>
+                <button type="button" class="aa-preset-btn" aria-pressed="false" data-king-preset="precision">مهندسی تیره</button>
+                <button type="button" class="aa-preset-btn" aria-pressed="false" data-king-preset="editorial">ادیتوریال</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="aa-control-group-title">۲. مدیریت بلوک‌های ماژولار صفحه</span>
+              <div class="aa-block-toggles">
+                <button type="button" class="aa-block-toggle" aria-pressed="true" data-king-block="hero">
+                  <span>بلوک معرفی محصول صنعتی</span>
+                  <span class="aa-switch-pill">فعال</span>
+                </button>
+                <button type="button" class="aa-block-toggle" aria-pressed="true" data-king-block="specs">
+                  <span>جدول مشخصات فنی مهندسی</span>
+                  <span class="aa-switch-pill">فعال</span>
+                </button>
+                <button type="button" class="aa-block-toggle" aria-pressed="true" data-king-block="package">
+                  <span>پکیج ترکیبی و قیمت‌گذاری پویا</span>
+                  <span class="aa-switch-pill">فعال</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="aa-mcp-box">
+              <span class="aa-control-group-title" style="color: #FCD34D; margin-bottom: 4px;">۳. شبیه‌ساز دستورات هوش مصنوعی (MCP)</span>
+              <p style="font-size: 0.74rem; color: #94A3B8; line-height: 1.55;">
+                اجرای دستور ساخت‌یافته روی بلوک‌های صفحه بدون نیاز به ویرایش دستی کد:
+              </p>
+              <div class="aa-mcp-actions">
+                <button type="button" class="aa-mcp-cmd-btn" data-mcp-cmd="seo">
+                  ⚡ بهینه‌سازی تیتر و متادیتای سئو محصول
+                </button>
+                <button type="button" class="aa-mcp-cmd-btn" data-mcp-cmd="package">
+                  ⚡ افزودن پکیج نصب و راه‌اندازی به قیمت
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Canvas -->
+          <div class="aa-king-canvas-wrap">
+            <div class="aa-king-preview-frame" id="aa-king-frame" data-preset="industrial">
+              <div class="aa-kp-topbar">
+                <span>پیش‌نمایش خروجی استاندارد RTL در King CMS</span>
+                <span class="aa-mono" style="font-size: 0.7rem; opacity: 0.75;">/products/industrial-system</span>
+              </div>
+
+              <div class="aa-kp-blocks">
+                <div class="aa-kp-block aa-kp-hero-banner" data-king-rendered="hero">
+                  <div style="font-size: 0.72rem; font-weight: 700; opacity: 0.75; margin-bottom: 4px;">دسته‌بندی: تجهیزات حرارتی و صنعتی</div>
+                  <h4 id="aa-kp-title" style="font-size: 1.05rem !important; font-weight: 800; margin-bottom: 6px;">
+                    کوره هوای گرم صنعتی سری صنعتی-پلاس (نمونه نمایشی)
+                  </h4>
+                  <p id="aa-kp-subtitle" style="font-size: 0.82rem; opacity: 0.85; line-height: 1.65;">
+                    طراحی‌شده برای سالن‌های تولیدی و گلخانه‌های صنعتی با راندمان حرارتی بالا و کنترل هوشمند دما.
+                  </p>
+                </div>
+
+                <div class="aa-kp-block" data-king-rendered="specs">
+                  <div style="font-size: 0.8rem; font-weight: 800;">مشخصات فنی ساختاریافته (Schema-Ready)</div>
+                  <div class="aa-kp-specs-grid">
+                    <div class="aa-kp-spec-cell">
+                      <div style="opacity: 0.7; font-size: 0.68rem;">ظرفیت حرارتی</div>
+                      <strong>۲۵۰,۰۰۰ کیلوکالری</strong>
+                    </div>
+                    <div class="aa-kp-spec-cell">
+                      <div style="opacity: 0.7; font-size: 0.68rem;">جنس مبدل</div>
+                      <strong>فولاد آلیاژی مقاوم</strong>
+                    </div>
+                    <div class="aa-kp-spec-cell">
+                      <div style="opacity: 0.7; font-size: 0.68rem;">نوع سوخت</div>
+                      <strong>دوگانه‌سوز صنعتی</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="aa-kp-block" data-king-rendered="package">
+                  <div style="font-size: 0.8rem; font-weight: 800;">پیکربندی پکیج ترکیبی (Composite Pricing)</div>
+                  <div class="aa-kp-package-row">
+                    <span id="aa-kp-pkg-desc">پکیج پایه: دستگاه اصلی + تابلو برق فرمان استاندارد</span>
+                    <strong id="aa-kp-pkg-price" style="color: var(--kp-accent);">برآورد نمایشی: ۱۴۵,۰۰۰,۰۰۰ تومان</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="aa-mcp-log" id="aa-mcp-console-log" aria-live="polite">
+              [MCP-Agent Ready] Connected to King CMS block schema. Awaiting structured tool call...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. SELECTED REAL-WORLD PROJECTS WITH FUNCTIONAL DEMONSTRATIONS
+       ======================================================================== -->
+  <section id="aa-projects" class="aa-section">
+    <div class="aa-container">
+      <div class="aa-section-header aa-section-header-split">
+        <div>
+          <span class="aa-section-eyebrow">پروژه‌های منتخب و نمونه‌های عملیاتی</span>
+          <h2 class="aa-section-title">سیستم‌هایی که در دنیای واقعی مسئله حل می‌کنند</h2>
+        </div>
+        <p class="aa-section-lead">
+          هر یک از این پروژه‌ها پاسخی به یک نیاز واقعی صنعتی، مهندسی یا تجاری بوده است. در کنار معرفی معماری هر پروژه، می‌توانید نمونه تعاملی منطق آن را مستقیماً آزمایش کنید.
+        </p>
+      </div>
+
+      <div class="aa-projects-stack">
+        <!-- PROJECT 1: AkhgarTabesh CRM -->
+        <article class="aa-project-card">
+          <div class="aa-project-layout">
+            <div class="aa-project-info">
+              <div>
+                <div class="aa-project-tag-row">
+                  <span class="aa-project-category">سیستم مدیریت کسب‌وکار و فروش صنعتی</span>
+                  <span class="aa-mono" style="font-size: 0.76rem; color: var(--aa-ink-muted);">Custom Enterprise CRM</span>
+                </div>
+                <h3 class="aa-project-title">AkhgarTabesh CRM — یکپارچه‌سازی فروش و عملیات تولید</h3>
+                <p class="aa-project-desc">
+                  یک سامانه جامع CRM و مدیریت فرآیندهای داخلی که برای یک مجموعه تولیدکننده تجهیزات گرمایشی صنعتی طراحی و پیاده‌سازی شد. این سیستم پراکندگی اطلاعات میان تیم فروش، واحد فنی و مدیریت را از بین برد و چرخه تبدیل استعلام به پیش‌فاکتور و پیگیری را ساختارمند کرد.
+                </p>
+                <ul class="aa-feature-list">
+                  <li>مدیریت سرنخ‌ها و فرصت‌های فروش</li>
+                  <li>پایپ‌لاین مرحله‌ای و شفاف فروش</li>
+                  <li>صدور پیش‌فاکتور و استعلام قیمت</li>
+                  <li>مدیریت پیگیری‌ها و یادآورهای خودکار</li>
+                  <li>گزارش‌های تحلیلی عملکرد فروش</li>
+                  <li>یکپارچه‌سازی ایمیل و سطح دسترسی</li>
+                </ul>
+              </div>
+
+              <div class="aa-tech-pills">
+                <span class="aa-tech-pill">Laravel</span>
+                <span class="aa-tech-pill">Filament</span>
+                <span class="aa-tech-pill">MySQL</span>
+                <span class="aa-tech-pill">RBAC Security</span>
+                <span class="aa-tech-pill">Workflow Automation</span>
+              </div>
+            </div>
+
+            <!-- Interactive Demo #2: Mini CRM Pipeline -->
+            <div class="aa-project-workbench">
+              <div class="aa-workbench-head">
+                <span class="aa-workbench-title">شبیه‌ساز تعاملی پایپ‌لاین فروش صنعتی</span>
+                <span class="aa-demo-badge">داده نمایشی / Demo Data</span>
+              </div>
+
+              <div class="aa-crm-stages" id="aa-crm-board" aria-live="polite">
+                <!-- Populated & updated via JS, with static fallback below -->
+                <div class="aa-crm-col">
+                  <div class="aa-crm-col-head"><span>۱. سرنخ جدید</span><span>1</span></div>
+                  <div class="aa-crm-lead-card">
+                    <div class="aa-crm-lead-title">مجتمع گلخانه‌ای سپهر</div>
+                    <div class="aa-crm-lead-meta">استعلام ۴ دستگاه هیتر صنعتی</div>
+                    <button type="button" class="aa-crm-move-btn">انتقال به مرحله بعد ←</button>
+                  </div>
+                </div>
+                <div class="aa-crm-col">
+                  <div class="aa-crm-col-head"><span>۲. نیازسنجی فنی</span><span>1</span></div>
+                  <div class="aa-crm-lead-card">
+                    <div class="aa-crm-lead-title">کارخانه قطعات پارس</div>
+                    <div class="aa-crm-lead-meta">محاسبه ظرفیت سالن ۳۰۰۰ متری</div>
+                    <button type="button" class="aa-crm-move-btn">انتقال به مرحله بعد ←</button>
+                  </div>
+                </div>
+                <div class="aa-crm-col">
+                  <div class="aa-crm-col-head"><span>۳. صدور پیش‌فاکتور</span><span>1</span></div>
+                  <div class="aa-crm-lead-card">
+                    <div class="aa-crm-lead-title">مرغداری نمونه کویر</div>
+                    <div class="aa-crm-lead-meta">پیش‌فاکتور #1042 صادر شد</div>
+                    <button type="button" class="aa-crm-move-btn">انتقال به مرحله بعد ←</button>
+                  </div>
+                </div>
+                <div class="aa-crm-col">
+                  <div class="aa-crm-col-head"><span>۴. تایید و قرارداد</span><span>0</span></div>
+                </div>
+              </div>
+
+              <div class="aa-crm-automation-bar" id="aa-crm-status-bar" aria-live="polite">
+                <span><strong>اتوماسیون فعال:</strong> روی دکمه انتقال هر پرونده کلیک کنید تا رویداد خودکار سیستم را ببینید.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: Khane LSF -->
+        <article class="aa-project-card">
+          <div class="aa-project-layout">
+            <div class="aa-project-info">
+              <div>
+                <div class="aa-project-tag-row">
+                  <span class="aa-project-category">پلتفرم مهندسی و فروش صنعت ساختمان</span>
+                  <a href="https://khanelsf.ir/" target="_blank" rel="noopener noreferrer" class="aa-project-link aa-ltr">
+                    khanelsf.ir ↗
+                  </a>
+                </div>
+                <h3 class="aa-project-title">خانه LSF — تبدیل محاسبات پیچیده سازه‌ای به خرید شفاف</h3>
+                <p class="aa-project-desc">
+                  یک پلتفرم تخصصی برای صنعت ساخت‌وساز سبک فولادی (LSF) که بر پایه <span class="aa-ltr">King CMS</span> توسعه یافته است. در پروژه‌های ساختمانی، برآورد مصالح و پکیج‌های اجرایی معمولاً زمان‌بر و وابسته به مشاوره تلفنی است؛ این سامانه با ارائه ماشین‌حساب مهندسی و پکیج‌های ترکیبی، فرآیند تصمیم‌گیری کارفرمایان و پیمانکاران را ساده کرده است.
+                </p>
+                <ul class="aa-feature-list">
+                  <li>معرفی تخصصی خدمات مهندسی و اجرا</li>
+                  <li>کاتالوگ فنی مصالح و مقاطع LSF</li>
+                  <li>محاسبه پویا و خودکار مقدار مصالح</li>
+                  <li>قیمت‌گذاری هوشمند پکیج‌های ترکیبی</li>
+                  <li>زیرساخت فروش آنلاین و سئو تخصصی</li>
+                  <li>محتوای آموزشی برای جذب کارفرمایان</li>
+                </ul>
+              </div>
+
+              <div class="aa-tech-pills">
+                <span class="aa-tech-pill">King CMS</span>
+                <span class="aa-tech-pill">Laravel</span>
+                <span class="aa-tech-pill">Dynamic Pricing Engine</span>
+                <span class="aa-tech-pill">Technical SEO</span>
+              </div>
+            </div>
+
+            <!-- Interactive Demo #3: LSF Material & Package Calculator -->
+            <div class="aa-project-workbench">
+              <div class="aa-workbench-head">
+                <span class="aa-workbench-title">شبیه‌ساز محاسبه‌گر مصالح و پکیج سازه LSF</span>
+                <span class="aa-demo-badge">فرمول و داده نمایشی / Demo</span>
+              </div>
+
+              <div class="aa-lsf-form">
+                <div class="aa-field-group">
+                  <label class="aa-field-label" for="aa-lsf-area">زیربنای کل (مترمربع)</label>
+                  <input type="number" id="aa-lsf-area" class="aa-input" min="40" max="2000" step="10" value="120">
+                </div>
+
+                <div class="aa-field-group">
+                  <label class="aa-field-label" for="aa-lsf-floors">تعداد طبقات سازه</label>
+                  <select id="aa-lsf-floors" class="aa-select">
+                    <option value="1">۱ طبقه (ویلایی / صنعتی)</option>
+                    <option value="2" selected>۲ طبقه مسکونی</option>
+                    <option value="3">۳ طبقه ترکیبی</option>
+                  </select>
+                </div>
+
+                <div class="aa-field-group">
+                  <label class="aa-field-label" for="aa-lsf-tier">سطح پکیج اجرایی</label>
+                  <select id="aa-lsf-tier" class="aa-select">
+                    <option value="structure">فقط سازه و اتصالات</option>
+                    <option value="shell" selected>سازه + پوشش دیوار و سقف</option>
+                    <option value="turnkey">پکیج کامل مهندسی و اجرا</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="aa-lsf-outputs" aria-live="polite">
+                <div class="aa-lsf-metric">
+                  <div class="aa-lsf-metric-label">برآورد فولاد سردنورد</div>
+                  <div class="aa-lsf-metric-val" id="aa-lsf-steel">۴,۳۲۰ کیلوگرم</div>
+                </div>
+                <div class="aa-lsf-metric">
+                  <div class="aa-lsf-metric-label">پوشش جداره و سقف</div>
+                  <div class="aa-lsf-metric-val" id="aa-lsf-boards">۳۱۲ مترمربع</div>
+                </div>
+                <div class="aa-lsf-metric">
+                  <div class="aa-lsf-metric-label">پیچ و اتصالات استاندارد</div>
+                  <div class="aa-lsf-metric-val" id="aa-lsf-fasteners">۱۴,۴۰۰ عدد</div>
+                </div>
+                <div class="aa-lsf-metric">
+                  <div class="aa-lsf-metric-label">شاخص پکیج ترکیبی</div>
+                  <div class="aa-lsf-metric-val" id="aa-lsf-package-tier">سازه + پوشش</div>
+                </div>
+              </div>
+
+              <p style="font-size: 0.78rem; color: var(--aa-ink-muted); line-height: 1.6;">
+                * این ابزار نمایشی نحوه تبدیل پارامترهای مهندسی کاربر به لیست اقلام ترکیبی و سبد خرید ساختاریافته در پلتفرم را نشان می‌دهد.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: AkhgarTabesh Digital Growth -->
+        <article class="aa-project-card">
+          <div class="aa-project-layout">
+            <div class="aa-project-info">
+              <div>
+                <div class="aa-project-tag-row">
+                  <span class="aa-project-category">توسعه دیجیتال، سئو فنی و جذب سرنخ B2B</span>
+                  <a href="https://akhgartabesh.com/" target="_blank" rel="noopener noreferrer" class="aa-project-link aa-ltr">
+                    akhgartabesh.com ↗
+                  </a>
+                </div>
+                <h3 class="aa-project-title">اخگر تابش — معماری رشد ارگانیک در بازار صنعتی</h3>
+                <p class="aa-project-desc">
+                  یک پروژه جامع توسعه دیجیتال و بازاریابی فنی که وب‌سایت را از یک کاتالوگ ساده به یک کانال پایدار جذب مشتریان صنعتی تبدیل کرد. تمرکز این پروژه بر ارائه تعاملی مشخصات فنی محصولات، زیرساخت محتوای ویدیویی و آموزشی، و معماری سئو برای جستجوهای تخصصی بوده است.
+                </p>
+                <ul class="aa-feature-list">
+                  <li>طراحی صفحات محصول تعاملی و فنی</li>
+                  <li>معماری سئو تکنیکال و خوشه‌بندی محتوا</li>
+                  <li>زیرساخت انتشار محتوای ویدیویی و آموزشی</li>
+                  <li>بهینه‌سازی مسیر تبدیل بازدیدکننده به سرنخ</li>
+                </ul>
+              </div>
+
+              <div class="aa-tech-pills">
+                <span class="aa-tech-pill">Technical SEO</span>
+                <span class="aa-tech-pill">Content Architecture</span>
+                <span class="aa-tech-pill">Interactive Product UX</span>
+                <span class="aa-tech-pill">Lead Generation</span>
+              </div>
+            </div>
+
+            <div class="aa-project-workbench">
+              <div class="aa-workbench-head">
+                <span class="aa-workbench-title">معماری قیف جذب مشتری صنعتی در پروژه</span>
+                <span class="aa-mono" style="font-size: 0.74rem; color: var(--aa-ink-muted);">GROWTH_FUNNEL // B2B</span>
+              </div>
+
+              <div class="aa-growth-funnel">
+                <div class="aa-funnel-step">
+                  <span class="aa-funnel-badge">01</span>
+                  <div>
+                    <strong style="font-size: 0.9rem; color: var(--aa-ink-primary); display: block; margin-bottom: 2px;">جذب ترافیک هدفمند با سئو فنی و مقالات آموزشی</strong>
+                    <span style="font-size: 0.82rem; color: var(--aa-ink-secondary);">پاسخ به سوالات فنی خریداران صنعتی (مانند انتخاب ظرفیت گرمایشی) و ساختاردهی اسکیما برای موتورهای جستجو.</span>
+                  </div>
+                </div>
+                <div class="aa-funnel-step">
+                  <span class="aa-funnel-badge">02</span>
+                  <div>
+                    <strong style="font-size: 0.9rem; color: var(--aa-ink-primary); display: block; margin-bottom: 2px;">ارائه تعاملی محصول و مستندات ویدیویی</strong>
+                    <span style="font-size: 0.82rem; color: var(--aa-ink-secondary);">نمایش عملکرد واقعی تجهیزات در محیط کارخانه و جداول مقایسه فنی برای ایجاد اعتماد پیش از تماس.</span>
+                  </div>
+                </div>
+                <div class="aa-funnel-step">
+                  <span class="aa-funnel-badge">03</span>
+                  <div>
+                    <strong style="font-size: 0.9rem; color: var(--aa-ink-primary); display: block; margin-bottom: 2px;">انتقال ساختاریافته استعلام به واحد فروش</strong>
+                    <span style="font-size: 0.82rem; color: var(--aa-ink-secondary);">دریافت اطلاعات فنی نیاز مشتری در فرم‌های هدفمند و ثبت خودکار در جریان پیگیری تیم فروش.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. TECHNICAL EXPERTISE & LAYERED ARCHITECTURE
+       ======================================================================== -->
+  <section id="aa-stack" class="aa-section aa-blueprint-bg">
+    <div class="aa-container">
+      <div class="aa-section-header aa-section-header-split">
+        <div>
+          <span class="aa-section-eyebrow">پشته فناوری و معماری فنی</span>
+          <h2 class="aa-section-title">انتخاب ابزارها بر اساس پایداری، سرعت توسعه و مقیاس‌پذیری</h2>
+        </div>
+        <p class="aa-section-lead">
+          در ساخت سیستم‌های نرم‌افزاری، هر لایه فناوری نقش مشخصی دارد. تمرکز من بر ترکیب ابزارهای امتحان‌پس‌داده و مدرن است تا نگهداری و توسعه سیستم در بلندمدت بدون بدهی فنی سنگین انجام شود.
+        </p>
+      </div>
+
+      <div class="aa-stack-layers">
+        <div class="aa-layer-card">
+          <div class="aa-layer-header">
+            <h3 class="aa-layer-title">لایه هسته، منطق کسب‌وکار و پنل‌های مدیریتی</h3>
+            <span class="aa-layer-code aa-ltr">LAYER 01 // BACKEND</span>
+          </div>
+          <p class="aa-layer-rationale">
+            برای پیاده‌سازی منطق‌های پیچیده تجاری، سیستم‌های CRM، محاسبات قیمت‌گذاری و هسته مرکزی King CMS از اکوسیستم قدرتمند لاراول و پنل‌های سریع Filament در کنار سرویس‌های Node.js و NestJS استفاده می‌کنم.
+          </p>
+          <div class="aa-tech-pills">
+            <span class="aa-tech-pill">Laravel</span>
+            <span class="aa-tech-pill">PHP</span>
+            <span class="aa-tech-pill">Filament</span>
+            <span class="aa-tech-pill">Node.js</span>
+            <span class="aa-tech-pill">NestJS</span>
+            <span class="aa-tech-pill">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="aa-layer-card">
+          <div class="aa-layer-header">
+            <h3 class="aa-layer-title">لایه رابط کاربری، تجربه تعاملی و رندر بهینه</h3>
+            <span class="aa-layer-code aa-ltr">LAYER 02 // FRONTEND</span>
+          </div>
+          <p class="aa-layer-rationale">
+            رابط کاربری باید سریع، واکنش‌گرا، سازگار با زبان فارسی (RTL) و بهینه برای موتورهای جستجو باشد. بسته به نیاز پروژه، از معماری‌های SSR در Next.js/React یا کامپوننت‌های سبک و استاندارد استفاده می‌کنم.
+          </p>
+          <div class="aa-tech-pills">
+            <span class="aa-tech-pill">React</span>
+            <span class="aa-tech-pill">Next.js</span>
+            <span class="aa-tech-pill">Tailwind CSS</span>
+            <span class="aa-tech-pill">Semantic HTML5</span>
+            <span class="aa-tech-pill">Modern JavaScript</span>
+          </div>
+        </div>
+
+        <div class="aa-layer-card">
+          <div class="aa-layer-header">
+            <h3 class="aa-layer-title">لایه ذخیره‌سازی داده، وب‌سرور و استقرار</h3>
+            <span class="aa-layer-code aa-ltr">LAYER 03 // DATA &amp; INFRA</span>
+          </div>
+          <p class="aa-layer-rationale">
+            طراحی دقیق جداول رابطه‌ای، ایندکس‌گذاری اصولی برای گزارش‌های سریع و پیکربندی امن وب‌سرور Nginx تضمین می‌کند که سیستم در زمان اوج ترافیک یا رشد حجم داده‌ها پایدار بماند.
+          </p>
+          <div class="aa-tech-pills">
+            <span class="aa-tech-pill">MySQL</span>
+            <span class="aa-tech-pill">PostgreSQL</span>
+            <span class="aa-tech-pill">Nginx</span>
+            <span class="aa-tech-pill">Linux Server Ops</span>
+          </div>
+        </div>
+
+        <div class="aa-layer-card">
+          <div class="aa-layer-header">
+            <h3 class="aa-layer-title">لایه هوش مصنوعی، سئو فنی و یکپارچه‌سازی</h3>
+            <span class="aa-layer-code aa-ltr">LAYER 04 // AI &amp; GROWTH</span>
+          </div>
+          <p class="aa-layer-rationale">
+            اتصال داده‌های ساخت‌یافته سیستم به مدل‌های زبانی از طریق پروتکل MCP و پیاده‌سازی استانداردهای سئو فنی باعث می‌شود سیستم نه تنها در داخل سازمان کارآمد باشد، بلکه در وب نیز دیده شود.
+          </p>
+          <div class="aa-tech-pills">
+            <span class="aa-tech-pill">Model Context Protocol (MCP)</span>
+            <span class="aa-tech-pill">AI Workflows</span>
+            <span class="aa-tech-pill">Technical SEO</span>
+            <span class="aa-tech-pill">Structured Data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. METHODOLOGY & EXECUTION APPROACH (5-Phase Architectural Blueprint)
+       ======================================================================== -->
+  <section id="aa-methodology" class="aa-section">
+    <div class="aa-container">
+      <div class="aa-section-header aa-section-header-split">
+        <div>
+          <span class="aa-section-eyebrow">روش‌شناسی اجرا و همکاری</span>
+          <h2 class="aa-section-title">از شناخت دقیق مسئله تا استقرار و رشد پایدار</h2>
+        </div>
+        <p class="aa-section-lead">
+          پروژه‌های نرم‌افزاری زمانی به نتیجه می‌رسند که مسیر حرکت شفاف باشد. فرآیند کاری من در پنج گام مشخص و قابل پیگیری اجرا می‌شود.
+        </p>
+      </div>
+
+      <div class="aa-phases-grid">
+        <div class="aa-phase-card">
+          <span class="aa-phase-step aa-ltr">PHASE 01</span>
+          <h3 class="aa-phase-title">تحلیل مسئله و مدل کسب‌وکار</h3>
+          <p class="aa-phase-desc">بررسی فرآیندهای فعلی، شناسایی گلوگاه‌های عملیاتی، شناخت کاربران نهایی و تعریف اهداف تجاری پروژه.</p>
+          <div class="aa-phase-deliverable">خروجی: نقشه نیازها و دامنه سیستم</div>
+        </div>
+
+        <div class="aa-phase-card">
+          <span class="aa-phase-step aa-ltr">PHASE 02</span>
+          <h3 class="aa-phase-title">معماری سیستم و طراحی تجربه</h3>
+          <p class="aa-phase-desc">طراحی ساختار پایگاه‌داده، جریان داده‌ها، معماری اطلاعات و مسیر حرکت کاربر برای بیشترین سادگی و وضوح.</p>
+          <div class="aa-phase-deliverable">خروجی: معماری فنی و وایرفریم جریان</div>
+        </div>
+
+        <div class="aa-phase-card">
+          <span class="aa-phase-step aa-ltr">PHASE 03</span>
+          <h3 class="aa-phase-title">توسعه ماژولار و مهندسی</h3>
+          <p class="aa-phase-desc">پیاده‌سازی گام‌به‌گام بک‌اند و فرانت‌اند با کدنویسی تمیز، امنیت سطح دسترسی و امکان تحویل نسخه‌های میانی.</p>
+          <div class="aa-phase-deliverable">خروجی: سامانه عملیاتی قابل تست</div>
+        </div>
+
+        <div class="aa-phase-card">
+          <span class="aa-phase-step aa-ltr">PHASE 04</span>
+          <h3 class="aa-phase-title">یکپارچه‌سازی سئو و اتوماسیون</h3>
+          <p class="aa-phase-desc">اتصال سیستم به ابزارهای ایمیل، فرم‌های جذب سرنخ، ساختارهای سئو فنی و جریان‌های خودکارسازی هوشمند.</p>
+          <div class="aa-phase-deliverable">خروجی: سیستم متصل به رشد و بازاریابی</div>
+        </div>
+
+        <div class="aa-phase-card">
+          <span class="aa-phase-step aa-ltr">PHASE 05</span>
+          <h3 class="aa-phase-title">استقرار، پایش و توسعه مستمر</h3>
+          <p class="aa-phase-desc">راه‌اندازی بر روی سرور بهینه‌شده، آموزش تیم کارفرما، پایش عملکرد واقعی و ارتقای مستمر بر اساس بازخوردها.</p>
+          <div class="aa-phase-deliverable">خروجی: زیرساخت پایدار در محیط تولید</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. ARTIFICIAL INTELLIGENCE & PRACTICAL MCP INTEGRATION
+       ======================================================================== -->
+  <section id="aa-ai" class="aa-section aa-blueprint-bg">
+    <div class="aa-container">
+      <div class="aa-ai-panel">
+        <div>
+          <span class="aa-section-eyebrow">هوش مصنوعی کاربردی و آینده سیستم‌ها</span>
+          <h2 class="aa-section-title" style="margin-bottom: 16px;">
+            هوش مصنوعی به عنوان لایه عملیاتی، نه صرفاً یک چت‌بات نمایشی
+          </h2>
+          <p class="aa-section-lead" style="margin-bottom: 20px;">
+            نسل جدید نرم‌افزارهای سازمانی زمانی متحول می‌شوند که مدل‌های هوشمند بتوانند به صورت کنترل‌شده و ساختاریافته با داده‌ها و ابزارهای واقعی کسب‌وکار تعامل کنند.
+          </p>
+          <p style="font-size: 0.95rem; color: var(--aa-ink-secondary); line-height: 1.85;">
+            با پیاده‌سازی استاندارد <strong class="aa-ltr" style="color: var(--aa-ink-primary);">Model Context Protocol (MCP)</strong> در زیرساخت‌هایی مانند <span class="aa-ltr">King CMS</span>، این امکان فراهم می‌شود که عامل‌های هوشمند به جای تولید متن‌های پراکنده، مستقیماً بلوک‌های محتوایی، محصولات، متادیتای سئو و گردش‌کارهای داخلی را بر اساس قوانین تعریف‌شده مدیریت و به‌روزرسانی کنند.
+          </p>
+        </div>
+
+        <div class="aa-ai-pillars">
+          <div class="aa-ai-pillar">
+            <h3 class="aa-ai-pillar-title">مدیریت محتوا و سئو به کمک MCP</h3>
+            <p class="aa-ai-pillar-desc">ایجاد، ویرایش و بهینه‌سازی ساختاریافته صفحات و محصولات در CMS با نظارت انسانی و حفظ یکپارچگی قالب.</p>
+          </div>
+          <div class="aa-ai-pillar">
+            <h3 class="aa-ai-pillar-title">دستیارهای تخصصی متصل به دانش سازمان</h3>
+            <p class="aa-ai-pillar-desc">پاسخ‌گویی دقیق بر پایه کاتالوگ محصولات، مستندات فنی و قیمت‌گذاری واقعی کسب‌وکار بدون خطای توهم مدل.</p>
+          </div>
+          <div class="aa-ai-pillar">
+            <h3 class="aa-ai-pillar-title">خودکارسازی جریان‌های تکراری</h3>
+            <p class="aa-ai-pillar-desc">دسته‌بندی هوشمند سرنخ‌های فروش، خلاصه‌سازی مکاتبات و آماده‌سازی پیش‌نویس‌های فنی برای تیم عملیات.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. CONTACT & INTERACTIVE PROJECT DISCOVERY BRIEF BUILDER
+       ======================================================================== -->
+  <section id="aa-contact" class="aa-contact-section">
+    <div class="aa-container">
+      <div class="aa-contact-grid">
+        <div>
+          <span class="aa-section-eyebrow">همکاری و شروع گفتگو</span>
+          <h2 class="aa-section-title" style="margin-bottom: 18px;">
+            درباره سیستم یا چالش کسب‌وکار خود گفتگو کنیم
+          </h2>
+          <p class="aa-section-lead" style="margin-bottom: 24px;">
+            اگر قصد راه‌اندازی یک پلتفرم اختصاصی، یکپارچه‌سازی فرآیندهای فروش و CRM، توسعه وب‌سایت بر پایه King CMS یا ارتقای زیرساخت دیجیتال کسب‌وکار خود را دارید، خوشحال می‌شوم نیاز شما را بررسی کنم.
+          </p>
+
+          <div class="aa-direct-channels">
+            <div class="aa-channel-row">
+              <div>
+                <div style="font-size: 0.76rem; color: var(--aa-ink-muted);">وب‌سایت رسمی</div>
+                <a href="https://alireza-ameri.ir/" target="_blank" rel="noopener noreferrer" class="aa-ltr" style="font-weight: 800; color: var(--aa-accent-navy);">
+                  https://alireza-ameri.ir/
+                </a>
+              </div>
+              <span class="aa-tech-pill">Personal Hub</span>
+            </div>
+
+            <div class="aa-channel-row">
+              <div>
+                <div style="font-size: 0.76rem; color: var(--aa-ink-muted);">موقعیت و همکاری</div>
+                <strong style="font-size: 0.92rem; color: var(--aa-ink-primary);">کرمان، ایران — همکاری حضوری و ریموت سراسری</strong>
+              </div>
+              <span class="aa-tech-pill">IR / Remote</span>
+            </div>
+
+            <div class="aa-channel-row">
+              <div>
+                <div style="font-size: 0.76rem; color: var(--aa-ink-muted);">نمونه پلتفرم‌های اجرایی</div>
+                <div style="display: flex; gap: 12px; margin-top: 2px;">
+                  <a href="https://khanelsf.ir/" target="_blank" rel="noopener noreferrer" class="aa-project-link aa-ltr">khanelsf.ir</a>
+                  <a href="https://akhgartabesh.com/" target="_blank" rel="noopener noreferrer" class="aa-project-link aa-ltr">akhgartabesh.com</a>
+                </div>
+              </div>
+              <span class="aa-tech-pill">Live Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Project Brief Builder -->
+        <div class="aa-contact-card">
+          <h3 style="font-size: 1.2rem !important; font-weight: 800; color: var(--aa-ink-primary); margin-bottom: 6px;">
+            تنظیم خلاصه نیاز پروژه (Project Discovery Brief)
+          </h3>
+          <p style="font-size: 0.86rem; color: var(--aa-ink-secondary); margin-bottom: 18px;">
+            حوزه مورد نظر خود را انتخاب کنید تا یک خلاصه ساختاریافته برای ارسال یا کپی مستقیم آماده شود:
+          </p>
+
+          <form id="aa-brief-form" novalidate>
+            <div class="aa-honeypot" aria-hidden="true"><label for="aa-website">وب‌سایت</label><input id="aa-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="aa-field-group" style="margin-bottom: 14px;">
+              <span class="aa-field-label">۱. موضوع اصلی همکاری چیست؟</span>
+              <div class="aa-scope-chips" role="group" aria-label="انتخاب موضوع پروژه">
+                <button type="button" class="aa-scope-chip" aria-pressed="true" data-scope="سیستم اختصاصی / وب‌اپلیکیشن">سیستم اختصاصی</button>
+                <button type="button" class="aa-scope-chip" aria-pressed="false" data-scope="CRM و اتوماسیون فروش">CRM و اتوماسیون</button>
+                <button type="button" class="aa-scope-chip" aria-pressed="false" data-scope="پلتفرم فروش / King CMS">پلتفرم و King CMS</button>
+                <button type="button" class="aa-scope-chip" aria-pressed="false" data-scope="سئو فنی و هوش مصنوعی (MCP)">سئو فنی و AI / MCP</button>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;">
+              <div class="aa-field-group">
+                <label class="aa-field-label" for="aa-contact-name">۲. نام یا نام مجموعه</label>
+                <input type="text" id="aa-contact-name" name="name" maxlength="255" autocomplete="name" class="aa-input" placeholder="مثلاً: علی محمدی / گروه صنعتی..." required>
+              </div>
+              <div class="aa-field-group">
+                <label class="aa-field-label" for="aa-contact-way">۳. راه ارتباطی (تلفن یا ایمیل)</label>
+                <input type="text" id="aa-contact-way" name="contact" maxlength="255" class="aa-input" placeholder="شماره تماس یا آدرس ایمیل" required>
+              </div>
+            </div>
+
+            <div class="aa-field-group" style="margin-bottom: 18px;">
+              <label class="aa-field-label" for="aa-contact-notes">۴. شرح کوتاه چالش یا هدف پروژه</label>
+              <textarea id="aa-contact-notes" name="notes" maxlength="4000" class="aa-textarea" rows="3" placeholder="به صورت خلاصه بنویسید چه فرآیندی را می‌خواهید بهبود دهید یا چه سیستمی بسازید..."></textarea>
+            </div>
+
+            <div id="aa-submit-confirmation" class="aa-field-group" hidden style="margin-bottom: 14px;">
+              <label class="aa-confirmation-label"><input id="aa-confirmation" class="aa-confirmation-input" type="checkbox"><span id="aa-confirmation-text"></span></label>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="submit" class="aa-btn aa-btn-primary">
+                تولید و آماده‌سازی خلاصه گفتگو
+              </button>
+              <button type="button" id="aa-send-brief-btn" class="aa-btn aa-btn-primary">ارسال درخواست همکاری</button>
+              <button type="button" id="aa-copy-brief-btn" class="aa-btn aa-btn-secondary" hidden>
+                کپی متن خلاصه در حافظه
+              </button>
+            </div>
+          </form>
+
+          <div id="aa-brief-output" class="aa-brief-output" hidden aria-live="polite"></div>
+          <div id="aa-toast-msg" class="aa-toast-msg" hidden aria-live="polite"></div>
+        </div>
+      </div>
+
+      <footer class="aa-portfolio-colophon">
+        <span>علیرضا عامری — معمار راهکارهای دیجیتال و توسعه‌دهنده فول‌استک</span>
+        <span class="aa-ltr">Built as a self-contained module for King CMS • alireza-ameri.ir</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCOPED VANILLA JAVASCRIPT (Strictly isolated to #aa-portfolio-root)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.getElementById("aa-portfolio-root");
+      if (!root || root.dataset.aaInitialized === "true") return;
+      root.dataset.aaInitialized = "true";
+      var navigation = root.querySelector(".aa-subnav");
+      function updateScrollOffset() {
+        root.style.setProperty("--aa-scroll-offset", ((navigation ? navigation.getBoundingClientRect().height : 72) + 16) + "px");
+      }
+      updateScrollOffset();
+      if (navigation && typeof ResizeObserver !== "undefined") new ResizeObserver(updateScrollOffset).observe(navigation);
+
+      /* ----------------------------------------------------------------------
+         1. MOBILE NAVIGATION DRAWER & SMOOTH ANCHOR SCROLLING
+         ---------------------------------------------------------------------- */
+      var menuToggle = root.querySelector("#aa-menu-toggle");
+      var mobileDrawer = root.querySelector("#aa-mobile-drawer");
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = mobileDrawer.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      var anchorLinks = root.querySelectorAll('a[href^="#aa-"]');
+      anchorLinks.forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var targetId = link.getAttribute("href");
+          var targetEl = root.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+              mobileDrawer.classList.remove("is-open");
+              if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+            }
+            targetEl.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. HERO INTERACTIVE SYSTEM BLUEPRINT EXPLORER
+         ---------------------------------------------------------------------- */
+      var scenarios = {
+        sales: {
+          problemTitle: "ثبت سرنخ‌ها در اکسل و فراموشی پیگیری‌های فروش صنعتی",
+          problemDesc: "اطلاعات مشتریان، مذاکرات تلفنی و وضعیت پیش‌فاکتورها بین افراد مختلف پراکنده است و دید مدیریتی دقیقی وجود ندارد.",
+          stackTag: "Laravel • Filament • REST API",
+          archTitle: "سیستم CRM اختصاصی با پایپ‌لاین مرحله‌ای و اتوماسیون یادآور",
+          archDesc: "طراحی پایگاه‌داده رابطه‌ای برای مشتریان، سطح دسترسی مبتنی بر نقش، صدور خودکار پیش‌فاکتور و اتصال مستقیم به ایمیل و فرم‌های وب‌سایت.",
+          outcomeTitle: "شفافیت کامل قیف فروش و کاهش خطاهای انسانی",
+          outcomeDesc: "هر فرصت فروش دارای تاریخچه مستند، مسئول مشخص و گزارش عملکرد لحظه‌ای برای تصمیم‌گیری مدیران خواهد بود."
+        },
+        pricing: {
+          problemTitle: "محاسبات پیچیده مهندسی و وابستگی قیمت‌گذاری به تماس تلفنی",
+          problemDesc: "مشتریان برای برآورد مقدار مصالح یا انتخاب پکیج ترکیبی دچار سردرگمی می‌شوند و تیم فنی زمان زیادی صرف محاسبات تکراری می‌کند.",
+          stackTag: "King CMS • Dynamic Pricing Engine",
+          archTitle: "موتور محاسبه آنلاین مصالح و پیکربندی پکیج‌های ترکیبی",
+          archDesc: "تبدیل فرمول‌های مهندسی به رابط کاربری تعاملی که بر اساس متراژ و مشخصات پروژه، اقلام مورد نیاز و قیمت پکیج را محاسبه می‌کند.",
+          outcomeTitle: "تسهیل تصمیم خرید و تبدیل سریع‌تر بازدیدکننده به مشتری",
+          outcomeDesc: "کارفرمایان بدون انتظار طولانی به برآورد دقیق دست می‌یابند و سفارش‌های ساختاریافته‌تری ثبت می‌شود."
+        },
+        cms: {
+          problemTitle: "کندی توسعه صفحات جدید و محدودیت قالب‌های آماده",
+          problemDesc: "ایجاد لندینگ‌های تخصصی یا تغییر ساختار صفحات محصول نیازمند دخالت مداوم برنامه‌نویس و هزینه‌های نگهداری بالاست.",
+          stackTag: "King CMS • Modular Blocks • RTL",
+          archTitle: "زیرساخت ماژولار King CMS با بلوک‌های محتوایی و پریست پویا",
+          archDesc: "ارائه صفحه‌ساز بصری مبتنی بر بلوک‌های استاندارد، قالب‌های منعطف محصول و معماری بهینه برای زبان فارسی و نمایشگرهای موبایل.",
+          outcomeTitle: "چابکی تیم محتوا و حفظ یکپارچگی مهندسی وب‌سایت",
+          outcomeDesc: "تیم کسب‌وکار می‌تواند صفحات جدید را در کوتاه‌ترین زمان منتشر کند، بدون اینکه سرعت یا ساختار فنی سایت آسیب ببیند."
+        },
+        seo: {
+          problemTitle: "تولید محتوای پراکنده بدون جایگاه ارگانیک در جستجوهای تخصصی",
+          problemDesc: "وب‌سایت ساختار فنی مناسبی برای موتورهای جستجو ندارد و تولید محتوای تخصصی و سئو محصولات زمان‌بر است.",
+          stackTag: "Technical SEO • MCP • AI Workflows",
+          archTitle: "معماری سئو تکنیکال متصل به جریان‌های هوش مصنوعی (MCP)",
+          archDesc: "ساختاردهی اسکیما، خوشه‌بندی صفحات محصول و اتصال عامل‌های هوشمند به بلوک‌های CMS برای تولید و بهینه‌سازی کنترل‌شده محتوا.",
+          outcomeTitle: "رشد پایدار ترافیک هدفمند و جذب سرنخ‌های باکیفیت B2B",
+          outcomeDesc: "وب‌سایت به یک دارایی بلندمدت تبدیل می‌شود که به صورت مستمر مشتریان مرتبط را جذب می‌کند."
+        }
+      };
+
+      var scenarioTabs = root.querySelectorAll(".aa-scenario-tab");
+      scenarioTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var key = tab.getAttribute("data-scenario");
+          var data = scenarios[key];
+          if (!data) return;
+
+          scenarioTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+
+          root.querySelector("#aa-bp-problem-title").textContent = data.problemTitle;
+          root.querySelector("#aa-bp-problem-desc").textContent = data.problemDesc;
+          root.querySelector("#aa-bp-stack-tag").textContent = data.stackTag;
+          root.querySelector("#aa-bp-arch-title").textContent = data.archTitle;
+          root.querySelector("#aa-bp-arch-desc").textContent = data.archDesc;
+          root.querySelector("#aa-bp-outcome-title").textContent = data.outcomeTitle;
+          root.querySelector("#aa-bp-outcome-desc").textContent = data.outcomeDesc;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. DIAGNOSTIC SOLUTIONS LEDGER (10 Core Capabilities)
+         ---------------------------------------------------------------------- */
+      var solutionsData = [
+        {
+          code: "DOMAIN // 01",
+          title: "توسعه اپلیکیشن‌های وب اختصاصی",
+          problem: "نرم‌افزارهای آماده بازار با فرآیندهای منحصربه‌فرد سازمان هم‌خوانی ندارند و تیم‌ها مجبور می‌شوند بین چند ابزار پراکنده جابه‌جا شوند.",
+          solution: "طراحی و مهندسی سامانه تحت وب اختصاصی متناسب با منطق دقیق کسب‌وکار، ساختار داده ماژولار، رابط کاربری سریع و APIهای استاندارد برای توسعه آینده.",
+          outcome: "مالکیت کامل بر منطق نرم‌افزار، حذف محدودیت‌های ابزارهای عمومی و آمادگی سیستم برای مقیاس‌پذیری هم‌گام با رشد سازمان.",
+          tags: ["Laravel", "React", "Next.js", "PostgreSQL", "REST API"]
+        },
+        {
+          code: "DOMAIN // 02",
+          title: "سیستم‌های مدیریت کسب‌وکار",
+          problem: "نبود دید یکپارچه میان واحدهای فروش، انبار، مهندسی و مدیریت باعث تاخیر در تصمیم‌گیری و خطا در ثبت اطلاعات عملیاتی می‌شود.",
+          solution: "ساخت داشبوردهای مدیریتی و سیستم‌های یکپارچه سازمانی با سطوح دسترسی دقیق، گزارش‌گیری لحظه‌ای و گردش کار شفاف میان تیم‌ها.",
+          outcome: "کاهش وابستگی عملیات روزمره به پیگیری‌های شفاهی و ایجاد کنترل دقیق بر شاخص‌های کلیدی کسب‌وکار.",
+          tags: ["Laravel", "Filament", "MySQL", "RBAC", "Business Analytics"]
+        },
+        {
+          code: "DOMAIN // 03",
+          title: "راهکارهای CRM و مدیریت فروش",
+          problem: "فرصت‌های فروش به دلیل نبود سیستم پیگیری منظم از دست می‌روند و تاریخچه تعاملات با مشتریان در فایل‌های پراکنده گم می‌شود.",
+          solution: "پیاده‌سازی سیستم CRM متناسب با فرآیند فروش سازمان شامل مدیریت سرنخ، پایپ‌لاین مرحله‌ای، صدور پیش‌فاکتور و اتصال به ایمیل.",
+          outcome: "افزایش نرخ تبدیل سرنخ‌ها، شفافیت عملکرد تیم فروش و حفظ سوابق کامل ارتباط با هر مشتری.",
+          tags: ["Custom CRM", "Laravel", "Filament", "Email Integration", "Reporting"]
+        },
+        {
+          code: "DOMAIN // 04",
+          title: "اتوماسیون فرآیندهای کسب‌وکار",
+          problem: "انجام دستی کارهای تکراری مانند صدور اسناد، ارسال یادآورها و انتقال داده بین فرم‌ها زمان ارزشمند تیم را هدر می‌دهد.",
+          solution: "طراحی قوانین خودکارسازی رویدادمحور (Event-Driven) و اتصال سیستم‌های داخلی از طریق وب‌هوک‌ها و سرویس‌های پس‌زمینه.",
+          outcome: "صرفه‌جویی چشمگیر در زمان عملیاتی، حذف خطای انسانی در انتقال داده‌ها و سرعت بخشیدن به پاسخ‌گویی به مشتری.",
+          tags: ["Node.js", "NestJS", "Laravel Queues", "Webhooks", "REST APIs"]
+        },
+        {
+          code: "DOMAIN // 05",
+          title: "طراحی و توسعه وب‌سایت حرفه‌ای",
+          problem: "وب‌سایت‌های عمومی و قالب‌های سنگین، هویت تخصصی برند را منتقل نمی‌کنند و در موبایل و سرعت بارگذاری ضعف دارند.",
+          solution: "طراحی مهندسی‌شده و واکنش‌گرا با تمرکز بر معماری اطلاعات، خوانایی فارسی (RTL)، سرعت بارگذاری بالا و تجربه کاربری هدفمند.",
+          outcome: "ایجاد اعتبار حرفه‌ای در نگاه مشتریان و شرکای تجاری و تبدیل وب‌سایت به پایگاه اصلی معرفی توانمندی‌ها.",
+          tags: ["HTML5 / CSS3", "Tailwind CSS", "Next.js", "Responsive RTL", "UX Architecture"]
+        },
+        {
+          code: "DOMAIN // 06",
+          title: "سیستم‌های مدیریت محتوا (CMS)",
+          problem: "مدیران محتوا برای ایجاد صفحات جدید یا تغییر چیدمان نیازمند دانش فنی هستند یا ساختار سیستم در گذر زمان آشفته می‌شود.",
+          solution: "استقرار و سفارشی‌سازی King CMS با بلوک‌های محتوایی استاندارد، پریست‌های طراحی پویا و کنترل کامل بر ساختار صفحات.",
+          outcome: "استقلال کامل تیم محتوا و بازاریابی برای انتشار سریع صفحات با حفظ استانداردهای فنی و بصری.",
+          tags: ["King CMS", "Laravel", "Visual Block Builder", "Design Presets"]
+        },
+        {
+          code: "DOMAIN // 07",
+          title: "تجارت الکترونیک و قیمت‌گذاری پویا",
+          problem: "فروش محصولات فنی، سفارشی یا پکیج‌های ترکیبی با فروشگاه‌سازهای ساده و قیمت ثابت امکان‌پذیر نیست.",
+          solution: "توسعه زیرساخت فروشگاهی با منطق محاسبه پویای قیمت، پیکربندی پکیج‌های چندجزئی و محاسبه‌گرهای آنلاین متناسب با نیاز مشتری.",
+          outcome: "ساده‌سازی فرآیند خرید محصولات پیچیده و کاهش بار مشاوره‌های تکراری پیش از فروش.",
+          tags: ["King CMS Commerce", "Dynamic Pricing", "Composite Packages", "Laravel"]
+        },
+        {
+          code: "DOMAIN // 08",
+          title: "سئو فنی و رشد ارگانیک",
+          problem: "تولید محتوا بدون زیرساخت فنی استاندارد، اسکیما و سرعت مناسب به رتبه پایدار در موتورهای جستجو منجر نمی‌شود.",
+          solution: "معماری سئو تکنیکال در سطح کد و دیتابیس، بهینه‌سازی ساختار لینک‌سازی داخلی، داده‌های ساختاریافته و تولید محتوای هدفمند.",
+          outcome: "رشد پایدار ورودی ارگانیک از جستجوهای مرتبط با کسب‌وکار و کاهش وابستگی به تبلیغات پرهزینه.",
+          tags: ["Technical SEO", "Schema Markup", "Core Web Vitals", "Content Strategy"]
+        },
+        {
+          code: "DOMAIN // 09",
+          title: "جریان‌های هوش مصنوعی و MCP",
+          problem: "استفاده پراکنده از ابزارهای هوش مصنوعی بدون اتصال به داده‌های واقعی کسب‌وکار، بهره‌وری عملیاتی ایجاد نمی‌کند.",
+          solution: "طراحی جریان‌های کاری هوشمند و اتصال مدل‌های زبانی به سیستم‌های داخلی و King CMS از طریق پروتکل استاندارد MCP.",
+          outcome: "تسریع تولید و بهینه‌سازی محتوا، دسته‌بندی هوشمند داده‌ها و خودکارسازی وظایف تحلیلی تحت نظارت سازمان.",
+          tags: ["MCP Protocol", "AI Agents", "King CMS Integration", "Structured Workflows"]
+        },
+        {
+          code: "DOMAIN // 10",
+          title: "زیرساخت سرور، استقرار و نگهداری",
+          problem: "ناپایداری سرور، کندی پاسخ‌گویی یا نبود فرآیند استقرار امن می‌تواند تمام سرمایه‌گذاری نرم‌افزاری را به خطر بیندازد.",
+          solution: "پیکربندی بهینه وب‌سرور Nginx، مدیریت پایگاه‌داده، امن‌سازی ارتباطات، پشتیبان‌گیری منظم و پایش مستمر سلامت سرویس‌ها.",
+          outcome: "اطمینان از دسترس‌پذیری مداوم سیستم، امنیت داده‌های سازمان و آرامش خاطر در زمان رشد ترافیک.",
+          tags: ["Nginx", "Linux Server", "MySQL / PostgreSQL", "Security & Backup"]
+        }
+      ];
+
+      var ledgerItems = root.querySelectorAll(".aa-ledger-item");
+      ledgerItems.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-solution-idx"), 10);
+          var item = solutionsData[idx];
+          if (!item) return;
+
+          ledgerItems.forEach(function (b) {
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+
+          root.querySelector("#aa-sol-heading").textContent = item.title;
+          root.querySelector("#aa-sol-code").textContent = item.code;
+          root.querySelector("#aa-sol-problem").textContent = item.problem;
+          root.querySelector("#aa-sol-solution").textContent = item.solution;
+          root.querySelector("#aa-sol-outcome").textContent = item.outcome;
+
+          var tagsContainer = root.querySelector("#aa-sol-tags");
+          tagsContainer.innerHTML = "";
+          item.tags.forEach(function (tag) {
+            var span = document.createElement("span");
+            span.className = "aa-tech-pill";
+            span.textContent = tag;
+            tagsContainer.appendChild(span);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. KING CMS INTERACTIVE VISUAL BLOCK BUILDER & MCP SIMULATOR
+         ---------------------------------------------------------------------- */
+      var kingFrame = root.querySelector("#aa-king-frame");
+      var presetBtns = root.querySelectorAll(".aa-preset-btn");
+      var blockToggles = root.querySelectorAll(".aa-block-toggle");
+      var mcpCmdBtns = root.querySelectorAll(".aa-mcp-cmd-btn");
+      var mcpLog = root.querySelector("#aa-mcp-console-log");
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var preset = btn.getAttribute("data-king-preset");
+          presetBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          if (kingFrame) {
+            kingFrame.setAttribute("data-preset", preset);
+          }
+          if (mcpLog) {
+            mcpLog.textContent = '[King-Theme] Switched dynamic design preset to "' + preset + '". RTL grid recalculated.';
+          }
+        });
+      });
+
+      blockToggles.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var blockName = btn.getAttribute("data-king-block");
+          var currentlyPressed = btn.getAttribute("aria-pressed") === "true";
+          var nextState = !currentlyPressed;
+          btn.setAttribute("aria-pressed", nextState ? "true" : "false");
+
+          var pill = btn.querySelector(".aa-switch-pill");
+          if (pill) pill.textContent = nextState ? "فعال" : "مخفی";
+
+          var renderedBlock = root.querySelector('[data-king-rendered="' + blockName + '"]');
+          if (renderedBlock) {
+            if (nextState) {
+              renderedBlock.removeAttribute("hidden");
+            } else {
+              renderedBlock.setAttribute("hidden", "");
+            }
+          }
+        });
+      });
+
+      mcpCmdBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cmd = btn.getAttribute("data-mcp-cmd");
+          if (cmd === "seo") {
+            root.querySelector("#aa-kp-title").textContent =
+              "کوره هوای گرم صنعتی ۲۵۰ هزار کیلوکالری | مناسب سوله و گلخانه (بهینه‌شده با MCP)";
+            root.querySelector("#aa-kp-subtitle").textContent =
+              "مجهز به مبدل حرارتی فولادی، مشعل دوگانه‌سوز و کنترل دیجیتال دما با راندمان حرارتی بهینه.";
+            if (mcpLog) {
+              mcpLog.textContent = '[MCP Tool: update_block_seo] Updated H1 & semantic summary for /products/industrial-system.';
+            }
+          } else if (cmd === "package") {
+            var pkgBlock = root.querySelector('[data-king-rendered="package"]');
+            if (pkgBlock) pkgBlock.removeAttribute("hidden");
+            root.querySelector("#aa-kp-pkg-desc").textContent =
+              "پکیج کامل صنعتی: دستگاه اصلی + تابلو برق هوشمند + نصب و راه‌اندازی در محل";
+            root.querySelector("#aa-kp-pkg-price").textContent =
+              "برآورد نمایشی: ۱۶۸,۰۰۰,۰۰۰ تومان";
+            if (mcpLog) {
+              mcpLog.textContent = '[MCP Tool: compose_product_package] Added installation & smart panel SKU to composite bundle.';
+            }
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. AKHGARTABESH CRM MINI PIPELINE DEMO
+         ---------------------------------------------------------------------- */
+      var crmStages = [
+        { id: 0, title: "۱. سرنخ جدید" },
+        { id: 1, title: "۲. نیازسنجی فنی" },
+        { id: 2, title: "۳. صدور پیش‌فاکتور" },
+        { id: 3, title: "۴. تایید و قرارداد" }
+      ];
+
+      var crmLeads = [
+        { id: "L1", name: "مجتمع گلخانه‌ای سپهر", note: "استعلام ۴ دستگاه هیتر صنعتی", stage: 0 },
+        { id: "L2", name: "کارخانه قطعات پارس", note: "محاسبه ظرفیت سالن ۳۰۰۰ متری", stage: 1 },
+        { id: "L3", name: "مرغداری نمونه کویر", note: "پیش‌فاکتور #1042 صادر شد", stage: 2 }
+      ];
+
+      var crmTriggers = [
+        "ثبت سرنخ جدید و تخصیص خودکار به کارشناس فروش صنعتی.",
+        "ارسال چک‌لیست محاسبه ظرفیت حرارتی به واحد مهندسی فروش.",
+        "تولید خودکار پیش‌فاکتور PDF و ثبت یادآور پیگیری ۴۸ ساعته.",
+        "تایید نهایی! ارسال اعلان به واحد برنامه‌ریزی تولید و صدور فاکتور."
+      ];
+
+      var crmBoard = root.querySelector("#aa-crm-board");
+      var crmStatusBar = root.querySelector("#aa-crm-status-bar");
+
+      function renderCrmBoard(lastActionMsg) {
+        if (!crmBoard) return;
+        crmBoard.innerHTML = "";
+
+        crmStages.forEach(function (stage) {
+          var col = document.createElement("div");
+          col.className = "aa-crm-col";
+
+          var leadsInStage = crmLeads.filter(function (l) { return l.stage === stage.id; });
+
+          var head = document.createElement("div");
+          head.className = "aa-crm-col-head";
+          head.innerHTML = "<span>" + stage.title + "</span><span>" + leadsInStage.length + "</span>";
+          col.appendChild(head);
+
+          leadsInStage.forEach(function (lead) {
+            var card = document.createElement("div");
+            card.className = "aa-crm-lead-card";
+
+            var title = document.createElement("div");
+            title.className = "aa-crm-lead-title";
+            title.textContent = lead.name;
+
+            var meta = document.createElement("div");
+            meta.className = "aa-crm-lead-meta";
+            meta.textContent = lead.note;
+
+            var actionBtn = document.createElement("button");
+            actionBtn.type = "button";
+            actionBtn.className = "aa-crm-move-btn";
+            actionBtn.textContent = lead.stage < 3 ? "انتقال به مرحله بعد ←" : "بازگردانی به سرنخ ↺";
+
+            actionBtn.addEventListener("click", function () {
+              lead.stage = lead.stage < 3 ? lead.stage + 1 : 0;
+              var msg = "<strong>رویداد خودکار سیستم (" + lead.name + "):</strong> " + crmTriggers[lead.stage];
+              renderCrmBoard(msg);
+            });
+
+            card.appendChild(title);
+            card.appendChild(meta);
+            card.appendChild(actionBtn);
+            col.appendChild(card);
+          });
+
+          crmBoard.appendChild(col);
+        });
+
+        if (lastActionMsg && crmStatusBar) {
+          crmStatusBar.innerHTML = lastActionMsg;
+        }
+      }
+
+      renderCrmBoard();
+
+      /* ----------------------------------------------------------------------
+         6. KHANE LSF MATERIAL & PACKAGE CALCULATOR DEMO
+         ---------------------------------------------------------------------- */
+      var areaInput = root.querySelector("#aa-lsf-area");
+      var floorsSelect = root.querySelector("#aa-lsf-floors");
+      var tierSelect = root.querySelector("#aa-lsf-tier");
+
+      function toPersianDigits(num) {
+        var formatted = Math.round(num).toLocaleString("en-US");
+        var persianMap = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+        return formatted.replace(/\d/g, function (d) { return persianMap[parseInt(d, 10)]; });
+      }
+
+      function updateLsfCalculator() {
+        if (!areaInput || !floorsSelect || !tierSelect) return;
+
+        var area = parseFloat(areaInput.value);
+        if (isNaN(area) || area < 20) area = 20;
+        if (area > 5000) area = 5000;
+
+        var floors = parseInt(floorsSelect.value, 10) || 1;
+        var tier = tierSelect.value;
+
+        // Illustrative engineering estimation coefficients for demonstration
+        var floorFactor = floors === 1 ? 1.0 : (floors === 2 ? 1.12 : 1.24);
+        var steelKg = area * 32 * floorFactor;
+        var boardArea = tier === "structure" ? 0 : area * 2.6;
+        var fasteners = area * 120 * floorFactor;
+
+        var tierLabels = {
+          structure: "فقط سازه LSF",
+          shell: "سازه + پوشش",
+          turnkey: "پکیج کامل اجرا"
+        };
+
+        root.querySelector("#aa-lsf-steel").textContent = toPersianDigits(steelKg) + " کیلوگرم";
+        root.querySelector("#aa-lsf-boards").textContent =
+          boardArea === 0 ? "شامل نمی‌شود" : toPersianDigits(boardArea) + " مترمربع";
+        root.querySelector("#aa-lsf-fasteners").textContent = toPersianDigits(fasteners) + " عدد";
+        root.querySelector("#aa-lsf-package-tier").textContent = tierLabels[tier] || "سازه + پوشش";
+      }
+
+      if (areaInput && floorsSelect && tierSelect) {
+        areaInput.addEventListener("input", updateLsfCalculator);
+        floorsSelect.addEventListener("change", updateLsfCalculator);
+        tierSelect.addEventListener("change", updateLsfCalculator);
+        updateLsfCalculator();
+      }
+
+      /* ----------------------------------------------------------------------
+         7. INTERACTIVE PROJECT DISCOVERY BRIEF BUILDER
+         ---------------------------------------------------------------------- */
+      var scopeChips = root.querySelectorAll(".aa-scope-chip");
+      var briefForm = root.querySelector("#aa-brief-form");
+      var briefOutput = root.querySelector("#aa-brief-output");
+      var copyBriefBtn = root.querySelector("#aa-copy-brief-btn");
+      var sendBriefBtn = root.querySelector("#aa-send-brief-btn");
+      var toastMsg = root.querySelector("#aa-toast-msg");
+      var selectedScope = "سیستم اختصاصی / وب‌اپلیکیشن";
+      var connection = { form: null, preview: false };
+      var contextNode = root.previousElementSibling;
+      if (contextNode && contextNode.matches("script[data-king-custom-html-context]")) {
+        try { connection = JSON.parse(contextNode.textContent); } catch (error) { /* Unbound: brief generation remains available. */ }
+      }
+      var binding = connection.form;
+      if (binding && binding.confirmation !== null) {
+        root.querySelector("#aa-confirmation-text").textContent = binding.confirmation;
+        root.querySelector("#aa-submit-confirmation").hidden = false;
+      }
+
+      scopeChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          scopeChips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+          selectedScope = chip.getAttribute("data-scope") || selectedScope;
+        });
+      });
+
+      function showToast(text, isError) {
+        if (!toastMsg) return;
+        toastMsg.textContent = text;
+        toastMsg.dataset.state = isError ? "error" : "status";
+        toastMsg.setAttribute("role", isError ? "alert" : "status");
+        toastMsg.hidden = false;
+      }
+
+      function clearErrors() {
+        root.querySelectorAll(".aa-field-error").forEach(function (node) { node.remove(); });
+        briefForm.querySelectorAll('[aria-invalid="true"]').forEach(function (input) {
+          input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby");
+        });
+      }
+
+      function showFormErrors(errors) {
+        clearErrors();
+        var fieldIds = { name: "aa-contact-name", contact: "aa-contact-way", phone: "aa-contact-way", email: "aa-contact-way", message: "aa-contact-notes", notes: "aa-contact-notes", _submit_confirmation: "aa-confirmation" };
+        var messages = [];
+        Object.keys(errors).forEach(function (key) {
+          var message = Array.isArray(errors[key]) ? errors[key].join(" ") : String(errors[key]);
+          messages.push(message);
+          var input = root.querySelector("#" + (fieldIds[key] || "aa-contact-notes"));
+          if (!input || input.getAttribute("aria-invalid") === "true") return;
+          var errorNode = document.createElement("span");
+          errorNode.id = input.id + "-error";
+          errorNode.className = "aa-field-error";
+          errorNode.textContent = message;
+          input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", errorNode.id);
+          input.insertAdjacentElement("afterend", errorNode);
+        });
+        showToast(messages.join(" "), true);
+        toastMsg.setAttribute("tabindex", "-1");
+        toastMsg.focus();
+      }
+
+      function normalizeDigits(value) {
+        return value.replace(/[۰-۹٠-٩]/g, function (digit) {
+          var code = digit.charCodeAt(0);
+          return String(code >= 1776 ? code - 1776 : code - 1632);
+        });
+      }
+
+      function generateBrief() {
+        clearErrors();
+        var nameVal = root.querySelector("#aa-contact-name").value.trim();
+        var wayVal = root.querySelector("#aa-contact-way").value.trim();
+        var notesVal = root.querySelector("#aa-contact-notes").value.trim();
+        var contact = normalizeDigits(wayVal);
+        if (!nameVal || !wayVal) {
+          showFormErrors(!nameVal ? { name: "لطفاً نام یا نام مجموعه را وارد کنید." } : { contact: "لطفاً شماره تماس یا ایمیل را وارد کنید." });
+          return null;
+        }
+        var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        var isPhone = /^\+?[0-9 ()-]{7,25}$/.test(contact) && contact.replace(/\D/g, "").length >= 7;
+        if (!isEmail && !isPhone) {
+          showFormErrors({ contact: "شماره تماس یا ایمیل معتبر وارد کنید." }); return null;
+        }
+        var summaryText =
+          "درخواست بررسی پروژه برای علیرضا عامری\n" +
+          "• حوزه همکاری: " + selectedScope + "\n" +
+          "• نام / مجموعه: " + nameVal + "\n" +
+          "• راه ارتباطی: " + wayVal + "\n" +
+          "• شرح مسئله / هدف: " + (notesVal || "نیاز به جلسه مشاوره و بررسی معماری سیستم");
+        briefOutput.style.whiteSpace = "pre-line";
+        briefOutput.textContent = summaryText; briefOutput.hidden = false;
+        copyBriefBtn.hidden = false;
+        return { name: nameVal, contact: contact, phone: isPhone ? contact.replace(/[ ()-]/g, "") : "", email: isEmail ? contact : "", message: summaryText, notes: notesVal, scope: selectedScope };
+      }
+
+      if (briefForm) briefForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (generateBrief()) showToast("خلاصه درخواست شما آماده شد. می‌توانید متن زیر را کپی کرده و در پیام‌رسان یا ایمیل ارسال کنید.");
+      });
+
+      if (sendBriefBtn) sendBriefBtn.addEventListener("click", async function () {
+        if (sendBriefBtn.disabled) return;
+        var values = generateBrief();
+        if (!values) return;
+        if (!binding) { showToast("فرم همکاری هنوز به این بلوک متصل نشده است. خلاصه همچنان قابل تولید و کپی است.", true); return; }
+        if (connection.preview) { showToast("ارسال واقعی فرم در پیش‌نمایش غیرفعال است؛ خلاصه قابل تولید و کپی است.", true); return; }
+        if (binding.fields.indexOf("name") === -1 || binding.fields.indexOf("message") === -1 ||
+            (binding.fields.indexOf("contact") === -1 && binding.fields.indexOf(values.email ? "email" : "phone") === -1)) {
+          showToast("فیلدهای فرم انتخاب‌شده با فرم همکاری سازگار نیستند. اتصال فرم را بررسی کنید؛ خلاصه همچنان قابل کپی است.", true); return;
+        }
+        if (binding.confirmation !== null && !root.querySelector("#aa-confirmation").checked) {
+          showFormErrors({ _submit_confirmation: "برای ارسال فرم، تأیید این مورد الزامی است." }); return;
+        }
+        var endpoint = new URL(binding.submit_url, window.location.href);
+        if (endpoint.origin !== window.location.origin) { showToast("مسیر فرم معتبر نیست.", true); return; }
+        var body = new FormData();
+        binding.fields.forEach(function (name) { if (Object.prototype.hasOwnProperty.call(values, name)) body.append(name, values[name]); });
+        body.append("website", root.querySelector("#aa-website").value);
+        body.append("_token", binding.csrf_token);
+        body.append("_display_mode", "page");
+        if (connection.page_id) body.append("_context_page_id", connection.page_id);
+        if (connection.page_url) body.append("_context_page_url", connection.page_url);
+        if (connection.block_id) body.append("_context_block_id", connection.block_id);
+        if (binding.confirmation !== null) body.append("_submit_confirmation", "1");
+        sendBriefBtn.disabled = true; briefForm.setAttribute("aria-busy", "true");
+        showToast("در حال ارسال درخواست…");
+        try {
+          var response = await fetch(endpoint.href, { method: "POST", credentials: "same-origin", body: body, headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" } });
+          var result = await response.json().catch(function () { return {}; });
+          if (response.status === 422 && result.errors) { showFormErrors(result.errors); return; }
+          if (!response.ok || result.ok !== true) {
+            var message = response.status === 419 ? "نشست فرم منقضی شده است. صفحه را تازه‌سازی کنید؛ خلاصه را می‌توانید کپی کنید." : response.status === 429 ? "تعداد ارسال‌ها بیش از حد مجاز است. کمی صبر کنید و دوباره تلاش کنید." : "ارسال درخواست انجام نشد. دوباره تلاش کنید یا خلاصه را کپی کنید.";
+            showToast(message, true); return;
+          }
+          showToast(result.message || "درخواست همکاری شما ثبت شد.");
+        } catch (error) {
+          showToast("ارتباط با سرور برقرار نشد. دوباره تلاش کنید یا خلاصه را کپی کنید.", true);
+        } finally {
+          sendBriefBtn.disabled = false; briefForm.removeAttribute("aria-busy");
+        }
+      });
+
+      if (copyBriefBtn && briefOutput) copyBriefBtn.addEventListener("click", async function () {
+        var textToCopy = briefOutput.textContent || "";
+        if (!textToCopy) { showToast("ابتدا خلاصه درخواست را تولید کنید.", true); return; }
+        var copied = false;
+        if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(textToCopy); copied = true; } catch (error) { /* Try the local fallback. */ }
+        }
+        if (!copied) {
+          var previousFocus = document.activeElement;
+          var tempArea = document.createElement("textarea");
+          tempArea.value = textToCopy;
+          tempArea.setAttribute("readonly", "");
+          tempArea.style.cssText = "position:fixed;opacity:0;inset:0;width:1px;height:1px;";
+          root.appendChild(tempArea); tempArea.select();
+          try { copied = document.execCommand("copy") === true; } catch (error) { copied = false; }
+          tempArea.remove();
+          if (previousFocus && previousFocus.focus) previousFocus.focus({ preventScroll: true });
+        }
+        showToast(copied ? "متن خلاصه پروژه با موفقیت در حافظه کلیپ‌بورد کپی شد." : "امکان کپی خودکار وجود نداشت؛ لطفاً متن کادر بالا را انتخاب و کپی کنید.", !copied);
+      });
+    })();
+  </script>
+</div>

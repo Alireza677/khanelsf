@@ -53,6 +53,11 @@ class Page extends Model implements HasMedia, ResolvesNavigationUrl
         return collect($this->blocks)->isNotEmpty();
     }
 
+    public function isStandalone(): bool
+    {
+        return $this->template === 'standalone';
+    }
+
     public function revisions(): MorphMany
     {
         return $this->morphMany(Revision::class, 'revisionable');

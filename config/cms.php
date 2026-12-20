@@ -3,6 +3,10 @@
 use App\Services\FormNotifications\EmailFormSubmissionNotificationChannel;
 
 return [
+    // null preserves active-admin access; an explicit list restricts executable-code writes further.
+    'custom_html_admin_ids' => env('CMS_CUSTOM_HTML_ADMIN_IDS') === null
+        ? null
+        : array_map('trim', explode(',', (string) env('CMS_CUSTOM_HTML_ADMIN_IDS'))),
     'page_editor_history_limit' => (int) env('CMS_PAGE_EDITOR_HISTORY_LIMIT', 60),
     'page_editor_history_max_bytes' => (int) env('CMS_PAGE_EDITOR_HISTORY_MAX_BYTES', 6 * 1024 * 1024),
     'page_editor_history_store' => env('CMS_PAGE_EDITOR_HISTORY_STORE'),

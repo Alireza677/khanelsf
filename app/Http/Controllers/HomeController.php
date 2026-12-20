@@ -18,7 +18,7 @@ class HomeController extends Controller
             ? $query->whereKey($homepageId)->firstOrFail()
             : $query->where('slug', 'home')->first();
 
-        return view($homepageId !== null ? 'page' : 'home', [
+        return view($homepageId !== null || $page?->isStandalone() ? 'page' : 'home', [
             'page' => $page,
             'seo' => $page
                 ? $seoService->forPage($page, route('home'))

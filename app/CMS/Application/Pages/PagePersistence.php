@@ -2,8 +2,10 @@
 
 namespace App\CMS\Application\Pages;
 
+use App\CMS\Blocks\CustomHtml\CustomHtmlAuthorization;
 use App\Models\Page;
 use App\Models\Template;
+use App\Models\User;
 use App\Services\Revisions\PageRevisionSnapshot;
 use App\Services\Revisions\RevisionService;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +17,7 @@ final class PagePersistence
     public function create(array $data, ?int $actorId): Page
     {
         return DB::transaction(function () use ($data, $actorId): Page {
+            app(CustomHtmlAuthorization::class)->authorize($data['blocks'] ?? [], User::find($actorId));
             $page = Page::create($data);
             $snapshot = app(PageRevisionSnapshot::class)->fromPage($page);
             app(RevisionService::class)->recordPageSave($page, $snapshot, $snapshot, $actorId);
@@ -27,6 +30,7 @@ final class PagePersistence
     {
         return DB::transaction(function () use ($page, $data, $actorId, $restoredFrom): Page {
             $locked = Page::whereKey($page->id)->lockForUpdate()->firstOrFail();
+            app(CustomHtmlAuthorization::class)->authorize($data['blocks'] ?? $locked->blocks ?? [], User::find($actorId), $locked->blocks ?? []);
             $snapshots = app(PageRevisionSnapshot::class);
             $before = $snapshots->fromPage($locked);
             $locked->update($data);
@@ -54,6 +58,7 @@ final class PagePersistence
     public function createTemplateDraft(Template $source, array $blocks, int $actorId, array $owner): Template
     {
         return DB::transaction(function () use ($source, $blocks, $actorId, $owner): Template {
+            app(CustomHtmlAuthorization::class)->authorize($blocks, User::find($actorId), $source->blocks ?? []);
             $draft = Template::create([
                 ...$this->templateDocument($source), 'status' => 'draft', 'is_default' => false, 'priority' => 0,
                 'slug' => Str::limit($source->slug, 210, '').'-ai-'.strtolower((string) Str::ulid()), 'blocks' => $blocks,
@@ -69,6 +74,7 @@ final class PagePersistence
     {
         return DB::transaction(function () use ($template, $data, $actorId, $restoredFrom): Template {
             $locked = Template::whereKey($template->id)->lockForUpdate()->firstOrFail();
+            app(CustomHtmlAuthorization::class)->authorize($data['blocks'] ?? $locked->blocks ?? [], User::find($actorId), $locked->blocks ?? []);
             $before = $this->templateDocument($locked);
             $locked->update($data);
             app(RevisionService::class)->recordTemplateSave($locked, $before, $this->templateDocument($locked->fresh()), $actorId, $restoredFrom);

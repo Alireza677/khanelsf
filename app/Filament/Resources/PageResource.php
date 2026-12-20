@@ -83,12 +83,13 @@ class PageResource extends Resource
                                 ->options(fn (?Page $record): array => [
                                     'default' => 'پیش‌فرض',
                                     'landing' => 'لندینگ',
+                                    'standalone' => 'صفحه مستقل (Standalone)',
                                     ...($record?->template === 'home' ? ['home' => 'قالب قدیمی (home)'] : []),
                                 ])
                                 ->disableOptionWhen(fn (string $value): bool => $value === 'home')
                                 ->in(fn (?Page $record): array => $record?->template === 'home'
-                                    ? ['default', 'landing', 'home']
-                                    : ['default', 'landing'])
+                                    ? ['default', 'landing', 'standalone', 'home']
+                                    : ['default', 'landing', 'standalone'])
                                 ->helperText('قالب برگه، صفحه اصلی سایت را تعیین نمی‌کند. این انتخاب فقط از تنظیمات عمومی سایت انجام می‌شود.')
                                 ->default('default'),
                         ])
@@ -401,17 +402,7 @@ class PageResource extends Resource
                                                 ->maxLength(255),
                                         ])
                                         ->columns(2),
-                                    Forms\Components\Builder\Block::make('custom_html')
-                                        ->label('کد سفارشی')
-                                        ->icon('heroicon-o-code-bracket-square')
-                                        ->schema([
-                                            Forms\Components\Textarea::make('code')
-                                                ->label('کد')
-                                                ->rows(18)
-                                                ->required()
-                                                ->helperText('فقط برای مدیران مورد اعتماد. این کد بدون فیلتر رندر می‌شود و می‌تواند شامل نشانه‌گذاری، استایل و اسکریپت باشد.')
-                                                ->columnSpanFull(),
-                                        ]),
+                                    app(BlockRegistry::class)->find('custom_html')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                 ])
                                 ->collapsible()
                                 ->reorderable()
@@ -515,6 +506,7 @@ class PageResource extends Resource
                         'default' => 'پیش‌فرض',
                         'home' => 'قالب قدیمی (home)',
                         'landing' => 'لندینگ',
+                        'standalone' => 'صفحه مستقل (Standalone)',
                     ][$state] ?? $state)
                     ->badge(),
                 Tables\Columns\TextColumn::make('status')

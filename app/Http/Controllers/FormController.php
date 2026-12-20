@@ -12,6 +12,7 @@ use App\Services\ProductPriceInquiry;
 use App\Support\FormPagePresentation;
 use App\Support\FormSubmitConfirmation;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -101,7 +102,7 @@ class FormController extends Controller
         FormSubmissionService $submissions,
         FormAttributionSession $attribution,
         CalculatorManager $calculators,
-    ): RedirectResponse {
+    ): JsonResponse|RedirectResponse {
         $form = Form::query()->published()->where('slug', $slug)->firstOrFail();
         $instanceToken = $this->instanceToken($request->all());
         if ($form->isCalculator()) {
@@ -123,8 +124,7 @@ class FormController extends Controller
         try {
             $calculators->assertConfiguration($form);
         } catch (InvalidCalculatorConfiguration) {
-            return back()->withErrors(['calculator' => InvalidCalculatorConfiguration::PUBLIC_MESSAGE], $this->errorBag($instanceToken))
-                ->withInput()->with('_form_feedback_instance', $instanceToken);
+            return $this->submissionFailure($request, $form, ['calculator' => InvalidCalculatorConfiguration::PUBLIC_MESSAGE], $instanceToken);
         }
         $request->merge($schema->normalizeSubmissionInput($form, $request->all()));
         $validator = Validator::make($request->all(), [
@@ -146,10 +146,7 @@ class FormController extends Controller
         $instanceToken = $this->instanceToken($request->all());
 
         if ($validator->fails()) {
-            return back()
-                ->withErrors($validator, $this->errorBag($instanceToken))
-                ->withInput()
-                ->with('_form_feedback_instance', $instanceToken);
+            return $this->submissionFailure($request, $form, $validator->errors()->toArray(), $instanceToken);
         }
 
         $validated = $validator->validated();
@@ -192,11 +189,9 @@ class FormController extends Controller
             $context['price_inquiry'] = app(ProductPriceInquiry::class)->context($request, $form, $instanceToken);
             $submission = $submissions->submit($form, $validated, $context, $files, $confirmationAudit);
         } catch (InvalidCalculatorConfiguration) {
-            return back()->withErrors(['calculator' => InvalidCalculatorConfiguration::PUBLIC_MESSAGE], $this->errorBag($instanceToken))
-                ->withInput()->with('_form_feedback_instance', $instanceToken);
+            return $this->submissionFailure($request, $form, ['calculator' => InvalidCalculatorConfiguration::PUBLIC_MESSAGE], $instanceToken);
         } catch (ValidationException $exception) {
-            return back()->withErrors($exception->errors(), $this->errorBag($instanceToken))
-                ->withInput()->with('_form_feedback_instance', $instanceToken);
+            return $this->submissionFailure($request, $form, $exception->errors(), $instanceToken);
         }
         $attribution->forget($request, $form, $instanceToken);
         app(ProductPriceInquiry::class)->forget($request, $form, $instanceToken);
@@ -232,9 +227,28 @@ class FormController extends Controller
 
         $message = data_get($form->settings, 'success_message', 'Thanks, your information has been received.');
 
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'message' => $message])->header('Cache-Control', 'no-store, private');
+        }
+
         return $instanceToken === null
             ? $redirect->with('form_success', $message)
             : $redirect->with("form_success_instances.{$instanceToken}", $message);
+    }
+
+    private function submissionFailure(Request $request, Form $form, array $errors, ?string $instanceToken): JsonResponse|RedirectResponse
+    {
+        // Calculator HTML/redirect behavior is deliberately unchanged.
+        if ($request->expectsJson() && ! $form->isCalculator()) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'لطفاً اطلاعات فرم را بررسی کنید.',
+                'errors' => $errors,
+            ], 422)->header('Cache-Control', 'no-store, private');
+        }
+
+        return back()->withErrors($errors, $this->errorBag($instanceToken))
+            ->withInput()->with('_form_feedback_instance', $instanceToken);
     }
 
     private function attributionRules(): array

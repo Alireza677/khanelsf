@@ -3,6 +3,7 @@
 <head>
     @php
         $seo = $seo ?? app(\App\Services\SeoService::class)->make();
+        $standalonePage = isset($page) && $page instanceof \App\Models\Page && $page->isStandalone();
     @endphp
 
     <meta charset="utf-8">
@@ -739,14 +740,20 @@
         </script>
     @endif
     @include('partials.theme')
+    @if ($standalonePage)
+        <style data-standalone-layout>
+            body.king-standalone > main { margin: 0; padding: 0; width: 100%; max-width: none; min-width: 0; }
+        </style>
+    @endif
 </head>
-<body>
+<body @if ($standalonePage) class="king-standalone" @endif>
     @if (! empty($isPreview))
         <div class="preview-banner">
             پیش‌نمایش مدیر. این صفحه ممکن است برای کاربران عمومی قابل مشاهده نباشد.
         </div>
     @endif
 
+    @unless ($standalonePage)
     @if ($siteHeaderTemplate?->hasBlocks())
         @include('partials.page-blocks', [
             'blocks' => $siteHeaderTemplate->blocks,
@@ -760,9 +767,10 @@
     @else
         @include('partials.header')
     @endif
+    @endunless
 
     <main>
-        @hasSection('full_width_content')
+        @if ($standalonePage || View::hasSection('full_width_content'))
             @yield('content')
         @else
         <div class="container">
@@ -771,6 +779,7 @@
         @endif
     </main>
 
+    @unless ($standalonePage)
     @if ($siteFooterTemplate?->hasBlocks())
         @include('partials.page-blocks', [
             'blocks' => $siteFooterTemplate->blocks,
@@ -779,6 +788,7 @@
     @else
         @include('partials.footer')
     @endif
+    @endunless
 
     @include('partials.checkout-auth-modal')
     @include('partials.action-form-modal-script')

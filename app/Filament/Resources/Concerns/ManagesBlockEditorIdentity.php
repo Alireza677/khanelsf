@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Concerns;
 
 use App\CMS\Blocks\BlockEditorHydrator;
 use App\CMS\Blocks\BlockEditorSaveManager;
+use App\CMS\Blocks\CustomHtml\CustomHtmlAuthorization;
 
 trait ManagesBlockEditorIdentity
 {
@@ -39,6 +40,12 @@ trait ManagesBlockEditorIdentity
 
     private function ensureBlockIdentity(array $data): array
     {
+        app(CustomHtmlAuthorization::class)->authorize(
+            is_array($data['blocks'] ?? null) ? $data['blocks'] : [],
+            auth()->user(),
+            is_array($this->record?->blocks ?? null) ? $this->record->blocks : [],
+        );
+
         if (is_array($data['blocks'] ?? null)) {
             $data['blocks'] = app(BlockEditorSaveManager::class)->prepare(
                 $data['blocks'],

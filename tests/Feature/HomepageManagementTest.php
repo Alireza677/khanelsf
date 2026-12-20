@@ -39,7 +39,7 @@ class HomepageManagementTest extends TestCase
     {
         $component = Livewire::test(CreatePage::class);
         $selector = $this->templateSelector($component);
-        $this->assertSame(['default' => 'پیش‌فرض', 'landing' => 'لندینگ'], $selector->getOptions());
+        $this->assertSame(['default' => 'پیش‌فرض', 'landing' => 'لندینگ', 'standalone' => 'صفحه مستقل (Standalone)'], $selector->getOptions());
 
         $component->fillForm(['title' => 'New fixture', 'slug' => 'new-fixture', 'template' => 'home'])
             ->call('create')->assertHasFormErrors(['template']);

@@ -8,8 +8,11 @@
                 'page_id' => $page->getKey(),
                 'page_url' => request()->getRequestUri(),
                 'preview' => ! empty($isPreview),
+                'standalone' => $page->isStandalone(),
             ],
         ])
+    @elseif ($page?->isStandalone())
+        {{ \App\Support\RichText::render($page->content ?? '') }}
     @else
         <article>
             <h1>{{ $page?->title ?? config('app.name') }}</h1>
