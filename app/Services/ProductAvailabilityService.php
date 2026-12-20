@@ -22,6 +22,29 @@ final class ProductAvailabilityService
             : self::OUT_OF_STOCK;
     }
 
+    /** Shared publication/stock prerequisites; price and composition stay with their services. */
+    public function publicationAndStockIssues(Product $product): array
+    {
+        $issues = [];
+        if ($product->status !== 'published') {
+            $issues['unpublished'] = match ($product->status) {
+                'draft' => 'محصول پیش‌نویس است.',
+                'archived' => 'محصول بایگانی شده است.',
+                default => 'محصول منتشر نشده است.',
+            };
+        } elseif ($product->published_at?->isFuture()) {
+            $issues['scheduled'] = 'زمان انتشار محصول هنوز نرسیده است.';
+        }
+        if (! $product->has_stock) {
+            $issues['disabled'] = 'قابلیت خرید محصول غیرفعال است.';
+        }
+        if ($product->stock_status !== self::IN_STOCK) {
+            $issues['out_of_stock'] = 'محصول ناموجود است.';
+        }
+
+        return $issues;
+    }
+
     public function availability(Product $product): array
     {
         return [

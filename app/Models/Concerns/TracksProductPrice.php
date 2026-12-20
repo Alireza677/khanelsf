@@ -29,7 +29,9 @@ trait TracksProductPrice
                 }
                 $before = $old?->$field;
                 $after = $this->getAttribute($field);
-                $before = $before === null ? null : $pricing->amount($before);
+                // The old value already has the model's decimal cast. Validate new
+                // amounts, while allowing an invalid legacy amount to be repaired
+                // and retained in the existing signed audit columns.
                 $after = $after === null ? null : $pricing->amount($after);
                 $changed = $changed || $before !== $after;
             }

@@ -114,6 +114,16 @@ final class ProductPriceFreshness
         return max(0, (int) $this->settings->get('shop_price_warning_days', 3));
     }
 
+    /** Advisory only: never changes purchase eligibility or product state. */
+    public function needsPriceReview(Product $product): bool
+    {
+        $days = $this->days($product);
+        $reviewedAt = $product->price_verified_at ?? $product->price_changed_at;
+
+        return ! $product->isPackage() && $days !== null
+            && ($reviewedAt === null || $reviewedAt->copy()->addDays($days)->lte(now()));
+    }
+
     /** Prepare database-backed display data before the query-free template render. */
     public function presentation(Product $product, bool $withInquiry = true): array
     {

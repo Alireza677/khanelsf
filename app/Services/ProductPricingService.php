@@ -52,6 +52,15 @@ final class ProductPricingService
         return 'CAST((CASE WHEN '.$this->salePriceConditionSql().' THEN products.sale_price ELSE products.price END) AS DECIMAL(12,2))';
     }
 
+    public function hasValidPrice(Product $product): bool
+    {
+        try {
+            return ! $product->isPackage() && bccomp($this->exactPrice($product), '0', 2) > 0;
+        } catch (InvalidArgumentException) {
+            return false;
+        }
+    }
+
     /** Corrupt legacy amounts must not become a different, apparently valid price. */
     public function validPriceConditionSql(): string
     {

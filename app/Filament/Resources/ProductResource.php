@@ -11,6 +11,7 @@ use App\Filament\Support\SeoIndexComponents;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Services\ModuleService;
+use App\Services\ProductActionCenter;
 use App\Services\ProductPriceFreshness;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -392,6 +393,10 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('updated_at')->jalaliDateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('action_center')->label('اقدامات موردنیاز محصولات')
+                    ->options(collect(ProductActionCenter::GROUPS)->map(fn ($group) => $group['title'])->all())
+                    ->query(fn ($query, array $data) => filled($data['value'] ?? null)
+                        ? app(ProductActionCenter::class)->filter($query, $data['value']) : $query),
                 Tables\Filters\SelectFilter::make('product_type')->label('نوع محصول')->options(['simple' => 'محصول ساده', 'package' => 'پکیج ترکیبی']),
                 Tables\Filters\SelectFilter::make('price_freshness')->label('وضعیت قیمت')->options(ProductPriceFreshness::LABELS)
                     ->query(fn ($query, array $data) => filled($data['value'] ?? null) ? app(ProductPriceFreshness::class)->filter($query, $data['value']) : $query),

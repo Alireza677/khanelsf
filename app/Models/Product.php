@@ -7,6 +7,7 @@ use App\Models\Concerns\HasFeaturedImage;
 use App\Models\Concerns\TracksProductPrice;
 use App\Services\PackageDecimal;
 use App\Services\PackagePricingService;
+use App\Services\ProductAvailabilityService;
 use App\Services\ProductPriceFreshness;
 use App\Services\ProductPricingService;
 use Illuminate\Database\Eloquent\Builder;
@@ -229,9 +230,7 @@ class Product extends Model implements HasMedia, ResolvesNavigationUrl
 
     public function isPurchasable(): bool
     {
-        return $this->has_stock && $this->stock_status === 'in_stock'
-            && $this->status === 'published'
-            && (! $this->published_at || $this->published_at->lte(now()))
+        return app(ProductAvailabilityService::class)->publicationAndStockIssues($this) === []
             && ($this->isPackage()
                 ? app(PackagePricingService::class)->quote($this, '1')['priceable']
                 : app(ProductPriceFreshness::class)->allowsPurchase($this));

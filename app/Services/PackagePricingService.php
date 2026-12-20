@@ -20,8 +20,89 @@ final class PackagePricingService
     public function quoteMany(iterable $packages, mixed $quantity): array
     {
         $roots = collect($packages)->keyBy('id');
+        $graph = $this->loadGraph($roots);
+        if ($graph['overflow'] && $roots->count() > 1) {
+            $result = [];
+            foreach ($roots->chunk((int) ceil($roots->count() / 2)) as $batch) {
+                $result += $this->quoteMany($batch, $quantity);
+            }
+
+            return $result;
+        }
+
+        return $roots->mapWithKeys(fn ($package) => [$package->id => $this->calculate($package, $quantity, null, false, $graph)])->all();
+    }
+
+    /** Read-only diagnostics use the same graph and quote engine as actual purchases. */
+    public function inspectMany(iterable $packages): array
+    {
+        $roots = collect($packages)->keyBy('id');
+        $graph = $this->loadGraph($roots, lean: true);
+        if ($graph['overflow'] && $roots->count() > 1) {
+            $result = [];
+            foreach ($roots->chunk((int) ceil($roots->count() / 2)) as $batch) {
+                $result += $this->inspectMany($batch);
+            }
+
+            return $result;
+        }
+        $availability = app(ProductAvailabilityService::class);
+        $freshness = app(ProductPriceFreshness::class);
+        $result = [];
+        foreach ($roots as $package) {
+            $components = [];
+            $pending = [$package->id];
+            $visited = [$package->id => true];
+            while ($pending !== []) {
+                $id = array_pop($pending);
+                foreach ($graph['rows'][$id] ?? [] as $row) {
+                    $componentId = $row['component_product_id'];
+                    if (isset($visited[$componentId])) {
+                        continue;
+                    }
+                    $visited[$componentId] = true;
+                    $component = $graph['products'][$componentId] ?? null;
+                    if (! $component) {
+                        continue; // Missing edges and graph limits are reported by calculate().
+                    }
+                    $issues = $availability->publicationAndStockIssues($component);
+                    try {
+                        $this->assertQuantityUnit($component);
+                    } catch (InvalidArgumentException $exception) {
+                        $issues['composition'] = $exception->getMessage();
+                    }
+                    if ($component->isPackage()) {
+                        $pending[] = $componentId;
+                        $quote = $this->calculate($component, '1', null, false, $graph);
+                        if (! $quote['priceable']) {
+                            $issues['composition'] = implode(' ', $quote['errors']);
+                        }
+                    } elseif (! $this->pricing->hasValidPrice($component)) {
+                        $issues['price'] = 'قیمت مثبت و معتبر ثبت نشده است.';
+                    } elseif (! $freshness->allowsPurchase($component)) {
+                        $issues['price'] = 'قیمت '.ProductPriceFreshness::LABELS[$freshness->status($component)].' است و طبق تنظیمات فعلی امکان خرید ندارد.';
+                    }
+                    if ($issues !== []) {
+                        $components[$componentId] = ['product' => $component, 'issues' => $issues];
+                    }
+                }
+            }
+            $result[$package->id] = [
+                'quote' => $this->calculate($package, '1', null, false, $graph),
+                'issues' => $availability->publicationAndStockIssues($package),
+                'components' => $components,
+            ];
+        }
+
+        return $result;
+    }
+
+    private function loadGraph(iterable $packages, bool $lean = false): array
+    {
+        $roots = collect($packages)->keyBy('id');
         $products = $roots->all();
         $rows = [];
+        $overflow = false;
         $pending = $roots->keys()->all();
         for ($depth = 0; $pending !== [] && $depth < 32; $depth++) {
             $level = ProductPackageItem::query()->whereIn('package_product_id', $pending)->orderBy('sort_order')->orderBy('id')->get();
@@ -34,17 +115,22 @@ final class PackagePricingService
             $ids = $level->pluck('component_product_id')->unique()->diff(array_keys($products));
             // Bound the shared preload; individual quotes still enforce their existing limits.
             if (count($products) + $ids->count() > 2000) {
+                $overflow = true;
                 break;
             }
-            $loaded = $ids->isEmpty() ? collect() : Product::query()->with('category')->whereIn('id', $ids)->get();
+            $loaded = $ids->isEmpty() ? collect() : Product::query()
+                ->when($lean, fn ($query) => $query->select([
+                    'id', 'title', 'sku', 'product_type', 'product_category_id', 'status', 'published_at',
+                    'has_stock', 'stock_status', 'price', 'sale_price', 'price_changed_at', 'price_verified_at',
+                    'price_validity_mode', 'price_validity_days', 'sales_unit', 'quantity_step',
+                ]))->with('category:id,price_validity_days')->whereIn('id', $ids)->get();
             foreach ($loaded as $product) {
                 $products[$product->id] = $product;
             }
             $pending = collect($products)->filter(fn ($product) => $product->isPackage() && ! array_key_exists($product->id, $rows))->keys()->all();
         }
-        $graph = compact('products', 'rows');
 
-        return $roots->mapWithKeys(fn ($package) => [$package->id => $this->calculate($package, $quantity, null, false, $graph)])->all();
+        return compact('products', 'rows', 'overflow');
     }
 
     private function calculate(Product $package, mixed $quantity, ?array $composition, bool $lock, ?array $graph = null): array
@@ -66,12 +152,8 @@ final class PackagePricingService
                 if (isset($path[$id])) {
                     throw new InvalidArgumentException('وابستگی حلقوی در ترکیب پکیج وجود دارد.');
                 }
-                if (blank($product->sales_unit)) {
-                    throw new InvalidArgumentException('واحد فروش «'.$product->title.'» مشخص نیست.');
-                }
-                PackageDecimal::positive($product->getAttributes()['quantity_step'] ?? null);
-                if (! $root && ($product->status !== 'published' || ($product->published_at && $product->published_at->isFuture())
-                    || ! $product->has_stock || $product->stock_status !== 'in_stock')) {
+                $this->assertQuantityUnit($product);
+                if (! $root && app(ProductAvailabilityService::class)->publicationAndStockIssues($product) !== []) {
                     throw new InvalidArgumentException('جزء «'.$product->title.'» منتشرشده و قابل خرید نیست.');
                 }
                 if (! $product->isPackage()) {
@@ -137,5 +219,13 @@ final class PackagePricingService
         }
 
         return $result;
+    }
+
+    private function assertQuantityUnit(Product $product): void
+    {
+        if (blank($product->sales_unit)) {
+            throw new InvalidArgumentException('واحد فروش «'.$product->title.'» مشخص نیست.');
+        }
+        PackageDecimal::positive($product->getAttributes()['quantity_step'] ?? null);
     }
 }
