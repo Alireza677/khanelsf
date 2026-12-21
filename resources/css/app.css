@@ -5455,6 +5455,29 @@ article:not(.blog-card):not(.post-card) :where(p, li) a:not(.button):not(.header
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
+    min-width: 0;
+}
+
+.block-cta__actions > form {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Classic CTA actions grow with their labels, retaining the theme's font and paint. */
+.block-cta__actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: auto;
+    min-height: 48px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px 20px;
+    line-height: 1.7;
+    text-align: center;
+    white-space: normal;
+    text-wrap: balance;
 }
 
 .service-detail > .block-cta .button--outline {
@@ -5504,6 +5527,7 @@ article:not(.blog-card):not(.post-card) :where(p, li) a:not(.button):not(.header
     }
 
     .block-cta__actions,
+    .block-cta__actions > form,
     .block-cta__actions .button {
         width: 100%;
     }

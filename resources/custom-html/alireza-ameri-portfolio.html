@@ -328,7 +328,7 @@
       gap: 6px;
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
       #aa-portfolio-root .aa-nav-links {
         display: flex;
       }
@@ -336,6 +336,7 @@
 
     #aa-portfolio-root .aa-nav-link {
       padding: 8px 12px;
+      min-height: 44px;
       border-radius: var(--aa-radius-sm);
       font-size: 0.875rem;
       font-weight: 600;
@@ -353,21 +354,89 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
+    }
+
+    #aa-portfolio-root .aa-direct-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: var(--aa-radius-sm);
+      color: var(--aa-accent-navy);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    #aa-portfolio-root .aa-direct-call:hover {
+      background: var(--aa-accent-navy-soft);
+    }
+
+    #aa-portfolio-root .aa-call-label { display: none; }
+    @media (min-width: 640px) {
+      #aa-portfolio-root .aa-call-label { display: inline; }
+    }
+
+    @media (min-width: 1280px) and (max-width: 1439px) {
+      #aa-portfolio-root .aa-nav-links { gap: 2px; }
+      #aa-portfolio-root .aa-nav-links .aa-nav-link { padding-inline: 8px; }
+    }
+
+    #aa-portfolio-root .aa-account-menu { display: none; position: relative; }
+    @media (min-width: 768px) {
+      #aa-portfolio-root .aa-account-menu { display: block; }
+    }
+
+    #aa-portfolio-root .aa-account-menu > summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--aa-border-strong);
+      border-radius: var(--aa-radius-sm);
+      background: var(--aa-bg-surface);
+      color: var(--aa-ink-primary);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    #aa-portfolio-root .aa-account-menu > summary::-webkit-details-marker { display: none; }
+    #aa-portfolio-root .aa-account-links {
+      position: absolute;
+      inset-inline-end: 0;
+      top: calc(100% + 8px);
+      width: 190px;
+      padding: 8px;
+      border: 1px solid var(--aa-border-hairline);
+      border-radius: var(--aa-radius-md);
+      background: var(--aa-bg-surface);
+      box-shadow: var(--aa-shadow-md);
+    }
+    #aa-portfolio-root .aa-account-links .aa-nav-link { display: block; }
+    #aa-portfolio-root .aa-nav-link { white-space: nowrap; }
+
+    @media (max-width: 639px) {
+      #aa-portfolio-root .aa-nav-start { display: none; }
     }
 
     #aa-portfolio-root .aa-mobile-menu-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: var(--aa-radius-sm);
       border: 1px solid var(--aa-border-strong);
       background: var(--aa-bg-surface);
       color: var(--aa-ink-primary);
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
       #aa-portfolio-root .aa-mobile-menu-btn {
         display: none;
       }
@@ -392,11 +461,21 @@
 
     #aa-portfolio-root .aa-mobile-drawer-grid a {
       padding: 10px 12px;
+      min-height: 44px;
       border-radius: var(--aa-radius-sm);
       background: var(--aa-bg-subtle);
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--aa-ink-primary);
+    }
+
+    #aa-portfolio-root .aa-mobile-drawer-grid .aa-mobile-call {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--aa-accent-navy);
     }
 
     /* ==========================================================================
@@ -1900,9 +1979,10 @@
     #aa-portfolio-root [aria-invalid="true"] { border-color: #B91C1C; }
     #aa-portfolio-root .aa-toast-msg[data-state="error"] { color: #991B1B; background: #FEF2F2; border-color: #FECACA; }
     #aa-portfolio-root .aa-btn:disabled { cursor: wait; opacity: 0.65; }
-    @media (max-width: 359px) {
+    @media (max-width: 639px) {
       #aa-portfolio-root .aa-brand { flex-shrink: 1; min-width: 0; }
       #aa-portfolio-root .aa-brand-text { min-width: 0; }
+      #aa-portfolio-root .aa-brand-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       #aa-portfolio-root .aa-brand-mark,
       #aa-portfolio-root .aa-nav-actions { flex-shrink: 0; }
     }
@@ -1942,8 +2022,26 @@
       </div>
 
       <div class="aa-nav-actions">
-        <a href="#aa-contact" class="aa-btn aa-btn-primary" style="padding: 8px 16px; min-height: 40px; font-size: 0.85rem;">شروع گفتگو</a>
-        <button type="button" class="aa-mobile-menu-btn" id="aa-menu-toggle" aria-expanded="false" aria-controls="aa-mobile-drawer" aria-label="باز کردن منوی بخش‌ها">
+        <a href="tel:+989137132241" class="aa-direct-call" aria-label="تماس مستقیم با 09137132241" title="تماس مستقیم: 09137132241">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92z"></path></svg>
+          <span class="aa-call-label">تماس مستقیم</span>
+        </a>
+        <!-- Customer routes: routes/web.php and app/Services/PublicAccountNavigation.php.
+             Custom HTML is emitted verbatim, not compiled as Blade. Its form context
+             exposes no client authentication state; keep account access unconditional.
+             Profile, orders, services and secure logout remain in the existing account UI. -->
+        <details class="aa-account-menu">
+          <summary aria-label="ورود، ثبت‌نام و حساب کاربری" title="ورود، ثبت‌نام و حساب کاربری">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></svg>
+          </summary>
+          <div class="aa-account-links">
+            <a href="/login" class="aa-nav-link">ورود</a>
+            <a href="/register" class="aa-nav-link">ثبت‌نام</a>
+            <a href="/account" class="aa-nav-link">حساب کاربری</a>
+          </div>
+        </details>
+        <a href="#aa-contact" class="aa-btn aa-btn-primary aa-nav-start" style="padding: 8px 16px; min-height: 40px; font-size: 0.85rem;">شروع گفتگو</a>
+        <button type="button" class="aa-mobile-menu-btn" id="aa-menu-toggle" aria-expanded="false" aria-controls="aa-mobile-drawer" aria-label="باز کردن منوی ناوبری و حساب کاربری">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1955,6 +2053,10 @@
 
     <div class="aa-mobile-drawer" id="aa-mobile-drawer">
       <div class="aa-mobile-drawer-grid">
+        <a href="tel:+989137132241" class="aa-mobile-call"><span>تماس مستقیم</span><span class="aa-ltr">09137132241</span></a>
+        <a href="/login">ورود</a>
+        <a href="/register">ثبت‌نام</a>
+        <a href="/account">حساب کاربری</a>
         <a href="#aa-philosophy">فلسفه کاری</a>
         <a href="#aa-solutions">راهکارهای کسب‌وکار</a>
         <a href="#aa-king-cms">محصول King CMS</a>
@@ -2873,6 +2975,13 @@
           </p>
 
           <div class="aa-direct-channels">
+            <a href="tel:+989137132241" class="aa-channel-row">
+              <span>
+                <span style="display: block; font-size: 0.76rem; color: var(--aa-ink-muted);">تماس مستقیم</span>
+                <span class="aa-ltr" style="display: inline-block; font-weight: 800; color: var(--aa-accent-navy);">09137132241</span>
+              </span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92z"></path></svg>
+            </a>
             <div class="aa-channel-row">
               <div>
                 <div style="font-size: 0.76rem; color: var(--aa-ink-muted);">وب‌سایت رسمی</div>
@@ -2962,6 +3071,7 @@
 
       <footer class="aa-portfolio-colophon">
         <span>علیرضا عامری — معمار راهکارهای دیجیتال و توسعه‌دهنده فول‌استک</span>
+        <a href="tel:+989137132241" class="aa-direct-call">تماس مستقیم: <span class="aa-ltr">09137132241</span></a>
         <span class="aa-ltr">Built as a self-contained module for King CMS • alireza-ameri.ir</span>
       </footer>
     </div>
