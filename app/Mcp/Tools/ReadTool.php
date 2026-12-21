@@ -91,7 +91,7 @@ final class ReadTool extends Tool
             'search_media' => [...$query, ...$page, 'mime_group' => ['type' => 'string', 'enum' => ['image', 'video', 'document']]],
             'get_media' => ['media_id' => ['type' => 'integer', 'minimum' => 1]],
             'list_action_targets' => [...$query, ...$page, 'type' => ['type' => 'string', 'enum' => array_column(CoreActionType::cases(), 'value')]],
-            'list_internal_link_targets' => [...$query, ...$page, 'target_key' => ['type' => 'string', 'enum' => ['page', 'project', 'product', 'service']]],
+            'list_internal_link_targets' => [...$query, ...$page, 'target_key' => ['type' => 'string', 'enum' => ['page', 'project', 'product', 'service', 'post']]],
         };
         $required = match ($this->name) {
             'get_page' => ['page_id'], 'get_media' => ['media_id'], 'get_block_schema','get_block_capabilities','list_block_templates' => ['type'], default => []

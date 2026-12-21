@@ -49,15 +49,16 @@ class PreviewController extends Controller
         ])->header('Cache-Control', 'private, no-store')->header('X-Robots-Tag', 'noindex, nofollow')->header('Referrer-Policy', 'no-referrer');
     }
 
-    public function post(Post $post, SeoService $seoService): View
+    public function post(Post $post, SeoService $seoService, TemplateService $templates): View
     {
         $this->authorizePreview();
 
-        return view('blog.show', [
+        return $templates->viewOrFallback($templates->findTemplateFor('post_single', $post), 'blog.show', [
             'post' => $post->load('category'),
             'relatedPosts' => collect(),
             'seo' => $this->noindex($seoService->forPost($post)),
             'isPreview' => true,
+            'templateContext' => ['kind' => 'single', 'type' => 'post', 'model' => $post, 'related' => collect()],
         ]);
     }
 

@@ -9,7 +9,7 @@ final class ToolCatalog
 {
     public static function contracts(): array
     {
-        return [...ReadTool::CONTRACTS, ...PageTool::CONTRACTS];
+        return [...ReadTool::CONTRACTS, ...PageTool::CONTRACTS, ...PostTool::CONTRACTS];
     }
 
     public static function names(): array
@@ -19,7 +19,8 @@ final class ToolCatalog
 
     public static function enabled(string $name): bool
     {
-        return isset(self::contracts()[$name]) && (! isset(PageTool::CONTRACTS[$name]) || (str_ends_with($name, '_template') ? config('king-mcp.template_writing.enabled') : config('king-mcp.page_writing.enabled')))
+        return isset(self::contracts()[$name]) && (! isset(PostTool::CONTRACTS[$name]) || config('king-mcp.blog_writing.enabled'))
+            && (! isset(PageTool::CONTRACTS[$name]) || (str_ends_with($name, '_template') ? config('king-mcp.template_writing.enabled') : config('king-mcp.page_writing.enabled')))
             && (config('king-mcp.tools') === null || in_array($name, config('king-mcp.tools'), true));
     }
 

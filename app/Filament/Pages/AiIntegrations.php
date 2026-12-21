@@ -48,7 +48,10 @@ final class AiIntegrations extends Page
             'media:read' => 'رسانه‌های عمومی', 'actions:read' => 'مقصدهای دکمه‌ها و فرم‌ها', 'links:read' => 'مقصدهای لینک داخلی',
             'pages:create' => 'ساخت صفحه پیش‌نویس', 'pages:write' => 'ویرایش Draft صفحه‌ها (بدون انتشار)',
             'pages:validate' => 'اعتبارسنجی صفحه', 'pages:preview' => 'دریافت پیش‌نمایش مدیریتی', 'references:read' => 'مرجع‌های تخصصی Page',
-            'templates:write' => 'ویرایش پیش‌نویس آرشیو خدمات (بدون انتشار)', 'templates:validate' => 'اعتبارسنجی قالب آرشیو خدمات', 'templates:preview' => 'پیش‌نمایش مدیریتی قالب'];
+            'templates:write' => 'ویرایش پیش‌نویس آرشیو خدمات (بدون انتشار)', 'templates:validate' => 'اعتبارسنجی قالب آرشیو خدمات', 'templates:preview' => 'پیش‌نمایش مدیریتی قالب',
+            'posts:read' => 'خواندن مقاله‌ها', 'posts:drafts:read' => 'خواندن پیش‌نویس مقاله‌ها', 'posts:create' => 'ساخت پیش‌نویس مقاله',
+            'posts:write' => 'ویرایش پیش‌نویس مقاله (بدون انتشار)', 'posts:validate' => 'اعتبارسنجی مقاله', 'posts:preview' => 'پیش‌نمایش خصوصی مقاله',
+            'posts:categories:read' => 'خواندن دسته‌بندی وبلاگ', 'posts:revisions:read' => 'خواندن تاریخچه مقاله'];
     }
 
     public static function toolLabels(): array
@@ -61,7 +64,11 @@ final class AiIntegrations extends Page
             'create_page' => 'ساخت پیش‌نویس', 'update_page' => 'ویرایش اتمیک پیش‌نویس', 'add_block' => 'افزودن بلوک',
             'update_block' => 'ویرایش بلوک', 'remove_block' => 'حذف بلوک', 'reorder_blocks' => 'ترتیب بلوک‌ها',
             'validate_page' => 'اعتبارسنجی صفحه', 'preview_page' => 'پیش‌نمایش واقعی', 'list_page_references' => 'مرجع‌های تخصصی صفحه',
-            'get_template' => 'خواندن قالب فعال و بلوک‌ها', 'update_template' => 'ویرایش بلوک‌های پیش‌نویس قالب', 'validate_template' => 'اعتبارسنجی قالب', 'preview_template' => 'پیش‌نمایش قالب'];
+            'get_template' => 'خواندن قالب فعال و بلوک‌ها', 'update_template' => 'ویرایش بلوک‌های پیش‌نویس قالب', 'validate_template' => 'اعتبارسنجی قالب', 'preview_template' => 'پیش‌نمایش قالب',
+            'list_posts' => 'فهرست و جستجوی مقاله‌ها', 'get_post' => 'محتوای کامل مقاله', 'list_post_categories' => 'دسته‌بندی‌های موجود وبلاگ',
+            'create_post_draft' => 'ساخت پیش‌نویس مقاله', 'update_post_draft' => 'ویرایش پیش‌نویس مقاله', 'validate_post' => 'اعتبارسنجی مقاله',
+            'preview_post' => 'پیش‌نمایش مقاله', 'check_post_duplicates' => 'بررسی مقاله تکراری', 'list_post_revisions' => 'فهرست تاریخچه مقاله',
+            'get_post_revision' => 'خواندن نسخه مقاله', 'restore_post_revision' => 'بازگردانی نسخه در پیش‌نویس'];
     }
 
     public static function stateLabels(): array
@@ -111,7 +118,8 @@ final class AiIntegrations extends Page
             ->fillForm(function (array $arguments): array {
                 $user = app(OAuthPolicy::class)->administrator(auth()->user());
                 $latest = app(OAuthConnectionService::class)->latest($user, $arguments['provider'] ?? 'openai_codex');
-                $defaultScopes = array_diff(app(OAuthPolicy::class)->scopes(), ['pages:create', 'pages:write', 'pages:validate', 'pages:preview', 'references:read']);
+                $defaultScopes = array_diff(app(OAuthPolicy::class)->scopes(), ['pages:create', 'pages:write', 'pages:validate', 'pages:preview', 'references:read',
+                    'posts:read', 'posts:drafts:read', 'posts:create', 'posts:write', 'posts:validate', 'posts:preview', 'posts:categories:read', 'posts:revisions:read']);
                 $scopes = array_values(array_intersect($latest?->scopes ?? $defaultScopes, app(OAuthPolicy::class)->scopes()));
 
                 return ['scopes' => $scopes, 'tools' => array_values(array_intersect($latest?->allowed_tools ?? app(OAuthPolicy::class)->tools($scopes), app(OAuthPolicy::class)->tools($scopes)))];

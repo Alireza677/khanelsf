@@ -20,7 +20,7 @@
             <img src="{{ $post->featuredImageUrl() }}" alt="{{ $post->title }}">
         @endif
 
-        {!! $post->content !!}
+        {{ \App\Support\RichText::renderArticle($post->content) }}
     </article>
 
     @if (($relatedPosts ?? collect())->isNotEmpty())

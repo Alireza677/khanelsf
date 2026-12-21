@@ -67,7 +67,7 @@ final class PageWritingService
             if (strlen(json_encode($result, JSON_THROW_ON_ERROR)) > config('king-mcp.max_output_bytes') - 2048) {
                 throw new PageMutationException('response_too_large');
             }
-            app(McpSecurityAudit::class)->record(str_contains($tool, 'template') ? 'template_write_attempt' : 'page_write_attempt', (int) $actor->token->user_id, (int) $actor->token->id);
+            app(McpSecurityAudit::class)->record(str_contains($tool, 'post') ? 'post_write_attempt' : (str_contains($tool, 'template') ? 'template_write_attempt' : 'page_write_attempt'), (int) $actor->token->user_id, (int) $actor->token->id);
             DB::table('king_mcp_page_operations')->where('id', $key)->update(['result' => json_encode($result, JSON_THROW_ON_ERROR)]);
 
             return $result;

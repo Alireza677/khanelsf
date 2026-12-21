@@ -3,6 +3,7 @@
 namespace App\Services\Revisions;
 
 use App\Models\Page;
+use App\Models\Post;
 use App\Models\Revision;
 use App\Models\Template;
 use Illuminate\Database\Eloquent\Collection;
@@ -80,8 +81,21 @@ final class RevisionService
         return hash('sha256', json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
 
+    public function recordPostSave(Post $post, array $before, array $after, ?int $actorId, ?int $restoredFromRevisionId = null): ?Revision
+    {
+        $latest = $post->revisions()->latest('revision_number')->first();
+        if (! $latest) {
+            $latest = $this->create($post, $before, $actorId, 'baseline');
+        }
+        if (hash_equals($latest->checksum, app(PostRevisionSnapshot::class)->checksum($after))) {
+            return null;
+        }
+
+        return $this->create($post, $after, $actorId, $restoredFromRevisionId ? 'restore' : 'save', $restoredFromRevisionId);
+    }
+
     private function create(
-        Page|Template $page,
+        Page|Template|Post $page,
         array $snapshot,
         ?int $actorId,
         string $event,
@@ -93,7 +107,7 @@ final class RevisionService
             'revision_number' => $number,
             'created_by' => $actorId,
             'snapshot' => $snapshot,
-            'checksum' => $page instanceof Template ? $this->templateChecksum($snapshot) : $this->snapshots->checksum($snapshot),
+            'checksum' => $page instanceof Post ? app(PostRevisionSnapshot::class)->checksum($snapshot) : ($page instanceof Template ? $this->templateChecksum($snapshot) : $this->snapshots->checksum($snapshot)),
             'event' => $event,
             'restored_from_revision_id' => $restoredFromRevisionId,
         ]);

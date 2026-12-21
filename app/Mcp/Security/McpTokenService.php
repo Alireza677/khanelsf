@@ -14,7 +14,7 @@ final class McpTokenService
 {
     private int $managementLockDepth = 0;
 
-    public const SCOPES = ['site:read', 'catalog:read', 'pages:read', 'pages:drafts:read', 'templates:read', 'templates:drafts:read', 'media:read', 'actions:read', 'links:read', 'pages:create', 'pages:write', 'pages:validate', 'pages:preview', 'references:read', 'templates:write', 'templates:validate', 'templates:preview'];
+    public const SCOPES = ['site:read', 'catalog:read', 'pages:read', 'pages:drafts:read', 'templates:read', 'templates:drafts:read', 'media:read', 'actions:read', 'links:read', 'pages:create', 'pages:write', 'pages:validate', 'pages:preview', 'references:read', 'templates:write', 'templates:validate', 'templates:preview', 'posts:read', 'posts:drafts:read', 'posts:create', 'posts:write', 'posts:validate', 'posts:preview', 'posts:categories:read', 'posts:revisions:read'];
 
     /** Returns the secret once to the operator; never logs or persists it. */
     public function issue(User $user, string $name, array $scopes, array $tools, int $minutes = 60, ?array $grants = null, ?User $issuer = null, string $mode = 'local'): array
@@ -41,7 +41,7 @@ final class McpTokenService
         }
         if ($grants !== null) {
             foreach ($grants as $kind => $ids) {
-                if (! in_array($kind, ['pages', 'templates', 'media', 'page', 'project', 'product', 'service', 'form', 'page_writes', 'template_writes', 'video', 'video_category', 'post', 'project_category', 'product_category'], true)
+                if (! in_array($kind, ['pages', 'templates', 'media', 'page', 'project', 'product', 'service', 'form', 'page_writes', 'template_writes', 'video', 'video_category', 'post', 'project_category', 'product_category', 'posts', 'post_writes', 'post_categories'], true)
                     || ! is_array($ids) || count(array_filter($ids, fn ($id) => is_int($id) && $id > 0)) !== count($ids)) {
                     throw ValidationException::withMessages(['record_grants' => 'Invalid record grants.']);
                 }

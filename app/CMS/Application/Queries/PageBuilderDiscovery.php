@@ -18,6 +18,8 @@ use App\CMS\InternalLinks\Registry\InternalLinkSearchRegistry;
 use App\CMS\Templates\Recipes\TemplateRecipeCompatibilityValidator;
 use App\CMS\Templates\Recipes\TemplateRecipeRegistry;
 use App\Mcp\Tools\ReadTool;
+use App\Mcp\Tools\ToolCatalog;
+use App\Mcp\Tools\PostTool;
 use App\Models\Form;
 use App\Models\Media;
 use App\Models\Page;
@@ -62,7 +64,11 @@ final class PageBuilderDiscovery
             'base_url' => config('app.url'), 'homepage_page_id' => $actor->has('pages:read') && ($id = $settings->homepagePageId()) && $actor->mayRead('pages', $id) && $this->policy->pages(Page::query(), $actor)->whereKey($id)->exists() ? $id : null,
             'modules' => ['projects' => $modules->projectsEnabled(), 'shop' => $modules->shopEnabled(), 'galleries' => $modules->galleriesEnabled(), 'services' => $modules->publicServicesEnabled(), 'business_network' => $modules->businessNetworkEnabled()],
             'theme' => $settings->themeVariables(), 'catalog_version' => $actor->has('catalog:read') ? $this->catalog->version() : null,
-            'available_tools' => array_values(array_filter(ReadTool::names(), fn ($name) => ReadTool::allowed($name, $actor)))];
+            'available_tools' => array_values(array_filter(ToolCatalog::names(), fn ($name) => ToolCatalog::allowed($name, $actor))),
+            'blog_writing' => ['enabled' => (bool) config('king-mcp.blog_writing.enabled'), 'version' => 1, 'draft_only' => true,
+                'available_tools' => array_values(array_filter(array_keys(PostTool::CONTRACTS), fn ($name) => ToolCatalog::allowed($name, $actor))),
+                'max_content_bytes' => \App\CMS\Application\Posts\PostInputValidator::contentLimit(),
+                'max_request_bytes' => PostTool::requestLimit(), 'publication' => 'explicit_admin_panel_action']];
     }
 
     private function pages(array $input, McpActor $actor): array
@@ -272,13 +278,15 @@ final class PageBuilderDiscovery
         $diagnostics = [];
         // Stable key + source order pagination; capped source scans are explicit.
         foreach (app(InternalLinkSearchRegistry::class)->all() as $key => $source) {
-            if (($requested !== null && $requested !== $key) || ! $source->isAvailable() || ! $source instanceof BrowsesInternalLinkTargets) {
+            if (($requested !== null && $requested !== $key) || ! $source->isAvailable() || ! $source instanceof BrowsesInternalLinkTargets
+                || $includeForms && ! app(ActionTargetRegistry::class)->has($key)) {
                 continue;
             }
             for ($n = 1; $n <= 20; $n++) {
                 $results = $source->browse($input['query'] ?? '', $n, 50);
                 foreach ($results->items() as $row) {
-                    if ($actor->mayRead($key, (int) $row['reference_id']) && ($key !== 'page' || $actor->mayRead('pages', (int) $row['reference_id'])) && ! empty($row['selectable'])) {
+                    if ($actor->mayRead($key, (int) $row['reference_id']) && ($key !== 'page' || $actor->mayRead('pages', (int) $row['reference_id']))
+                        && ($key !== 'post' || $actor->mayRead('posts', (int) $row['reference_id'])) && ! empty($row['selectable'])) {
                         $rows[] = ['target_key' => $key, 'reference_id' => (int) $row['reference_id'], 'title' => $row['title'], 'url' => $this->safeUrl($row['url']), 'subtitle' => $row['subtitle'] ?? null];
                     }
                 }

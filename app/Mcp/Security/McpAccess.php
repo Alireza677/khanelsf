@@ -6,6 +6,7 @@ use App\AI\OAuth\OAuthConnectionService;
 use App\AI\OAuth\OAuthPolicy;
 use App\CMS\Application\DTOs\McpActor;
 use App\Mcp\Tools\ToolCatalog;
+use App\Mcp\Tools\PostTool;
 use App\Models\KingMcpToken;
 use Closure;
 use Illuminate\Http\Request;
@@ -48,7 +49,9 @@ final class McpAccess
                 app('url')->setRequest($request);
                 $restoreHttps = true;
             }
-            if (! $policy->originAllowed($request, $mode) || strlen($request->getContent()) > config('king-mcp.max_input_bytes')) {
+            $inputBytes = strlen($request->getContent());
+            $absoluteLimit = config('king-mcp.blog_writing.enabled') ? max(config('king-mcp.max_input_bytes'), PostTool::requestLimit()) : config('king-mcp.max_input_bytes');
+            if (! $policy->originAllowed($request, $mode) || $inputBytes > $absoluteLimit) {
                 return $this->failure($request, $status = 400, 'invalid_request');
             }
             $session = $request->header('MCP-Session-Id');
@@ -109,6 +112,11 @@ final class McpAccess
                     }
                     $tool = $name;
                 }
+            }
+            // Larger envelopes are available only after authentication and tool authorization.
+            if ($inputBytes > config('king-mcp.max_input_bytes') && ! (config('king-mcp.blog_writing.enabled')
+                && $method === 'tools/call' && in_array($tool, PostTool::LARGE_INPUT_TOOLS, true) && $inputBytes <= PostTool::requestLimit())) {
+                return $this->failure($request, $status = 413, 'request_too_large');
             }
             $response = $next($request);
             $status = $response->getStatusCode();

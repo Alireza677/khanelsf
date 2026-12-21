@@ -216,7 +216,7 @@ Route::middleware('auth')
     ->name('admin.preview.')
     ->group(function (): void {
         Route::get('/pages/{page}', [PreviewController::class, 'page'])->name('pages.show');
-        Route::get('/posts/{post}', [PreviewController::class, 'post'])->name('posts.show');
+        Route::get('/posts/{post}', [PreviewController::class, 'post'])->middleware(\App\Http\Middleware\PrivateAdminPreview::class)->name('posts.show');
         Route::get('/projects/{project}', [PreviewController::class, 'project'])->name('projects.show');
         Route::get('/galleries/{gallery}', [PreviewController::class, 'gallery'])->name('galleries.show');
         Route::get('/products/{product}', [PreviewController::class, 'product'])->name('products.show');

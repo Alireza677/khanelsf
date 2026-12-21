@@ -64,9 +64,15 @@ class PostResource extends Resource
                                     'images' => static::mediaLibraryImageItems(),
                                 ])
                                 ->columnSpanFull(),
-                            Forms\Components\RichEditor::make('content')
-                                ->extraAttributes(['class' => 'post-content-scroll-editor'])
-                                ->toolbarButtons([
+                            Forms\Components\Group::make()->schema(fn (?Post $record): array => [
+                                // Trix cannot round-trip tables and H4-H6. Preserve advanced HTML.
+                                $record && (preg_match('/<(?:table|h[3-6])\b/i', (string) $record->content)
+                                    || \Illuminate\Support\Facades\Schema::hasTable('king_mcp_post_drafts') && \Illuminate\Support\Facades\DB::table('king_mcp_post_drafts')->where('post_id', $record->id)->exists())
+                                    ? Forms\Components\Textarea::make('content')->label('محتوای مقاله (HTML)')->rows(24)
+                                        ->helperText('برای حفظ جدول و تیترهای مقاله، HTML را ویرایش و نتیجه را با پیش‌نمایش بررسی کنید.')->columnSpanFull()
+                                    : Forms\Components\RichEditor::make('content')
+                                        ->extraAttributes(['class' => 'post-content-scroll-editor'])
+                                        ->toolbarButtons([
                                     'blockquote',
                                     'bold',
                                     'bulletList',
@@ -80,8 +86,8 @@ class PostResource extends Resource
                                     'strike',
                                     'underline',
                                     'undo',
-                                ])
-                                ->columnSpanFull(),
+                                        ])->columnSpanFull(),
+                            ])->columnSpanFull(),
                         ])
                         ->columns(2),
                     Forms\Components\Tabs\Tab::make('Featured Image')

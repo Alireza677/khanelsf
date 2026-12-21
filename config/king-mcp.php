@@ -6,6 +6,12 @@ return [
     'tools' => null, // null = all enabled tools, still requiring explicit credential scopes/tools.
     'template_writing' => ['enabled' => (bool) env('KING_MCP_TEMPLATE_WRITING_ENABLED', false)],
     'page_writing' => ['enabled' => (bool) env('KING_MCP_PAGE_WRITING_ENABLED', false)],
+    'blog_writing' => [
+        'enabled' => (bool) env('KING_MCP_BLOG_WRITING_ENABLED', false),
+        // Only authorized article-content tools may exceed the ordinary 32 KiB envelope.
+        'max_request_bytes' => 1048576,
+        'max_content_bytes' => 262144,
+    ],
     'requests_per_minute' => 60,
     'ip_requests_per_minute' => 180,
     'max_input_bytes' => 32768,
@@ -15,7 +21,7 @@ return [
     // Deployment configuration only. The admin page never edits environment files.
     'oauth' => [
         'enabled' => (bool) env('KING_MCP_OAUTH_ENABLED', false),
-        'scopes' => [...['site:read', 'catalog:read', 'pages:read', 'templates:read', 'media:read', 'actions:read', 'links:read'], ...array_values(array_filter(array_map('trim', explode(',', (string) env('KING_MCP_PAGE_WRITING_SCOPES', '').','.env('KING_MCP_TEMPLATE_WRITING_SCOPES', '')))))],
+        'scopes' => [...['site:read', 'catalog:read', 'pages:read', 'templates:read', 'media:read', 'actions:read', 'links:read'], ...array_values(array_filter(array_map('trim', explode(',', (string) env('KING_MCP_PAGE_WRITING_SCOPES', '').','.env('KING_MCP_TEMPLATE_WRITING_SCOPES', '').','.env('KING_MCP_BLOG_WRITING_SCOPES', '')))))],
         'record_grants' => null, // Same contract as existing MCP credentials; [] denies all records.
         'redirect_uris' => array_values(array_filter(array_map('trim', explode(',', (string) env('KING_MCP_OAUTH_REDIRECT_URIS', ''))))),
         'access_minutes' => 15,
