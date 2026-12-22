@@ -4,6 +4,7 @@ namespace App\CMS\Blocks\CTA;
 
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Editorial\EditorialLayouts;
 
 final class CTADataNormalizer implements BlockNormalizer
 {
@@ -15,6 +16,9 @@ final class CTADataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('cta', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         $v2 = (int) ($data['schema_version'] ?? 1) >= self::SCHEMA_VERSION
             || is_array($data['content'] ?? null);
 

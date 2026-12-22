@@ -6,6 +6,7 @@ use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\CTA\CTALegacyActionAdapter;
 use App\CMS\Blocks\Support\HeadingLevel;
 use App\CMS\Blocks\Support\SectionLayout;
+use App\CMS\Editorial\EditorialLayouts;
 use Illuminate\Support\Arr;
 
 final class HeroDataNormalizer implements BlockNormalizer
@@ -29,6 +30,9 @@ final class HeroDataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('hero', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         if (! $this->isLegacy($data)) {
             return $this->normalizeV2($data);
         }

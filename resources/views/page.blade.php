@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-    @if ($page?->hasBlocks())
+    @if ($page?->template === \App\CMS\Editorial\EditorialLayouts::PAGE)
+        @include('editorial.page')
+    @elseif ($page?->hasBlocks())
         @include('partials.page-blocks', [
             'blocks' => $page->blocks,
             'context' => [

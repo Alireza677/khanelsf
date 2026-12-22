@@ -42,6 +42,7 @@ final class PricingCardsBlock extends AbstractBlock implements BlockNormalizer
     public function templates(): array
     {
         return [
+            'editorial_industrial' => new BlockTemplate('editorial_industrial', 'Editorial Industrial', 'editorial.block'),
             'default' => new BlockTemplate('default', 'پیش‌فرض', 'partials.blocks.pricing_cards'),
             'pricing_models' => new BlockTemplate('pricing_models', 'مدل‌های قیمت‌گذاری', 'partials.blocks.pricing_cards'),
         ];

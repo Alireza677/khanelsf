@@ -51,8 +51,11 @@ use App\CMS\Blocks\SiteHeader\SiteHeaderBlock;
 use App\CMS\Blocks\SiteHeader\SiteHeaderRuntime;
 use App\CMS\Blocks\TextImage\TextImageBlock;
 use App\CMS\Blocks\TextImage\TextImageRuntime;
+use App\CMS\Editorial\CalculatorsBlock;
+use App\CMS\Editorial\EditorialLayouts;
 use App\CMS\Templates\SiteFooterTemplateResolver;
 use App\CMS\Templates\SiteHeaderTemplateResolver;
+use App\Models\Page;
 use App\Models\Template;
 use App\Services\PublicAccountNavigation;
 use Illuminate\Support\Facades\View;
@@ -70,6 +73,7 @@ class BlockServiceProvider extends ServiceProvider
             $app,
             [
                 'hero' => HeroBlock::class,
+                'editorial_calculators' => CalculatorsBlock::class,
                 'cta' => CTABlock::class,
                 'text_image' => TextImageBlock::class,
                 'content_tabs' => ContentTabsBlock::class,
@@ -268,6 +272,11 @@ class BlockServiceProvider extends ServiceProvider
             function (IlluminateView $view) use ($headerTemplates, $footerTemplates): void {
                 $viewData = $view->getData();
                 $previewTemplate = $viewData['template'] ?? null;
+                if (($viewData['page'] ?? null) instanceof Page && $viewData['page']->template === EditorialLayouts::PAGE) {
+                    $view->with(['siteHeaderTemplate' => null, 'siteFooterTemplate' => null]);
+
+                    return;
+                }
                 $previewingHeader = ! empty($viewData['isPreview'])
                     && $previewTemplate instanceof Template
                     && $previewTemplate->type === 'site_header';

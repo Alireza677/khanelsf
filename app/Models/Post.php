@@ -23,6 +23,7 @@ class Post extends Model implements HasMedia, ResolvesNavigationUrl
 
     protected $fillable = [
         'category_id',
+        'is_sponsored',
         'title',
         'slug',
         'excerpt',
@@ -40,6 +41,7 @@ class Post extends Model implements HasMedia, ResolvesNavigationUrl
     protected function casts(): array
     {
         return [
+            'is_sponsored' => 'boolean',
             'published_at' => 'datetime',
             'robots_index' => 'boolean',
             'robots_follow' => 'boolean',

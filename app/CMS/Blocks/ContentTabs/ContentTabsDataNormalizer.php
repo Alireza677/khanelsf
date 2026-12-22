@@ -6,6 +6,7 @@ use App\CMS\Actions\Data\ActionDestination;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
 use App\CMS\Blocks\Support\SectionLayout;
+use App\CMS\Editorial\EditorialLayouts;
 use Illuminate\Support\Str;
 
 final class ContentTabsDataNormalizer implements BlockNormalizer
@@ -14,6 +15,9 @@ final class ContentTabsDataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('content_tabs', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         $content = is_array($data['content'] ?? null) ? $data['content'] : [];
         $settings = is_array($data['settings'] ?? null) ? $data['settings'] : [];
         $items = $this->items($content['items'] ?? []);

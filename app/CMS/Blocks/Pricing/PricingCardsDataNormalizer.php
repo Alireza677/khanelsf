@@ -6,6 +6,7 @@ use App\CMS\Actions\Data\ActionDestination;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
 use App\CMS\Blocks\Support\SectionLayout;
+use App\CMS\Editorial\EditorialLayouts;
 use App\Support\FormNumber;
 
 final class PricingCardsDataNormalizer implements BlockNormalizer
@@ -16,6 +17,9 @@ final class PricingCardsDataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('pricing_cards', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         $content = is_array($data['content'] ?? null) ? $data['content'] : [];
         $settings = is_array($data['settings'] ?? null) ? $data['settings'] : [];
 

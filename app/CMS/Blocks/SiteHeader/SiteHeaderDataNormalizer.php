@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\SiteHeader;
 use App\CMS\Actions\Normalizers\ActionDestinationNormalizer;
 use App\CMS\Actions\Validation\ActionDestinationValidator;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
+use App\CMS\Editorial\EditorialLayouts;
 
 final class SiteHeaderDataNormalizer implements BlockNormalizer
 {
@@ -17,6 +18,9 @@ final class SiteHeaderDataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('site_header', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         $content = is_array($data['content'] ?? null) ? $data['content'] : [];
         $settings = is_array($data['settings'] ?? null) ? $data['settings'] : [];
 

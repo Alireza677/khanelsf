@@ -1,0 +1,3 @@
+@if ($articles->isNotEmpty())<section class="editors-section" id="{{ $sectionId }}"><div class="container">@include('editorial.heading')<div class="editors-grid">
+    @foreach ($articles as $article)<article class="editor-card"><div class="editor-card-media media-frame">@include('editorial.image')</div><div class="editor-card-body"><div class="ei-between"><span class="kicker">{{ $article['category'] }}</span>@include('editorial.bookmark')</div><h3 class="editor-card-title"><a href="{{ $article['url'] }}">{{ $article['title'] }}</a></h3><p class="ei-excerpt">{{ $article['excerpt'] }}</p><div class="ei-card-meta">{{ $article['minutes'] }} دقیقه مطالعه</div></div></article>@endforeach
+</div></div></section>@endif

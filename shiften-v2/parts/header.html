@@ -1,0 +1,94 @@
+<!-- ========================================================================
+       01. REFINED UTILITY BAR
+       ======================================================================== -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <span class="mono" style="color:#F59E0B;">ISSUE 01</span>
+        <span>•</span>
+        <span>بهار ۱۴۰۵</span>
+      </div>
+      <div class="utility-links">
+        <a href="#advertising">همکاری تبلیغاتی</a>
+        <button type="button" data-policy="editorial">اصول تحریریه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       02. STICKY EDITORIAL HEADER & MEGA MENU
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <a href="#top" class="brand-lockup" aria-label="صفحه اصلی شیفتن">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" fill="#11161C" stroke="#11161C" stroke-width="2"/>
+          <line x1="21" y1="1" x2="21" y2="41" stroke="#24303D" stroke-width="1"/>
+          <line x1="1" y1="21" x2="41" y2="21" stroke="#24303D" stroke-width="1"/>
+          <path d="M13 9H33V13.5H25.2V19H20.8V13.5H13V9Z" fill="#F4F2EC"/>
+          <path d="M9 28.5H16.8V23H21.2V28.5H29V33H9V28.5Z" fill="#C95B12"/>
+          <rect x="16.8" y="19" width="8.4" height="4" fill="#F4F2EC"/>
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-titles">
+            <span class="brand-fa">شیفتن</span>
+            <span class="brand-en">SHIFTEN</span>
+          </div>
+          <span class="brand-tagline">پیش از ساخت، پیش از خرید، پیش از تصمیم</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="منوی اصلی">
+        <div class="nav-item" data-mega="construction">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>ساختمان و سازه</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item" data-mega="energy">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>انرژی و تأسیسات</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item" data-mega="industry">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>صنعت و تجهیزات</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item">
+          <a href="#buying-guides" class="nav-link">راهنمای خرید</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#calculators" class="nav-link">ابزارها و محاسبه‌گرها</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-action-btn" id="openSearchBtn" aria-label="جستجو در شیفتن">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="desktop-only-label">جستجو</span>
+          <span class="shortcut-hint">Ctrl+K</span>
+        </button>
+
+        <button type="button" class="icon-action-btn" id="openSavedBtn" aria-label="مطالب ذخیره‌شده">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="desktop-only-label">ذخیره‌ها</span>
+          <span class="saved-count-pill" id="savedCountBadge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="openMobileMenuBtn" aria-label="باز کردن منوی موبایل">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu-panel" id="megaMenuPanel" role="region" aria-label="زیرمنوی تخصصی">
+      <div class="container mega-grid" id="megaMenuContent"></div>
+    </div>
+  </header>

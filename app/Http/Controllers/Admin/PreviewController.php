@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\CMS\Collections\Blog\BlogCollectionAdapter;
 use App\CMS\Collections\Project\ProjectCollectionAdapter;
+use App\CMS\Editorial\EditorialLayouts;
+use App\CMS\Editorial\EditorialPreviewFixture;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Gallery;
@@ -34,11 +36,12 @@ use App\Support\SeoData;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 class PreviewController extends Controller
 {
-    public function page(Page $page, SeoService $seoService): \Illuminate\Http\Response
+    public function page(Page $page, SeoService $seoService): Response
     {
         $this->authorizePreview();
 
@@ -46,6 +49,10 @@ class PreviewController extends Controller
             'page' => $page,
             'seo' => $this->noindex($seoService->forPage($page)),
             'isPreview' => true,
+            ...($page->template === EditorialLayouts::PAGE && request()->boolean('editorial_fixture') ? [
+                'editorialFixture' => true,
+                'editorialBlocks' => app(EditorialPreviewFixture::class)->blocks($page),
+            ] : []),
         ])->header('Cache-Control', 'private, no-store')->header('X-Robots-Tag', 'noindex, nofollow')->header('Referrer-Policy', 'no-referrer');
     }
 
@@ -120,6 +127,21 @@ class PreviewController extends Controller
         SettingsService $settings,
     ): View {
         $this->authorizePreview();
+
+        if (in_array($template->type, ['site_header', 'site_footer', 'page'], true)
+            && collect($template->blocks ?? [])->contains(fn ($block) => EditorialLayouts::isEditorial($block['data'] ?? []))) {
+            $previewPage = Page::query()->where('template', EditorialLayouts::PAGE)->first();
+            if (! $previewPage) {
+                return view('templates.preview-missing-context', [
+                    'message' => 'برای پیش‌نمایش این خانواده، ابتدا برگه Editorial Industrial را بسازید.',
+                    'seo' => new SeoData(title: 'Editorial Preview', description: null, canonicalUrl: null, robots: 'noindex, nofollow', ogTitle: 'Editorial Preview'),
+                    'isPreview' => true,
+                ]);
+            }
+            $previewPage->blocks = $template->blocks;
+
+            return view('page', ['page' => $previewPage, 'seo' => $this->noindex($seoService->forPage($previewPage)), 'isPreview' => true]);
+        }
 
         if (in_array($template->type, ['shop_index', 'product_category'], true)) {
             $tree = app(ShopCategoryTree::class);

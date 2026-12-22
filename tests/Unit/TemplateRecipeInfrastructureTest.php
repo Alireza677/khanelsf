@@ -37,6 +37,7 @@ class TemplateRecipeInfrastructureTest extends TestCase
             'product-industrial-v1',
             'product-standard-v1',
             'service-professional-v1',
+            'editorial-industrial-v2',
         ], $registry->keys());
         $this->assertInstanceOf(ProjectCaseStudyRecipe::class, $recipe);
         $this->assertSame('project_case_study', $recipe->key());

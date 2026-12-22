@@ -47,7 +47,7 @@ final class BlogCollectionAdapter
             metaItems: $post->published_at
                 ? [new CollectionMetaItem('تاریخ انتشار', PersianDate::dateWithWeekday($post->published_at))]
                 : [],
-            badges: $category ? [$category] : [],
+            badges: [...($category ? [$category] : []), ...($post->is_sponsored ? ['محتوای حمایت‌شده • گزارش تجاری'] : [])],
         );
     }
 

@@ -1,0 +1,4287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شیفتن (SHIFTEN) | رسانه تخصصی صنعت، ساختمان و انرژی</title>
+  <meta name="description" content="پیش از ساخت، پیش از خرید، پیش از تصمیم — مرجع تخصصی تحلیل هزینه، مهندسی ساخت، انرژی و تجهیزات صنعتی در ایران." />
+
+  <!-- Persian & Technical Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       01. SHIFTEN V2 DESIGN TOKENS & ARCHITECTURAL GRID VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-paper: #F4F2EC;
+      --bg-surface: #FFFFFF;
+      --bg-steel: #EAE6DC;
+      --bg-blueprint: #0C1824;
+      --bg-blueprint-card: #122233;
+      --bg-blueprint-hover: #182D42;
+
+      --ink-primary: #11161C;
+      --ink-secondary: #3D4752;
+      --ink-muted: #66727E;
+      --ink-on-dark: #F1F5F9;
+      --ink-on-dark-muted: #94A3B8;
+
+      --accent-amber: #C95B12;
+      --accent-amber-dark: #A3460A;
+      --accent-cobalt: #184E77;
+      --accent-sponsored: #8A6D3B;
+      --accent-sponsored-bg: #FBF8F1;
+
+      --hairline: #D2CEC4;
+      --hairline-strong: #11161C;
+      --hairline-dark: #223548;
+
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --container-max: 1320px;
+      --gutter: clamp(1.1rem, 3.2vw, 2.5rem);
+      --section-space: clamp(3.25rem, 5.5vw, 4.75rem);
+      --radius: 2px;
+      --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* ==========================================================================
+       02. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ==========================================================================
+       03. EDITORIAL COMPONENT PRIMITIVES
+       ========================================================================== */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-amber);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .kicker--cobalt {
+      color: var(--accent-cobalt);
+    }
+    .kicker--cobalt::before {
+      background-color: var(--accent-cobalt);
+    }
+
+    .kicker--light {
+      color: #F59E0B;
+    }
+    .kicker--light::before {
+      background-color: #F59E0B;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 2px solid var(--hairline-strong);
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header--dark {
+      border-bottom-color: var(--hairline-dark);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .section-heading {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background-color: var(--ink-primary);
+      color: var(--bg-surface);
+      border-color: var(--ink-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-amber);
+      border-color: var(--accent-amber);
+    }
+
+    .btn-amber {
+      background-color: var(--accent-amber);
+      color: #FFFFFF;
+      border-color: var(--accent-amber);
+    }
+    .btn-amber:hover {
+      background-color: var(--accent-amber-dark);
+      border-color: var(--accent-amber-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border-color: var(--hairline-strong);
+    }
+    .btn-outline:hover {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--ink-on-dark);
+      border-color: var(--hairline-dark);
+    }
+    .btn-outline-light:hover {
+      border-color: #F59E0B;
+      color: #F59E0B;
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .bookmark-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+    .bookmark-btn.is-saved {
+      background-color: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #FFFFFF;
+    }
+
+    /* CRITICAL FIX: Ensure button titles inherit parent heading typography */
+    .article-link-trigger {
+      font: inherit;
+      color: inherit;
+      text-align: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      display: inline;
+      padding: 0;
+      transition: color var(--transition);
+    }
+    .article-link-trigger:hover {
+      color: var(--accent-amber);
+    }
+
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #1A242F;
+      border: 1px solid var(--hairline);
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 450ms ease;
+    }
+    .media-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    /* ==========================================================================
+       04. BLOCK: REFINED MASTHEAD & STICKY HEADER
+       ========================================================================== */
+    .utility-bar {
+      background-color: var(--ink-primary);
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      border-bottom: 1px solid #26303B;
+    }
+
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      gap: 1rem;
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .utility-links a:hover,
+    .utility-links button:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(244, 242, 236, 0.97);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+      gap: 1.5rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-titles {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .brand-fa {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-en {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+    }
+
+    .brand-tagline {
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: stretch;
+      height: 80px;
+      gap: 0.65rem;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0 0.75rem;
+      height: 100%;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 3px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-item.is-open .nav-link {
+      color: var(--accent-amber);
+      border-bottom-color: var(--accent-amber);
+    }
+
+    .nav-link svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition);
+    }
+
+    .nav-item.is-open .nav-link svg {
+      transform: rotate(180deg);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 44px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .icon-action-btn:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      padding: 0.05rem 0.35rem;
+      background-color: var(--bg-paper);
+    }
+
+    .saved-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background-color: var(--accent-amber);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline-strong);
+      background-color: var(--bg-surface);
+    }
+
+    /* Desktop Mega Menu */
+    .mega-menu-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--ink-primary);
+      box-shadow: 0 18px 36px rgba(17, 22, 28, 0.12);
+      z-index: 890;
+    }
+
+    .mega-menu-panel.is-active {
+      display: block;
+    }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr 310px;
+      min-height: 270px;
+    }
+
+    .mega-intro {
+      padding: 1.75rem;
+      background-color: var(--bg-steel);
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mega-intro h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .mega-intro p {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .mega-sublinks {
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.5rem;
+      align-content: start;
+    }
+
+    .mega-sublink {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid transparent;
+      border-bottom-color: var(--hairline);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .mega-sublink:hover {
+      background-color: var(--bg-paper);
+      border-color: var(--ink-primary);
+      color: var(--accent-amber);
+      padding-right: 1rem;
+    }
+
+    .mega-featured {
+      padding: 1.75rem;
+      border-right: 1px solid var(--hairline);
+      background-color: #FAF9F5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       05. BLOCK: REFINED EDITORIAL HERO (NO MANIFESTO BAR, DOMINANT HEADLINE)
+       ========================================================================== */
+    .hero-section {
+      padding-block: clamp(2rem, 3.5vw, 3rem) var(--section-space);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .hero-lead {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-lead-media {
+      aspect-ratio: 16 / 9;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-lead-body {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .hero-deck {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .hero-lead-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline);
+      margin-top: 0.25rem;
+    }
+
+    /* Supporting Briefs Column */
+    .hero-sidebar {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .sidebar-header {
+      padding: 1rem 1.4rem;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .supporting-item {
+      padding: 1.4rem;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 1rem;
+      align-items: start;
+      transition: background-color var(--transition);
+    }
+
+    .supporting-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .supporting-item:hover {
+      background-color: #FAF9F6;
+    }
+
+    .supporting-num {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      line-height: 1.3;
+    }
+
+    .supporting-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .supporting-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .supporting-excerpt {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       06. BLOCK: STREAMLINED DECISION-BASED CONTENT DISCOVERY
+       ========================================================================== */
+    .decision-section {
+      padding-block: var(--section-space);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .decision-wrapper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .decision-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .stage-tab {
+      padding: 1.5rem 1.35rem;
+      text-align: right;
+      border-left: 1px solid var(--hairline);
+      background-color: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      position: relative;
+      transition: all var(--transition);
+      min-height: 44px;
+    }
+
+    .stage-tab:last-child {
+      border-left: none;
+    }
+
+    .stage-tab:hover {
+      background-color: #FFFFFF;
+    }
+
+    .stage-tab.is-active {
+      background-color: var(--bg-blueprint);
+      color: #FFFFFF;
+    }
+
+    .stage-tab.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background-color: var(--accent-amber);
+    }
+
+    .stage-step {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .stage-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .stage-desc {
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .stage-tab.is-active .stage-desc {
+      color: #CBD5E1;
+    }
+
+    .decision-output {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    .decision-schematic {
+      background-color: var(--bg-blueprint);
+      color: #F8FAFC;
+      padding: 1.75rem;
+      border-left: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .decision-results {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .decision-card {
+      border: 1px solid var(--hairline);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: #FCFBF9;
+      transition: border-color var(--transition);
+    }
+
+    .decision-card:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .decision-card--tool {
+      background-color: var(--bg-steel);
+      border-color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       07. BLOCK: EDITOR'S PICKS (SWIPEABLE RAIL ON MOBILE)
+       ========================================================================== */
+    .editors-section {
+      padding-block: var(--section-space);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .editors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .editor-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-card-media {
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .editor-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .editor-card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       08. BLOCK: ENGINEERING TOOLS & CALCULATORS (SIGNATURE DARK BLUEPRINT)
+       ========================================================================== */
+    .calculators-section {
+      background-color: var(--bg-blueprint);
+      color: var(--ink-on-dark);
+      padding-block: clamp(3.5rem, 6vw, 5rem);
+      border-top: 2px solid var(--ink-primary);
+      border-bottom: 2px solid var(--ink-primary);
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .calc-directory {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--hairline-dark);
+      background-color: var(--bg-blueprint-card);
+    }
+
+    .calc-tool-btn {
+      padding: 1.2rem 1.25rem;
+      text-align: right;
+      border-bottom: 1px solid var(--hairline-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: background-color var(--transition);
+      min-height: 44px;
+    }
+
+    .calc-tool-btn:last-child {
+      border-bottom: none;
+    }
+
+    .calc-tool-btn:hover {
+      background-color: var(--bg-blueprint-hover);
+    }
+
+    .calc-tool-btn.is-active {
+      background-color: var(--bg-blueprint-hover);
+      border-right: 4px solid var(--accent-amber);
+    }
+
+    .calc-tool-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .calc-axis {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #F59E0B;
+    }
+
+    .calc-workbench {
+      background-color: var(--bg-blueprint-card);
+      border: 1px solid var(--hairline-dark);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .calc-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      margin-block: 1.5rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .field-unit {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #94A3B8;
+    }
+
+    .calc-input,
+    .calc-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 0.95rem;
+      background-color: #09131D;
+      border: 1px solid #2D445C;
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      border-radius: var(--radius);
+    }
+
+    .calc-input:focus,
+    .calc-select:focus {
+      outline: none;
+      border-color: #F59E0B;
+    }
+
+    .calc-results-panel {
+      margin-top: 1.75rem;
+      padding: 1.5rem;
+      background-color: #09131D;
+      border: 1px solid #2D445C;
+      border-right: 4px solid #F59E0B;
+    }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid #1E3042;
+    }
+
+    .metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    .metric-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #F59E0B;
+    }
+
+    .formula-box {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      line-height: 1.8;
+    }
+
+    /* ==========================================================================
+       09. BLOCK: THREE DISTINCT VERTICAL CHAPTERS (ZERO DUPLICATE ARTICLES)
+       ========================================================================== */
+    .vertical-chapter {
+      padding-block: var(--section-space);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* Chapter F: Building & Construction — Asymmetrical Lead + 2 Briefs */
+    .broadsheet-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+    }
+
+    .broadsheet-feature {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+    }
+
+    .broadsheet-feature-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .broadsheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .broadsheet-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      padding: 1.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    /* Chapter G: Energy & Installations — Split Feature + Technical Takeaways */
+    .energy-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .energy-feature-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-top: 4px solid var(--accent-cobalt);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .energy-secondary-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .energy-brief-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      padding: 1.45rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    /* Chapter H: Industry & Equipment — 3-Column Numbered Dossier */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--hairline-strong);
+      background-color: var(--bg-surface);
+    }
+
+    .dossier-col {
+      padding: 1.75rem;
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .dossier-col:last-child {
+      border-left: none;
+    }
+
+    /* ==========================================================================
+       10. BLOCK: BUYING GUIDES & COMPARISON MATRIX
+       ========================================================================== */
+    .comparison-section {
+      padding-block: var(--section-space);
+      background-color: var(--bg-steel);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .comparison-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .comp-tab {
+      padding: 0.7rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 44px;
+    }
+
+    .comp-tab:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .comp-tab.is-active {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .matrix-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .matrix-header {
+      padding: 1.4rem 1.75rem;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 1.15rem 1.4rem;
+      text-align: right;
+      border-bottom: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+      vertical-align: top;
+      line-height: 1.75;
+    }
+
+    .spec-table th {
+      background-color: #FAF9F5;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .spec-table td:first-child {
+      font-weight: 700;
+      background-color: #FCFBF9;
+      width: 24%;
+    }
+
+    /* Mobile-only Stacked Comparison Cards */
+    .mobile-spec-cards {
+      display: none;
+      padding: 1.25rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-spec-item {
+      border: 1px solid var(--hairline);
+      background-color: #FCFBF9;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    /* ==========================================================================
+       11. BLOCK: INDUSTRIAL FIELD REPORTS (HORIZONTAL RAIL ON MOBILE)
+       ========================================================================== */
+    .field-section {
+      background-color: #141A21;
+      color: #F8FAFC;
+      padding-block: var(--section-space);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .field-card {
+      background-color: #1B232C;
+      border: 1px solid #2D3846;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .play-badge {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      background-color: var(--accent-amber);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .field-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       12. BLOCK: TRANSPARENT SPONSORED PLACEMENT
+       ========================================================================== */
+    .sponsored-section {
+      padding-block: 2.75rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sponsored-box {
+      background-color: var(--accent-sponsored-bg);
+      border: 1px solid var(--accent-sponsored);
+      border-right: 5px solid var(--accent-sponsored);
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .sponsored-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      background-color: var(--accent-sponsored);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       13. BLOCK: LATEST ARTICLES (INITIAL 5 + LOAD MORE)
+       ========================================================================== */
+    .latest-section {
+      padding-block: var(--section-space);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-pill {
+      padding: 0.55rem 1.05rem;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 44px;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #FFFFFF;
+    }
+
+    .stream-list {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .stream-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 1.5rem;
+      padding: 1.45rem 1.75rem;
+      border-bottom: 1px solid var(--hairline);
+      align-items: center;
+    }
+
+    .stream-item:last-child {
+      border-bottom: none;
+    }
+
+    .stream-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .load-more-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ==========================================================================
+       14. BLOCK: COMPACT ADVERTISING COLLABORATION BANNER
+       ========================================================================== */
+    .ad-collab-section {
+      padding-block: 3rem;
+    }
+
+    .ad-collab-bar {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--ink-primary);
+      padding: clamp(1.5rem, 2.8vw, 2.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    /* ==========================================================================
+       15. BLOCK: FOOTER (COLLAPSIBLE DETAILS ON MOBILE)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ink-primary);
+      color: #CBD5E1;
+      padding-top: 3.5rem;
+      border-top: 4px solid var(--accent-amber);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid #25303C;
+    }
+
+    .footer-details summary {
+      list-style: none;
+      cursor: pointer;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #25303C;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .footer-details summary .acc-plus {
+      display: none;
+      font-family: var(--font-mono);
+      color: #F59E0B;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: #F59E0B;
+    }
+
+    .footer-bottom {
+      padding-block: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #8A99A8;
+    }
+
+    /* ==========================================================================
+       16. OVERLAYS, DRAWERS & MODALS
+       ========================================================================== */
+    .overlay-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 17, 24, 0.76);
+      z-index: 1100;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .overlay-backdrop.is-open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 2px solid var(--ink-primary);
+      width: 100%;
+      max-width: 800px;
+      margin-block: 2rem;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.1rem 1.5rem;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3B4856;
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: clamp(1.35rem, 3vw, 2.35rem);
+      background-color: var(--bg-surface);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      border: 2px solid var(--ink-primary);
+      background-color: #FFFFFF;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input-wrap input {
+      flex: 1;
+      height: 50px;
+      padding: 0 1rem;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .search-input-wrap input:focus {
+      outline: none;
+    }
+
+    .side-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 17, 24, 0.72);
+      z-index: 1200;
+    }
+
+    .side-drawer-backdrop.is-open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(400px, 92vw);
+      background-color: var(--bg-surface);
+      border-right: 2px solid var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      z-index: 1210;
+    }
+
+    .mobile-drawer {
+      right: 0;
+      left: auto;
+      border-right: none;
+      border-left: 2px solid var(--ink-primary);
+    }
+
+    .drawer-body {
+      padding: 1.35rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .mobile-acc-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mobile-acc-trigger {
+      width: 100%;
+      padding: 1rem 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.96rem;
+      min-height: 44px;
+    }
+
+    .mobile-acc-panel {
+      display: none;
+      padding: 0.35rem 0.85rem 1rem;
+      background-color: var(--bg-paper);
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .mobile-acc-item.is-open .mobile-acc-panel {
+      display: flex;
+    }
+
+    .mobile-thumb-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 60px;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      border-top: 2px solid var(--accent-amber);
+      z-index: 880;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .thumb-bar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      font-size: 0.72rem;
+      color: #CBD5E1;
+      border-left: 1px solid #26313D;
+    }
+
+    .thumb-bar-btn:last-child {
+      border-left: none;
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE BREAKPOINTS (360px, 390px, 430px, 768px, 1024px, 1440px+)
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .primary-nav {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+      .mega-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .calc-layout,
+      .broadsheet-grid,
+      .energy-split,
+      .decision-output {
+        grid-template-columns: 1fr;
+      }
+      .decision-stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .decision-results,
+      .editors-grid,
+      .dossier-grid,
+      .field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dossier-col {
+        border-bottom: 1px solid var(--hairline);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 60px;
+      }
+      .mobile-thumb-bar {
+        display: grid;
+      }
+      .header-main {
+        min-height: 68px;
+      }
+      .brand-fa {
+        font-size: 1.35rem;
+      }
+      .brand-tagline,
+      .desktop-only-label,
+      .shortcut-hint {
+        display: none;
+      }
+      .decision-stages-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stage-tab {
+        padding: 1rem 0.9rem;
+      }
+      .stage-desc {
+        display: none;
+      }
+      .decision-results,
+      .calc-form-grid,
+      .calc-metrics,
+      .broadsheet-feature,
+      .dossier-grid,
+      .sponsored-box,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .dossier-col {
+        border-left: none;
+      }
+
+      /* Mobile Horizontal Swipe Rails to Reduce Vertical Scroll Length */
+      .editors-grid,
+      .field-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      .editors-grid > .editor-card,
+      .field-grid > .field-card {
+        flex: 0 0 85%;
+        scroll-snap-align: start;
+      }
+
+      /* Mobile Compact Comparison Cards instead of Wide Table */
+      .spec-table {
+        display: none;
+      }
+      .mobile-spec-cards {
+        display: flex;
+      }
+
+      /* Streamlined Latest Articles on Mobile */
+      .stream-item {
+        grid-template-columns: 1fr auto;
+        padding: 1.15rem 1.1rem;
+      }
+      .stream-meta-col {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        gap: 0.75rem;
+      }
+
+      /* Collapsible Footer Accordions on Mobile */
+      .footer-details summary .acc-plus {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       01. REFINED UTILITY BAR
+       ======================================================================== -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <span class="mono" style="color:#F59E0B;">ISSUE 01</span>
+        <span>•</span>
+        <span>بهار ۱۴۰۵</span>
+      </div>
+      <div class="utility-links">
+        <a href="#advertising">همکاری تبلیغاتی</a>
+        <button type="button" data-policy="editorial">اصول تحریریه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       02. STICKY EDITORIAL HEADER & MEGA MENU
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <a href="#top" class="brand-lockup" aria-label="صفحه اصلی شیفتن">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" fill="#11161C" stroke="#11161C" stroke-width="2"/>
+          <line x1="21" y1="1" x2="21" y2="41" stroke="#24303D" stroke-width="1"/>
+          <line x1="1" y1="21" x2="41" y2="21" stroke="#24303D" stroke-width="1"/>
+          <path d="M13 9H33V13.5H25.2V19H20.8V13.5H13V9Z" fill="#F4F2EC"/>
+          <path d="M9 28.5H16.8V23H21.2V28.5H29V33H9V28.5Z" fill="#C95B12"/>
+          <rect x="16.8" y="19" width="8.4" height="4" fill="#F4F2EC"/>
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-titles">
+            <span class="brand-fa">شیفتن</span>
+            <span class="brand-en">SHIFTEN</span>
+          </div>
+          <span class="brand-tagline">پیش از ساخت، پیش از خرید، پیش از تصمیم</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="منوی اصلی">
+        <div class="nav-item" data-mega="construction">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>ساختمان و سازه</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item" data-mega="energy">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>انرژی و تأسیسات</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item" data-mega="industry">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>صنعت و تجهیزات</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item">
+          <a href="#buying-guides" class="nav-link">راهنمای خرید</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#calculators" class="nav-link">ابزارها و محاسبه‌گرها</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-action-btn" id="openSearchBtn" aria-label="جستجو در شیفتن">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="desktop-only-label">جستجو</span>
+          <span class="shortcut-hint">Ctrl+K</span>
+        </button>
+
+        <button type="button" class="icon-action-btn" id="openSavedBtn" aria-label="مطالب ذخیره‌شده">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="desktop-only-label">ذخیره‌ها</span>
+          <span class="saved-count-pill" id="savedCountBadge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="openMobileMenuBtn" aria-label="باز کردن منوی موبایل">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu-panel" id="megaMenuPanel" role="region" aria-label="زیرمنوی تخصصی">
+      <div class="container mega-grid" id="megaMenuContent"></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         03. REFINED EDITORIAL HERO (CLEAN, HIGH-AUTHORITY TYPOGRAPHY)
+         ====================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-main-title">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Dominant Lead Story -->
+          <article class="hero-lead">
+            <div class="hero-lead-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80"
+                alt="اسکلت فلزی و سوله صنعتی در حال اجرا"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22675%22 viewBox=%220 0 1200 675%22><rect width=%221200%22 height=%22675%22 fill=%22%230C1824%22/><polygon points=%22200,320 600,170 1000,320 1000,525 200,525%22 fill=%22none%22 stroke=%22%23C95B12%22 stroke-width=%223%22/><text x=%22600%22 y=%22390%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2224%22 text-anchor=%22middle%22>SHIFTEN ARCHITECTURAL EDITION</text></svg>';"
+              />
+            </div>
+
+            <div class="hero-lead-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <span class="kicker">ساختمان و سازه • تحلیل جامع هزینه</span>
+                <span style="font-size:0.8rem; color:var(--ink-muted);">زمان مطالعه: ۱۴ دقیقه</span>
+              </div>
+
+              <h1 class="hero-headline" id="hero-main-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-101">
+                  هزینه واقعی ساخت سوله در سال ۱۴۰۵؛ از خرید زمین تا شروع تولید
+                </button>
+              </h1>
+
+              <p class="hero-deck">
+                برآورد اولیه صرفاً بر اساس وزن آهن‌آلات یا قیمت هر مترمربع اسکلت فلزی، یکی از پرهزینه‌ترین خطاهای سرمایه‌گذاران صنعتی است. در این پرونده، تمام سرفصل‌های پنهان از فونداسیون تا انشعابات برق و پوشش سقف را تفکیک کرده‌ایم.
+              </p>
+
+              <div class="hero-lead-footer">
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" data-article-id="art-101">
+                    <span>مطالعه پرونده کامل</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                  </button>
+                  <a href="#calculators" class="btn btn-outline">محاسبه‌گر هزینه سوله</a>
+                </div>
+
+                <button type="button" class="bookmark-btn" data-bookmark="art-101" title="ذخیره مقاله" aria-label="ذخیره مقاله">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Supporting Editorial Briefs -->
+          <aside class="hero-sidebar" aria-label="پرسش‌های کلیدی شماره">
+            <div class="sidebar-header">پرسش‌های کلیدی تصمیم‌گیرندگان</div>
+
+            <article class="supporting-item">
+              <div class="supporting-num">01</div>
+              <div class="supporting-content">
+                <span class="kicker kicker--cobalt">گرمایش صنعتی</span>
+                <h2 class="supporting-title">
+                  <button type="button" class="article-link-trigger" data-article-id="art-102">
+                    گرمایش تابشی یا هوای گرم؛ کدام برای کارخانه مناسب‌تر است؟
+                  </button>
+                </h2>
+                <p class="supporting-excerpt">
+                  مقایسه راندمان حرارتی و مصرف سوخت در سالن‌های با ارتفاع بیش از ۸ متر.
+                </p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-102" aria-label="ذخیره مطلب">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="supporting-item">
+              <div class="supporting-num">02</div>
+              <div class="supporting-content">
+                <span class="kicker">تدارکات ماشین‌آلات</span>
+                <h2 class="supporting-title">
+                  <button type="button" class="article-link-trigger" data-article-id="art-103">
+                    قبل از خرید دستگاه صنعتی چه هزینه‌هایی را بررسی کنیم؟
+                  </button>
+                </h2>
+                <p class="supporting-excerpt">
+                  چک‌لیست هزینه مالکیت کل (TCO) از زیرسازی فونداسیون تا قطعات مصرفی.
+                </p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-103" aria-label="ذخیره مطلب">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="supporting-item">
+              <div class="supporting-num">03</div>
+              <div class="supporting-content">
+                <span class="kicker kicker--cobalt">انرژی خورشیدی</span>
+                <h2 class="supporting-title">
+                  <button type="button" class="article-link-trigger" data-article-id="art-104">
+                    آیا نصب پنل خورشیدی روی سقف کارخانه توجیه اقتصادی دارد؟
+                  </button>
+                </h2>
+                <p class="supporting-excerpt">
+                  بررسی ظرفیت بار مرده سقف سوله و بازگشت سرمایه در ساعات اوج مصرف.
+                </p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-104" aria-label="ذخیره مطلب">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. DECISION-BASED CONTENT DISCOVERY
+         ====================================================================== -->
+    <section class="decision-section" id="decision-discovery" aria-labelledby="decision-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">01</span>
+            <h2 class="section-heading" id="decision-heading">در کدام مرحله از پروژه هستید؟</h2>
+          </div>
+          <p class="section-subtitle">
+            مرحله فعلی پروژه خود را انتخاب کنید تا تحلیل‌های اختصاصی و ابزار محاسباتی متناسب نمایش داده شوند.
+          </p>
+        </div>
+
+        <div class="decision-wrapper">
+          <div class="decision-stages-grid" role="tablist" aria-label="مراحل پروژه صنعتی">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="build">
+              <span class="stage-step">گام ۰۱</span>
+              <span class="stage-title">می‌خواهم بسازم</span>
+              <span class="stage-desc">طراحی سوله، اسکلت فلزی و برآورد هزینه احداث</span>
+            </button>
+
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="equip">
+              <span class="stage-step">گام ۰۲</span>
+              <span class="stage-title">می‌خواهم تجهیز کنم</span>
+              <span class="stage-desc">خرید ماشین‌آلات، تأسیسات گرمایشی و برق صنعتی</span>
+            </button>
+
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="optimize">
+              <span class="stage-step">گام ۰۳</span>
+              <span class="stage-title">می‌خواهم هزینه‌ها را کاهش دهم</span>
+              <span class="stage-desc">بهینه‌سازی مصرف انرژی و نگهداری پیشگیرانه</span>
+            </button>
+
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="compare">
+              <span class="stage-step">گام ۰۴</span>
+              <span class="stage-title">می‌خواهم مقایسه کنم</span>
+              <span class="stage-desc">ارزیابی گزینه‌های فنی و کنترل پیش‌فاکتور پیمانکاران</span>
+            </button>
+          </div>
+
+          <div class="decision-output" id="decisionOutputPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05. EDITOR'S PICKS (انتخاب تحریریه — 3 UNIQUE CURATED DOSSIERS)
+         ====================================================================== -->
+    <section class="editors-section" aria-labelledby="editors-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">02</span>
+            <h2 class="section-heading" id="editors-heading">انتخاب تحریریه</h2>
+          </div>
+          <p class="section-subtitle">
+            پژوهش‌های برگزیده شورای فنی شیفتن برای تصمیم‌های سرمایه‌ای و مهندسی.
+          </p>
+        </div>
+
+        <div class="editors-grid">
+          <article class="editor-card">
+            <div class="editor-card-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
+                alt="بررسی مهندسی سازه سوله تیرورقی و خرپایی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%2316222F%22/><text x=%22400%22 y=%22255%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>SHIFTEN EDITORIAL</text></svg>';"
+              />
+            </div>
+            <div class="editor-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker">ساختمان و سازه</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-105" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="editor-card-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-105">
+                  سوله تیرورقی یا خرپایی؟ تحلیل مهندسی وزن فولاد، دهانه و هزینه اجرا
+                </button>
+              </h3>
+              <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                بررسی دهانه‌های اقتصادی، شرایط نصب جرثقیل سقفی و هزینه‌های نگهداری هر سیستم سازه‌ای.
+              </p>
+              <div style="margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ۱۱ دقیقه مطالعه
+              </div>
+            </div>
+          </article>
+
+          <article class="editor-card">
+            <div class="editor-card-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=80"
+                alt="دیزل ژنراتور و تأسیسات برق اضطراری کارخانه"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%2316222F%22/><text x=%22400%22 y=%22255%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>SHIFTEN EDITORIAL</text></svg>';"
+              />
+            </div>
+            <div class="editor-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker kicker--cobalt">انرژی و تأسیسات</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-106" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="editor-card-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-106">
+                  راهنمای انتخاب دیزل ژنراتور اضطراری برای خطوط تولید حساس
+                </button>
+              </h3>
+              <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                محاسبه جریان راه‌اندازی الکتروموتورها و تفاوت توان Prime و Standby در انتخاب ژنراتور.
+              </p>
+              <div style="margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ۹ دقیقه مطالعه
+              </div>
+            </div>
+          </article>
+
+          <article class="editor-card">
+            <div class="editor-card-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80"
+                alt="برنامه نگهداری پیشگیرانه و پایش تجهیزات کارخانه"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%2316222F%22/><text x=%22400%22 y=%22255%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>SHIFTEN EDITORIAL</text></svg>';"
+              />
+            </div>
+            <div class="editor-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker">صنعت و تجهیزات</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-108" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="editor-card-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-108">
+                  چرا سیستم نگهداری پیشگیرانه (PM) در کارخانه‌های متوسط شکست می‌خورد؟
+                </button>
+              </h3>
+              <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                ریشه‌یابی توقف‌های ناخواسته و روش طراحی چک‌لیست‌های بازرسی عملیاتی بدون بوروکراسی.
+              </p>
+              <div style="margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ۱۰ دقیقه مطالعه
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06. ENGINEERING TOOLS & CALCULATORS (SIGNATURE BLUEPRINT WORKBENCH)
+         ====================================================================== -->
+    <section class="calculators-section" id="calculators" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-header section-header--dark">
+          <div class="section-title-group">
+            <span class="section-index" style="color:#F59E0B;">03</span>
+            <h2 class="section-heading" id="calc-heading" style="color:#FFFFFF;">ابزارها و محاسبه‌گرهای مهندسی</h2>
+          </div>
+          <p class="section-subtitle" style="color:#CBD5E1;">
+            محاسبات شفاف بر پایه فرمول‌های استاندارد و نرخ‌های ورودی شما — بدون اعداد تبلیغاتی.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-directory" role="tablist" aria-label="انتخاب محاسبه‌گر مهندسی">
+            <button type="button" class="calc-tool-btn is-active" role="tab" aria-selected="true" data-calc="shed-cost">
+              <div class="calc-tool-header">
+                <strong style="font-size:0.95rem;">محاسبه‌گر هزینه ساخت سوله</strong>
+                <span class="calc-axis">X-01</span>
+              </div>
+              <span style="font-size:0.8rem; color:#94A3B8;">برآورد بودجه کل بر اساس متراژ و نرخ پیمانکار</span>
+            </button>
+
+            <button type="button" class="calc-tool-btn" role="tab" aria-selected="false" data-calc="hall-heating">
+              <div class="calc-tool-header">
+                <strong style="font-size:0.95rem;">محاسبه‌گر ظرفیت گرمایش سالن</strong>
+                <span class="calc-axis">X-02</span>
+              </div>
+              <span style="font-size:0.8rem; color:#94A3B8;">محاسبه بار حرارتی مورد نیاز بر حسب کیلوکالری</span>
+            </button>
+
+            <button type="button" class="calc-tool-btn" role="tab" aria-selected="false" data-calc="steel-weight">
+              <div class="calc-tool-header">
+                <strong style="font-size:0.95rem;">محاسبه‌گر وزن آهن‌آلات</strong>
+                <span class="calc-axis">X-03</span>
+              </div>
+              <span style="font-size:0.8rem; color:#94A3B8;">محاسبه وزن ورق و مقاطع بر پایه چگالی ۷۸۵۰</span>
+            </button>
+          </div>
+
+          <div class="calc-workbench" id="calcWorkbench"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. CHAPTER F — BUILDING & CONSTRUCTION (UNIQUE ARTICLES: 109, 110, 111)
+         ====================================================================== -->
+    <section class="vertical-chapter" id="building-section" aria-labelledby="building-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">04</span>
+            <h2 class="section-heading" id="building-heading">ساختمان و سازه</h2>
+          </div>
+          <p class="section-subtitle">
+            مهندسی ارزش در فونداسیون، کف‌سازی صنعتی و سازه‌های پیرامونی کارخانه.
+          </p>
+        </div>
+
+        <div class="broadsheet-grid">
+          <article class="broadsheet-feature">
+            <div class="media-frame" style="min-height:250px;">
+              <img
+                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80"
+                alt="عملیات اجرایی فونداسیون سوله صنعتی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22 viewBox=%220 0 600 600%22><rect width=%22600%22 height=%22600%22 fill=%22%2316222F%22/><text x=%22300%22 y=%22300%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>BUILDING & STRUCTURE</text></svg>';"
+              />
+            </div>
+            <div class="broadsheet-feature-body">
+              <div style="display:flex; flex-direction:column; gap:0.7rem;">
+                <span class="kicker">مهندسی ژئوتکنیک</span>
+                <h3 style="font-size:1.25rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-109">
+                    آزمایش مکانیک خاک پیش از طراحی فونداسیون سوله؛ هزینه‌ای که جلوی نشست سازه را می‌گیرد
+                  </button>
+                </h3>
+                <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                  چرا حذف مطالعات خاک در شهرک‌های صنعتی جدید باعث افزایش حجم بتن‌ریزی یا نشست نامتقارن ستون‌های جرثقیل می‌شود.
+                </p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.85rem; border-top:1px solid var(--hairline);">
+                <button type="button" class="btn btn-outline" style="padding:0.5rem 0.9rem; font-size:0.82rem;" data-article-id="art-109">مطالعه تحلیل</button>
+                <button type="button" class="bookmark-btn" data-bookmark="art-109" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="broadsheet-list">
+            <article class="broadsheet-row">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker">کف‌سازی صنعتی</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-110">
+                    بتن سخت صنعتی، اپوکسی یا پلی‌یورتان؛ انتخاب پوشش کف سالن بر اساس تردد لیفتراک
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">مقایسه مقاومت سایشی و تحمل بار نقطه‌ای قفسه‌های انبار.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-110" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="broadsheet-row">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker">سازه‌های سبک</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-111">
+                    کاربرد سازه LSF در ساختمان‌های اداری و آزمایشگاهی داخل کارخانه
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">اجرای سریع بخش اداری و کنترل کیفیت بدون تحمیل بار اضافی به سازه اصلی.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-111" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         08. CHAPTER G — ENERGY & INSTALLATIONS (UNIQUE ARTICLES: 112, 116, 117)
+         ====================================================================== -->
+    <section class="vertical-chapter" id="energy-section" aria-labelledby="energy-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">05</span>
+            <h2 class="section-heading" id="energy-heading">انرژی و تأسیسات</h2>
+          </div>
+          <p class="section-subtitle">
+            کنترل تلفات انرژی، اصلاح ضریب توان برق صنعتی و تهویه اصولی سالن‌های تولید.
+          </p>
+        </div>
+
+        <div class="energy-split">
+          <article class="energy-feature-card">
+            <div style="display:flex; flex-direction:column; gap:0.8rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker kicker--cobalt">برق صنعتی</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-112" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.35rem; font-weight:800; line-height:1.42;">
+                <button type="button" class="article-link-trigger" data-article-id="art-112">
+                  جریمه راکتیو در قبض برق کارخانه و طراحی بانک خازنی صنعتی
+                </button>
+              </h3>
+              <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.8;">
+                بررسی عملکرد الکتروموتورهای القایی، افت ضریب توان شبکه و نحوه محاسبه ظرفیت پله‌های خازنی همراه با رآکتور دیتون برای جلوگیری از تشدید هارمونیکی.
+              </p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:1rem; border-top:1px solid var(--hairline);">
+              <span style="font-size:0.8rem; color:var(--ink-muted);">۹ دقیقه مطالعه</span>
+              <button type="button" class="btn btn-outline" style="padding:0.5rem 0.9rem; font-size:0.82rem;" data-article-id="art-112">مطالعه پرونده</button>
+            </div>
+          </article>
+
+          <div class="energy-secondary-stack">
+            <article class="energy-brief-card">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker kicker--cobalt">تهویه صنعتی</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-116">
+                    طراحی تهویه تخلیه موضعی (LEV) برای کنترل دود جوشکاری و بخارات شیمیایی
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">چرا افزایش تعداد هواکش‌های سقفی به تنهایی آلاینده‌ها را از محدوده تنفسی اپراتور خارج نمی‌کند.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-116" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="energy-brief-card">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker kicker--cobalt">سرمایش کارخانه</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-117">
+                    مقایسه کولر صنعتی سلولزی و هواساز تبخیری در اقلیم‌های گرم و خشک
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">بررسی راندمان خنک‌کنندگی، مصرف آب و الزامات کانال‌کشی در سالن‌های بزرگ.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-117" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         09. CHAPTER H — INDUSTRY & EQUIPMENT (UNIQUE ARTICLES: 113, 114, 118)
+         ====================================================================== -->
+    <section class="vertical-chapter" id="industry-section" aria-labelledby="industry-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">06</span>
+            <h2 class="section-heading" id="industry-heading">صنعت و تجهیزات</h2>
+          </div>
+          <p class="section-subtitle">
+            ارزیابی مهندسی ماشین‌آلات، اتوماسیون خطوط تولید و تجهیزات زیربنایی کارخانه.
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <article class="dossier-col">
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:0.85rem; color:var(--accent-amber); font-weight:700;">01</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-113" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" data-article-id="art-113">
+                  کمپرسور اسکرو یا پیستونی؛ راهنمای انتخاب سیستم هوای فشرده کارخانه
+                </button>
+              </h3>
+              <p style="font-size:0.85rem; color:var(--ink-secondary); line-height:1.75;">
+                تحلیل چرخه کاری، انتخاب درایر تبریدی و جلوگیری از افت فشار در شبکه لوله‌کشی سالن.
+              </p>
+            </div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">تجهیزات کارخانه • ۱۰ دقیقه</span>
+          </article>
+
+          <article class="dossier-col">
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:0.85rem; color:var(--accent-amber); font-weight:700;">02</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-114" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" data-article-id="art-114">
+                  نصب اینورتر (VFD) روی الکتروموتورهای فن و پمپ؛ کجا بازگشت سرمایه سریع‌تر است؟
+                </button>
+              </h3>
+              <p style="font-size:0.85rem; color:var(--ink-secondary); line-height:1.75;">
+                بررسی صرفه‌جویی توان در بارهای گریز از مرکز و نکات حفاظت حرارتی موتور در دور پایین.
+              </p>
+            </div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">اتوماسیون صنعتی • ۷ دقیقه</span>
+          </article>
+
+          <article class="dossier-col">
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:0.85rem; color:var(--accent-amber); font-weight:700;">03</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-118" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" data-article-id="art-118">
+                  چک‌لیست تست تحویل کارخانه‌ای (FAT) پیش از حمل دستگاه صنعتی به سایت
+                </button>
+              </h3>
+              <p style="font-size:0.85rem; color:var(--ink-secondary); line-height:1.75;">
+                مواردی که تیم مهندسی خریدار باید در کارخانه سازنده آزمایش و مستندسازی کند.
+              </p>
+            </div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">ماشین‌آلات صنعتی • ۸ دقیقه</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. BUYING GUIDES & INTERACTIVE TECHNICAL MATRIX
+         ====================================================================== -->
+    <section class="comparison-section" id="buying-guides" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">07</span>
+            <h2 class="section-heading" id="guides-heading">راهنمای خرید و مقایسه فنی</h2>
+          </div>
+          <p class="section-subtitle">
+            مقایسه بی‌طرفانه فناوری‌ها و مصالح صنعتی بر اساس شاخص‌های مهندسی و بهره‌برداری.
+          </p>
+        </div>
+
+        <div class="comparison-tabs" role="tablist" aria-label="انتخاب جدول مقایسه">
+          <button type="button" class="comp-tab is-active" role="tab" aria-selected="true" data-matrix="shed-types">
+            سوله تیرورقی و خرپایی
+          </button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-matrix="heating-types">
+            گرمایش تابشی و یونیت هیتر
+          </button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-matrix="panel-types">
+            انواع ساندویچ پانل
+          </button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-matrix="lsf-steel">
+            سازه LSF و اسکلت فلزی
+          </button>
+        </div>
+
+        <div class="matrix-card" id="matrixOutput"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. INDUSTRIAL FIELD REPORTS (UNIQUE ARTICLES: 115, 119, 120)
+         ====================================================================== -->
+    <section class="field-section" aria-labelledby="field-heading">
+      <div class="container">
+        <div class="section-header section-header--dark">
+          <div class="section-title-group">
+            <span class="section-index" style="color:#F59E0B;">08</span>
+            <h2 class="section-heading" id="field-heading" style="color:#FFFFFF;">گزارش‌های میدانی و مستندهای فنی</h2>
+          </div>
+          <p class="section-subtitle" style="color:#94A3B8;">
+            بازدید مستقیم تحریریه شیفتن از کارگاه‌های ساخت سازه و خطوط تولید فعال.
+          </p>
+        </div>
+
+        <div class="field-grid">
+          <article class="field-card">
+            <div class="field-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80"
+                alt="کارگاه ساخت سازه‌های فلزی سنگین"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22 viewBox=%220 0 800 450%22><rect width=%22800%22 height=%22450%22 fill=%22%230C1824%22/><text x=%22400%22 y=%22230%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>FIELD DISPATCH 01</text></svg>';"
+              />
+              <span class="play-badge">▶ گزارش تصویری • ۰۸:۴۰</span>
+            </div>
+            <div class="field-body">
+              <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" style="color:#FFFFFF;" data-article-id="art-115">
+                  بازرسی کنترل کیفیت جوش و رنگ‌آمیزی صنعتی در کارخانه ساخت سوله
+                </button>
+              </h3>
+              <p style="font-size:0.84rem; color:#94A3B8; line-height:1.7;">
+                مستندسازی مراحل سندبلاست، تست غیرمخرب جوش و اندازه‌گیری ضخامت رنگ اپوکسی.
+              </p>
+            </div>
+          </article>
+
+          <article class="field-card">
+            <div class="field-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80"
+                alt="پنل‌های خورشیدی نصب شده روی سقف سوله صنعتی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22 viewBox=%220 0 800 450%22><rect width=%22800%22 height=%22450%22 fill=%22%230C1824%22/><text x=%22400%22 y=%22230%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>FIELD DISPATCH 02</text></svg>';"
+              />
+              <span class="play-badge">▶ مستند میدانی • ۱۱:۱۵</span>
+            </div>
+            <div class="field-body">
+              <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" style="color:#FFFFFF;" data-article-id="art-119">
+                  چالش‌های شست‌وشو و نگهداری نیروگاه خورشیدی سقفی در شهرک‌های صنعتی
+                </button>
+              </h3>
+              <p style="font-size:0.84rem; color:#94A3B8; line-height:1.7;">
+                بررسی افت راندمان ناشی از گردوغبار صنعتی و طراحی مسیرهای دسترسی ایمن روی سقف.
+              </p>
+            </div>
+          </article>
+
+          <article class="field-card">
+            <div class="field-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
+                alt="پایش حرارتی تابلو برق صنعتی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22 viewBox=%220 0 800 450%22><rect width=%22800%22 height=%22450%22 fill=%22%230C1824%22/><text x=%22400%22 y=%22230%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>FIELD DISPATCH 03</text></svg>';"
+              />
+              <span class="play-badge">▶ تحلیل فنی • ۰۶:۵۰</span>
+            </div>
+            <div class="field-body">
+              <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" style="color:#FFFFFF;" data-article-id="art-120">
+                  پایش حرارتی تابلوهای برق صنعتی با دوربین ترموگرافی پیش از بروز حادثه
+                </button>
+              </h3>
+              <p style="font-size:0.84rem; color:#94A3B8; line-height:1.7;">
+                شناسایی نقاط داغ در شینه‌ها و کلیدهای قدرت برای پیشگیری از توقف اضطراری خط.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         12. TRANSPARENT SPONSORED CONTENT PLACEMENT
+         ====================================================================== -->
+    <section class="sponsored-section" aria-label="محتوای حمایت‌شده">
+      <div class="container">
+        <div class="sponsored-box">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+              <span class="sponsored-pill">محتوای حمایت‌شده • گزارش تجاری</span>
+              <button type="button" style="font-size:0.78rem; color:var(--accent-sponsored); text-decoration:underline;" data-policy="sponsored">سیاست شفافیت شیفتن</button>
+            </div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:0.4rem;">
+              <button type="button" class="article-link-trigger" data-article-id="art-sponsored-1">
+                استانداردهای نوین عایق‌کاری حرارتی در سالن‌های سردخانه‌ای و صنایع غذایی
+              </button>
+            </h3>
+            <p style="font-size:0.88rem; color:var(--ink-secondary); max-width:72ch;">
+              بررسی فنی جلوگیری از پل حرارتی در اتصالات ساندویچ پانل‌های دیواری و سقفی برای کاهش بار برودتی کمپرسورها.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline" data-article-id="art-sponsored-1">مطالعه گزارش تجاری</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         13. LATEST ARTICLES (INITIAL 5 ITEMS + FUNCTIONAL LOAD MORE)
+         ====================================================================== -->
+    <section class="latest-section" aria-labelledby="latest-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">09</span>
+            <h2 class="section-heading" id="latest-heading">جدیدترین مطالب</h2>
+          </div>
+          <p class="section-subtitle">
+            فهرست ساختاریافته تحلیل‌ها و راهنماهای فنی منتشرشده در شیفتن.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="فیلتر موضوعی مطالب">
+          <button type="button" class="filter-pill is-active" data-filter="all">همه مطالب</button>
+          <button type="button" class="filter-pill" data-filter="ساختمان و سازه">ساختمان و سازه</button>
+          <button type="button" class="filter-pill" data-filter="انرژی و تأسیسات">انرژی و تأسیسات</button>
+          <button type="button" class="filter-pill" data-filter="صنعت و تجهیزات">صنعت و تجهیزات</button>
+          <button type="button" class="filter-pill" data-filter="راهنمای خرید">راهنمای خرید</button>
+        </div>
+
+        <div class="stream-list" id="latestStreamList"></div>
+
+        <div class="load-more-bar" id="loadMoreBar">
+          <span style="font-size:0.84rem; color:var(--ink-muted);" id="streamCountLabel"></span>
+          <button type="button" class="btn btn-outline" id="loadMoreBtn">مشاهده مطالب بیشتر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         14. COMPACT ADVERTISING COLLABORATION BANNER
+         ====================================================================== -->
+    <section class="ad-collab-section" id="advertising" aria-labelledby="ad-heading">
+      <div class="container">
+        <div class="ad-collab-bar">
+          <div style="display:flex; flex-direction:column; gap:0.45rem; max-width:65ch;">
+            <span class="kicker">همکاری تجاری B2B</span>
+            <h2 class="section-heading" id="ad-heading" style="font-size:clamp(1.25rem, 2.2vw, 1.65rem);">
+              برندتان را به تصمیم‌گیرندگان صنعت معرفی کنید
+            </h2>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">
+              انتشار رپورتاژهای فنی تخصصی، حمایت مالی از محاسبه‌گرهای مهندسی و معرفی تجهیزات صنعتی با حفظ شفافیت تحریریه.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-amber" id="openMediaKitBtn">درخواست مدیاکیت و همکاری</button>
+            <button type="button" class="btn btn-outline" data-policy="sponsored">سیاست رپورتاژ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       15. COMPREHENSIVE MEDIA FOOTER (COLLAPSIBLE ON MOBILE)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+            <svg width="36" height="36" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="40" height="40" fill="#1B232C" stroke="#334155" stroke-width="2"/>
+              <path d="M13 9H33V13.5H25.2V19H20.8V13.5H13V9Z" fill="#F4F2EC"/>
+              <path d="M9 28.5H16.8V23H21.2V28.5H29V33H9V28.5Z" fill="#C95B12"/>
+              <rect x="16.8" y="19" width="8.4" height="4" fill="#F4F2EC"/>
+            </svg>
+            <div>
+              <div style="font-size:1.3rem; font-weight:900; color:#FFFFFF;">شیفتن <span class="mono" style="font-size:0.78rem; color:#F59E0B;">SHIFTEN</span></div>
+              <div style="font-size:0.75rem; color:#94A3B8;">پیش از ساخت، پیش از خرید، پیش از تصمیم</div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; line-height:1.8; color:#94A3B8;">
+            رسانه تخصصی صنعت، ساختمان و انرژی؛ مرجع تحلیل هزینه‌ها، راهنمای خرید تجهیزات و ابزارهای محاسبات مهندسی.
+          </p>
+        </div>
+
+        <details class="footer-details" open>
+          <summary><span>بخش‌های تحریریه</span><span class="acc-plus">+</span></summary>
+          <ul class="footer-links">
+            <li><a href="#building-section">ساختمان و سازه</a></li>
+            <li><a href="#energy-section">انرژی و تأسیسات</a></li>
+            <li><a href="#industry-section">صنعت و تجهیزات</a></li>
+            <li><a href="#buying-guides">راهنمای خرید و مقایسه</a></li>
+            <li><a href="#calculators">ابزارها و محاسبه‌گرها</a></li>
+          </ul>
+        </details>
+
+        <details class="footer-details" open>
+          <summary><span>اصول و شفافیت</span><span class="acc-plus">+</span></summary>
+          <ul class="footer-links">
+            <li><button type="button" data-policy="about">درباره شیفتن</button></li>
+            <li><button type="button" data-policy="editorial">اصول تحریریه</button></li>
+            <li><button type="button" data-policy="sponsored">سیاست انتشار رپورتاژ</button></li>
+            <li><button type="button" data-policy="privacy">حریم خصوصی</button></li>
+            <li><button type="button" data-policy="contact">تماس با ما</button></li>
+          </ul>
+        </details>
+
+        <details class="footer-details" open>
+          <summary><span>ارتباط و همکاری</span><span class="acc-plus">+</span></summary>
+          <ul class="footer-links">
+            <li>دامنه رسمی: <span class="mono" style="color:#F8FAFC;">shiften.ir</span></li>
+            <li>تحریریه: <span class="mono">editorial@shiften.ir</span></li>
+            <li>همکاری تجاری: <span class="mono">ads@shiften.ir</span></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ۱۴۰۵ رسانه تخصصی شیفتن (SHIFTEN) — تمامی حقوق محفوظ است.</span>
+        <span class="mono">SHIFTEN V2 // EDITORIAL EDITION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MOBILE BOTTOM THUMB NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="mobile-thumb-bar" aria-label="دسترسی سریع موبایل">
+    <a href="#top" class="thumb-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>خانه</span>
+    </a>
+    <a href="#decision-discovery" class="thumb-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+      <span>مسیر پروژه</span>
+    </a>
+    <a href="#calculators" class="thumb-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+      <span>محاسبه‌گرها</span>
+    </a>
+    <button type="button" class="thumb-bar-btn" id="mobileThumbSearchBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span>جستجو</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       INTERACTIVE MODALS & DRAWERS
+       ======================================================================== -->
+  <div class="overlay-backdrop" id="searchOverlay" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="searchModalTitle">جستجو در مقالات و ابزارهای شیفتن</strong>
+        <button type="button" class="modal-close" data-close-modal="searchOverlay" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input-wrap">
+          <input type="search" id="liveSearchInput" placeholder="عبارت مورد نظر را بنویسید (مثلاً: سوله، گرمایش تابشی، خورشیدی، ژنراتور)..." autocomplete="off" />
+        </div>
+        <div id="liveSearchResults" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span style="font-size:0.84rem; color:#F59E0B; font-weight:700;" id="readerFileCode">پرونده تحریریه شیفتن</span>
+        <button type="button" class="modal-close" data-close-modal="readerOverlay" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="readerModalBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="policyOverlay" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal-dialog" style="max-width:650px;">
+      <div class="modal-header">
+        <strong id="policyModalTitle">اسناد تحریریه شیفتن</strong>
+        <button type="button" class="modal-close" data-close-modal="policyOverlay" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="policyModalBody"></div>
+    </div>
+  </div>
+
+  <div class="side-drawer-backdrop" id="savedDrawerBackdrop">
+    <aside class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="savedDrawerTitle">
+      <div class="modal-header">
+        <strong id="savedDrawerTitle">مطالب ذخیره‌شده شما</strong>
+        <button type="button" class="modal-close" id="closeSavedDrawerBtn" aria-label="بستن">✕</button>
+      </div>
+      <div class="drawer-body" id="savedDrawerContent"></div>
+    </aside>
+  </div>
+
+  <div class="side-drawer-backdrop" id="mobileDrawerBackdrop">
+    <aside class="side-drawer mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="mobileDrawerTitle">
+      <div class="modal-header">
+        <strong id="mobileDrawerTitle">فهرست بخش‌های شیفتن</strong>
+        <button type="button" class="modal-close" id="closeMobileDrawerBtn" aria-label="بستن">✕</button>
+      </div>
+      <div class="drawer-body" id="mobileDrawerContent"></div>
+    </aside>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       SHIFTEN V2 — UNIQUE EDITORIAL DATASET & INTERACTIVE LOGIC
+       ========================================================================== */
+
+    const NAV_TAXONOMY = {
+      construction: {
+        title: "ساختمان و سازه",
+        description: "تحلیل مهندسی و اقتصادی احداث سوله، اسکلت فلزی، پوشش سقف و زیرساخت‌های عمرانی کارخانه.",
+        ctaLabel: "محاسبه‌گر هزینه ساخت سوله",
+        ctaHref: "#calculators",
+        links: [
+          "سوله و کارخانه",
+          "آهن و فولاد",
+          "مصالح ساختمانی",
+          "پوشش سقف و دیوار",
+          "سازه‌های سبک",
+          "روش‌های ساخت",
+          "هزینه ساخت"
+        ],
+        featuredId: "art-101"
+      },
+      energy: {
+        title: "انرژی و تأسیسات",
+        description: "راهکارهای مهندسی گرمایش سالن‌های صنعتی، برق سه‌فاز، بهینه‌سازی مصرف انرژی و نیروگاه خورشیدی.",
+        ctaLabel: "محاسبه‌گر ظرفیت گرمایش سالن",
+        ctaHref: "#calculators",
+        links: [
+          "گرمایش صنعتی",
+          "سرمایش صنعتی",
+          "تهویه مطبوع",
+          "برق صنعتی",
+          "انرژی خورشیدی",
+          "مدیریت مصرف انرژی",
+          "تأسیسات مکانیکی"
+        ],
+        featuredId: "art-102"
+      },
+      industry: {
+        title: "صنعت و تجهیزات",
+        description: "ارزیابی فنی ماشین‌آلات، اتوماسیون خطوط تولید، هوای فشرده و مدیریت نگهداری کارخانه.",
+        ctaLabel: "راهنمای خرید و مقایسه فنی",
+        ctaHref: "#buying-guides",
+        links: [
+          "ماشین‌آلات صنعتی",
+          "تجهیزات کارخانه",
+          "ابزارآلات صنعتی",
+          "اتوماسیون صنعتی",
+          "تعمیر و نگهداری",
+          "تجهیزات خطوط تولید"
+        ],
+        featuredId: "art-103"
+      }
+    };
+
+    // Completely Unique Articles Across All Homepage Sections (Zero Duplication)
+    const ARTICLES_DB = [
+      // HERO (101 - 104)
+      {
+        id: "art-101",
+        category: "ساختمان و سازه",
+        subCategory: "هزینه ساخت",
+        type: "تحلیل جامع هزینه",
+        title: "هزینه واقعی ساخت سوله در سال ۱۴۰۵؛ از خرید زمین تا شروع تولید",
+        summary: "تفکیک دقیق تمام سرفصل‌های مالی احداث واحد صنعتی: از آزمایش خاک و فونداسیون تا اسکلت فلزی، پوشش سقف و انشعابات.",
+        readTime: "۱۴ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "وزن اسکلت فلزی تنها بخشی از بودجه کل احداث کارخانه است؛ عملیات خاکی، فونداسیون و کف‌سازی سهمی تعیین‌کننده دارند.",
+          "وجود جرثقیل سقفی، دهانه آزاد و ارتفاع تاج وزن فولاد مصرفی در هر مترمربع را به شکل مستقیم تغییر می‌دهد.",
+          "مقایسه پیش‌فاکتورها بدون یکسان‌سازی ضخامت ورق‌ها و استاندارد رنگ‌آمیزی منجر به خطای تصمیم‌گیری می‌شود."
+        ],
+        body: [
+          "سرمایه‌گذارانی که برای نخستین بار اقدام به احداث کارخانه می‌کنند، معمولاً برآورد اولیه خود را بر پایه ضرب متراژ سالن در نرخ تقریبی اسکلت فلزی بنا می‌نهند. تجربه پروژه‌های صنعتی نشان می‌دهد این رویکرد اغلب باعث کسری بودجه در میانه اجرا می‌شود.",
+          "در گام نخست، وضعیت زمین و نتایج آزمایش مکانیک خاک ابعاد فونداسیون را تعیین می‌کند. پس از آن انتخاب میان سوله تیرورقی یا خرپایی باید بر اساس دهانه و بارهای دینامیکی انجام گیرد."
+        ]
+      },
+      {
+        id: "art-102",
+        category: "انرژی و تأسیسات",
+        subCategory: "گرمایش صنعتی",
+        type: "مقایسه فنی",
+        title: "گرمایش تابشی یا هوای گرم؛ کدام برای کارخانه مناسب‌تر است؟",
+        summary: "مقایسه راندمان حرارتی، پدیده لایه‌بندی هوا در ارتفاع‌های زیاد و مصرف گاز در سالن‌های تولید.",
+        readTime: "۱۰ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "در سالن‌های با ارتفاع بیش از ۶ متر، سیستم‌های هوای گرم به دلیل صعود هوای سبک به زیر سقف اتلاف انرژی بالایی دارند.",
+          "گرمایش تابشی بدون جابه‌جایی حجم بالای هوا، سطوح و افراد را مستقیماً گرم می‌کند."
+        ],
+        body: [
+          "انتخاب سیستم گرمایش صنعتی تأثیر مستقیمی بر قبض انرژی ماهانه کارخانه دارد. در سالن‌های مرتفع، گرمایش تابشی لوله‌ای از تجمع هوای گرم در زیر سقف جلوگیری می‌کند."
+        ]
+      },
+      {
+        id: "art-103",
+        category: "صنعت و تجهیزات",
+        subCategory: "ماشین‌آلات صنعتی",
+        type: "راهنمای خرید",
+        title: "قبل از خرید دستگاه صنعتی چه هزینه‌هایی را بررسی کنیم؟",
+        summary: "چک‌لیست مهندسی محاسبه هزینه مالکیت کل (TCO) از حمل و نصب تا زیرسازی، مصرف برق و قطعات مصرفی.",
+        readTime: "۱۲ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "قیمت درج‌شده در پیش‌فاکتور سازنده ماشین‌آلات تنها نقطه شروع هزینه مالکیت دستگاه است.",
+          "نیاز به فونداسیون ضدلرزش، برق سه‌فاز و هوای فشرده خشک باید پیش از خرید بررسی شوند."
+        ],
+        body: [
+          "در طول ۵ سال بهره‌برداری از یک ماشین صنعتی، هزینه مصرف انرژی، قطعات مصرفی و توقف‌های ناشی از خرابی می‌تواند از قیمت خرید اولیه فراتر رود."
+        ]
+      },
+      {
+        id: "art-104",
+        category: "انرژی و تأسیسات",
+        subCategory: "انرژی خورشیدی",
+        type: "بررسی اقتصادی",
+        title: "آیا نصب پنل خورشیدی روی سقف کارخانه توجیه اقتصادی دارد؟",
+        summary: "بررسی ظرفیت بار مرده سقف سوله، مدیریت قطعی برق در ساعات اوج و چارچوب ارزیابی بازگشت سرمایه.",
+        readTime: "۱۱ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "پیش از طراحی نیروگاه خورشیدی، کنترل سازه‌ای پرلین‌ها و تیرهای سقف سوله در برابر بار مرده و باد الزامی است.",
+          "کاهش زیان ناشی از قطعی برق در شیفت روز یکی از مزایای کلیدی نیروگاه سقفی برای صنایع است."
+        ],
+        body: [
+          "اجرای موفق یک نیروگاه خورشیدی روی سقف سوله نیازمند هم‌افزایی دو تخصص مهندسی سازه و مهندسی برق است تا ایمنی سقف در برابر باد تضمین شود."
+        ]
+      },
+
+      // EDITOR'S PICKS (105, 106, 108)
+      {
+        id: "art-105",
+        category: "ساختمان و سازه",
+        subCategory: "سوله و کارخانه",
+        type: "مقایسه فنی",
+        title: "سوله تیرورقی یا خرپایی؟ تحلیل مهندسی وزن فولاد، دهانه و هزینه اجرا",
+        summary: "بررسی دهانه‌های اقتصادی، شرایط نصب جرثقیل سقفی و هزینه‌های نگهداری هر سیستم سازه‌ای.",
+        readTime: "۱۱ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "در دهانه‌های بالای ۲۴ متر بدون ستون میانی، سوله‌های خرپایی معمولاً وزن فولاد کمتری مصرف می‌کنند.",
+          "سوله تیرورقی به دلیل سادگی هندسی و سهولت نصب جرثقیل سقفی همچنان انتخاب اول بسیاری از پروژه‌هاست."
+        ],
+        body: [
+          "انتخاب بین سوله تیرورقی و خرپایی بر اساس دهانه آزاد، وجود جرثقیل سقفی و الزامات بهداشتی خط تولید تعیین می‌شود."
+        ]
+      },
+      {
+        id: "art-106",
+        category: "انرژی و تأسیسات",
+        subCategory: "برق صنعتی",
+        type: "راهنمای خرید",
+        title: "راهنمای انتخاب دیزل ژنراتور اضطراری برای خطوط تولید حساس",
+        summary: "محاسبه جریان راه‌اندازی الکتروموتورها و تفاوت توان Prime و Standby در انتخاب ژنراتور.",
+        readTime: "۹ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "مجموع توان نامی مصرف‌کننده‌ها کافی نیست؛ جریان راه‌اندازی موتورهای القایی باید محاسبه شود.",
+          "تأمین هوای تازه برای احتراق و خنک‌کاری رادیاتور عامل کلیدی جلوگیری از افت توان در تابستان است."
+        ],
+        body: [
+          "در خطوط تولیدی که توقف ناگهانی برق باعث آسیب به تجهیزات یا مواد اولیه می‌شود، طراحی صحیح تابلو چنج‌اور و ترتیب راه‌اندازی بارها حیاتی است."
+        ]
+      },
+      {
+        id: "art-108",
+        category: "صنعت و تجهیزات",
+        subCategory: "تعمیر و نگهداری",
+        type: "تحلیل عملیات",
+        title: "چرا سیستم نگهداری پیشگیرانه (PM) در کارخانه‌های متوسط شکست می‌خورد؟",
+        summary: "ریشه‌یابی توقف‌های ناخواسته و روش طراحی چک‌لیست‌های بازرسی عملیاتی بدون بوروکراسی.",
+        readTime: "۱۰ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "کپی‌برداری از فرم‌های پیچیده بدون تطبیق با نیروی انسانی موجود باعث رها شدن برنامه نت می‌شود.",
+          "شروع نگهداری پیشگیرانه از تجهیزات گلوگاهی بیشترین بازده را در کوتاه‌ترین زمان دارد."
+        ],
+        body: [
+          "تمرکز بر چک‌لیست‌های کوتاه روزانه در کنار دستگاه به جای مستندسازی سنگین اداری، کلید پایداری نگهداری پیشگیرانه است."
+        ]
+      },
+
+      // BUILDING & CONSTRUCTION (109, 110, 111)
+      {
+        id: "art-109",
+        category: "ساختمان و سازه",
+        subCategory: "روش‌های ساخت",
+        type: "گزارش فنی",
+        title: "آزمایش مکانیک خاک پیش از طراحی فونداسیون سوله؛ هزینه‌ای که جلوی نشست سازه را می‌گیرد",
+        summary: "چرا حذف مطالعات خاک در شهرک‌های صنعتی جدید باعث افزایش حجم بتن‌ریزی یا نشست نامتقارن ستون‌ها می‌شود.",
+        readTime: "۷ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "ظرفیت باربری مجاز خاک مستقیماً ابعاد پی و آرماتوربندی را تعیین می‌کند.",
+          "در سوله‌های دارای جرثقیل سقفی، نشست جزئی نامتقارن باعث سایش ریل و گیر کردن پل جرثقیل می‌شود."
+        ],
+        body: [
+          "انجام گمانه‌زنی و آزمایش مکانیک خاک هزینه بسیار اندکی نسبت به کل پروژه دارد اما از هزینه‌های سنگین اصلاح فونداسیون جلوگیری می‌کند."
+        ]
+      },
+      {
+        id: "art-110",
+        category: "ساختمان و سازه",
+        subCategory: "مصالح ساختمانی",
+        type: "راهنمای خرید",
+        title: "بتن سخت صنعتی، اپوکسی یا پلی‌یورتان؛ انتخاب پوشش کف سالن بر اساس تردد لیفتراک",
+        summary: "مقایسه مقاومت سایشی و تحمل بار نقطه‌ای قفسه‌های انبار.",
+        readTime: "۹ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "تراکم و تراز بودن دال بتنی زیرین شرط اصلی موفقیت هر پوشش رزینی است.",
+          "برای انبارهای لجستیکی سنگین، بتن سخت پودری با درزهای انبساط اصولی دوام بالایی دارد."
+        ],
+        body: [
+          "تخریب کف سالن پس از نصب ماشین‌آلات یکی از پرهزینه‌ترین تعمیرات کارخانه است؛ بنابراین انتخاب سیستم کف‌سازی باید پیش از بهره‌برداری نهایی شود."
+        ]
+      },
+      {
+        id: "art-111",
+        category: "ساختمان و سازه",
+        subCategory: "سازه‌های سبک",
+        type: "بررسی فنی",
+        title: "کاربرد سازه LSF در ساختمان‌های اداری و آزمایشگاهی داخل کارخانه",
+        summary: "اجرای سریع بخش اداری و کنترل کیفیت بدون تحمیل بار اضافی به سازه اصلی.",
+        readTime: "۸ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "سازه LSF برای ساختمان‌های چندطبقه اداری و آزمایشگاهی سرعت اجرا و عایق صوتی مطلوبی دارد.",
+          "این سیستم مکمل سازه اصلی سوله برای فضاهای پیرامونی است."
+        ],
+        body: [
+          "تفکیک سازه سالن تولید از ساختمان اداری و اجرای بخش اداری با سیستم LSF زمان بهره‌برداری کل مجتمع را کاهش می‌دهد."
+        ]
+      },
+
+      // ENERGY & INSTALLATIONS (112, 116, 117)
+      {
+        id: "art-112",
+        category: "انرژی و تأسیسات",
+        subCategory: "برق صنعتی",
+        type: "تحلیل فنی",
+        title: "جریمه راکتیو در قبض برق کارخانه و طراحی بانک خازنی صنعتی",
+        summary: "بررسی عملکرد الکتروموتورهای القایی، افت ضریب توان و نحوه محاسبه ظرفیت پله‌های خازنی.",
+        readTime: "۹ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "وجود اینورترها و بارهای غیرخطی نیازمند استفاده از خازن‌های دارای رآکتور دیتون است.",
+          "اصلاح ضریب توان ظرفیت آزاد ترانسفورماتور کارخانه را نیز افزایش می‌دهد."
+        ],
+        body: [
+          "طراحی مهندسی بانک خازنی علاوه بر حذف جریمه راکتیو قبض برق، از افت ولتاژ در خطوط تغذیه موتورها جلوگیری می‌کند."
+        ]
+      },
+      {
+        id: "art-116",
+        category: "انرژی و تأسیسات",
+        subCategory: "تهویه مطبوع",
+        type: "راهنمای فنی",
+        title: "طراحی تهویه تخلیه موضعی (LEV) برای کنترل دود جوشکاری و بخارات شیمیایی",
+        summary: "چرا افزایش تعداد هواکش‌های سقفی به تنهایی آلاینده‌ها را از محدوده تنفسی اپراتور خارج نمی‌کند.",
+        readTime: "۸ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "مکش موضعی در نقطه تولید آلاینده بسیار کم‌مصرف‌تر و مؤثرتر از تهویه رقیق‌سازی کل سالن است.",
+          "تأمین هوای جبرانی (Make-up Air) برای جلوگیری از افت فشار منفی سالن ضروری است."
+        ],
+        body: [
+          "تهویه سقفی عمومی دود جوشکاری را از صورت اپراتور عبور می‌دهد؛ راهکار استاندارد استفاده از هودهای موضعی نزدیک به منبع است."
+        ]
+      },
+      {
+        id: "art-117",
+        category: "انرژی و تأسیسات",
+        subCategory: "سرمایش صنعتی",
+        type: "مقایسه فنی",
+        title: "مقایسه کولر صنعتی سلولزی و هواساز تبخیری در اقلیم‌های گرم و خشک",
+        summary: "بررسی راندمان خنک‌کنندگی، مصرف آب و الزامات کانال‌کشی در سالن‌های بزرگ.",
+        readTime: "۷ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "پدهای سلولزی نسبت به پوشال سنتی سطح تماس یکنواخت‌تر و عمر مفید بالاتری دارند.",
+          "در سالن‌های دارای ماشین‌آلات حساس به رطوبت، کنترل میزان رطوبت نسبی الزامی است."
+        ],
+        body: [
+          "انتخاب سیستم سرمایش تبخیری صنعتی باید با توجه به بار حرارتی ماشین‌آلات و نرخ تعویض هوای مورد نیاز سالن انجام شود."
+        ]
+      },
+
+      // INDUSTRY & EQUIPMENT (113, 114, 118)
+      {
+        id: "art-113",
+        category: "صنعت و تجهیزات",
+        subCategory: "تجهیزات کارخانه",
+        type: "راهنمای خرید",
+        title: "کمپرسور اسکرو یا پیستونی؛ راهنمای انتخاب سیستم هوای فشرده کارخانه",
+        summary: "تحلیل چرخه کاری، انتخاب درایر تبریدی و جلوگیری از افت فشار در شبکه لوله‌کشی سالن.",
+        readTime: "۱۰ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "کمپرسور اسکرو برای کارکرد پیوسته (۱۰۰٪ Duty Cycle) در خطوط تولید طراحی شده است.",
+          "نشتی‌های کوچک در اتصالات هوای فشرده یکی از پنهان‌ترین منابع اتلاف برق کارخانه است."
+        ],
+        body: [
+          "هوای فشرده یکی از پرهزینه‌ترین حامل‌های انرژی در کارخانه است و انتخاب درست ظرفیت مخزن و درایر از خرابی شیرآلات پنوماتیک جلوگیری می‌کند."
+        ]
+      },
+      {
+        id: "art-114",
+        category: "صنعت و تجهیزات",
+        subCategory: "اتوماسیون صنعتی",
+        type: "بهینه‌سازی انرژی",
+        title: "نصب اینورتر (VFD) روی الکتروموتورهای فن و پمپ؛ کجا بازگشت سرمایه سریع‌تر است؟",
+        summary: "بررسی صرفه‌جویی توان در بارهای گریز از مرکز و نکات حفاظت حرارتی موتور در دور پایین.",
+        readTime: "۷ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "در فن‌ها و پمپ‌های گریز از مرکز، کاهش دور موتور مصرف برق را به شکل چشمگیری پایین می‌آورد.",
+          "در دورهای پایین، خنک‌کاری مستقل موتور باید بررسی شود."
+        ],
+        body: [
+          "جایگزینی دمپرها و شیرهای خفه‌کن مکانیکی با درایو کنترل دور (VFD) یکی از سریع‌ترین روش‌های کاهش مصرف برق صنعتی است."
+        ]
+      },
+      {
+        id: "art-118",
+        category: "صنعت و تجهیزات",
+        subCategory: "ماشین‌آلات صنعتی",
+        type: "چک‌لیست فنی",
+        title: "چک‌لیست تست تحویل کارخانه‌ای (FAT) پیش از حمل دستگاه صنعتی به سایت",
+        summary: "مواردی که تیم مهندسی خریدار باید در کارخانه سازنده آزمایش و مستندسازی کند.",
+        readTime: "۸ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "تست عملکرد مداوم تحت بار واقعی پیش از حمل، اختلافات فنی را قبل از تسویه حساب مشخص می‌کند.",
+          "تحویل نقشه‌های الکتریکال، لیست قطعات یدکی و برنامه PLC باید بخشی از صورت‌جلسه FAT باشد."
+        ],
+        body: [
+          "انجام بازرسی تحویل در کارخانه سازنده (FAT) از توقف‌های طولانی نصب و راه‌اندازی در سایت کارفرما جلوگیری می‌کند."
+        ]
+      },
+
+      // DECISION DISCOVERY & BUYING GUIDES DEDICATED ARTICLES (107, 121, 122, 123)
+      {
+        id: "art-107",
+        category: "راهنمای خرید",
+        subCategory: "پوشش سقف و دیوار",
+        type: "راهنمای خرید",
+        title: "ساندویچ پانل پلی‌یورتان (PIR/PUR) یا پشم سنگ؟ استاندارد حریق و عایق حرارتی",
+        summary: "مقایسه ضریب انتقال حرارت، مقاومت در برابر آتش‌سوزی و وزن پوشش سقف سوله.",
+        readTime: "۸ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "فوم PIR کندسوز بهترین عملکرد عایق حرارتی را در ضخامت کمتر ارائه می‌دهد.",
+          "در پروژه‌های دارای الزامات سخت‌گیرانه آتش‌نشانی، پشم سنگ غیرقابل اشتعال اولویت دارد."
+        ],
+        body: [
+          "انتخاب ضخامت و نوع هسته عایق ساندویچ پانل تأثیر مستقیم بر مصرف انرژی گرمایش و سرمایش سالن در طول عمر کارخانه دارد."
+        ]
+      },
+      {
+        id: "art-121",
+        category: "راهنمای خرید",
+        subCategory: "آهن و فولاد",
+        type: "راهنمای خرید",
+        title: "نحوه کنترل پیش‌فاکتور پیمانکاران سوله؛ چگونه وزن واقعی فولاد را راستی‌آزمایی کنیم؟",
+        summary: "بررسی اقلامی که در پیش‌فاکتورهای ظاهراً ارزان حذف می‌شوند و هزینه نهایی را افزایش می‌دهند.",
+        readTime: "۹ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "همیشه لیست وزنی تفکیکی (ستون، رفتر، پرلین، بادبند و بیس‌پلیت) را از پیمانکار مطالبه کنید.",
+          "هزینه پیچ و مهره‌های پرمقاومت، رنگ‌آمیزی صنعتی و حمل تا سایت باید شفاف قید شوند."
+        ],
+        body: [
+          "مقایسه دو پیش‌فاکتور ساخت سوله تنها زمانی معتبر است که مشخصات فنی، استاندارد جوش و اقلام شامل قرارداد کاملاً هم‌تراز شده باشند."
+        ]
+      },
+      {
+        id: "art-122",
+        category: "راهنمای خرید",
+        subCategory: "تأسیسات مکانیکی",
+        type: "راهنمای خرید",
+        title: "انتخاب ظرفیت و نوع مشعل صنعتی برای کوره‌های هوای گرم و دیگ‌های کارخانه",
+        summary: "تفاوت مشعل‌های اتمسفریک، دمنده، دوگانه‌سوز و ماژولار در بهره‌برداری صنعتی.",
+        readTime: "۸ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "مشعل‌های ماژولار با تنظیم پیوسته شعله از خاموش و روشن شدن مکرر و اتلاف حرارتی جلوگیری می‌کنند.",
+          "تطابق طول شعله با ابعاد محفظه احتراق شرط اصلی جلوگیری از آسیب به دیواره کوره است."
+        ],
+        body: [
+          "مشعل صنعتی قلب سیستم تولید حرارت در کارخانه است و تنظیم دقیق نسبت هوا به سوخت آن نقش کلیدی در کاهش مصرف گاز دارد."
+        ]
+      },
+      {
+        id: "art-123",
+        category: "راهنمای خرید",
+        subCategory: "مدیریت مصرف انرژی",
+        type: "ممیزی انرژی",
+        title: "ممیزی انرژی ساده در کارخانه؛ ۵ نقطه پرهزینه که بدون سرمایه‌گذاری سنگین اصلاح می‌شوند",
+        summary: "شناسایی نشتی هوای فشرده، عایق‌کاری شیرآلات بخار و اصلاح برنامه روشن بودن تجهیزات.",
+        readTime: "۷ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "رفع نشتی‌های شبکه هوای فشرده و عایق‌کاری فلنج‌های داغ سریع‌ترین بازگشت سرمایه را دارند.",
+          "ثبت منظم مصرف برق و گاز به تفکیک شیفت، انحراف‌های غیرعادی تجهیزات را آشکار می‌کند."
+        ],
+        body: [
+          "پیش از خرید تجهیزات گران‌قیمت بهینه‌سازی، اصلاح رویه‌های بهره‌برداری و رفع تلفات آشکار می‌تواند کاهش محسوسی در هزینه‌ها ایجاد کند."
+        ]
+      },
+
+      // FIELD REPORTS (115, 119, 120)
+      {
+        id: "art-115",
+        category: "ساختمان و سازه",
+        subCategory: "آهن و فولاد",
+        type: "گزارش میدانی",
+        title: "بازرسی کنترل کیفیت جوش و رنگ‌آمیزی صنعتی در کارخانه ساخت سوله",
+        summary: "مستندسازی مراحل سندبلاست، تست غیرمخرب جوش و اندازه‌گیری ضخامت رنگ اپوکسی.",
+        readTime: "۸ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "آماده‌سازی سطح فولاد پیش از اعمال پرایمر، مهم‌ترین عامل دوام رنگ صنعتی است.",
+          "تست‌های غیرمخرب جوش روی اتصالات بحرانی قاب سوله باید پیش از رنگ‌آمیزی انجام شوند."
+        ],
+        body: [
+          "کیفیت یک سوله صنعتی پیش از حمل به سایت، در کارگاه ساخت و با کنترل ابعادی و بازرسی جوش‌ها تضمین می‌شود."
+        ]
+      },
+      {
+        id: "art-119",
+        category: "انرژی و تأسیسات",
+        subCategory: "انرژی خورشیدی",
+        type: "گزارش میدانی",
+        title: "چالش‌های شست‌وشو و نگهداری نیروگاه خورشیدی سقفی در شهرک‌های صنعتی",
+        summary: "بررسی افت راندمان ناشی از گردوغبار صنعتی و طراحی مسیرهای دسترسی ایمن روی سقف.",
+        readTime: "۱۱ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "تجمع غبار صنعتی روی پنل‌ها در مناطق خشک می‌تواند تولید برق را به شکل محسوسی کاهش دهد.",
+          "پیش‌بینی راهروهای سرویس و خط نجات ایمن روی سقف سوله در زمان نصب الزامی است."
+        ],
+        body: [
+          "نگهداری نیروگاه خورشیدی صنعتی نیازمند برنامه‌ریزی شست‌وشو با آب بدون املاح و بازرسی دوره‌ای اتصالات DC است."
+        ]
+      },
+      {
+        id: "art-120",
+        category: "انرژی و تأسیسات",
+        subCategory: "برق صنعتی",
+        type: "گزارش میدانی",
+        title: "پایش حرارتی تابلوهای برق صنعتی با دوربین ترموگرافی پیش از بروز حادثه",
+        summary: "شناسایی نقاط داغ در شینه‌ها و کلیدهای قدرت برای پیشگیری از توقف اضطراری خط.",
+        readTime: "۷ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: false,
+        takeaways: [
+          "شل شدن اتصالات بر اثر لرزش ماشین‌آلات باعث افزایش مقاومت الکتریکی و داغ شدن شینه‌ها می‌شود.",
+          "ترموگرافی دوره‌ای بدون نیاز به قطع برق خط تولید انجام می‌شود."
+        ],
+        body: [
+          "بازرسی ترموگرافی یکی از مؤثرترین ابزارهای نگهداری پیش‌گویانه در پست‌های برق و تابلوهای توزیع کارخانه است."
+        ]
+      },
+
+      // SPONSORED CONTENT
+      {
+        id: "art-sponsored-1",
+        category: "ساختمان و سازه",
+        subCategory: "پوشش سقف و دیوار",
+        type: "محتوای حمایت‌شده • گزارش تجاری",
+        title: "استانداردهای نوین عایق‌کاری حرارتی در سالن‌های سردخانه‌ای و صنایع غذایی",
+        summary: "بررسی فنی جلوگیری از پل حرارتی در اتصالات ساندویچ پانل‌های دیواری و سقفی برای کاهش بار برودتی کمپرسورها.",
+        readTime: "۶ دقیقه",
+        date: "بهار ۱۴۰۵",
+        sponsored: true,
+        takeaways: [
+          "طراحی اتصالات نر و ماده در پانل‌های سردخانه‌ای نقش کلیدی در جلوگیری از نفوذ بخار آب دارد.",
+          "کنترل دانسیته یکنواخت فوم مانع از افت مقاومت مکانیکی و حرارتی پانل می‌شود."
+        ],
+        body: [
+          "توضیح شفافیت: این گزارش تجاری با حمایت مالی واحد مهندسی حامی و با نظارت چارچوب فنی شیفتن منتشر شده است.",
+          "در سردخانه‌ها و صنایع غذایی، بخش عمده بار برودتی ناشی از انتقال حرارت از جداره‌ها و درزهای اجرایی است."
+        ]
+      }
+    ];
+
+    // Decision Discovery Stages (Using Dedicated Non-Repeated Articles)
+    const DECISION_STAGES = {
+      build: {
+        step: "گام ۰۱ // احداث و سازه",
+        checklist: [
+          "مطالعات خاک و طراحی فونداسیون",
+          "کنترل وزن فولاد و اقلام پیش‌فاکتور",
+          "انتخاب پوشش سقف و کف‌سازی صنعتی"
+        ],
+        recommendedTool: {
+          title: "محاسبه‌گر هزینه ساخت سوله",
+          desc: "برآورد سریع بودجه کل ساخت سوله بر اساس متراژ و نرخ پیشنهادی پیمانکار شما.",
+          calcKey: "shed-cost"
+        },
+        articleIds: ["art-121", "art-107"]
+      },
+      equip: {
+        step: "گام ۰۲ // تجهیز سالن",
+        checklist: [
+          "برآورد ظرفیت گرمایش و مشعل‌های صنعتی",
+          "تأمین برق سه‌فاز و سیستم هوای فشرده",
+          "تست تحویل کارخانه‌ای ماشین‌آلات"
+        ],
+        recommendedTool: {
+          title: "محاسبه‌گر ظرفیت گرمایش سالن",
+          desc: "محاسبه دقیق ظرفیت حرارتی مورد نیاز سوله بر حسب کیلوکالری و کیلووات.",
+          calcKey: "hall-heating"
+        },
+        articleIds: ["art-122", "art-113"]
+      },
+      optimize: {
+        step: "گام ۰۳ // کاهش هزینه‌ها",
+        checklist: [
+          "رفع نشتی هوای فشرده و تلفات حرارتی",
+          "حذف جریمه راکتیو و کنترل دور فن و پمپ",
+          "استقرار نگهداری پیشگیرانه تجهیزات"
+        ],
+        recommendedTool: {
+          title: "محاسبه‌گر ظرفیت گرمایش سالن",
+          desc: "بررسی تأثیر عایق‌بندی پوسته سوله بر کاهش بار حرارتی سالن.",
+          calcKey: "hall-heating"
+        },
+        articleIds: ["art-123", "art-114"]
+      },
+      compare: {
+        step: "گام ۰۴ // ارزیابی و مقایسه",
+        checklist: [
+          "مقایسه سوله تیرورقی و خرپایی",
+          "مقایسه سیستم‌های گرمایش و پوشش سقف",
+          "راستی‌آزمایی وزن آهن‌آلات پیش‌فاکتور"
+        ],
+        recommendedTool: {
+          title: "محاسبه‌گر وزن آهن‌آلات",
+          desc: "محاسبه دقیق وزن ورق و مقاطع فولادی برای کنترل پیش‌فاکتورها.",
+          calcKey: "steel-weight"
+        },
+        articleIds: ["art-105", "art-107"]
+      }
+    };
+
+    // Comparison Matrices Data
+    const COMPARISON_MATRICES = {
+      "shed-types": {
+        title: "مقایسه فنی سوله تیرورقی و سوله خرپایی",
+        guideArticleId: "art-105",
+        colA: "سوله تیرورقی",
+        colB: "سوله خرپایی",
+        rows: [
+          ["دهانه اقتصادی", "مناسب برای دهانه‌های ۱۲ تا ۲۴ متر", "مناسب برای دهانه‌های بزرگ‌تر از ۲۴ متر بدون ستون میانی"],
+          ["نصب جرثقیل سقفی", "بسیار مناسب؛ انتقال ساده بار دینامیکی به ستون", "نیازمند طراحی ویژه و تقویت گره‌های خرپا"],
+          ["بهداشت صنعتی", "سطوح صاف؛ ایده‌آل برای صنایع غذایی و دارویی", "اعضای مشبک با احتمال تجمع گردوغبار"],
+          ["نگهداری و رنگ‌آمیزی", "دسترسی آسان برای بازرسی جوش و رنگ مجدد", "زمان‌بر بودن رنگ‌آمیزی به دلیل تعدد اعضای فرعی"]
+        ]
+      },
+      "heating-types": {
+        title: "مقایسه سیستم گرمایش تابشی لوله‌ای و یونیت هیتر",
+        guideArticleId: "art-102",
+        colA: "گرمایش تابشی لوله‌ای",
+        colB: "یونیت هیتر / کوره هوای گرم",
+        rows: [
+          ["نحوه انتقال گرما", "تابش مستقیم به سطوح، کف و افراد", "گردش هوای گرم توسط فن در کل حجم سالن"],
+          ["عملکرد در ارتفاع بالا", "مطلوب در ارتفاع ۶ تا ۲۰ متر بدون اتلاف زیر سقف", "افت راندمان به دلیل صعود هوای گرم به زیر سقف"],
+          ["باز شدن درب سوله", "حفظ حس گرما روی سطوح حتی با باز شدن درب", "افت سریع دمای سالن با باز شدن درب‌های تخلیه"],
+          ["گردش گردوغبار", "بدون ایجاد جریان هوا و جابه‌جایی غبار", "ایجاد جریان هوا و گردش ذرات معلق در محیط"]
+        ]
+      },
+      "panel-types": {
+        title: "مقایسه انواع ساندویچ پانل سقفی و دیواری",
+        guideArticleId: "art-107",
+        colA: "فوم پلی‌یورتان (PUR / PIR)",
+        colB: "پشم سنگ (Rockwool)",
+        rows: [
+          ["عایق حرارتی", "بسیار بالا در ضخامت کمتر", "مطلوب، نیازمند ضخامت بیشتر برای عایق برابر"],
+          ["مقاومت در برابر حریق", "نوع PIR کندسوز با هسته پلیمری", "کاملاً غیرقابل اشتعال (کلاس A1)"],
+          ["عایق صوتی", "متوسط", "جذب صوتی بسیار بالا در برابر نویز ماشین‌آلات"],
+          ["وزن سازه‌ای", "بسیار سبک؛ بار مرده کمتر روی سقف", "سنگین‌تر؛ نیازمند دقت بیشتر در نصب"]
+        ]
+      },
+      "lsf-steel": {
+        title: "مقایسه سازه سبک LSF و اسکلت فلزی متعارف",
+        guideArticleId: "art-111",
+        colA: "سازه سبک LSF",
+        colB: "اسکلت فلزی سنگین",
+        rows: [
+          ["کاربری در کارخانه", "ساختمان اداری، آزمایشگاه و فضاهای رفاهی", "سالن تولید اصلی، انبار مرتفع و سازه‌های سنگین"],
+          ["محدودیت دهانه", "محدود به دهانه‌ها و ارتفاع‌های متعارف ساختمانی", "قابلیت اجرای دهانه‌های وسیع صنعتی"],
+          ["سرعت اجرا", "بسیار سریع با اتصالات پیچ و مهره‌ای", "نیازمند جوشکاری و عملیات نازک‌کاری مجزا"],
+          ["انعطاف پلان داخلی", "دیوارها باربر هستند و تغییر آن‌ها محدود است", "آزادی عمل بالا در تغییر پارتیشن‌های داخلی"]
+        ]
+      }
+    };
+
+    const POLICY_DOCS = {
+      about: {
+        title: "درباره شیفتن (SHIFTEN)",
+        content: `
+          <p style="margin-bottom:1rem;"><strong>شیفتن</strong> رسانه تخصصی صنعت، ساختمان و انرژی است که با شعار <em>«پیش از ساخت، پیش از خرید، پیش از تصمیم»</em> به مدیران کارخانه‌ها، مهندسان و سرمایه‌گذاران کمک می‌کند تصمیم‌های دقیق‌تری بگیرند.</p>
+          <p>تمرکز تحریریه شیفتن بر شفافیت هزینه‌ها، مقایسه فنی تجهیزات و ابزارهای محاسباتی مهندسی است.</p>
+        `
+      },
+      editorial: {
+        title: "اصول تحریریه و استقلال فنی",
+        content: `
+          <ul style="padding-right:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+            <li><strong>شفافیت محاسبات:</strong> در محاسبه‌گرهای شیفتن هیچ ضریب پنهانی اعمال نمی‌شود و فرمول‌ها به صورت شفاف نمایش داده می‌شوند.</li>
+            <li><strong>استقلال تحریریه:</strong> نتیجه مقایسه‌های فنی تحت تأثیر آگهی‌دهندگان قرار نمی‌گیرد.</li>
+            <li><strong>پرهیز از آمارهای غیرمستند:</strong> شیفتن از انتشار ادعاهای تبلیغاتی بدون پشتوانه فنی خودداری می‌کند.</li>
+          </ul>
+        `
+      },
+      sponsored: {
+        title: "سیاست انتشار رپورتاژ آگهی و محتوای حمایت‌شده",
+        content: `
+          <p style="margin-bottom:1rem;">تمامی مطالب تجاری و گزارش‌های حمایت‌شده در شیفتن با برچسب واضح <strong>«محتوای حمایت‌شده»</strong> منتشر می‌شوند تا مرز میان محتوای مستقل تحریریه و مطالب تجاری کاملاً روشن بماند.</p>
+        `
+      },
+      privacy: {
+        title: "حریم خصوصی",
+        content: `
+          <p>فهرست مطالب ذخیره‌شده شما صرفاً در حافظه محلی مرورگر خودتان (<span class="mono">localStorage</span>) نگهداری می‌شود و به سرور خارجی ارسال نمی‌گردد.</p>
+        `
+      },
+      contact: {
+        title: "تماس با شیفتن",
+        content: `
+          <div style="background:var(--bg-paper); border:1px solid var(--hairline); padding:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <div><strong>دامنه رسمی:</strong> <span class="mono">shiften.ir</span></div>
+            <div><strong>دبیرخانه تحریریه:</strong> <span class="mono">editorial@shiften.ir</span></div>
+            <div><strong>همکاری تجاری:</strong> <span class="mono">ads@shiften.ir</span></div>
+          </div>
+        `
+      },
+      mediakit: {
+        title: "درخواست مدیاکیت و همکاری تبلیغاتی",
+        content: `
+          <form id="mediaKitForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div>
+              <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:0.3rem;">نام شرکت یا برند</label>
+              <input type="text" required placeholder="نام مجموعه صنعتی" style="width:100%; height:44px; padding:0 0.75rem; border:1px solid var(--hairline-strong);" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:0.3rem;">حوزه فعالیت</label>
+              <select style="width:100%; height:44px; padding:0 0.75rem; border:1px solid var(--hairline-strong); background:#FFF;">
+                <option>سوله، فولاد و مصالح ساختمانی</option>
+                <option>گرمایش، سرمایش و تأسیسات صنعتی</option>
+                <option>برق صنعتی، ژنراتور و انرژی خورشیدی</option>
+                <option>ماشین‌آلات و اتوماسیون صنعتی</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:0.3rem;">ایمیل یا شماره تماس سازمانی</label>
+              <input type="text" required placeholder="info@company.ir" style="width:100%; height:44px; padding:0 0.75rem; border:1px solid var(--hairline-strong);" />
+            </div>
+            <button type="submit" class="btn btn-amber">ثبت درخواست مدیاکیت</button>
+            <div id="mediaKitFeedback" style="font-size:0.84rem; color:var(--accent-cobalt); font-weight:700;"></div>
+          </form>
+        `
+      }
+    };
+
+    /* ==========================================================================
+       BOOKMARKS STATE (LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEY = "shiften_saved_articles_v2";
+    let savedArticleIds = [];
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) savedArticleIds = JSON.parse(raw);
+    } catch (e) {
+      savedArticleIds = [];
+    }
+
+    function persistBookmarks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedArticleIds));
+      } catch (e) {}
+      syncBookmarkUI();
+    }
+
+    function toggleBookmark(articleId) {
+      const idx = savedArticleIds.indexOf(articleId);
+      if (idx > -1) {
+        savedArticleIds.splice(idx, 1);
+      } else {
+        savedArticleIds.push(articleId);
+      }
+      persistBookmarks();
+    }
+
+    function syncBookmarkUI() {
+      const badge = document.getElementById("savedCountBadge");
+      if (badge) badge.textContent = savedArticleIds.length;
+
+      document.querySelectorAll("[data-bookmark]").forEach((btn) => {
+        const id = btn.getAttribute("data-bookmark");
+        const isSaved = savedArticleIds.includes(id);
+        btn.classList.toggle("is-saved", isSaved);
+        btn.setAttribute("aria-pressed", isSaved ? "true" : "false");
+      });
+
+      renderSavedDrawer();
+    }
+
+    /* ==========================================================================
+       MEGA MENU & MOBILE DRAWER
+       ========================================================================== */
+    const megaPanel = document.getElementById("megaMenuPanel");
+    const megaContent = document.getElementById("megaMenuContent");
+    let activeMegaKey = null;
+
+    function openMegaMenu(key) {
+      const data = NAV_TAXONOMY[key];
+      if (!data) return;
+
+      if (activeMegaKey === key && megaPanel.classList.contains("is-active")) {
+        closeMegaMenu();
+        return;
+      }
+
+      activeMegaKey = key;
+      document.querySelectorAll("[data-mega]").forEach((el) => {
+        const open = el.getAttribute("data-mega") === key;
+        el.classList.toggle("is-open", open);
+        const btn = el.querySelector("button");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      const featured = ARTICLES_DB.find((a) => a.id === data.featuredId) || ARTICLES_DB[0];
+
+      megaContent.innerHTML = `
+        <div class="mega-intro">
+          <div>
+            <span class="kicker" style="margin-bottom:0.4rem;">بخش تخصصی</span>
+            <h3>${data.title}</h3>
+            <p>${data.description}</p>
+          </div>
+          <a href="${data.ctaHref}" class="btn btn-primary" onclick="closeMegaMenu()" style="margin-top:1rem;">${data.ctaLabel}</a>
+        </div>
+
+        <div class="mega-sublinks">
+          ${data.links
+            .map(
+              (sub) => `
+            <a href="#latest-heading" class="mega-sublink" onclick="filterLatestFromNav('${data.title}')">
+              <span>${sub}</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">←</span>
+            </a>`
+            )
+            .join("")}
+        </div>
+
+        <div class="mega-featured">
+          <span class="kicker kicker--cobalt">پرونده برگزیده</span>
+          <h4 style="font-size:1.02rem; font-weight:800; line-height:1.45;">
+            <button type="button" class="article-link-trigger" onclick="closeMegaMenu(); openArticleModal('${featured.id}')">
+              ${featured.title}
+            </button>
+          </h4>
+          <p style="font-size:0.83rem; color:var(--ink-secondary); line-height:1.7;">${featured.summary}</p>
+        </div>
+      `;
+
+      megaPanel.classList.add("is-active");
+    }
+
+    function closeMegaMenu() {
+      activeMegaKey = null;
+      megaPanel.classList.remove("is-active");
+      document.querySelectorAll("[data-mega]").forEach((el) => {
+        el.classList.remove("is-open");
+        const btn = el.querySelector("button");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function filterLatestFromNav(category) {
+      closeMegaMenu();
+      closeMobileDrawer();
+      setLatestFilter(category);
+    }
+
+    function buildMobileDrawer() {
+      const container = document.getElementById("mobileDrawerContent");
+      const sectionsHtml = Object.entries(NAV_TAXONOMY)
+        .map(
+          ([key, sec]) => `
+        <div class="mobile-acc-item">
+          <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+            <span>${sec.title}</span>
+            <span class="mono">+</span>
+          </button>
+          <div class="mobile-acc-panel">
+            ${sec.links
+              .map(
+                (sub) => `
+              <a href="#latest-heading" onclick="filterLatestFromNav('${sec.title}')" style="font-size:0.9rem; padding:0.4rem 0; color:var(--ink-secondary);">
+                ▪ ${sub}
+              </a>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        )
+        .join("");
+
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column;">
+          <a href="#top" onclick="closeMobileDrawer()" style="padding:0.9rem 0.25rem; font-weight:700; border-bottom:1px solid var(--hairline);">خانه</a>
+          ${sectionsHtml}
+          <a href="#buying-guides" onclick="closeMobileDrawer()" style="padding:0.9rem 0.25rem; font-weight:700; border-bottom:1px solid var(--hairline);">راهنمای خرید</a>
+          <a href="#calculators" onclick="closeMobileDrawer()" style="padding:0.9rem 0.25rem; font-weight:700; border-bottom:1px solid var(--hairline);">ابزارها و محاسبه‌گرها</a>
+          <a href="#advertising" onclick="closeMobileDrawer()" style="padding:0.9rem 0.25rem; font-weight:700; color:var(--accent-amber);">همکاری تبلیغاتی</a>
+        </div>
+      `;
+
+      container.querySelectorAll(".mobile-acc-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.parentElement;
+          const isOpen = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          btn.querySelector(".mono").textContent = isOpen ? "−" : "+";
+        });
+      });
+    }
+
+    function openMobileDrawer() {
+      document.getElementById("mobileDrawerBackdrop").classList.add("is-open");
+    }
+    function closeMobileDrawer() {
+      document.getElementById("mobileDrawerBackdrop").classList.remove("is-open");
+    }
+
+    /* ==========================================================================
+       DECISION-BASED CONTENT DISCOVERY
+       ========================================================================== */
+    function renderDecisionStage(stageKey) {
+      const stage = DECISION_STAGES[stageKey];
+      if (!stage) return;
+
+      document.querySelectorAll(".stage-tab").forEach((tab) => {
+        const active = tab.getAttribute("data-stage") === stageKey;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      const articles = stage.articleIds
+        .map((id) => ARTICLES_DB.find((a) => a.id === id))
+        .filter(Boolean);
+
+      const output = document.getElementById("decisionOutputPanel");
+      output.innerHTML = `
+        <div class="decision-schematic">
+          <div>
+            <span style="font-size:0.78rem; color:#F59E0B; font-weight:700;">${stage.step}</span>
+            <h3 style="font-size:1.1rem; font-weight:800; margin-top:0.35rem; margin-bottom:1rem;">اولویت‌های مهندسی این مرحله</h3>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem; font-size:0.86rem;">
+              ${stage.checklist
+                .map(
+                  (item, i) => `
+                <li style="display:flex; gap:0.6rem; align-items:flex-start;">
+                  <span class="mono" style="color:#F59E0B; font-weight:700;">0${i + 1}</span>
+                  <span>${item}</span>
+                </li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="decision-results">
+          ${articles
+            .map(
+              (art) => `
+            <article class="decision-card">
+              <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="kicker">${art.category}</span>
+                  <button type="button" class="bookmark-btn" data-bookmark="${art.id}" aria-label="ذخیره مقاله">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <h4 style="font-size:1.05rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="${art.id}">${art.title}</button>
+                </h4>
+                <p style="font-size:0.84rem; color:var(--ink-secondary); line-height:1.7;">${art.summary}</p>
+              </div>
+              <div style="padding-top:0.65rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ${art.readTime}
+              </div>
+            </article>`
+            )
+            .join("")}
+
+          <div class="decision-card decision-card--tool">
+            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+              <span class="kicker kicker--cobalt">محاسبه‌گر پیشنهادی</span>
+              <h4 style="font-size:1.08rem; font-weight:800;">${stage.recommendedTool.title}</h4>
+              <p style="font-size:0.84rem; color:var(--ink-secondary); line-height:1.7;">${stage.recommendedTool.desc}</p>
+            </div>
+            <a href="#calculators" onclick="renderCalculator('${stage.recommendedTool.calcKey}')" class="btn btn-primary" style="width:100%;">
+              اجرای محاسبه‌گر
+            </a>
+          </div>
+        </div>
+      `;
+      syncBookmarkUI();
+    }
+
+    /* ==========================================================================
+       ENGINEERING CALCULATORS WORKBENCH
+       ========================================================================== */
+    function formatFaNumber(num) {
+      if (!isFinite(num) || isNaN(num)) return "0";
+      return Math.round(num).toLocaleString("fa-IR");
+    }
+
+    function renderCalculator(calcKey) {
+      document.querySelectorAll(".calc-tool-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-calc") === calcKey;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      const wb = document.getElementById("calcWorkbench");
+
+      if (calcKey === "shed-cost") {
+        wb.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="font-size:1.3rem; font-weight:800; color:#FFFFFF;">محاسبه‌گر هزینه ساخت سوله</h3>
+            <span style="font-size:0.8rem; color:#94A3B8;">مقادیر و نرخ‌ها بر پایه ورودی شما محاسبه می‌شوند</span>
+          </div>
+
+          <div class="calc-form-grid">
+            <div class="field-group">
+              <label class="field-label" for="shedArea">زیربنای مفید سوله <span class="field-unit">m²</span></label>
+              <input type="number" id="shedArea" class="calc-input" value="1000" min="50" step="10" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="shedDensity">سرانه وزن اسکلت فلزی <span class="field-unit">kg/m²</span></label>
+              <input type="number" id="shedDensity" class="calc-input" value="38" min="15" max="120" step="1" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="steelUnitCost">نرخ ساخت و نصب اسکلت فلزی <span class="field-unit">تومان/kg</span></label>
+              <input type="number" id="steelUnitCost" class="calc-input" value="65000" min="0" step="1000" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="civilUnitCost">نرخ فونداسیون، پوشش سقف و کف‌سازی <span class="field-unit">تومان/m²</span></label>
+              <input type="number" id="civilUnitCost" class="calc-input" value="4200000" min="0" step="100000" />
+            </div>
+          </div>
+
+          <div class="calc-results-panel" id="shedCostOutput"></div>
+        `;
+
+        const updateShedCalc = () => {
+          const area = Math.max(0, parseFloat(document.getElementById("shedArea").value) || 0);
+          const density = Math.max(0, parseFloat(document.getElementById("shedDensity").value) || 0);
+          const steelRate = Math.max(0, parseFloat(document.getElementById("steelUnitCost").value) || 0);
+          const civilRate = Math.max(0, parseFloat(document.getElementById("civilUnitCost").value) || 0);
+
+          const totalSteelKg = area * density;
+          const totalSteelTons = totalSteelKg / 1000;
+          const structureCost = totalSteelKg * steelRate;
+          const civilCost = area * civilRate;
+          const grandTotal = structureCost + civilCost;
+
+          document.getElementById("shedCostOutput").innerHTML = `
+            <div class="calc-metrics">
+              <div class="metric-box">
+                <span class="metric-label">وزن کل فولاد مصرفی</span>
+                <span class="metric-value">${totalSteelTons.toLocaleString("fa-IR", { maximumFractionDigits: 2 })} تن</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">هزینه اسکلت فلزی</span>
+                <span class="metric-value">${formatFaNumber(structureCost)} تومان</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">برآورد کل (بدون زمین و انشعابات)</span>
+                <span class="metric-value">${formatFaNumber(grandTotal)} تومان</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              <span class="mono" style="color:#F59E0B;">Total = (Area × Steel_kg_m2 × Steel_Rate) + (Area × Civil_Rate)</span><br/>
+              هزینه هر مترمربع تمام‌شده: ${area > 0 ? formatFaNumber(grandTotal / area) : "0"} تومان (نرخ‌های پیش‌فرض صرفاً نمونه هستند)
+            </div>
+          `;
+        };
+
+        ["shedArea", "shedDensity", "steelUnitCost", "civilUnitCost"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updateShedCalc);
+        });
+        updateShedCalc();
+        return;
+      }
+
+      if (calcKey === "hall-heating") {
+        wb.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="font-size:1.3rem; font-weight:800; color:#FFFFFF;">محاسبه‌گر ظرفیت گرمایش سالن</h3>
+            <span class="mono" style="font-size:0.8rem; color:#F59E0B;">Q = V × ΔT × K</span>
+          </div>
+
+          <div class="calc-form-grid">
+            <div class="field-group">
+              <label class="field-label" for="hallLength">طول سالن <span class="field-unit">m</span></label>
+              <input type="number" id="hallLength" class="calc-input" value="40" min="1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="hallWidth">عرض سالن <span class="field-unit">m</span></label>
+              <input type="number" id="hallWidth" class="calc-input" value="25" min="1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="hallHeight">ارتفاع مفید <span class="field-unit">m</span></label>
+              <input type="number" id="hallHeight" class="calc-input" value="8" min="2" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="hallInsulation">ضریب عایق پوسته سوله <span class="field-unit">K</span></label>
+              <select id="hallInsulation" class="calc-select">
+                <option value="1.2">عایق مطلوب — ساندویچ پانل (K=1.2)</option>
+                <option value="1.8" selected>عایق متوسط — ورق و عایق پشم شیشه (K=1.8)</option>
+                <option value="2.6">عایق ضعیف — ورق تک‌جداره (K=2.6)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="deltaT">اختلاف دمای مطلوب داخل و بیرون (ΔT) <span class="field-unit">°C</span></label>
+              <input type="number" id="deltaT" class="calc-input" value="22" min="5" max="50" />
+            </div>
+          </div>
+
+          <div class="calc-results-panel" id="heatingCalcOutput"></div>
+        `;
+
+        const updateHeatingCalc = () => {
+          const l = Math.max(0, parseFloat(document.getElementById("hallLength").value) || 0);
+          const w = Math.max(0, parseFloat(document.getElementById("hallWidth").value) || 0);
+          const h = Math.max(0, parseFloat(document.getElementById("hallHeight").value) || 0);
+          const k = parseFloat(document.getElementById("hallInsulation").value) || 1.8;
+          const dt = Math.max(0, parseFloat(document.getElementById("deltaT").value) || 0);
+
+          const volume = l * w * h;
+          const kcalPerHour = volume * dt * k;
+          const kilowatts = kcalPerHour * 0.001163;
+
+          document.getElementById("heatingCalcOutput").innerHTML = `
+            <div class="calc-metrics">
+              <div class="metric-box">
+                <span class="metric-label">حجم فضای سالن</span>
+                <span class="metric-value">${formatFaNumber(volume)} m³</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">ظرفیت حرارتی مورد نیاز</span>
+                <span class="metric-value">${formatFaNumber(kcalPerHour)} kcal/h</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">معادل توان حرارتی</span>
+                <span class="metric-value">${kilowatts.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} kW</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              <span class="mono" style="color:#F59E0B;">Q (kcal/h) = Volume (m³) × ΔT (°C) × K</span>
+            </div>
+          `;
+        };
+
+        ["hallLength", "hallWidth", "hallHeight", "hallInsulation", "deltaT"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updateHeatingCalc);
+        });
+        updateHeatingCalc();
+        return;
+      }
+
+      if (calcKey === "steel-weight") {
+        wb.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="font-size:1.3rem; font-weight:800; color:#FFFFFF;">محاسبه‌گر وزن آهن‌آلات</h3>
+            <span class="mono" style="font-size:0.8rem; color:#F59E0B;">ρ = 7.85 g/cm³</span>
+          </div>
+
+          <div class="calc-form-grid">
+            <div class="field-group">
+              <label class="field-label" for="plateLength">طول ورق <span class="field-unit">m</span></label>
+              <input type="number" id="plateLength" class="calc-input" value="6" min="0.1" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="plateWidth">عرض ورق <span class="field-unit">m</span></label>
+              <input type="number" id="plateWidth" class="calc-input" value="1.5" min="0.1" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="plateThickness">ضخامت ورق <span class="field-unit">mm</span></label>
+              <input type="number" id="plateThickness" class="calc-input" value="10" min="0.5" step="0.5" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="plateQty">تعداد برگ <span class="field-unit">عدد</span></label>
+              <input type="number" id="plateQty" class="calc-input" value="12" min="1" step="1" />
+            </div>
+          </div>
+
+          <div class="calc-results-panel" id="steelCalcOutput"></div>
+        `;
+
+        const updateSteelCalc = () => {
+          const l = Math.max(0, parseFloat(document.getElementById("plateLength").value) || 0);
+          const w = Math.max(0, parseFloat(document.getElementById("plateWidth").value) || 0);
+          const t = Math.max(0, parseFloat(document.getElementById("plateThickness").value) || 0);
+          const qty = Math.max(0, parseFloat(document.getElementById("plateQty").value) || 0);
+
+          const singleWeight = l * w * t * 7.85;
+          const totalWeight = singleWeight * qty;
+
+          document.getElementById("steelCalcOutput").innerHTML = `
+            <div class="calc-metrics">
+              <div class="metric-box">
+                <span class="metric-label">وزن هر برگ ورق</span>
+                <span class="metric-value">${singleWeight.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} کیلوگرم</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">وزن کل (کیلوگرم)</span>
+                <span class="metric-value">${formatFaNumber(totalWeight)} kg</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">وزن کل (تن)</span>
+                <span class="metric-value">${(totalWeight / 1000).toLocaleString("fa-IR", { maximumFractionDigits: 2 })} تن</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              <span class="mono" style="color:#F59E0B;">Weight (kg) = Length(m) × Width(m) × Thickness(mm) × 7.85</span>
+            </div>
+          `;
+        };
+
+        ["plateLength", "plateWidth", "plateThickness", "plateQty"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updateSteelCalc);
+        });
+        updateSteelCalc();
+      }
+    }
+
+    /* ==========================================================================
+       TECHNICAL COMPARISON MATRIX (DESKTOP TABLE + MOBILE STACKED CARDS)
+       ========================================================================== */
+    function renderComparisonMatrix(matrixKey) {
+      const data = COMPARISON_MATRICES[matrixKey];
+      if (!data) return;
+
+      document.querySelectorAll(".comp-tab").forEach((tab) => {
+        const active = tab.getAttribute("data-matrix") === matrixKey;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      const out = document.getElementById("matrixOutput");
+      out.innerHTML = `
+        <div class="matrix-header">
+          <h3 style="font-size:1.15rem; font-weight:800;">${data.title}</h3>
+          <button type="button" class="btn btn-outline" data-article-id="${data.guideArticleId}">مطالعه راهنمای کامل</button>
+        </div>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>شاخص ارزیابی</th>
+              <th>${data.colA}</th>
+              <th>${data.colB}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.rows
+              .map(
+                (r) => `
+              <tr>
+                <td>${r[0]}</td>
+                <td>${r[1]}</td>
+                <td>${r[2]}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+
+        <div class="mobile-spec-cards">
+          ${data.rows
+            .map(
+              (r) => `
+            <div class="mobile-spec-item">
+              <div style="font-weight:800; color:var(--accent-amber); font-size:0.86rem;">${r[0]}</div>
+              <div style="font-size:0.85rem;"><strong>${data.colA}:</strong> ${r[1]}</div>
+              <div style="font-size:0.85rem; border-top:1px solid var(--hairline); padding-top:0.5rem;"><strong>${data.colB}:</strong> ${r[2]}</div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       LATEST ARTICLES STREAM (INITIAL 5 ITEMS + FUNCTIONAL LOAD MORE)
+       ========================================================================== */
+    let currentLatestFilter = "all";
+    let visibleStreamLimit = 5;
+
+    function setLatestFilter(filter) {
+      currentLatestFilter = filter;
+      visibleStreamLimit = 5;
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.classList.toggle("is-active", pill.getAttribute("data-filter") === filter);
+      });
+      renderLatestStream();
+    }
+
+    function renderLatestStream() {
+      const list = document.getElementById("latestStreamList");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      const countLabel = document.getElementById("streamCountLabel");
+
+      const filteredItems = ARTICLES_DB.filter((art) => {
+        if (currentLatestFilter === "all") return true;
+        return art.category === currentLatestFilter;
+      });
+
+      const shownItems = filteredItems.slice(0, visibleStreamLimit);
+
+      list.innerHTML = shownItems
+        .map(
+          (art) => `
+        <article class="stream-item">
+          <div class="stream-meta-col">
+            <span>${art.date}</span>
+            <span>${art.readTime}</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.35rem;">
+            <div>
+              ${
+                art.sponsored
+                  ? `<span class="sponsored-pill">محتوای حمایت‌شده</span>`
+                  : `<span class="kicker">${art.category} • ${art.subCategory}</span>`
+              }
+            </div>
+            <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+              <button type="button" class="article-link-trigger" data-article-id="${art.id}">${art.title}</button>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--ink-secondary);">${art.summary}</p>
+          </div>
+
+          <button type="button" class="bookmark-btn" data-bookmark="${art.id}" aria-label="ذخیره مقاله">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </article>`
+        )
+        .join("");
+
+      countLabel.textContent = `نمایش ${shownItems.length.toLocaleString("fa-IR")} از ${filteredItems.length.toLocaleString("fa-IR")} مطلب`;
+
+      if (shownItems.length >= filteredItems.length) {
+        loadMoreBtn.style.display = "none";
+      } else {
+        loadMoreBtn.style.display = "inline-flex";
+      }
+
+      syncBookmarkUI();
+    }
+
+    /* ==========================================================================
+       LIVE SEARCH OVERLAY & MODALS
+       ========================================================================== */
+    function openSearchOverlay() {
+      const overlay = document.getElementById("searchOverlay");
+      overlay.classList.add("is-open");
+      const input = document.getElementById("liveSearchInput");
+      input.value = "";
+      renderSearchResults("");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim();
+      const box = document.getElementById("liveSearchResults");
+      const matches = ARTICLES_DB.filter((art) => {
+        if (!q) return true;
+        return (
+          art.title.includes(q) ||
+          art.summary.includes(q) ||
+          art.category.includes(q) ||
+          art.subCategory.includes(q)
+        );
+      }).slice(0, 6);
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div style="padding:1.5rem; border:1px solid var(--hairline); text-align:center; color:var(--ink-muted);">نتیجه‌ای برای «${q}» یافت نشد.</div>`;
+        return;
+      }
+
+      box.innerHTML = matches
+        .map(
+          (art) => `
+        <div style="padding:1rem; border:1px solid var(--hairline); background:#FAF9F5; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+          <div>
+            <div style="font-size:0.76rem; color:var(--accent-amber); font-weight:700;">${art.category} — ${art.subCategory}</div>
+            <button type="button" class="article-link-trigger" style="font-weight:800; font-size:0.98rem;" onclick="closeModal('searchOverlay'); openArticleModal('${art.id}')">
+              ${art.title}
+            </button>
+          </div>
+          <span style="font-size:0.76rem; color:var(--ink-muted); flex-shrink:0;">${art.readTime}</span>
+        </div>`
+        )
+        .join("");
+    }
+
+    function openArticleModal(articleId) {
+      const art = ARTICLES_DB.find((a) => a.id === articleId);
+      if (!art) return;
+
+      document.getElementById("readerFileCode").textContent = `${art.category} • ${art.subCategory}`;
+      const isSaved = savedArticleIds.includes(art.id);
+
+      document.getElementById("readerModalBody").innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            ${
+              art.sponsored
+                ? `<span class="sponsored-pill">محتوای حمایت‌شده • گزارش تجاری</span>`
+                : `<span class="kicker">${art.type}</span>`
+            }
+            <span style="font-size:0.82rem; color:var(--ink-muted);">${art.date} • زمان مطالعه: ${art.readTime}</span>
+          </div>
+
+          <h2 style="font-size:clamp(1.4rem, 2.6vw, 1.95rem); font-weight:900; line-height:1.38;">${art.title}</h2>
+          <p style="font-size:1.02rem; font-weight:600; color:var(--ink-secondary); line-height:1.85;">${art.summary}</p>
+
+          <div style="background:var(--bg-paper); border:1px solid var(--hairline-strong); border-right:4px solid var(--accent-amber); padding:1.25rem;">
+            <div style="font-weight:800; font-size:0.92rem; margin-bottom:0.55rem;">نکات کلیدی برای تصمیم‌گیرندگان:</div>
+            <ul style="padding-right:1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.9rem; color:var(--ink-secondary);">
+              ${art.takeaways.map((t) => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.98rem; line-height:1.9; color:var(--ink-primary);">
+            ${art.body.map((p) => `<p>${p}</p>`).join("")}
+          </div>
+
+          <div style="padding-top:1.15rem; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="btn ${isSaved ? "btn-amber" : "btn-outline"}" onclick="toggleBookmark('${art.id}'); openArticleModal('${art.id}')">
+              ${isSaved ? "ذخیره شده در فهرست مطالعه ✓" : "ذخیره این پرونده برای مطالعه بعدی"}
+            </button>
+            <button type="button" class="btn btn-primary" onclick="closeModal('readerOverlay')">بازگشت به صفحه اصلی</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("readerOverlay").classList.add("is-open");
+    }
+
+    function openPolicyModal(key) {
+      const doc = POLICY_DOCS[key];
+      if (!doc) return;
+      document.getElementById("policyModalTitle").textContent = doc.title;
+      document.getElementById("policyModalBody").innerHTML = doc.content;
+      document.getElementById("policyOverlay").classList.add("is-open");
+
+      const form = document.getElementById("mediaKitForm");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          document.getElementById("mediaKitFeedback").textContent =
+            "درخواست شما با موفقیت ثبت شد. تیم همکاری تجاری شیفتن جزئیات مدیاکیت را ارسال خواهد کرد.";
+        });
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("is-open");
+    }
+
+    function renderSavedDrawer() {
+      const box = document.getElementById("savedDrawerContent");
+      if (!box) return;
+
+      if (savedArticleIds.length === 0) {
+        box.innerHTML = `
+          <div style="padding:2rem 1rem; text-align:center; color:var(--ink-muted); border:1px dashed var(--hairline);">
+            هنوز مطلبی را ذخیره نکرده‌اید.<br/>
+            <span style="font-size:0.82rem;">روی آیکون نشانک کنار هر مقاله کلیک کنید تا در اینجا نگهداری شود.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const items = savedArticleIds
+        .map((id) => ARTICLES_DB.find((a) => a.id === id))
+        .filter(Boolean);
+
+      box.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:0.85rem;">
+          ${items
+            .map(
+              (art) => `
+            <div style="padding:1rem; border:1px solid var(--hairline); background:var(--bg-paper); display:flex; flex-direction:column; gap:0.45rem;">
+              <span class="kicker">${art.category}</span>
+              <button type="button" class="article-link-trigger" style="font-weight:800; font-size:0.95rem;" onclick="closeSavedDrawer(); openArticleModal('${art.id}')">
+                ${art.title}
+              </button>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-muted); margin-top:0.25rem;">
+                <span>${art.readTime}</span>
+                <button type="button" style="color:var(--accent-amber); font-weight:700;" onclick="toggleBookmark('${art.id}')">حذف</button>
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function openSavedDrawer() {
+      renderSavedDrawer();
+      document.getElementById("savedDrawerBackdrop").classList.add("is-open");
+    }
+
+    function closeSavedDrawer() {
+      document.getElementById("savedDrawerBackdrop").classList.remove("is-open");
+    }
+
+    /* ==========================================================================
+       INITIALIZATION & EVENT LISTENERS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDecisionStage("build");
+      renderCalculator("shed-cost");
+      renderComparisonMatrix("shed-types");
+      renderLatestStream();
+      buildMobileDrawer();
+      syncBookmarkUI();
+
+      // Collapse footer accordions automatically on narrow mobile screens
+      if (window.innerWidth <= 767) {
+        document.querySelectorAll(".footer-details").forEach((d) => d.removeAttribute("open"));
+      }
+
+      document.querySelectorAll("[data-mega]").forEach((item) => {
+        const key = item.getAttribute("data-mega");
+        item.querySelector("button").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openMegaMenu(key);
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#siteHeader")) {
+          closeMegaMenu();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const articleTrigger = e.target.closest("[data-article-id]");
+        if (articleTrigger) {
+          openArticleModal(articleTrigger.getAttribute("data-article-id"));
+          return;
+        }
+
+        const bookmarkTrigger = e.target.closest("[data-bookmark]");
+        if (bookmarkTrigger) {
+          toggleBookmark(bookmarkTrigger.getAttribute("data-bookmark"));
+          return;
+        }
+
+        const policyTrigger = e.target.closest("[data-policy]");
+        if (policyTrigger) {
+          openPolicyModal(policyTrigger.getAttribute("data-policy"));
+          return;
+        }
+
+        const stageTrigger = e.target.closest("[data-stage]");
+        if (stageTrigger) {
+          renderDecisionStage(stageTrigger.getAttribute("data-stage"));
+          return;
+        }
+
+        const calcTrigger = e.target.closest("[data-calc]");
+        if (calcTrigger) {
+          renderCalculator(calcTrigger.getAttribute("data-calc"));
+          return;
+        }
+
+        const matrixTrigger = e.target.closest("[data-matrix]");
+        if (matrixTrigger) {
+          renderComparisonMatrix(matrixTrigger.getAttribute("data-matrix"));
+          return;
+        }
+
+        const filterTrigger = e.target.closest("[data-filter]");
+        if (filterTrigger) {
+          setLatestFilter(filterTrigger.getAttribute("data-filter"));
+          return;
+        }
+
+        const closeModalTrigger = e.target.closest("[data-close-modal]");
+        if (closeModalTrigger) {
+          closeModal(closeModalTrigger.getAttribute("data-close-modal"));
+          return;
+        }
+
+        if (e.target.classList.contains("overlay-backdrop")) {
+          e.target.classList.remove("is-open");
+        }
+      });
+
+      document.getElementById("loadMoreBtn").addEventListener("click", () => {
+        visibleStreamLimit += 5;
+        renderLatestStream();
+      });
+
+      document.getElementById("openSearchBtn").addEventListener("click", openSearchOverlay);
+      document.getElementById("mobileThumbSearchBtn").addEventListener("click", openSearchOverlay);
+      document.getElementById("liveSearchInput").addEventListener("input", (e) => {
+        renderSearchResults(e.target.value);
+      });
+
+      document.getElementById("openSavedBtn").addEventListener("click", openSavedDrawer);
+      document.getElementById("closeSavedDrawerBtn").addEventListener("click", closeSavedDrawer);
+      document.getElementById("savedDrawerBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "savedDrawerBackdrop") closeSavedDrawer();
+      });
+
+      document.getElementById("openMobileMenuBtn").addEventListener("click", openMobileDrawer);
+      document.getElementById("closeMobileDrawerBtn").addEventListener("click", closeMobileDrawer);
+      document.getElementById("mobileDrawerBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "mobileDrawerBackdrop") closeMobileDrawer();
+      });
+
+      document.getElementById("openMediaKitBtn").addEventListener("click", () => {
+        openPolicyModal("mediakit");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openSearchOverlay();
+        }
+        if (e.key === "Escape") {
+          closeMegaMenu();
+          closeSavedDrawer();
+          closeMobileDrawer();
+          document.querySelectorAll(".overlay-backdrop.is-open").forEach((el) => el.classList.remove("is-open"));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -4,6 +4,7 @@
     @php
         $seo = $seo ?? app(\App\Services\SeoService::class)->make();
         $standalonePage = isset($page) && $page instanceof \App\Models\Page && $page->isStandalone();
+        $editorialPage = isset($page) && $page instanceof \App\Models\Page && $page->template === \App\CMS\Editorial\EditorialLayouts::PAGE;
     @endphp
 
     <meta charset="utf-8">
@@ -740,20 +741,23 @@
         </script>
     @endif
     @include('partials.theme')
+    @if ($editorialPage)
+        @vite(['resources/css/editorial-industrial.css', 'resources/js/editorial-industrial.js'])
+    @endif
     @if ($standalonePage)
         <style data-standalone-layout>
             body.king-standalone > main { margin: 0; padding: 0; width: 100%; max-width: none; min-width: 0; }
         </style>
     @endif
 </head>
-<body @if ($standalonePage) class="king-standalone" @endif>
+<body @class(['king-standalone' => $standalonePage, 'king-editorial' => $editorialPage])>
     @if (! empty($isPreview))
         <div class="preview-banner">
             پیش‌نمایش مدیر. این صفحه ممکن است برای کاربران عمومی قابل مشاهده نباشد.
         </div>
     @endif
 
-    @unless ($standalonePage)
+    @unless ($standalonePage || $editorialPage)
     @if ($siteHeaderTemplate?->hasBlocks())
         @include('partials.page-blocks', [
             'blocks' => $siteHeaderTemplate->blocks,
@@ -770,7 +774,10 @@
     @endunless
 
     <main>
-        @if ($standalonePage || View::hasSection('full_width_content'))
+        @if (isset($post) && $post instanceof \App\Models\Post && $post->is_sponsored)
+            <p class="container" role="note">محتوای حمایت‌شده • گزارش تجاری</p>
+        @endif
+        @if ($standalonePage || $editorialPage || View::hasSection('full_width_content'))
             @yield('content')
         @else
         <div class="container">
@@ -779,7 +786,7 @@
         @endif
     </main>
 
-    @unless ($standalonePage)
+    @unless ($standalonePage || $editorialPage)
     @if ($siteFooterTemplate?->hasBlocks())
         @include('partials.page-blocks', [
             'blocks' => $siteFooterTemplate->blocks,

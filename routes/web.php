@@ -25,6 +25,7 @@ use App\Http\Controllers\Client\ProjectController as ClientProjectController;
 use App\Http\Controllers\Client\RegisteredUserController;
 use App\Http\Controllers\Client\ServiceDeliveryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EditorialArticlesController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HealthController;
@@ -42,6 +43,7 @@ use App\Http\Controllers\VideoController;
 use App\Http\Controllers\ZarinpalCallbackController;
 use App\Http\Controllers\ZarinpalPaymentController;
 use App\Http\Middleware\MatchAdminLoginPath;
+use App\Http\Middleware\PrivateAdminPreview;
 use Filament\Pages\Auth\Login as FilamentLogin;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Http\Request;
@@ -50,6 +52,12 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/editorial/{page}/articles', EditorialArticlesController::class)
+    ->middleware('throttle:90,1')->whereNumber('page')->name('editorial.articles');
+Route::get('/admin/preview/editorial/{page}/articles', [EditorialArticlesController::class, 'fixture'])
+    ->middleware(['auth', 'throttle:90,1'])->whereNumber('page')->name('editorial.preview.articles');
+Route::get('/admin/preview/editorial/{page}/real-articles', EditorialArticlesController::class)
+    ->middleware(['auth', 'throttle:90,1'])->whereNumber('page')->name('editorial.preview.real-articles');
 Route::get('/backup-restore-progress/{restore:uuid}', BackupRestoreProgressController::class)
     ->middleware('throttle:60,1')->name('backup-restore.progress');
 Route::get('/backup-restore-progress/{restore:uuid}/status', BackupRestoreStatusController::class)
@@ -216,11 +224,11 @@ Route::middleware('auth')
     ->name('admin.preview.')
     ->group(function (): void {
         Route::get('/pages/{page}', [PreviewController::class, 'page'])->name('pages.show');
-        Route::get('/posts/{post}', [PreviewController::class, 'post'])->middleware(\App\Http\Middleware\PrivateAdminPreview::class)->name('posts.show');
+        Route::get('/posts/{post}', [PreviewController::class, 'post'])->middleware(PrivateAdminPreview::class)->name('posts.show');
         Route::get('/projects/{project}', [PreviewController::class, 'project'])->name('projects.show');
         Route::get('/galleries/{gallery}', [PreviewController::class, 'gallery'])->name('galleries.show');
         Route::get('/products/{product}', [PreviewController::class, 'product'])->name('products.show');
-        Route::get('/templates/{template}', [PreviewController::class, 'template'])->middleware(\App\Http\Middleware\PrivateAdminPreview::class)->name('templates.show');
+        Route::get('/templates/{template}', [PreviewController::class, 'template'])->middleware(PrivateAdminPreview::class)->name('templates.show');
     });
 
 // TEMP DEBUG - remove after production save issue is fixed.

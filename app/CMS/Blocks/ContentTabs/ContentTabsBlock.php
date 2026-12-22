@@ -52,6 +52,7 @@ final class ContentTabsBlock extends AbstractBlock implements BlockNormalizer
     public function templates(): array
     {
         return [
+            'editorial_industrial' => new BlockTemplate('editorial_industrial', 'Editorial Industrial', 'editorial.block'),
             'default' => new BlockTemplate('default', 'پیش‌فرض', 'partials.blocks.content_tabs'),
             'steps' => new BlockTemplate('steps', 'مراحل', 'partials.blocks.content_tabs'),
         ];

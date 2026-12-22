@@ -5,6 +5,7 @@ namespace App\CMS\Blocks;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\CTA\CTADataNormalizer;
 use App\CMS\Blocks\Hero\HeroDataNormalizer;
+use App\CMS\Editorial\EditorialLayouts;
 
 final class BlockEditorHydrator
 {
@@ -47,6 +48,12 @@ final class BlockEditorHydrator
             }
 
             $normalizer = $normalizers[$block['type'] ?? ''] ?? null;
+
+            if (EditorialLayouts::supports($block['type'] ?? '', $block['data'] ?? [])) {
+                $blocks[$key]['data'] = EditorialLayouts::normalize($block['data'], EditorialLayouts::version($block['type']));
+
+                continue;
+            }
 
             if ($normalizer === null) {
                 continue;

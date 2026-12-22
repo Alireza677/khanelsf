@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\FeatureGrid;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
 use App\CMS\Blocks\Support\HeadingLevel;
 use App\CMS\Blocks\Support\SectionLayout;
+use App\CMS\Editorial\EditorialLayouts;
 
 final class FeatureGridDataNormalizer implements BlockNormalizer
 {
@@ -18,6 +19,9 @@ final class FeatureGridDataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('feature_grid', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         $canonical = is_array($data['content'] ?? null)
             || is_array($data['settings'] ?? null);
         $content = $canonical ? ($data['content'] ?? []) : $data;

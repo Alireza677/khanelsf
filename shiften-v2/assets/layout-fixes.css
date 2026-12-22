@@ -1,0 +1,32 @@
+/* Additional rules for the standalone reference. Scope these to King's selected layout. */
+@font-face{font-family:Vazirmatn;src:url(vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html {scroll-padding-top: 96px}
+body {overflow-x:visible}
+.header-main, .header-actions, .primary-nav,.nav-link{min-width:0}
+@media(min-width:1181px) and (max-width:1450px){
+ .header-main{gap:1rem}
+ .primary-nav{gap:.25rem}
+ .nav-link{padding-inline:.55rem}
+ .shortcut-hint{display:none}
+}
+@media(min-width:1181px) and (max-width:1320px){
+ .desktop-only-label{display:none}
+ .icon-action-btn{padding-inline:.6rem}
+ .nav-link{padding-inline:.42rem}
+}
+@media(max-width:767px){
+ .header-main{gap:6px}
+ .brand-lockup,.header-actions{gap:5px}
+ .brand-titles{gap:6px}
+ .brand-lockup svg{width:34px;height:34px}
+ .icon-action-btn{padding:0;position:relative;width:44px;justify-content:center}
+ .saved-count-pill{position:absolute;inset:0 auto auto 0;font-size:10px;min-width:15px;height:15px;padding-inline:2px}
+ .brand-en{font-size:.69rem;letter-spacing:.09em}
+ .utility-inner,.utility-links{gap:.5rem;flex-wrap:wrap}
+ .mobile-thumb-bar{padding-bottom:env(safe-area-inset-bottom,0px);height:calc(60px + env(safe-area-inset-bottom,0px))}
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+ .calc-layout>*,.calc-form-grid>*,.hero-grid>*,.decision-output>*,.broadsheet-grid>*,.energy-split>*{min-width:0}
+ .calc-workbench,.decision-output,.mobile-spec-cards{overflow-wrap:anywhere}
+}
+@media(max-width:355px){.site-header .brand-en{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

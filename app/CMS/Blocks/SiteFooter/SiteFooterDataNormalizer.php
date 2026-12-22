@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\SiteFooter;
 use App\CMS\Actions\Normalizers\ActionDestinationNormalizer;
 use App\CMS\Actions\Validation\ActionDestinationValidator;
 use App\CMS\Blocks\Contracts\BlockNormalizer;
+use App\CMS\Editorial\EditorialLayouts;
 use Illuminate\Validation\ValidationException;
 
 final class SiteFooterDataNormalizer implements BlockNormalizer
@@ -19,6 +20,9 @@ final class SiteFooterDataNormalizer implements BlockNormalizer
 
     public function normalize(array $data): array
     {
+        if (EditorialLayouts::supports('site_footer', $data)) {
+            return EditorialLayouts::normalize($data, self::SCHEMA_VERSION);
+        }
         // Reject unsupported contracts before the shared editor can dehydrate them.
         $version = $data['schema_version'] ?? 1;
         if (! in_array($version, [1, '1', self::SCHEMA_VERSION, (string) self::SCHEMA_VERSION], true)) {

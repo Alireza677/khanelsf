@@ -40,6 +40,7 @@ final class CTABlock extends AbstractBlock
     public function templates(): array
     {
         return [
+            'editorial_industrial' => new BlockTemplate('editorial_industrial', 'Editorial Industrial', 'editorial.block'),
             'classic' => new BlockTemplate('classic', 'قالب ساده', 'partials.blocks.cta'),
             'image' => new BlockTemplate('image', 'قالب تصویری', 'partials.blocks.cta'),
             'blueprint' => new BlockTemplate('blueprint', 'فراخوان با پس‌زمینه شبکه‌ای', 'partials.blocks.cta'),

@@ -1,0 +1,3 @@
+@if ($articles->isNotEmpty())<section class="vertical-chapter" id="{{ $sectionId }}"><div class="container">@include('editorial.heading')<div class="dossier-grid">
+    @foreach ($articles as $article)<article class="dossier-col"><div><div class="ei-between"><span class="mono">{{ sprintf('%02d', $loop->iteration) }}</span>@include('editorial.bookmark')</div><h3 class="ei-card-title"><a href="{{ $article['url'] }}">{{ $article['title'] }}</a></h3><p class="ei-excerpt">{{ $article['excerpt'] }}</p></div><span class="ei-meta">{{ $article['category'] }} • {{ $article['minutes'] }} دقیقه</span></article>@endforeach
+</div></div></section>@endif

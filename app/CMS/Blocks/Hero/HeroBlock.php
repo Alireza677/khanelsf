@@ -5,6 +5,7 @@ namespace App\CMS\Blocks\Hero;
 use App\CMS\Blocks\Support\AbstractBlock;
 use App\CMS\Blocks\Support\BlockTemplate;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Editorial\EditorialLayouts;
 use App\Filament\Resources\Concerns\UsesIconsaxIconPicker;
 use App\Filament\Resources\Concerns\UsesMediaLibraryImages;
 use Filament\Forms;
@@ -43,6 +44,7 @@ final class HeroBlock extends AbstractBlock
     public function templates(): array
     {
         return [
+            'editorial_industrial' => new BlockTemplate('editorial_industrial', 'Editorial Industrial', 'editorial.block'),
             'default' => new BlockTemplate('default', 'پیش‌فرض', 'partials.blocks.hero.default'),
             'hero_1' => new BlockTemplate('hero_1', 'هیرو ۱ - تصویر پس‌زمینه کامل', 'partials.blocks.hero.hero_1'),
             'hero_2' => new BlockTemplate('hero_2', 'هیرو ۲ - دعوت به اقدام انتخابی', 'partials.blocks.hero.hero_2'),
@@ -57,6 +59,10 @@ final class HeroBlock extends AbstractBlock
 
     public function renderView(array $data): string
     {
+        if (EditorialLayouts::supports($this->key(), $data)) {
+            return 'editorial.block';
+        }
+
         // The legacy-compatible root view normalizes the payload before it
         // delegates to the selected Hero BlockTemplate view.
         return 'partials.blocks.hero';

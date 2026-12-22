@@ -28,6 +28,9 @@ class SeoService
 
     public function forPage(Page $page, ?string $canonicalUrl = null, string $ogType = 'website'): SeoData
     {
+        if ($canonicalUrl === null && $page->template === \App\CMS\Editorial\EditorialLayouts::PAGE && $this->settings->homepagePageId() === $page->getKey()) {
+            $canonicalUrl = route('home');
+        }
         $description = $page->seo_description
             ?: Str::limit(strip_tags((string) $page->content), 160, '');
 

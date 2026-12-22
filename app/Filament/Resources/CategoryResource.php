@@ -48,6 +48,13 @@ class CategoryResource extends Resource
                     'archived' => 'Archived',
                 ])
                 ->default('published'),
+            Forms\Components\Select::make('parent_id')->label('دسته والد')->searchable()
+                ->options(fn (?Category $record) => Category::query()->when($record, fn ($q) => $q->whereNotIn('id', Category::descendantIds($record->id, false)))->pluck('title', 'id'))
+                ->rules([fn (?Category $record) => function ($attribute, $value, $fail) use ($record) {
+                    if ($record && in_array((int) $value, Category::descendantIds($record->id, false), true)) {
+                        $fail('دسته نمی‌تواند زیرمجموعه خودش باشد.');
+                    }
+                }]),
             Forms\Components\Textarea::make('description')
                 ->rows(4)
                 ->columnSpanFull(),

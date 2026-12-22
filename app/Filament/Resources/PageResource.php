@@ -3,9 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\CMS\Actions\Filament\ActionPicker;
+use App\CMS\Blocks\BlockIdentityManager;
 use App\CMS\Blocks\BlockRegistry;
 use App\CMS\Blocks\Hero\HeroBlock;
 use App\CMS\Blocks\Support\HeadingLevel;
+use App\CMS\Editorial\EditorialHomepageRecipe;
+use App\CMS\Editorial\EditorialLayouts;
 use App\Filament\Forms\Components\BlockBuilder;
 use App\Filament\Pages\ManageSiteSettings;
 use App\Filament\Resources\Concerns\UsesIconsaxIconPicker;
@@ -84,12 +87,19 @@ class PageResource extends Resource
                                     'default' => 'پیش‌فرض',
                                     'landing' => 'لندینگ',
                                     'standalone' => 'صفحه مستقل (Standalone)',
+                                    'editorial_industrial_v2' => 'شیفتن | صفحه اصلی رسانه‌ای V2',
                                     ...($record?->template === 'home' ? ['home' => 'قالب قدیمی (home)'] : []),
                                 ])
                                 ->disableOptionWhen(fn (string $value): bool => $value === 'home')
                                 ->in(fn (?Page $record): array => $record?->template === 'home'
-                                    ? ['default', 'landing', 'standalone', 'home']
-                                    : ['default', 'landing', 'standalone'])
+                                    ? ['default', 'landing', 'standalone', 'home', 'editorial_industrial_v2']
+                                    : ['default', 'landing', 'standalone', 'editorial_industrial_v2'])
+                                ->live()
+                                ->afterStateUpdated(function (?string $state, Get $get, Set $set): void {
+                                    if ($state === EditorialLayouts::PAGE && empty($get('blocks'))) {
+                                        $set('blocks', app(BlockIdentityManager::class)->ensureUniqueBlockIds((new EditorialHomepageRecipe)->pageBlocks()));
+                                    }
+                                })
                                 ->helperText('قالب برگه، صفحه اصلی سایت را تعیین نمی‌کند. این انتخاب فقط از تنظیمات عمومی سایت انجام می‌شود.')
                                 ->default('default'),
                         ])
@@ -100,6 +110,7 @@ class PageResource extends Resource
                                 ->label('بلوک‌های برگه')
                                 ->cloneable()
                                 ->blocks([
+                                    ...app(BlockRegistry::class)->filamentBlocks(['site_header', 'site_footer', 'editorial_calculators'], HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('hero')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('cta')->filamentBlock(HeroBlock::CONTEXT_PAGE),
                                     app(BlockRegistry::class)->find('text_image')->filamentBlock(HeroBlock::CONTEXT_PAGE),
@@ -507,6 +518,7 @@ class PageResource extends Resource
                         'home' => 'قالب قدیمی (home)',
                         'landing' => 'لندینگ',
                         'standalone' => 'صفحه مستقل (Standalone)',
+                        'editorial_industrial_v2' => 'شیفتن | صفحه اصلی رسانه‌ای V2',
                     ][$state] ?? $state)
                     ->badge(),
                 Tables\Columns\TextColumn::make('status')

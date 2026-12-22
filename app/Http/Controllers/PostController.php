@@ -81,7 +81,7 @@ class PostController extends Controller
         $posts = Post::query()
             ->with(['category', 'media'])
             ->published()
-            ->whereBelongsTo($category)
+            ->whereIn('category_id', Category::descendantIds($category->id))
             ->latest('published_at')
             ->paginate(12);
 

@@ -58,6 +58,7 @@ final class SiteHeaderBlock extends AbstractBlock implements BlockNormalizer
     public function templates(): array
     {
         return [
+            'editorial_industrial' => new BlockTemplate('editorial_industrial', 'Editorial Industrial', 'editorial.block'),
             'industrial-header-v1' => new BlockTemplate(
                 'industrial-header-v1',
                 'هدر صنعتی دو سطحی',

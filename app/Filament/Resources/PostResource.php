@@ -58,6 +58,7 @@ class PostResource extends Resource
                                 ->rows(3)
                                 ->helperText(__('Short summary used on blog cards and as an SEO fallback.'))
                                 ->columnSpanFull(),
+                            Forms\Components\Toggle::make('is_sponsored')->label('محتوای حمایت‌شده / گزارش تجاری')->default(false),
                             Forms\Components\View::make('filament.forms.components.media-library-content-inserter')
                                 ->viewData(fn (): array => [
                                     'contentStatePath' => 'data.content',

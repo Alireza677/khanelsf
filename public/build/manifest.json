@@ -9,6 +9,15 @@
     "src": "resources/css/components/form-selects.css",
     "isEntry": true
   },
+  "resources/css/editorial-industrial.css": {
+    "file": "assets/editorial-industrial-CtCgye8-.css",
+    "src": "resources/css/editorial-industrial.css",
+    "isEntry": true
+  },
+  "resources/fonts/editorial-industrial/vazirmatn.woff2": {
+    "file": "assets/vazirmatn-Cafbb7Zc.woff2",
+    "src": "resources/fonts/editorial-industrial/vazirmatn.woff2"
+  },
   "resources/js/app.js": {
     "file": "assets/app-C5pvQuzZ.js",
     "name": "app",
@@ -29,5 +38,11 @@
     "name": "hero-dotted-surface",
     "src": "resources/js/components/hero-dotted-surface.js",
     "isDynamicEntry": true
+  },
+  "resources/js/editorial-industrial.js": {
+    "file": "assets/editorial-industrial-BX2F8TsP.js",
+    "name": "editorial-industrial",
+    "src": "resources/js/editorial-industrial.js",
+    "isEntry": true
   }
 }

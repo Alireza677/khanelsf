@@ -1,0 +1,2 @@
+@php($form = $data['form'] ?? null)
+@if ($form)<section class="ad-collab-section" id="{{ $sectionId }}"><div class="container"><div class="ad-collab-bar"><div><span class="kicker">همکاری تجاری B2B</span><h2 class="section-heading">{{ $content['title'] ?? '' }}</h2><p class="ei-excerpt">{{ $content['description'] ?? '' }}</p></div><a href="{{ route('forms.show', $form->slug) }}" class="btn btn-amber">درخواست مدیاکیت و همکاری</a></div></div></section>@endif

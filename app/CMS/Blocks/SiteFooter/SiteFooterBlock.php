@@ -57,6 +57,7 @@ final class SiteFooterBlock extends AbstractBlock implements BlockNormalizer
     public function templates(): array
     {
         return [
+            'editorial_industrial' => new BlockTemplate('editorial_industrial', 'Editorial Industrial', 'editorial.block'),
             'corporate-dark-v1' => new BlockTemplate(
                 'corporate-dark-v1',
                 'فوتر سازمانی تیره',

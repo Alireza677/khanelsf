@@ -1,0 +1,953 @@
+<!doctype html>
+<html dir="rtl" lang="fa"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پیش‌نمایش آزمایشی شیفتن | V2</title>
+<link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/layout-fixes.css">
+</head><body>
+<!-- ========================================================================
+       01. REFINED UTILITY BAR
+       ======================================================================== -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <span class="mono" style="color:#F59E0B;">ISSUE 01</span>
+        <span>•</span>
+        <span>بهار ۱۴۰۵</span>
+      </div>
+      <div class="utility-links">
+        <a href="#advertising">همکاری تبلیغاتی</a>
+        <button type="button" data-policy="editorial">اصول تحریریه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       02. STICKY EDITORIAL HEADER & MEGA MENU
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <a href="#top" class="brand-lockup" aria-label="صفحه اصلی شیفتن">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" fill="#11161C" stroke="#11161C" stroke-width="2"/>
+          <line x1="21" y1="1" x2="21" y2="41" stroke="#24303D" stroke-width="1"/>
+          <line x1="1" y1="21" x2="41" y2="21" stroke="#24303D" stroke-width="1"/>
+          <path d="M13 9H33V13.5H25.2V19H20.8V13.5H13V9Z" fill="#F4F2EC"/>
+          <path d="M9 28.5H16.8V23H21.2V28.5H29V33H9V28.5Z" fill="#C95B12"/>
+          <rect x="16.8" y="19" width="8.4" height="4" fill="#F4F2EC"/>
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-titles">
+            <span class="brand-fa">شیفتن</span>
+            <span class="brand-en">SHIFTEN</span>
+          </div>
+          <span class="brand-tagline">پیش از ساخت، پیش از خرید، پیش از تصمیم</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="منوی اصلی">
+        <div class="nav-item" data-mega="construction">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>ساختمان و سازه</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item" data-mega="energy">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>انرژی و تأسیسات</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item" data-mega="industry">
+          <button type="button" class="nav-link" aria-expanded="false">
+            <span>صنعت و تجهیزات</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-item">
+          <a href="#buying-guides" class="nav-link">راهنمای خرید</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#calculators" class="nav-link">ابزارها و محاسبه‌گرها</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-action-btn" id="openSearchBtn" aria-label="جستجو در شیفتن">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="desktop-only-label">جستجو</span>
+          <span class="shortcut-hint">Ctrl+K</span>
+        </button>
+
+        <button type="button" class="icon-action-btn" id="openSavedBtn" aria-label="مطالب ذخیره‌شده">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="desktop-only-label">ذخیره‌ها</span>
+          <span class="saved-count-pill" id="savedCountBadge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="openMobileMenuBtn" aria-label="باز کردن منوی موبایل">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu-panel" id="megaMenuPanel" role="region" aria-label="زیرمنوی تخصصی">
+      <div class="container mega-grid" id="megaMenuContent"></div>
+    </div>
+  </header>
+
+<main id="top">
+<section class="hero-section" aria-labelledby="hero-main-title">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Dominant Lead Story -->
+          <article class="hero-lead">
+            <div class="hero-lead-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80"
+                alt="اسکلت فلزی و سوله صنعتی در حال اجرا"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22675%22 viewBox=%220 0 1200 675%22><rect width=%221200%22 height=%22675%22 fill=%22%230C1824%22/><polygon points=%22200,320 600,170 1000,320 1000,525 200,525%22 fill=%22none%22 stroke=%22%23C95B12%22 stroke-width=%223%22/><text x=%22600%22 y=%22390%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2224%22 text-anchor=%22middle%22>SHIFTEN ARCHITECTURAL EDITION</text></svg>';"
+              />
+            </div>
+
+            <div class="hero-lead-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <span class="kicker">ساختمان و سازه • تحلیل جامع هزینه</span>
+                <span style="font-size:0.8rem; color:var(--ink-muted);">زمان مطالعه: ۱۴ دقیقه</span>
+              </div>
+
+              <h1 class="hero-headline" id="hero-main-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-101">
+                  هزینه واقعی ساخت سوله در سال ۱۴۰۵؛ از خرید زمین تا شروع تولید
+                </button>
+              </h1>
+
+              <p class="hero-deck">
+                برآورد اولیه صرفاً بر اساس وزن آهن‌آلات یا قیمت هر مترمربع اسکلت فلزی، یکی از پرهزینه‌ترین خطاهای سرمایه‌گذاران صنعتی است. در این پرونده، تمام سرفصل‌های پنهان از فونداسیون تا انشعابات برق و پوشش سقف را تفکیک کرده‌ایم.
+              </p>
+
+              <div class="hero-lead-footer">
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" data-article-id="art-101">
+                    <span>مطالعه پرونده کامل</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                  </button>
+                  <a href="#calculators" class="btn btn-outline">محاسبه‌گر هزینه سوله</a>
+                </div>
+
+                <button type="button" class="bookmark-btn" data-bookmark="art-101" title="ذخیره مقاله" aria-label="ذخیره مقاله">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Supporting Editorial Briefs -->
+          <aside class="hero-sidebar" aria-label="پرسش‌های کلیدی شماره">
+            <div class="sidebar-header">پرسش‌های کلیدی تصمیم‌گیرندگان</div>
+
+            <article class="supporting-item">
+              <div class="supporting-num">01</div>
+              <div class="supporting-content">
+                <span class="kicker kicker--cobalt">گرمایش صنعتی</span>
+                <h2 class="supporting-title">
+                  <button type="button" class="article-link-trigger" data-article-id="art-102">
+                    گرمایش تابشی یا هوای گرم؛ کدام برای کارخانه مناسب‌تر است؟
+                  </button>
+                </h2>
+                <p class="supporting-excerpt">
+                  مقایسه راندمان حرارتی و مصرف سوخت در سالن‌های با ارتفاع بیش از ۸ متر.
+                </p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-102" aria-label="ذخیره مطلب">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="supporting-item">
+              <div class="supporting-num">02</div>
+              <div class="supporting-content">
+                <span class="kicker">تدارکات ماشین‌آلات</span>
+                <h2 class="supporting-title">
+                  <button type="button" class="article-link-trigger" data-article-id="art-103">
+                    قبل از خرید دستگاه صنعتی چه هزینه‌هایی را بررسی کنیم؟
+                  </button>
+                </h2>
+                <p class="supporting-excerpt">
+                  چک‌لیست هزینه مالکیت کل (TCO) از زیرسازی فونداسیون تا قطعات مصرفی.
+                </p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-103" aria-label="ذخیره مطلب">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="supporting-item">
+              <div class="supporting-num">03</div>
+              <div class="supporting-content">
+                <span class="kicker kicker--cobalt">انرژی خورشیدی</span>
+                <h2 class="supporting-title">
+                  <button type="button" class="article-link-trigger" data-article-id="art-104">
+                    آیا نصب پنل خورشیدی روی سقف کارخانه توجیه اقتصادی دارد؟
+                  </button>
+                </h2>
+                <p class="supporting-excerpt">
+                  بررسی ظرفیت بار مرده سقف سوله و بازگشت سرمایه در ساعات اوج مصرف.
+                </p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-104" aria-label="ذخیره مطلب">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+<section class="decision-section" id="decision-discovery" aria-labelledby="decision-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">01</span>
+            <h2 class="section-heading" id="decision-heading">در کدام مرحله از پروژه هستید؟</h2>
+          </div>
+          <p class="section-subtitle">
+            مرحله فعلی پروژه خود را انتخاب کنید تا تحلیل‌های اختصاصی و ابزار محاسباتی متناسب نمایش داده شوند.
+          </p>
+        </div>
+
+        <div class="decision-wrapper">
+          <div class="decision-stages-grid" role="tablist" aria-label="مراحل پروژه صنعتی">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="build">
+              <span class="stage-step">گام ۰۱</span>
+              <span class="stage-title">می‌خواهم بسازم</span>
+              <span class="stage-desc">طراحی سوله، اسکلت فلزی و برآورد هزینه احداث</span>
+            </button>
+
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="equip">
+              <span class="stage-step">گام ۰۲</span>
+              <span class="stage-title">می‌خواهم تجهیز کنم</span>
+              <span class="stage-desc">خرید ماشین‌آلات، تأسیسات گرمایشی و برق صنعتی</span>
+            </button>
+
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="optimize">
+              <span class="stage-step">گام ۰۳</span>
+              <span class="stage-title">می‌خواهم هزینه‌ها را کاهش دهم</span>
+              <span class="stage-desc">بهینه‌سازی مصرف انرژی و نگهداری پیشگیرانه</span>
+            </button>
+
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="compare">
+              <span class="stage-step">گام ۰۴</span>
+              <span class="stage-title">می‌خواهم مقایسه کنم</span>
+              <span class="stage-desc">ارزیابی گزینه‌های فنی و کنترل پیش‌فاکتور پیمانکاران</span>
+            </button>
+          </div>
+
+          <div class="decision-output" id="decisionOutputPanel"></div>
+        </div>
+      </div>
+    </section>
+
+<section class="editors-section" aria-labelledby="editors-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">02</span>
+            <h2 class="section-heading" id="editors-heading">انتخاب تحریریه</h2>
+          </div>
+          <p class="section-subtitle">
+            پژوهش‌های برگزیده شورای فنی شیفتن برای تصمیم‌های سرمایه‌ای و مهندسی.
+          </p>
+        </div>
+
+        <div class="editors-grid">
+          <article class="editor-card">
+            <div class="editor-card-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
+                alt="بررسی مهندسی سازه سوله تیرورقی و خرپایی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%2316222F%22/><text x=%22400%22 y=%22255%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>SHIFTEN EDITORIAL</text></svg>';"
+              />
+            </div>
+            <div class="editor-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker">ساختمان و سازه</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-105" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="editor-card-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-105">
+                  سوله تیرورقی یا خرپایی؟ تحلیل مهندسی وزن فولاد، دهانه و هزینه اجرا
+                </button>
+              </h3>
+              <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                بررسی دهانه‌های اقتصادی، شرایط نصب جرثقیل سقفی و هزینه‌های نگهداری هر سیستم سازه‌ای.
+              </p>
+              <div style="margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ۱۱ دقیقه مطالعه
+              </div>
+            </div>
+          </article>
+
+          <article class="editor-card">
+            <div class="editor-card-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=80"
+                alt="دیزل ژنراتور و تأسیسات برق اضطراری کارخانه"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%2316222F%22/><text x=%22400%22 y=%22255%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>SHIFTEN EDITORIAL</text></svg>';"
+              />
+            </div>
+            <div class="editor-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker kicker--cobalt">انرژی و تأسیسات</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-106" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="editor-card-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-106">
+                  راهنمای انتخاب دیزل ژنراتور اضطراری برای خطوط تولید حساس
+                </button>
+              </h3>
+              <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                محاسبه جریان راه‌اندازی الکتروموتورها و تفاوت توان Prime و Standby در انتخاب ژنراتور.
+              </p>
+              <div style="margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ۹ دقیقه مطالعه
+              </div>
+            </div>
+          </article>
+
+          <article class="editor-card">
+            <div class="editor-card-media media-frame">
+              <img
+                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80"
+                alt="برنامه نگهداری پیشگیرانه و پایش تجهیزات کارخانه"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%2316222F%22/><text x=%22400%22 y=%22255%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>SHIFTEN EDITORIAL</text></svg>';"
+              />
+            </div>
+            <div class="editor-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker">صنعت و تجهیزات</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-108" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="editor-card-title">
+                <button type="button" class="article-link-trigger" data-article-id="art-108">
+                  چرا سیستم نگهداری پیشگیرانه (PM) در کارخانه‌های متوسط شکست می‌خورد؟
+                </button>
+              </h3>
+              <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                ریشه‌یابی توقف‌های ناخواسته و روش طراحی چک‌لیست‌های بازرسی عملیاتی بدون بوروکراسی.
+              </p>
+              <div style="margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline); font-size:0.78rem; color:var(--ink-muted);">
+                ۱۰ دقیقه مطالعه
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="calculators-section" id="calculators" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-header section-header--dark">
+          <div class="section-title-group">
+            <span class="section-index" style="color:#F59E0B;">03</span>
+            <h2 class="section-heading" id="calc-heading" style="color:#FFFFFF;">ابزارها و محاسبه‌گرهای مهندسی</h2>
+          </div>
+          <p class="section-subtitle" style="color:#CBD5E1;">
+            محاسبات شفاف بر پایه فرمول‌های استاندارد و نرخ‌های ورودی شما — بدون اعداد تبلیغاتی.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-directory" role="tablist" aria-label="انتخاب محاسبه‌گر مهندسی">
+            <button type="button" class="calc-tool-btn is-active" role="tab" aria-selected="true" data-calc="shed-cost">
+              <div class="calc-tool-header">
+                <strong style="font-size:0.95rem;">محاسبه‌گر هزینه ساخت سوله</strong>
+                <span class="calc-axis">X-01</span>
+              </div>
+              <span style="font-size:0.8rem; color:#94A3B8;">برآورد بودجه کل بر اساس متراژ و نرخ پیمانکار</span>
+            </button>
+
+            <button type="button" class="calc-tool-btn" role="tab" aria-selected="false" data-calc="hall-heating">
+              <div class="calc-tool-header">
+                <strong style="font-size:0.95rem;">محاسبه‌گر ظرفیت گرمایش سالن</strong>
+                <span class="calc-axis">X-02</span>
+              </div>
+              <span style="font-size:0.8rem; color:#94A3B8;">محاسبه بار حرارتی مورد نیاز بر حسب کیلوکالری</span>
+            </button>
+
+            <button type="button" class="calc-tool-btn" role="tab" aria-selected="false" data-calc="steel-weight">
+              <div class="calc-tool-header">
+                <strong style="font-size:0.95rem;">محاسبه‌گر وزن آهن‌آلات</strong>
+                <span class="calc-axis">X-03</span>
+              </div>
+              <span style="font-size:0.8rem; color:#94A3B8;">محاسبه وزن ورق و مقاطع بر پایه چگالی ۷۸۵۰</span>
+            </button>
+          </div>
+
+          <div class="calc-workbench" id="calcWorkbench"></div>
+        </div>
+      </div>
+    </section>
+
+<section class="vertical-chapter" id="building-section" aria-labelledby="building-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">04</span>
+            <h2 class="section-heading" id="building-heading">ساختمان و سازه</h2>
+          </div>
+          <p class="section-subtitle">
+            مهندسی ارزش در فونداسیون، کف‌سازی صنعتی و سازه‌های پیرامونی کارخانه.
+          </p>
+        </div>
+
+        <div class="broadsheet-grid">
+          <article class="broadsheet-feature">
+            <div class="media-frame" style="min-height:250px;">
+              <img
+                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80"
+                alt="عملیات اجرایی فونداسیون سوله صنعتی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22 viewBox=%220 0 600 600%22><rect width=%22600%22 height=%22600%22 fill=%22%2316222F%22/><text x=%22300%22 y=%22300%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>BUILDING & STRUCTURE</text></svg>';"
+              />
+            </div>
+            <div class="broadsheet-feature-body">
+              <div style="display:flex; flex-direction:column; gap:0.7rem;">
+                <span class="kicker">مهندسی ژئوتکنیک</span>
+                <h3 style="font-size:1.25rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-109">
+                    آزمایش مکانیک خاک پیش از طراحی فونداسیون سوله؛ هزینه‌ای که جلوی نشست سازه را می‌گیرد
+                  </button>
+                </h3>
+                <p style="font-size:0.87rem; color:var(--ink-secondary); line-height:1.75;">
+                  چرا حذف مطالعات خاک در شهرک‌های صنعتی جدید باعث افزایش حجم بتن‌ریزی یا نشست نامتقارن ستون‌های جرثقیل می‌شود.
+                </p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.85rem; border-top:1px solid var(--hairline);">
+                <button type="button" class="btn btn-outline" style="padding:0.5rem 0.9rem; font-size:0.82rem;" data-article-id="art-109">مطالعه تحلیل</button>
+                <button type="button" class="bookmark-btn" data-bookmark="art-109" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="broadsheet-list">
+            <article class="broadsheet-row">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker">کف‌سازی صنعتی</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-110">
+                    بتن سخت صنعتی، اپوکسی یا پلی‌یورتان؛ انتخاب پوشش کف سالن بر اساس تردد لیفتراک
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">مقایسه مقاومت سایشی و تحمل بار نقطه‌ای قفسه‌های انبار.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-110" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="broadsheet-row">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker">سازه‌های سبک</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-111">
+                    کاربرد سازه LSF در ساختمان‌های اداری و آزمایشگاهی داخل کارخانه
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">اجرای سریع بخش اداری و کنترل کیفیت بدون تحمیل بار اضافی به سازه اصلی.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-111" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="vertical-chapter" id="energy-section" aria-labelledby="energy-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">05</span>
+            <h2 class="section-heading" id="energy-heading">انرژی و تأسیسات</h2>
+          </div>
+          <p class="section-subtitle">
+            کنترل تلفات انرژی، اصلاح ضریب توان برق صنعتی و تهویه اصولی سالن‌های تولید.
+          </p>
+        </div>
+
+        <div class="energy-split">
+          <article class="energy-feature-card">
+            <div style="display:flex; flex-direction:column; gap:0.8rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker kicker--cobalt">برق صنعتی</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-112" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.35rem; font-weight:800; line-height:1.42;">
+                <button type="button" class="article-link-trigger" data-article-id="art-112">
+                  جریمه راکتیو در قبض برق کارخانه و طراحی بانک خازنی صنعتی
+                </button>
+              </h3>
+              <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.8;">
+                بررسی عملکرد الکتروموتورهای القایی، افت ضریب توان شبکه و نحوه محاسبه ظرفیت پله‌های خازنی همراه با رآکتور دیتون برای جلوگیری از تشدید هارمونیکی.
+              </p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:1rem; border-top:1px solid var(--hairline);">
+              <span style="font-size:0.8rem; color:var(--ink-muted);">۹ دقیقه مطالعه</span>
+              <button type="button" class="btn btn-outline" style="padding:0.5rem 0.9rem; font-size:0.82rem;" data-article-id="art-112">مطالعه پرونده</button>
+            </div>
+          </article>
+
+          <div class="energy-secondary-stack">
+            <article class="energy-brief-card">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker kicker--cobalt">تهویه صنعتی</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-116">
+                    طراحی تهویه تخلیه موضعی (LEV) برای کنترل دود جوشکاری و بخارات شیمیایی
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">چرا افزایش تعداد هواکش‌های سقفی به تنهایی آلاینده‌ها را از محدوده تنفسی اپراتور خارج نمی‌کند.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-116" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+
+            <article class="energy-brief-card">
+              <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                <span class="kicker kicker--cobalt">سرمایش کارخانه</span>
+                <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                  <button type="button" class="article-link-trigger" data-article-id="art-117">
+                    مقایسه کولر صنعتی سلولزی و هواساز تبخیری در اقلیم‌های گرم و خشک
+                  </button>
+                </h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">بررسی راندمان خنک‌کنندگی، مصرف آب و الزامات کانال‌کشی در سالن‌های بزرگ.</p>
+              </div>
+              <button type="button" class="bookmark-btn" data-bookmark="art-117" aria-label="ذخیره مقاله">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="vertical-chapter" id="industry-section" aria-labelledby="industry-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">06</span>
+            <h2 class="section-heading" id="industry-heading">صنعت و تجهیزات</h2>
+          </div>
+          <p class="section-subtitle">
+            ارزیابی مهندسی ماشین‌آلات، اتوماسیون خطوط تولید و تجهیزات زیربنایی کارخانه.
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <article class="dossier-col">
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:0.85rem; color:var(--accent-amber); font-weight:700;">01</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-113" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" data-article-id="art-113">
+                  کمپرسور اسکرو یا پیستونی؛ راهنمای انتخاب سیستم هوای فشرده کارخانه
+                </button>
+              </h3>
+              <p style="font-size:0.85rem; color:var(--ink-secondary); line-height:1.75;">
+                تحلیل چرخه کاری، انتخاب درایر تبریدی و جلوگیری از افت فشار در شبکه لوله‌کشی سالن.
+              </p>
+            </div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">تجهیزات کارخانه • ۱۰ دقیقه</span>
+          </article>
+
+          <article class="dossier-col">
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:0.85rem; color:var(--accent-amber); font-weight:700;">02</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-114" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" data-article-id="art-114">
+                  نصب اینورتر (VFD) روی الکتروموتورهای فن و پمپ؛ کجا بازگشت سرمایه سریع‌تر است؟
+                </button>
+              </h3>
+              <p style="font-size:0.85rem; color:var(--ink-secondary); line-height:1.75;">
+                بررسی صرفه‌جویی توان در بارهای گریز از مرکز و نکات حفاظت حرارتی موتور در دور پایین.
+              </p>
+            </div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">اتوماسیون صنعتی • ۷ دقیقه</span>
+          </article>
+
+          <article class="dossier-col">
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:0.85rem; color:var(--accent-amber); font-weight:700;">03</span>
+                <button type="button" class="bookmark-btn" data-bookmark="art-118" aria-label="ذخیره مقاله">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" data-article-id="art-118">
+                  چک‌لیست تست تحویل کارخانه‌ای (FAT) پیش از حمل دستگاه صنعتی به سایت
+                </button>
+              </h3>
+              <p style="font-size:0.85rem; color:var(--ink-secondary); line-height:1.75;">
+                مواردی که تیم مهندسی خریدار باید در کارخانه سازنده آزمایش و مستندسازی کند.
+              </p>
+            </div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">ماشین‌آلات صنعتی • ۸ دقیقه</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="comparison-section" id="buying-guides" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">07</span>
+            <h2 class="section-heading" id="guides-heading">راهنمای خرید و مقایسه فنی</h2>
+          </div>
+          <p class="section-subtitle">
+            مقایسه بی‌طرفانه فناوری‌ها و مصالح صنعتی بر اساس شاخص‌های مهندسی و بهره‌برداری.
+          </p>
+        </div>
+
+        <div class="comparison-tabs" role="tablist" aria-label="انتخاب جدول مقایسه">
+          <button type="button" class="comp-tab is-active" role="tab" aria-selected="true" data-matrix="shed-types">
+            سوله تیرورقی و خرپایی
+          </button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-matrix="heating-types">
+            گرمایش تابشی و یونیت هیتر
+          </button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-matrix="panel-types">
+            انواع ساندویچ پانل
+          </button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-matrix="lsf-steel">
+            سازه LSF و اسکلت فلزی
+          </button>
+        </div>
+
+        <div class="matrix-card" id="matrixOutput"></div>
+      </div>
+    </section>
+
+<section class="field-section" aria-labelledby="field-heading">
+      <div class="container">
+        <div class="section-header section-header--dark">
+          <div class="section-title-group">
+            <span class="section-index" style="color:#F59E0B;">08</span>
+            <h2 class="section-heading" id="field-heading" style="color:#FFFFFF;">گزارش‌های میدانی و مستندهای فنی</h2>
+          </div>
+          <p class="section-subtitle" style="color:#94A3B8;">
+            بازدید مستقیم تحریریه شیفتن از کارگاه‌های ساخت سازه و خطوط تولید فعال.
+          </p>
+        </div>
+
+        <div class="field-grid">
+          <article class="field-card">
+            <div class="field-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80"
+                alt="کارگاه ساخت سازه‌های فلزی سنگین"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22 viewBox=%220 0 800 450%22><rect width=%22800%22 height=%22450%22 fill=%22%230C1824%22/><text x=%22400%22 y=%22230%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>FIELD DISPATCH 01</text></svg>';"
+              />
+              <span class="play-badge">▶ گزارش تصویری • ۰۸:۴۰</span>
+            </div>
+            <div class="field-body">
+              <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" style="color:#FFFFFF;" data-article-id="art-115">
+                  بازرسی کنترل کیفیت جوش و رنگ‌آمیزی صنعتی در کارخانه ساخت سوله
+                </button>
+              </h3>
+              <p style="font-size:0.84rem; color:#94A3B8; line-height:1.7;">
+                مستندسازی مراحل سندبلاست، تست غیرمخرب جوش و اندازه‌گیری ضخامت رنگ اپوکسی.
+              </p>
+            </div>
+          </article>
+
+          <article class="field-card">
+            <div class="field-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80"
+                alt="پنل‌های خورشیدی نصب شده روی سقف سوله صنعتی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22 viewBox=%220 0 800 450%22><rect width=%22800%22 height=%22450%22 fill=%22%230C1824%22/><text x=%22400%22 y=%22230%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>FIELD DISPATCH 02</text></svg>';"
+              />
+              <span class="play-badge">▶ مستند میدانی • ۱۱:۱۵</span>
+            </div>
+            <div class="field-body">
+              <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" style="color:#FFFFFF;" data-article-id="art-119">
+                  چالش‌های شست‌وشو و نگهداری نیروگاه خورشیدی سقفی در شهرک‌های صنعتی
+                </button>
+              </h3>
+              <p style="font-size:0.84rem; color:#94A3B8; line-height:1.7;">
+                بررسی افت راندمان ناشی از گردوغبار صنعتی و طراحی مسیرهای دسترسی ایمن روی سقف.
+              </p>
+            </div>
+          </article>
+
+          <article class="field-card">
+            <div class="field-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
+                alt="پایش حرارتی تابلو برق صنعتی"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22 viewBox=%220 0 800 450%22><rect width=%22800%22 height=%22450%22 fill=%22%230C1824%22/><text x=%22400%22 y=%22230%22 fill=%22%23F4F2EC%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>FIELD DISPATCH 03</text></svg>';"
+              />
+              <span class="play-badge">▶ تحلیل فنی • ۰۶:۵۰</span>
+            </div>
+            <div class="field-body">
+              <h3 style="font-size:1.08rem; font-weight:800; line-height:1.45;">
+                <button type="button" class="article-link-trigger" style="color:#FFFFFF;" data-article-id="art-120">
+                  پایش حرارتی تابلوهای برق صنعتی با دوربین ترموگرافی پیش از بروز حادثه
+                </button>
+              </h3>
+              <p style="font-size:0.84rem; color:#94A3B8; line-height:1.7;">
+                شناسایی نقاط داغ در شینه‌ها و کلیدهای قدرت برای پیشگیری از توقف اضطراری خط.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="sponsored-section" aria-label="محتوای حمایت‌شده">
+      <div class="container">
+        <div class="sponsored-box">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+              <span class="sponsored-pill">محتوای حمایت‌شده • گزارش تجاری</span>
+              <button type="button" style="font-size:0.78rem; color:var(--accent-sponsored); text-decoration:underline;" data-policy="sponsored">سیاست شفافیت شیفتن</button>
+            </div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:0.4rem;">
+              <button type="button" class="article-link-trigger" data-article-id="art-sponsored-1">
+                استانداردهای نوین عایق‌کاری حرارتی در سالن‌های سردخانه‌ای و صنایع غذایی
+              </button>
+            </h3>
+            <p style="font-size:0.88rem; color:var(--ink-secondary); max-width:72ch;">
+              بررسی فنی جلوگیری از پل حرارتی در اتصالات ساندویچ پانل‌های دیواری و سقفی برای کاهش بار برودتی کمپرسورها.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline" data-article-id="art-sponsored-1">مطالعه گزارش تجاری</button>
+        </div>
+      </div>
+    </section>
+
+<section class="latest-section" aria-labelledby="latest-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">09</span>
+            <h2 class="section-heading" id="latest-heading">جدیدترین مطالب</h2>
+          </div>
+          <p class="section-subtitle">
+            فهرست ساختاریافته تحلیل‌ها و راهنماهای فنی منتشرشده در شیفتن.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="فیلتر موضوعی مطالب">
+          <button type="button" class="filter-pill is-active" data-filter="all">همه مطالب</button>
+          <button type="button" class="filter-pill" data-filter="ساختمان و سازه">ساختمان و سازه</button>
+          <button type="button" class="filter-pill" data-filter="انرژی و تأسیسات">انرژی و تأسیسات</button>
+          <button type="button" class="filter-pill" data-filter="صنعت و تجهیزات">صنعت و تجهیزات</button>
+          <button type="button" class="filter-pill" data-filter="راهنمای خرید">راهنمای خرید</button>
+        </div>
+
+        <div class="stream-list" id="latestStreamList"></div>
+
+        <div class="load-more-bar" id="loadMoreBar">
+          <span style="font-size:0.84rem; color:var(--ink-muted);" id="streamCountLabel"></span>
+          <button type="button" class="btn btn-outline" id="loadMoreBtn">مشاهده مطالب بیشتر</button>
+        </div>
+      </div>
+    </section>
+
+<section class="ad-collab-section" id="advertising" aria-labelledby="ad-heading">
+      <div class="container">
+        <div class="ad-collab-bar">
+          <div style="display:flex; flex-direction:column; gap:0.45rem; max-width:65ch;">
+            <span class="kicker">همکاری تجاری B2B</span>
+            <h2 class="section-heading" id="ad-heading" style="font-size:clamp(1.25rem, 2.2vw, 1.65rem);">
+              برندتان را به تصمیم‌گیرندگان صنعت معرفی کنید
+            </h2>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">
+              انتشار رپورتاژهای فنی تخصصی، حمایت مالی از محاسبه‌گرهای مهندسی و معرفی تجهیزات صنعتی با حفظ شفافیت تحریریه.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-amber" id="openMediaKitBtn">درخواست مدیاکیت و همکاری</button>
+            <button type="button" class="btn btn-outline" data-policy="sponsored">سیاست رپورتاژ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
+<!-- ========================================================================
+       15. COMPREHENSIVE MEDIA FOOTER (COLLAPSIBLE ON MOBILE)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+            <svg width="36" height="36" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="40" height="40" fill="#1B232C" stroke="#334155" stroke-width="2"/>
+              <path d="M13 9H33V13.5H25.2V19H20.8V13.5H13V9Z" fill="#F4F2EC"/>
+              <path d="M9 28.5H16.8V23H21.2V28.5H29V33H9V28.5Z" fill="#C95B12"/>
+              <rect x="16.8" y="19" width="8.4" height="4" fill="#F4F2EC"/>
+            </svg>
+            <div>
+              <div style="font-size:1.3rem; font-weight:900; color:#FFFFFF;">شیفتن <span class="mono" style="font-size:0.78rem; color:#F59E0B;">SHIFTEN</span></div>
+              <div style="font-size:0.75rem; color:#94A3B8;">پیش از ساخت، پیش از خرید، پیش از تصمیم</div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; line-height:1.8; color:#94A3B8;">
+            رسانه تخصصی صنعت، ساختمان و انرژی؛ مرجع تحلیل هزینه‌ها، راهنمای خرید تجهیزات و ابزارهای محاسبات مهندسی.
+          </p>
+        </div>
+
+        <details class="footer-details" open>
+          <summary><span>بخش‌های تحریریه</span><span class="acc-plus">+</span></summary>
+          <ul class="footer-links">
+            <li><a href="#building-section">ساختمان و سازه</a></li>
+            <li><a href="#energy-section">انرژی و تأسیسات</a></li>
+            <li><a href="#industry-section">صنعت و تجهیزات</a></li>
+            <li><a href="#buying-guides">راهنمای خرید و مقایسه</a></li>
+            <li><a href="#calculators">ابزارها و محاسبه‌گرها</a></li>
+          </ul>
+        </details>
+
+        <details class="footer-details" open>
+          <summary><span>اصول و شفافیت</span><span class="acc-plus">+</span></summary>
+          <ul class="footer-links">
+            <li><button type="button" data-policy="about">درباره شیفتن</button></li>
+            <li><button type="button" data-policy="editorial">اصول تحریریه</button></li>
+            <li><button type="button" data-policy="sponsored">سیاست انتشار رپورتاژ</button></li>
+            <li><button type="button" data-policy="privacy">حریم خصوصی</button></li>
+            <li><button type="button" data-policy="contact">تماس با ما</button></li>
+          </ul>
+        </details>
+
+        <details class="footer-details" open>
+          <summary><span>ارتباط و همکاری</span><span class="acc-plus">+</span></summary>
+          <ul class="footer-links">
+            <li>دامنه رسمی: <span class="mono" style="color:#F8FAFC;">shiften.ir</span></li>
+            <li>تحریریه: <span class="mono">editorial@shiften.ir</span></li>
+            <li>همکاری تجاری: <span class="mono">ads@shiften.ir</span></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ۱۴۰۵ رسانه تخصصی شیفتن (SHIFTEN) — تمامی حقوق محفوظ است.</span>
+        <span class="mono">SHIFTEN V2 // EDITORIAL EDITION</span>
+      </div>
+    </div>
+  </footer>
+
+<!-- ========================================================================
+       MOBILE BOTTOM THUMB NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="mobile-thumb-bar" aria-label="دسترسی سریع موبایل">
+    <a href="#top" class="thumb-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>خانه</span>
+    </a>
+    <a href="#decision-discovery" class="thumb-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+      <span>مسیر پروژه</span>
+    </a>
+    <a href="#calculators" class="thumb-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+      <span>محاسبه‌گرها</span>
+    </a>
+    <button type="button" class="thumb-bar-btn" id="mobileThumbSearchBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span>جستجو</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       INTERACTIVE MODALS & DRAWERS
+       ======================================================================== -->
+  <div class="overlay-backdrop" id="searchOverlay" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="searchModalTitle">جستجو در مقالات و ابزارهای شیفتن</strong>
+        <button type="button" class="modal-close" data-close-modal="searchOverlay" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input-wrap">
+          <input type="search" id="liveSearchInput" placeholder="عبارت مورد نظر را بنویسید (مثلاً: سوله، گرمایش تابشی، خورشیدی، ژنراتور)..." autocomplete="off" />
+        </div>
+        <div id="liveSearchResults" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span style="font-size:0.84rem; color:#F59E0B; font-weight:700;" id="readerFileCode">پرونده تحریریه شیفتن</span>
+        <button type="button" class="modal-close" data-close-modal="readerOverlay" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="readerModalBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="policyOverlay" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal-dialog" style="max-width:650px;">
+      <div class="modal-header">
+        <strong id="policyModalTitle">اسناد تحریریه شیفتن</strong>
+        <button type="button" class="modal-close" data-close-modal="policyOverlay" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="policyModalBody"></div>
+    </div>
+  </div>
+
+  <div class="side-drawer-backdrop" id="savedDrawerBackdrop">
+    <aside class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="savedDrawerTitle">
+      <div class="modal-header">
+        <strong id="savedDrawerTitle">مطالب ذخیره‌شده شما</strong>
+        <button type="button" class="modal-close" id="closeSavedDrawerBtn" aria-label="بستن">✕</button>
+      </div>
+      <div class="drawer-body" id="savedDrawerContent"></div>
+    </aside>
+  </div>
+
+  <div class="side-drawer-backdrop" id="mobileDrawerBackdrop">
+    <aside class="side-drawer mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="mobileDrawerTitle">
+      <div class="modal-header">
+        <strong id="mobileDrawerTitle">فهرست بخش‌های شیفتن</strong>
+        <button type="button" class="modal-close" id="closeMobileDrawerBtn" aria-label="بستن">✕</button>
+      </div>
+      <div class="drawer-body" id="mobileDrawerContent"></div>
+    </aside>
+  </div>
+
+<script src="assets/demo-data.js"></script>
+<script src="assets/demo-ui.js"></script></body></html>

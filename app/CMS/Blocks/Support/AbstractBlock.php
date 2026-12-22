@@ -4,8 +4,11 @@ namespace App\CMS\Blocks\Support;
 
 use App\CMS\Blocks\Contracts\BlockDefinition;
 use App\CMS\Blocks\Contracts\HasTemplateTargets;
+use App\CMS\Editorial\EditorialLayouts;
 use Filament\Forms\Components\Builder\Block;
+use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Get;
 use LogicException;
 
 abstract class AbstractBlock implements BlockDefinition, HasTemplateTargets
@@ -32,7 +35,8 @@ abstract class AbstractBlock implements BlockDefinition, HasTemplateTargets
 
     public function filamentBlock(string $context): Block
     {
-        $schema = $this->filamentSchema($context);
+        $editorialOnly = $context === 'page' && in_array($this->key(), ['site_header', 'site_footer'], true);
+        $schema = $editorialOnly ? [] : $this->filamentSchema($context);
         if (in_array($this->key(), SectionLayout::BLOCKS, true)) {
             foreach ($schema as $index => $field) {
                 if (method_exists($field, 'getName') && $field->getName() === 'settings.section_background') {
@@ -43,6 +47,11 @@ abstract class AbstractBlock implements BlockDefinition, HasTemplateTargets
             }
             // One schema serves both inspectors. Keep it outside preset visibility rules.
             array_unshift($schema, SectionLayout::schema());
+        }
+        $editorial = EditorialLayouts::schema($this->key(), $editorialOnly);
+        if ($editorial) {
+            $schema = [...$editorial, Group::make($schema)
+                ->visible(fn (Get $get): bool => blank($get('settings.editorial_layout')))];
         }
 
         $block = Block::make($this->key())
@@ -58,6 +67,9 @@ abstract class AbstractBlock implements BlockDefinition, HasTemplateTargets
 
     public function renderView(array $data): string
     {
+        if (EditorialLayouts::supports($this->key(), $data)) {
+            return 'editorial.block';
+        }
         $templates = $this->templates();
         $templateKey = is_string($data['template'] ?? null)
             ? $data['template']
