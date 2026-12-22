@@ -10,7 +10,11 @@ use App\CMS\Editorial\EditorialHomepageRecipe;
 use App\CMS\Editorial\EditorialLayouts;
 use App\CMS\Editorial\EditorialNavigation;
 use App\CMS\Editorial\EditorialPreviewFixture;
+use App\CMS\Editorial\ShiftenHomepageInstaller;
+use App\CMS\Editorial\ShiftenHomepageRecipe;
+use App\CMS\Templates\Recipes\TemplateRecipeRegistry;
 use App\CMS\Templates\TemplatePublicationValidator;
+use App\Console\Commands\InstallEditorialHomepage;
 use App\Http\Controllers\EditorialArticlesController;
 use App\Models\Form;
 use App\Models\Page;
@@ -26,6 +30,9 @@ use Illuminate\Foundation\Bootstrap\BootProviders;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
@@ -165,6 +172,120 @@ class EditorialIndustrialTest extends TestCase
         config(['app.url' => 'https://preview.example']);
         $this->artisan('king:editorial', ['--expected-origin' => 'https://preview.example', '--install' => true])->assertExitCode(1);
         $this->artisan('king:editorial', ['--expected-origin' => 'https://wrong.example', '--backup' => true])->assertExitCode(1);
+        $this->artisan('king:editorial', ['--expected-origin' => 'https://preview.example', '--install' => true, '--recipe' => ShiftenHomepageRecipe::KEY, '--skip-backup' => true])->assertExitCode(1);
+    }
+
+    public function test_generic_recipe_is_brand_neutral_and_shiften_is_an_independent_explicit_recipe(): void
+    {
+        $registry = app(TemplateRecipeRegistry::class);
+        $generic = $registry->find('editorial-industrial-v2');
+        $shiften = $registry->find(ShiftenHomepageRecipe::KEY);
+        $this->assertInstanceOf(EditorialHomepageRecipe::class, $generic);
+        $this->assertInstanceOf(ShiftenHomepageRecipe::class, $shiften);
+        $this->assertNotSame($generic->key(), $shiften->key());
+        $defaults = json_encode([$generic->label(), $generic->pageBlocks()], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        foreach (['شیفتن', 'SHIFTEN', 'shiften', 'پیش از ساخت، پیش از خرید، پیش از تصمیم'] as $brand) {
+            $this->assertStringNotContainsString($brand, $defaults);
+        }
+        foreach ($generic->pageBlocks() as $block) {
+            $this->assertArrayNotHasKey('category_id', $block['data']['content']);
+        }
+        $this->assertSame('شیفتن', $shiften->pageBlocks()[0]['data']['content']['brand_fa']);
+        $this->assertCount(12, $shiften->blocks());
+        $this->assertSame('editorial_industrial_v2_install', ShiftenHomepageInstaller::MARKER);
+        $this->app->instance(SettingsService::class, new class extends SettingsService
+        {
+            public function logoUrl(): ?string
+            {
+                return null;
+            }
+        });
+        $neutralLogo = view('editorial.logo', ['content' => []])->render();
+        $shiftenLogo = view('editorial.logo', ['content' => $shiften->pageBlocks()[0]['data']['content']])->render();
+        $this->assertStringContainsString('<circle', $neutralLogo);
+        $this->assertStringNotContainsString('<circle', $shiftenLogo);
+    }
+
+    public static function editorialWriteModes(): array
+    {
+        return [['install'], ['publish']];
+    }
+
+    #[DataProvider('editorialWriteModes')]
+    public function test_explicit_backup_waiver_warns_and_reaches_the_existing_transaction(string $mode): void
+    {
+        // Never execute the transaction callback: all PDO access is prohibited by this harness.
+        DB::shouldReceive('transaction')->once()->with(\Mockery::type(\Closure::class))->andReturn(0);
+        [$exit, $output] = $this->editorialCommand(['--'.$mode => true, '--skip-backup' => true]);
+        $this->assertSame(0, $exit);
+        $this->assertStringContainsString('WARNING: Backup verification explicitly skipped for this invocation.', $output);
+        $this->assertStringContainsString('Rollback still requires a valid backup manifest.', $output);
+    }
+
+    #[DataProvider('editorialWriteModes')]
+    public function test_backup_manifest_remains_required_by_default(string $mode): void
+    {
+        DB::shouldReceive('transaction')->never();
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Use a verified private backup manifest from --backup.');
+        $this->editorialCommand(['--'.$mode => true]);
+    }
+
+    public function test_rollback_cannot_waive_the_manifest_requirement(): void
+    {
+        DB::shouldReceive('transaction')->never();
+        [$exit, $output] = $this->editorialCommand(['--rollback' => true, '--skip-backup' => true]);
+        $this->assertSame(1, $exit);
+        $this->assertStringContainsString('Rollback requires a valid backup manifest.', $output);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Use a verified private backup manifest from --backup.');
+        $this->editorialCommand(['--rollback' => true]);
+    }
+
+    public function test_waiver_does_not_bypass_origin_preview_recipe_or_single_operation_guards(): void
+    {
+        DB::shouldReceive('transaction')->never();
+        $cases = [
+            [['--install' => true, '--expected-origin' => 'https://wrong.example'], 'Origin mismatch.'],
+            [['--install' => true, '--expected-origin' => 'http://preview.example'], 'Origin mismatch.'],
+            [['--publish' => true, '--preview-reviewed' => false], 'Review the authenticated draft preview first'],
+            [['--install' => true, '--recipe' => null], 'Installation requires the explicit site recipe'],
+            [['--install' => true, '--recipe' => 'unknown'], 'Installation requires the explicit site recipe'],
+            [['--install' => true, '--publish' => true], 'Choose one operation per invocation.'],
+            [['--backup' => true], '--skip-backup is supported only with --install or --publish.'],
+            [[], '--skip-backup is supported only with --install or --publish.'],
+            [['--install' => true, '--backup-manifest' => 'invalid.json'], 'Choose either --backup-manifest or --skip-backup'],
+        ];
+        foreach ($cases as [$options, $message]) {
+            [$exit, $output] = $this->editorialCommand(['--skip-backup' => true, ...$options]);
+            $this->assertSame(1, $exit);
+            $this->assertStringContainsString($message, $output);
+        }
+    }
+
+    public function test_waiver_with_dry_run_never_reaches_a_transaction(): void
+    {
+        DB::shouldReceive('transaction')->never();
+        [$exit, $output] = $this->editorialCommand(['--install' => true, '--skip-backup' => true, '--dry-run' => true]);
+        $this->assertSame(0, $exit);
+        $this->assertStringContainsString('Waived for this invocation only', $output);
+    }
+
+    private function editorialCommand(array $options): array
+    {
+        config(['app.url' => 'https://preview.example']);
+        $this->app->detectEnvironment(fn () => 'production');
+        $command = app(InstallEditorialHomepage::class);
+        $command->setLaravel($this->app);
+        $output = new BufferedOutput;
+        $exit = $command->run(new ArrayInput([
+            '--expected-origin' => 'https://preview.example',
+            '--recipe' => ShiftenHomepageRecipe::KEY,
+            '--preview-reviewed' => true,
+            ...$options,
+        ]), $output);
+
+        return [$exit, $output->fetch()];
     }
 
     public function test_selected_editorial_homepage_has_one_canonical_url_on_its_direct_slug(): void

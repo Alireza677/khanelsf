@@ -36,7 +36,7 @@ final class EditorialPreviewFixture
         $source = $this->source();
         $cards = collect($this->cards())->take($count ?? 24);
         $byKey = $cards->keyBy('fixture_key');
-        $blocks = (new EditorialHomepageRecipe)->pageBlocks();
+        $blocks = (new ShiftenHomepageRecipe)->pageBlocks();
         $layoutSections = ['lead' => '01', 'editors' => '03', 'building' => '05', 'energy' => '06', 'industry' => '07', 'field' => '09', 'sponsored' => '10'];
         $categories = new Collection;
         foreach ($cards->unique('category_id') as $article) {

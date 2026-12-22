@@ -87,7 +87,7 @@ class PageResource extends Resource
                                     'default' => 'پیش‌فرض',
                                     'landing' => 'لندینگ',
                                     'standalone' => 'صفحه مستقل (Standalone)',
-                                    'editorial_industrial_v2' => 'شیفتن | صفحه اصلی رسانه‌ای V2',
+                                    'editorial_industrial_v2' => 'Editorial Industrial | صفحه رسانه‌ای',
                                     ...($record?->template === 'home' ? ['home' => 'قالب قدیمی (home)'] : []),
                                 ])
                                 ->disableOptionWhen(fn (string $value): bool => $value === 'home')
@@ -518,7 +518,7 @@ class PageResource extends Resource
                         'home' => 'قالب قدیمی (home)',
                         'landing' => 'لندینگ',
                         'standalone' => 'صفحه مستقل (Standalone)',
-                        'editorial_industrial_v2' => 'شیفتن | صفحه اصلی رسانه‌ای V2',
+                        'editorial_industrial_v2' => 'Editorial Industrial | صفحه رسانه‌ای',
                     ][$state] ?? $state)
                     ->badge(),
                 Tables\Columns\TextColumn::make('status')
